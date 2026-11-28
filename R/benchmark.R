@@ -130,7 +130,7 @@ safe_ollama_call <- function(prompt, config, max_attempts = 2L) {
         # summary and remove complete trailing sentences deterministically.
         repaired_summary <- summary_repair_source$summary
         sentences <- strsplit(
-          repaired_summary, "(?<=[.!?])\\\\s+", perl = TRUE
+          repaired_summary, "(?<=[.!?])\\s+", perl = TRUE
         )[[1]]
         while (length(sentences) > 1L &&
                count_words(paste(sentences, collapse = " ")) > 90L) {
