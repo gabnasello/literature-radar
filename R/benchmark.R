@@ -88,6 +88,8 @@ safe_ollama_call <- function(prompt, config, max_attempts = 2L) {
 
   attempt_prompt <- prompt
   result <- NULL
+  summary_repair_source <- NULL
+  summary_repair_previous <- NULL
   for (attempt in seq_len(max_attempts)) {
     result <- tryCatch(
       call_ollama(
@@ -115,6 +117,35 @@ safe_ollama_call <- function(prompt, config, max_attempts = 2L) {
       }
     )
 
+    if (!is.null(summary_repair_source) && identical(result$status, "ok") &&
+        !is.null(result$parsed) && is.character(result$parsed$summary) &&
+        nzchar(trimws(result$parsed$summary))) {
+      repaired_summary <- result$parsed$summary
+      result$parsed <- summary_repair_source
+      result$parsed$summary <- repaired_summary
+      result$response_text <- jsonlite::toJSON(
+        result$parsed, auto_unbox = TRUE, pretty = TRUE, null = "null"
+      )
+      result$input_tokens <- sum(
+        c(summary_repair_previous$input_tokens, result$input_tokens),
+        na.rm = TRUE
+      )
+      result$output_tokens <- sum(
+        c(summary_repair_previous$output_tokens, result$output_tokens),
+        na.rm = TRUE
+      )
+      result$total_tokens <- sum(
+        c(summary_repair_previous$total_tokens, result$total_tokens),
+        na.rm = TRUE
+      )
+      result$elapsed_seconds <- sum(
+        c(summary_repair_previous$elapsed_seconds, result$elapsed_seconds),
+        na.rm = TRUE
+      )
+      summary_repair_source <- NULL
+      summary_repair_previous <- NULL
+    }
+
     validation <- if (identical(result$status, "ok")) {
       validate_summary_payload(result$parsed)
     } else {
@@ -135,19 +166,19 @@ safe_ollama_call <- function(prompt, config, max_attempts = 2L) {
       word_count_error <- any(grepl("summary must contain [0-9]+", validation$errors))
       if (word_count_error && identical(result$status, "ok") &&
           !is.null(result$parsed) && is.character(result$parsed$summary)) {
-        # Keep the original answer as the source and request only a concise edit.
-        # This avoids asking the small model to regenerate every field again.
+        # Ask the small model to edit only the summary, then merge it into the
+        # original parsed payload so other fields cannot be corrupted.
+        summary_repair_source <- result$parsed
+        summary_repair_previous <- result
         attempt_prompt <- paste(
-          "You are editing an existing scientific paper summary that exceeded its word-count limit.",
-          "Do not summarize the paper again from scratch.",
-          "Shorten ONLY the summary field below to 45–90 words, preserving its key scientific question, approach, main results, and implication.",
-          "Remove redundancy and secondary details first. Do not add any facts or change the scientific meaning.",
-          "Keep key_findings and scientific_significance exactly as they are.",
-          "Return one valid JSON object with exactly these fields: summary, key_findings, scientific_significance.",
-          "Do not include Markdown fences or commentary.",
+          "Edit the scientific summary below. Shorten it to 45–90 words.",
+          "Keep the key question, approach, main result, and implication.",
+          "Remove secondary details and redundancy. Do not add facts.",
+          "Return ONLY one valid JSON object with a single field named summary.",
+          "Do not repeat phrases or include commentary or Markdown fences.",
           "",
-          "Existing JSON response:",
-          result$response_text,
+          "Original summary:",
+          result$parsed$summary,
           "",
           "Validation feedback:",
           paste0("- ", validation$errors, collapse = "\n"),
