@@ -121,6 +121,27 @@ safe_ollama_call <- function(prompt, config, max_attempts = 2L) {
         !is.null(result$parsed) && is.character(result$parsed$summary) &&
         nzchar(trimws(result$parsed$summary))) {
       repaired_summary <- result$parsed$summary
+      count_words <- function(x) {
+        words <- strsplit(trimws(x), "[[:space:]]+")[[1]]
+        if (length(words) == 1L && !nzchar(words)) 0L else length(words)
+      }
+      if (count_words(repaired_summary) > 90L) {
+        # The model may fail to shorten cleanly. Fall back to the original
+        # summary and remove complete trailing sentences deterministically.
+        repaired_summary <- summary_repair_source$summary
+        sentences <- strsplit(
+          repaired_summary, "(?<=[.!?])\\\\s+", perl = TRUE
+        )[[1]]
+        while (length(sentences) > 1L &&
+               count_words(paste(sentences, collapse = " ")) > 90L) {
+          sentences <- sentences[-length(sentences)]
+        }
+        repaired_summary <- paste(sentences, collapse = " ")
+        if (count_words(repaired_summary) > 90L) {
+          words <- strsplit(trimws(repaired_summary), "[[:space:]]+")[[1]]
+          repaired_summary <- paste(words[seq_len(90L)], collapse = " ")
+        }
+      }
       result$parsed <- summary_repair_source
       result$parsed$summary <- repaired_summary
       result$response_text <- jsonlite::toJSON(
