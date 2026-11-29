@@ -32,6 +32,18 @@ parse_summary_response <- function(text) {
   list(valid_json = !is.null(parsed) && is.list(parsed), parsed = parsed, cleaned_text = cleaned)
 }
 
+summary_appears_complete <- function(summary) {
+  text <- trimws(as.character(summary))
+  if (!nzchar(text) || !grepl("[.!?][\"')]*$", text)) return(FALSE)
+  last_word <- tolower(sub(".*[[:space:]]", "", sub("[.!?][\"')]*$", "", text)))
+  !last_word %in% c(
+    "although", "and", "as", "because", "before", "but", "by", "despite",
+    "during", "for", "from", "if", "including", "in", "into", "of", "on",
+    "or", "through", "to", "unless", "until", "when", "while", "with",
+    "without", "which", "who", "that"
+  )
+}
+
 validate_summary_payload <- function(parsed, min_words = 45L, max_words = 90L) {
   errors <- character()
   required <- c("summary", "key_findings", "scientific_significance")
@@ -66,6 +78,9 @@ validate_summary_payload <- function(parsed, min_words = 45L, max_words = 90L) {
         "summary must contain %d–%d words; received %d.",
         min_words, max_words, word_count
       ))
+    }
+    if (!summary_appears_complete(summary)) {
+      errors <- c(errors, "summary appears incomplete; it must end with a complete sentence.")
     }
   }
 
