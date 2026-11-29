@@ -125,15 +125,17 @@ safe_ollama_call <- function(prompt, config, max_attempts = 2L) {
         words <- strsplit(trimws(x), "[[:space:]]+")[[1]]
         if (length(words) == 1L && !nzchar(words)) 0L else length(words)
       }
-      if (count_words(repaired_summary) > 90L) {
-        # The model may fail to shorten cleanly. Fall back to the original
-        # summary and remove complete trailing sentences deterministically.
+      if (count_words(repaired_summary) > 90L ||
+          !summary_appears_complete(repaired_summary)) {
+        # The model may return a truncated but otherwise valid JSON summary.
+        # Fall back to the original and remove complete trailing sentences.
         repaired_summary <- summary_repair_source$summary
         sentences <- strsplit(
           repaired_summary, "(?<=[.!?])\\s+", perl = TRUE
         )[[1]]
         while (length(sentences) > 1L &&
-               count_words(paste(sentences, collapse = " ")) > 90L) {
+               (count_words(paste(sentences, collapse = " ")) > 90L ||
+                !summary_appears_complete(paste(sentences, collapse = " ")))) {
           sentences <- sentences[-length(sentences)]
         }
         repaired_summary <- paste(sentences, collapse = " ")
@@ -184,7 +186,10 @@ safe_ollama_call <- function(prompt, config, max_attempts = 2L) {
     result$error <- paste(validation$errors, collapse = "; ")
 
     if (attempt < max_attempts) {
-      word_count_error <- any(grepl("summary must contain [0-9]+", validation$errors))
+      word_count_error <- any(grepl(
+        "summary must contain [0-9]+|summary appears incomplete",
+        validation$errors
+      ))
       if (word_count_error && identical(result$status, "ok") &&
           !is.null(result$parsed) && is.character(result$parsed$summary)) {
         # Ask the small model to edit only the summary, then merge it into the
@@ -192,8 +197,9 @@ safe_ollama_call <- function(prompt, config, max_attempts = 2L) {
         summary_repair_source <- result$parsed
         summary_repair_previous <- result
         attempt_prompt <- paste(
-          "Edit the scientific summary below. Shorten it to 45–90 words.",
+          "Edit the scientific summary below. Keep it within 45–90 words.",
           "Keep the key question, approach, main result, and implication.",
+          "Use complete sentences and finish the final sentence; do not end mid-phrase.",
           "Remove secondary details and redundancy. Do not add facts.",
           "Return ONLY one valid JSON object with a single field named summary.",
           "Do not repeat phrases or include commentary or Markdown fences.",
