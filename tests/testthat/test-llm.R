@@ -42,7 +42,7 @@ test_that("partial summarization batches are non-fatal but total failures remain
 
 test_that("summary payloads enforce the requested schema and word count", {
   valid <- list(
-    summary = paste(rep("evidence", 45), collapse = " "),
+    summary = paste0(paste(rep("evidence", 45), collapse = " "), "."),
     key_findings = list("Finding one", "Finding two"),
     scientific_significance = "The findings add evidence to scientific understanding."
   )
@@ -54,6 +54,11 @@ test_that("summary payloads enforce the requested schema and word count", {
   too_short <- valid
   too_short$summary <- "This summary is too short."
   expect_false(validate_summary_payload(too_short)$valid)
+
+  incomplete <- valid
+  incomplete$summary <- paste(rep("evidence", 44), collapse = " ")
+  incomplete$summary <- paste(incomplete$summary, "despite")
+  expect_false(validate_summary_payload(incomplete)$valid)
 
   with_limitations <- valid
   with_limitations$limitations <- "A separate limitations section."
