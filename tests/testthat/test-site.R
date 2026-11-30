@@ -72,7 +72,7 @@ test_that("site data joins papers, immutable reports, and successful summaries",
         status = "ok",
         model = "qwen3:4b",
         parsed = list(
-          summary = paste0(paste(rep("evidence", 45), collapse = " "), "."),
+          summary = paste0(paste0(paste(rep("evidence", 45), collapse = " "), "."), "."),
           key_findings = list("A reported finding."),
           study_type = "Experimental study",
           scientific_significance = "The study adds evidence about the process under investigation."
@@ -92,14 +92,14 @@ test_that("site data joins papers, immutable reports, and successful summaries",
   expect_equal(site$report_count, 1L)
   expect_equal(site$summary_count, 1L)
   expect_equal(site$papers[[1]]$journal_name, "Test Journal")
-  expect_equal(site$papers[[1]]$summary$parsed$summary, paste(rep("evidence", 45), collapse = " "))
+  expect_equal(site$papers[[1]]$summary$parsed$summary, paste0(paste(rep("evidence", 45), collapse = " "), "."))
   expect_equal(site$reports[[1]]$article_count, 3L)
   expect_equal(site$reports[[1]]$summary_count, 1L)
   expect_equal(
     vapply(site$reports[[1]]$articles, function(x) x$pmid, character(1)),
     c("123", "124", "125")
   )
-  expect_equal(site$reports[[1]]$articles[[1]]$summary$parsed$summary, paste(rep("evidence", 45), collapse = " "))
+  expect_equal(site$reports[[1]]$articles[[1]]$summary$parsed$summary, paste0(paste(rep("evidence", 45), collapse = " "), "."))
 
   rendered <- paste(capture.output(site_render_update_page(site, "test-report")), collapse = "\n")
   expect_lt(regexpr("A test paper", rendered)[[1]], regexpr("Pending paper", rendered)[[1]])
