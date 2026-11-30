@@ -1,0 +1,55 @@
+name: Weekly retrieval watchdog
+
+on:
+  schedule:
+    # Check every 6 hours so a missed or failed Monday run is retried promptly.
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: literature-radar-retrieval-watchdog
+  cancel-in-progress: false
+
+jobs:
+  ensure-weekly-retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check weekly retrieval status and dispatch if needed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          # Monday 00:00 UTC marks the start of the current retrieval week.
+          week_start="$(date -u -d 'monday this week 00:00' +%Y-%m-%dT%H:%M:%SZ)"
+          echo "Checking for a successful weekly retrieval since $week_start"
+
+          runs="$(gh api "repos/$REPO/actions/workflows/weekly-literature.yml/runs?per_page=50")"
+
+          if echo "$runs" | jq -e --arg week_start "$week_start" '
+            [.workflow_runs[] |
+              select(.created_at >= $week_start and .conclusion == "success")
+            ] | length > 0
+          ' >/dev/null; then
+            echo "A successful retrieval already completed this week."
+            exit 0
+          fi
+
+          if echo "$runs" | jq -e '
+            [.workflow_runs[] |
+              select(.status == "queued" or .status == "in_progress")
+            ] | length > 0
+          ' >/dev/null; then
+            echo "A retrieval run is already queued or running; no duplicate dispatch."
+            exit 0
+          fi
+
+          echo "No successful retrieval and no active run found. Dispatching weekly-literature.yml."
+          gh api --method POST "repos/$REPO/actions/workflows/weekly-literature.yml/dispatches" -f ref=main
+          echo "Retrieval workflow dispatched."
