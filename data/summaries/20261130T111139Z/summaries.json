@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "run_id": "20261130T111139Z",
+  "generated_at_utc": "2026-11-30 11:12:08 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 1,
+  "remaining_after_run": 0,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "42986959",
+        "title": "Tumor metastasis co-opts liver hematopoiesis to promote immunosuppression.",
+        "abstract": "NA: Cancer-associated hematopoietic abnormalities contribute to systemic immunosuppression. However, whether tumors can initiate localized extramedullary hematopoiesis to suppress antitumor immunity remains unclear. In this study, we identify a distinct form of hepatic hematopoiesis driven by liver metastasis-associated hematopoietic stem cells (LM-HSCs). Liver metastases establish ectopic periportal hematopoietic niches that recruit bone marrow HSCs through Kupffer cell-dependent C-C motif chemokine receptor 1 (CCR1) signaling. Although LM-HSCs retain self-renewal and multipotency, cAMP response element-binding protein (CREB) activation skews their differentiation toward the myeloid lineage, particularly annexin A1-positive (ANXA1+) immature neutrophils. These neutrophils produce glucocorticoids, which activate glucocorticoid receptor signaling in a paracrine manner and induce immune checkpoint receptor expression and functional anergy in CD8+ T and natural killer cells. Collectively, these findings suggest that liver metastases reprograms hepatic hematopoiesis to promote immunosuppression.",
+        "publication_types": [],
+        "doi": "10.1126/science.aea3046",
+        "doi_url": "https://doi.org/10.1126/science.aea3046",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42986959/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261016__20261115"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how tumor metastasis induces immunosuppression by co-opting liver hematopoiesis. Researchers identified metastasis-associated hematopoietic stem cells (LM-HSCs) in liver metastases that establish ectopic hematopoietic niches. These LM-HSCs, activated via CCR1 signaling, differentiate into ANXA1+ neutrophils producing glucocorticoids. Glucocasoid receptor signaling in CD8+ T and NK cells leads to immune checkpoint upregulation and functional anergy, demonstrating a mechanism by which metastases suppress antitumor immunity.\",\n  \"key_findings\": [\n    \"Liver metastases establish ectopic periportal hematopoietic niches via LM-HSCs\",\n    \"LM-HSCs differentiate into ANXA1+ neutrophils through CREB activation\",\n    \"Glucocorticoid signaling from neutrophils induces immune checkpoint expression and T/NK cell anergy\"\n  ],\n  \"scientific_significance\": \"This work reveals a tumor-induced mechanism of hepatic hematopoietic reprogramming that actively suppresses antitumor immunity through glucocorticoid-mediated immune cell dysfunction.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how tumor metastasis induces immunosuppression by co-opting liver hematopoiesis. Researchers identified metastasis-associated hematopoietic stem cells (LM-HSCs) in liver metastases that establish ectopic hematopoietic niches. These LM-HSCs, activated via CCR1 signaling, differentiate into ANXA1+ neutrophils producing glucocorticoids. Glucocasoid receptor signaling in CD8+ T and NK cells leads to immune checkpoint upregulation and functional anergy, demonstrating a mechanism by which metastases suppress antitumor immunity.",
+          "key_findings": [
+            "Liver metastases establish ectopic periportal hematopoietic niches via LM-HSCs",
+            "LM-HSCs differentiate into ANXA1+ neutrophils through CREB activation",
+            "Glucocorticoid signaling from neutrophils induces immune checkpoint expression and T/NK cell anergy"
+          ],
+          "scientific_significance": "This work reveals a tumor-induced mechanism of hepatic hematopoietic reprogramming that actively suppresses antitumor immunity through glucocorticoid-mediated immune cell dysfunction."
+        },
+        "elapsed_seconds": 29.0278,
+        "input_tokens": 676,
+        "output_tokens": 246,
+        "thoughts_tokens": null,
+        "total_tokens": 922,
+        "model_eval_seconds": 17.547,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
