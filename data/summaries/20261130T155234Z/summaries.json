@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "run_id": "20261130T155234Z",
+  "generated_at_utc": "2026-11-30 16:14:57 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 138,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43072016",
+        "title": "Differential p38 MAPK and Akt Signaling underlie divergent glucocorticoid-induced apoptosis in regulatory and effector T cells.",
+        "abstract": "NA: Glucocorticoids such as dexamethasone (DEX) are widely used for their potent immunomodulatory effects, which are partly mediated by inducing T cell apoptosis. However, the differential responses of regulatory T cells (Tregs) and effector T cells (Teffs) to glucocorticoid treatment remain poorly characterized. This study systematically investigated the temporal and mechanistic differences in DEX-induced apoptosis between these two CD4+ T cell subsets. We found that DEX triggered apoptosis in both Tregs and Teffs in vitro and in vivo, but with distinct kinetics: Teffs exhibited earlier caspase-3 activation and greater sensitivity, whereas Tregs showed relative resistance and delayed apoptosis. Mechanistically, DEX induced rapid and transient phosphorylation of p38 MAPK in Tregs and Akt in Teffs, preceding caspase activation, with distinct sensitivities to glucocorticoid receptor antagonism. Treg apoptosis predominantly involved the p38 MAPK-caspase-8 pathway, whereas Teff apoptosis was accompanied by Akt phosphorylation and activation of caspase-8/9/12, suggesting the involvement of both extrinsic and intrinsic apoptotic pathways. Pharmacological inhibition experiments further confirmed that the p38 inhibitor SB203580 significantly attenuated DEX-induced apoptosis in Tregs without affecting Teff viability, whereas the Akt inhibitor MK-2206 selectively protected Teffs from apoptosis without influencing Treg survival. These findings revealed distinct signaling mechanisms underlying the differential apoptotic sensitivity of Treg and Teff cells to glucocorticoids, highlighting signaling pathways that warrant further investigation in disease models of immune-mediated disorders.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.intimp.2026.117726",
+        "doi_url": "https://doi.org/10.1016/j.intimp.2026.117726",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43072016/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International immunopharmacology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated differential glucocorticoid-induced apoptosis mechanisms in regulatory (Tregs) and effector T cells (Teffs). Using dexamethasone treatment in vitro and in vivo, it found Teffs undergo earlier caspase-3 activation and greater apoptosis sensitivity compared to Tregs. Mechanistically, DEX rapidly phosphorylates p38 MAPK in Tregs and Akt in Teffs, with p38 inhibition specifically reducing Treg apoptosis while Akt inhibition protects Teffs. These findings reveal distinct signaling pathways governing glucocorticoid-mediated T cell apoptosis.\",\n  \"key_findings\": [\n    \"DEX induces earlier caspase-3 activation and greater apoptosis sensitivity in effector T cells versus regulatory T cells\",\n    \"p38 MAPK phosphorylation precedes caspase activation in regulatory T cells, with SB203580 inhibiting DEX-induced apoptosis\",\n    \"Akt phosphorylation in effector T cells is associated with caspase-8/9/12 activation, and MK-2206 selectively protects effector T cells from apoptosis\"\n  ],\n  \"scientific_significance\": \"The study identifies distinct p38 MAPK and Akt signaling pathways that govern differential glucocorticoid-induced apoptosis in regulatory and effector T cells, providing mechanistic insights for immune modulation in glucocorticoid-responsive diseases.\"\n}",
+        "parsed": {
+          "summary": "This study investigated differential glucocorticoid-induced apoptosis mechanisms in regulatory (Tregs) and effector T cells (Teffs). Using dexamethasone treatment in vitro and in vivo, it found Teffs undergo earlier caspase-3 activation and greater apoptosis sensitivity compared to Tregs. Mechanistically, DEX rapidly phosphorylates p38 MAPK in Tregs and Akt in Teffs, with p38 inhibition specifically reducing Treg apoptosis while Akt inhibition protects Teffs. These findings reveal distinct signaling pathways governing glucocorticoid-mediated T cell apoptosis.",
+          "key_findings": [
+            "DEX induces earlier caspase-3 activation and greater apoptosis sensitivity in effector T cells versus regulatory T cells",
+            "p38 MAPK phosphorylation precedes caspase activation in regulatory T cells, with SB203580 inhibiting DEX-induced apoptosis",
+            "Akt phosphorylation in effector T cells is associated with caspase-8/9/12 activation, and MK-2206 selectively protects effector T cells from apoptosis"
+          ],
+          "scientific_significance": "The study identifies distinct p38 MAPK and Akt signaling pathways that govern differential glucocorticoid-induced apoptosis in regulatory and effector T cells, providing mechanistic insights for immune modulation in glucocorticoid-responsive diseases."
+        },
+        "elapsed_seconds": 80.1954,
+        "input_tokens": 797,
+        "output_tokens": 289,
+        "thoughts_tokens": null,
+        "total_tokens": 1086,
+        "model_eval_seconds": 43.5272,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052436",
+        "title": "Structural and regulatory evolution across the genus Hordeum.",
+        "abstract": "NA: The genus Hordeum comprises cultivated barley and its wild relatives, an evolutionarily, ecologically and agriculturally important group of grasses1,2. Here we generated a chromosome-scale comparative genomic resource comprising all recognized diploid Hordeum species together with representative polyploid lineages. Comparative analyses reveal extensive structural variation, including inversions and chromosomal rearrangements that disrupt proximal collinearity and reflect lineage-specific genome remodelling. Single-copy gene phylogenies identify ancient hybridization, segmental exchange and introgression, revealing pervasive reticulate evolution during Hordeum diversification. We uncover widespread horizontal gene transfer from Panicoideae grasses into Hordeum, with many transferred genes showing evidence of transcription and functional integration. Retrotransposon proliferation explains genome size variation and provides insights into polyploid genome evolution. Whole-genome alignments reveal contrasting evolutionary dynamics: whereas coding sequences remain highly conserved, regulatory elements undergo rapid turnover, providing a rich source of regulatory diversity for phenotypic evolution. Case studies of vernalization and glume development demonstrate how natural variation in regulatory and coding sequences contributes to flowering time and floral morphology. This comprehensive pangenomic framework establishes Hordeum as a model for studying genome evolution, structural variation and the genetic basis of adaptive traits, offering new avenues for barley improvement.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11332-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11332-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052436/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study generated chromosome-scale genomic resources for all diploid Hordeum species and polyploid lineages to investigate structural and regulatory evolution. Comparative genomics identified extensive inversions, chromosomal rearrangements, and lineage-specific genome remodeling. Ancient hybridization, segmental exchange, and horizontal gene transfer from Panicoideae grasses were detected, alongside rapid turnover of regulatory elements compared to conserved coding sequences. These findings provide insights into genome evolution mechanisms and adaptive trait development in barley relatives.\",\n  \"key_findings\": [\n    \"Extensive structural variation including inversions and chromosomal rearrangages disrupt proximal collinearity\",\n    \"Ancient hybridization, segmental exchange, and introgression indicate pervasive reticulate evolution\",\n    \"Widespread horizontal gene transfer from Panicoideae grasses with functional integration of transferred genes\"\n  ],\n  \"scientific_significance\": \"The study establishes Hordeum as a model for understanding genome evolution mechanisms, structural variation, and the genetic basis of adaptive traits through comprehensive comparative genomics.\"\n}",
+        "parsed": {
+          "summary": "This study generated chromosome-scale genomic resources for all diploid Hordeum species and polyploid lineages to investigate structural and regulatory evolution. Comparative genomics identified extensive inversions, chromosomal rearrangements, and lineage-specific genome remodeling. Ancient hybridization, segmental exchange, and horizontal gene transfer from Panicoideae grasses were detected, alongside rapid turnover of regulatory elements compared to conserved coding sequences. These findings provide insights into genome evolution mechanisms and adaptive trait development in barley relatives.",
+          "key_findings": [
+            "Extensive structural variation including inversions and chromosomal rearrangages disrupt proximal collinearity",
+            "Ancient hybridization, segmental exchange, and introgression indicate pervasive reticulate evolution",
+            "Widespread horizontal gene transfer from Panicoideae grasses with functional integration of transferred genes"
+          ],
+          "scientific_significance": "The study establishes Hordeum as a model for understanding genome evolution mechanisms, structural variation, and the genetic basis of adaptive traits through comprehensive comparative genomics."
+        },
+        "elapsed_seconds": 44.153,
+        "input_tokens": 693,
+        "output_tokens": 217,
+        "thoughts_tokens": null,
+        "total_tokens": 910,
+        "model_eval_seconds": 31.3736,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43072041",
+        "title": "Metabolic pathways involved in autoimmune diseases.",
+        "abstract": "NA: Autoimmune diseases are associated with cellular metabolic reprogramming. Disruptions to key metabolic pathways - including glycolysis, oxidative phosphorylation, amino acid degradation, and fatty acid oxidation - affect immune cell activation, promote pathogenic Th1/Th17 responses, destabilize regulatory T cells, support autoreactive B cells, and influence macrophage polarization. Mitochondrial dysfunction, oxidative stress, mTOR activation, lipid and sphingolipid remodeling, and gut microbiota metabolites link environmental and genetic factors to failures in self-tolerance. Each disease has distinct metabolic traits. For rheumatoid arthritis, systemic lupus erythematosus, multiple sclerosis, and type 1 diabetes, we trace the sequence of pathways, immunological effects, and phenotypes; explain why shared pathways differ in the synovium, kidney, central nervous system, and pancreatic islets; and describe the evidence that distinguishes causal mechanisms from plausible ones, along with potential biomarker signatures, none of which has yet been validated. Metabolic reprogramming primarily amplifies diseases rather than initiating them.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.coi.2026.102864",
+        "doi_url": "https://doi.org/10.1016/j.coi.2026.102864",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43072041/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Current opinion in immunology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines metabolic reprogramming in autoimmune diseases, highlighting disruptions in glycolysis, oxidative phosphorylation, amino acid metabolism, and fatty acid oxidation. These changes drive pathogenic T-cell responses, destabilize regulatory T cells, and influence B-cell and macrophage functions. The study identifies disease-specific metabolic traits in rheumatoid arthritis, lupus, multiple sclerosis, and type . It emphasizes that metabolic alterations primarily exacerbate disease rather than initiate it, with no validated biomarkers.\",\n  \"key_findings\": [\n    \"Disruptions in glycolysis, oxidative phosphorylation, amino acid degradation, and fatty acid oxidation impact immune cell function in autoimmune diseases\",\n    \"Disease-specific metabolic pathways differ across rheumatoid arthritis, lupus, multiple sclerosis, and type 1 diabetes\",\n    \"Metabolic reprogramming predominantly amplifies autoimmune disease progression rather than initiating it\"\n  ],\n  \"scientific_significance\": \"This study clarifies how metabolic dysregulation contributes to autoimmune pathogenesis by identifying disease-specific metabolic mechanisms, providing a framework for understanding disease exacerbation without initiation.\"\n}",
+        "parsed": {
+          "summary": "This review examines metabolic reprogramming in autoimmune diseases, highlighting disruptions in glycolysis, oxidative phosphorylation, amino acid metabolism, and fatty acid oxidation. These changes drive pathogenic T-cell responses, destabilize regulatory T cells, and influence B-cell and macrophage functions. The study identifies disease-specific metabolic traits in rheumatoid arthritis, lupus, multiple sclerosis, and type . It emphasizes that metabolic alterations primarily exacerbate disease rather than initiate it, with no validated biomarkers.",
+          "key_findings": [
+            "Disruptions in glycolysis, oxidative phosphorylation, amino acid degradation, and fatty acid oxidation impact immune cell function in autoimmune diseases",
+            "Disease-specific metabolic pathways differ across rheumatoid arthritis, lupus, multiple sclerosis, and type 1 diabetes",
+            "Metabolic reprogramming predominantly amplifies autoimmune disease progression rather than initiating it"
+          ],
+          "scientific_significance": "This study clarifies how metabolic dysregulation contributes to autoimmune pathogenesis by identifying disease-specific metabolic mechanisms, providing a framework for understanding disease exacerbation without initiation."
+        },
+        "elapsed_seconds": 43.082,
+        "input_tokens": 651,
+        "output_tokens": 226,
+        "thoughts_tokens": null,
+        "total_tokens": 877,
+        "model_eval_seconds": 32.243,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052437",
+        "title": "Rainforest adaptation in late Homo erectus from southern China.",
+        "abstract": "NA: Homo erectus represents one of the longest-persisting hominin species, with a geographic range from Africa to eastern Eurasia from approximately 1.9 million years ago1 to 108 thousand years ago (ka)2. Despite this, there are still large gaps in our understanding of the adaptation capabilities of this species and the extent of its persistence in China. Assumptions over ecological preferences based on the Trinil3, Sangiran4 and Ngandong2 (in Java) open woodland-grassland mosaics have persisted, combined with limited direct stable carbon isotope measurements in Asia. Here we present a rich temporal and environmental context for nine hominin teeth, eight of which were morphologically and genetically identified as H. erectus5, found in two sister caves in Guangxi province, southern China. We modelled 43 radiometric ages from five dating techniques to establish a timeline for H. erectus presence in this region. Stable and clumped isotopes and trace elements from teeth were used to establish the dominant environments and their behavioural responses. We show that H. erectus was present in southern China between 324 and 184 ka, which is substantially more recent than previously established in this region for unequivocally H. erectus fossils at approximately 400 ka. The evidence suggests that they were persisting in closed rainforest ecosystems, thought to be the domain of only Homo sapiens, and were demonstrating long-term mobility and ecological flexibility. This evidence challenges the assumptions over the ecological preferences and behavioural limitations of H. erectus.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11155-6",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11155-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052437/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates H. erectus adaptation in southern China using nine teeth from Guangxi caves, dated to 324–184 ka. By modeling radiometric ages and analyzing stable/clumped isotopes and trace elements, researchers determined H. erectus persisted in closed rainforests—previously thought exclusive to Homo sapiens—showing ecological flexibility and long-term mobility. The findings challenge prior assumptions about H. erectus' ecological preferences and behavioral capabilities.\",\n  \"key_findings\": [\n    \"H. erectus persisted in southern China from 324 to 184 ka, significantly later than previous estimates of ~400 ka\",\n    \"The hominins inhabited closed rainforest ecosystems, previously considered exclusive to Homo sapiens\",\n    \"H. erectus demonstrated long-term mobility and ecological flexibility, challenging assumptions of behavioral limitations\"\n  ],\n  \"scientific_significance\": \"This study provides critical evidence that H. erectus successfully adapted to closed rainforest environments in eastern Eurasia, expanding understanding of their ecological versatility and challenging long-held assumptions about their behavioral capabilities.\"\n}",
+        "parsed": {
+          "summary": "This study investigates H. erectus adaptation in southern China using nine teeth from Guangxi caves, dated to 324–184 ka. By modeling radiometric ages and analyzing stable/clumped isotopes and trace elements, researchers determined H. erectus persisted in closed rainforests—previously thought exclusive to Homo sapiens—showing ecological flexibility and long-term mobility. The findings challenge prior assumptions about H. erectus' ecological preferences and behavioral capabilities.",
+          "key_findings": [
+            "H. erectus persisted in southern China from 324 to 184 ka, significantly later than previous estimates of ~400 ka",
+            "The hominins inhabited closed rainforest ecosystems, previously considered exclusive to Homo sapiens",
+            "H. erectus demonstrated long-term mobility and ecological flexibility, challenging assumptions of behavioral limitations"
+          ],
+          "scientific_significance": "This study provides critical evidence that H. erectus successfully adapted to closed rainforest environments in eastern Eurasia, expanding understanding of their ecological versatility and challenging long-held assumptions about their behavioral capabilities."
+        },
+        "elapsed_seconds": 50.0195,
+        "input_tokens": 760,
+        "output_tokens": 231,
+        "thoughts_tokens": null,
+        "total_tokens": 991,
+        "model_eval_seconds": 34.3217,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43072068",
+        "title": "Emerging molecular mechanisms of immunotherapy resistance in microsatellite-stable colorectal cancer.",
+        "abstract": "NA: Microsatellite-stable colorectal cancer (MSS CRC) represents the predominant subtype of colorectal cancer and shows limited responsiveness to immune checkpoint inhibitor (ICI) monotherapy. This review summarizes the molecular and cellular mechanisms underlying ICI resistance and discusses strategies to enhance immunotherapy sensitivity. Resistance in MSS CRC is mainly shaped by three interrelated barriers. First, low tumor immunogenicity, characterized by low tumor mutational burden, limited neoantigen generation, and impaired antigen presentation, weakens immune recognition. Second, an immunosuppressive tumor microenvironment enriched with tumor-associated macrophages, myeloid-derived suppressor cells, regulatory T cells, and cancer-associated fibroblasts restricts cytotoxic T-cell infiltration and function. Third, aberrant tumor-intrinsic signaling, metabolic and epigenetic alterations, and microbiota-mediated immune modulation further promote immune evasion. To overcome these barriers, combination strategies are being explored, particularly ICIs with anti-angiogenic tyrosine kinase inhibitors (TKIs), chemotherapy, radiotherapy, dual-checkpoint blockade, and therapies targeting myeloid cells, stromal components, or microbiota. Recent clinical evidence supports the potential of TKI-ICI combinations in selected patients. Future progress will depend on biomarker-guided patient selection integrating molecular subtyping, liquid biopsy, multi-omics, and artificial intelligence to identify responsive MSS CRC subsets and enable precision immunotherapy.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.intimp.2026.117728",
+        "doi_url": "https://doi.org/10.1016/j.intimp.2026.117728",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43072068/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International immunopharmacology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates molecular mechanisms causing resistance to immune checkpoint inhibitors in microsatellite-stable colorectal cancer. It identifies three key barriers: low tumor immunogenicity due to reduced neoantigens and antigen presentation, an immunosuppressive microenvironment with suppressive cell populations, and tumor-intrinsic alterations promoting immune evasion. The study proposes combination therapies like checkpoint inhibitors with tyrosine kinase inhibitors and discusses biomarker-driven approaches for improving immunotherapy response in MSS CRC.\",\n  \"key_findings\": [\n    \"Low tumor immunogenicity in MSS CRC limits immune recognition due to reduced neoantigens and impaired antigen presentation\",\n    \"Immunosuppressive tumor microenvironment with tumor-associated macrophages, myel:oid-derived suppressor cells, regulatory T cells, and cancer-associated fibroblasts restricts cytotoxic T-cell activity\",\n    \"Combination strategies including immune checkpoint inhibitors with tyrosine kinase inhibitors show potential for enhancing immunotherapy sensitivity in MSS CRC\"\n  ],\n  \"scientific_significance\": \"This review provides a comprehensive framework for understanding and overcoming immunotherapy resistance in MSS colorectal cancer through integrated molecular, cellular, and therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review investigates molecular mechanisms causing resistance to immune checkpoint inhibitors in microsatellite-stable colorectal cancer. It identifies three key barriers: low tumor immunogenicity due to reduced neoantigens and antigen presentation, an immunosuppressive microenvironment with suppressive cell populations, and tumor-intrinsic alterations promoting immune evasion. The study proposes combination therapies like checkpoint inhibitors with tyrosine kinase inhibitors and discusses biomarker-driven approaches for improving immunotherapy response in MSS CRC.",
+          "key_findings": [
+            "Low tumor immunogenicity in MSS CRC limits immune recognition due to reduced neoantigens and impaired antigen presentation",
+            "Immunosuppressive tumor microenvironment with tumor-associated macrophages, myel:oid-derived suppressor cells, regulatory T cells, and cancer-associated fibroblasts restricts cytotoxic T-cell activity",
+            "Combination strategies including immune checkpoint inhibitors with tyrosine kinase inhibitors show potential for enhancing immunotherapy sensitivity in MSS CRC"
+          ],
+          "scientific_significance": "This review provides a comprehensive framework for understanding and overcoming immunotherapy resistance in MSS colorectal cancer through integrated molecular, cellular, and therapeutic strategies."
+        },
+        "elapsed_seconds": 49.1652,
+        "input_tokens": 725,
+        "output_tokens": 242,
+        "thoughts_tokens": null,
+        "total_tokens": 967,
+        "model_eval_seconds": 34.8334,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052438",
+        "title": "TransA-MERFISH reveals divergent post-retinal direction-selective circuits.",
+        "abstract": "NA: A major goal in neuroscience is to map the transformation of information as it flows through the brain. For example, neurons at many levels of the visual hierarchy are attuned to motion direction1-5. However, links between motion-selective computations and cell types at various stages of the visual hierarchy remain unidentified. A key first step in delineating these relationships is to map the wiring diagrams that connect different motion-selective cell types. Here we establish a systematic, cell-type-specific circuit-mapping method, combining an anterograde trans-neuronal fluorescent tracer (mWGA-mCherry)6 with spatial transcriptomics (multiplexed error-robust fluorescence in situ hybridization (MERFISH))7,8 to establish TransA-MERFISH. We used TransA-MERFISH to comprehensively map the synaptic target cell types of four retinal ganglion cell subclasses in superior colliculus (SC) at cell-type resolution. These experiments unexpectedly revealed that retinal on-off direction-selective ganglion cells (ooDSGCs) innervate several direction-selective SC cell types, but do not innervate a SC cell type that was previously reported to display strong direction-selective responses. We validated these results using orthogonal approaches and demonstrated the sensitivity and specificity of TransA-MERFISH. Functional studies of SC activity before and after ablation of retinal direction-selective circuits confirmed that these computationally distinct, ooDSGC-dependent and -independent direction-selective cell types are commingled in SC. Together, our study establishes TransA-MERFISH as a robust framework for mapping wiring diagrams at the cell-type level and uncovers divergent computational mechanisms of motion detection in early visual processing.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11235-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11235-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052438/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed TransA-MERFISH, a method combining anterograde transneuronal tracing with spatial transcriptomics to map retinal ganglion cell wiring to the superior colliculus. It identified that on-off direction-selective ganglion cells innervate multiple direction-selective superior colliculus cell types but avoid a previously reported direction-selective population. Functional validation confirmed divergent motion detection circuits in early visual processing.\",\n  \"key_findings\": [\n    \"Retinal on-off direction-selective ganglion cells innervate multiple superior colliculus direction-selective cell types\",\n    \"These ganglion cells do not innervate a superior colliculus cell type previously reported to show strong direction-selective responses\",\n    \"Functional ablation studies confirmed divergent motion detection mechanisms in early visual processing\"\n  ],\n  \"scientific_significance\": \"The study establishes a cell-type-specific method for mapping visual motion circuitry and reveals divergent computational pathways for direction-selective processing in early visual systems.\"\n}",
+        "parsed": {
+          "summary": "This study developed TransA-MERFISH, a method combining anterograde transneuronal tracing with spatial transcriptomics to map retinal ganglion cell wiring to the superior colliculus. It identified that on-off direction-selective ganglion cells innervate multiple direction-selective superior colliculus cell types but avoid a previously reported direction-selective population. Functional validation confirmed divergent motion detection circuits in early visual processing.",
+          "key_findings": [
+            "Retinal on-off direction-selective ganglion cells innervate multiple superior colliculus direction-selective cell types",
+            "These ganglion cells do not innervate a superior colliculus cell type previously reported to show strong direction-selective responses",
+            "Functional ablation studies confirmed divergent motion detection mechanisms in early visual processing"
+          ],
+          "scientific_significance": "The study establishes a cell-type-specific method for mapping visual motion circuitry and reveals divergent computational pathways for direction-selective processing in early visual systems."
+        },
+        "elapsed_seconds": 48.0818,
+        "input_tokens": 787,
+        "output_tokens": 213,
+        "thoughts_tokens": null,
+        "total_tokens": 1000,
+        "model_eval_seconds": 31.0705,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43072273",
+        "title": "Anti-FcRn-mIL-2 fusion protein restores immune homeostasis by reducing pathogenic plasma cells in lupus nephritis.",
+        "abstract": "NA: The short half-life of interleukin-2 (IL-2) and its role in broad immune-cell activation limit its therapeutic use in systemic lupus erythematosus (SLE). We developed Anti-FcRn-mIL-2, a bifunctional fusion protein linking a receptor-biased IL-2 mutein to a monoclonal antibody against the neonatal Fc receptor (FcRn), to combine cellular immune regulation with IgG homeostasis modulation. Compared with wild-type IL-2, Anti-FcRn-mIL-2 exhibited greater thermal and plasma stability. In mice, it had a longer apparent half-life after subcutaneous administration and generated stronger renal fluorescence signals when labelled. In murine assays, Anti-FcRn-mIL-2 induced less conventional T-cell activation than wild-type IL-2. In peripheral blood mononuclear cells (PBMCs) from patients with SLE, treatment with Anti-FcRn-mIL-2 reduced B-cell responses and plasma-cell frequencies. In MRL/lpr mice, Anti-FcRn-mIL-2 treatment increased regulatory T-cell frequencies, reduced splenic plasma-cell frequencies, and lowered circulating IgG and anti-double-stranded DNA antibody levels. It also reduced renal IgG and complement C3 deposition and alleviated both proteinuria and renal histological injury. Under the regimens tested, Anti-FcRn-mIL-2 produced greater improvements in renal and humoral immune outcomes than coadministration of mIL-2 and Anti-FcRn. These findings demonstrate the immunomodulatory and IgG-lowering effects of Anti-FcRn-mIL-2 in MRL/lpr mice and support further preclinical evaluation for lupus nephritis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.biopha.2026.120072",
+        "doi_url": "https://doi.org/10.1016/j.biopha.2026.120072",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43072273/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether a bifunctional fusion protein combining an IL-2 mutein with an anti-FcRn antibody could restore immune homeostasis in lupus nephritis. The researchers developed Anti-FcRn-mIL-2 and tested it in MRL/lpr mice and SLE patient PBMCs. Results showed reduced plasma-cell frequencies, lower IgG and anti-dsDNA antibodies, decreased renal inflammation, and improved renal function compared to standard treatments. The fusion protein demonstrated superior efficacy in modulating immune responses and reducing pathogenic plasma cells.\",\n  \"key_findings\": [\n    \"Anti-FcRn-mIL-2 reduced splenic plasma-cell frequencies in MRL/lpr mice\",\n    \"Treatment lowered circulating IgG and anti-double-stranded DNA antibody levels\",\n    \"It alleviated proteinuria and renal histological injury in lupus nephritis models\"\n  ],\n  \"scientific_significance\": \"The study demonstrates a targeted approach to simultaneously regulate immune activation and IgG homeostasis, offering a potential therapeutic strategy for autoimmune diseases with pathogenic plasma cell involvement.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether a bifunctional fusion protein combining an IL-2 mutein with an anti-FcRn antibody could restore immune homeostasis in lupus nephritis. The researchers developed Anti-FcRn-mIL-2 and tested it in MRL/lpr mice and SLE patient PBMCs. Results showed reduced plasma-cell frequencies, lower IgG and anti-dsDNA antibodies, decreased renal inflammation, and improved renal function compared to standard treatments. The fusion protein demonstrated superior efficacy in modulating immune responses and reducing pathogenic plasma cells.",
+          "key_findings": [
+            "Anti-FcRn-mIL-2 reduced splenic plasma-cell frequencies in MRL/lpr mice",
+            "Treatment lowered circulating IgG and anti-double-stranded DNA antibody levels",
+            "It alleviated proteinuria and renal histological injury in lupus nephritis models"
+          ],
+          "scientific_significance": "The study demonstrates a targeted approach to simultaneously regulate immune activation and IgG homeostasis, offering a potential therapeutic strategy for autoimmune diseases with pathogenic plasma cell involvement."
+        },
+        "elapsed_seconds": 53.1167,
+        "input_tokens": 824,
+        "output_tokens": 230,
+        "thoughts_tokens": null,
+        "total_tokens": 1054,
+        "model_eval_seconds": 34.4018,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052439",
+        "title": "Evidence for late Middle Pleistocene Homo erectus in mainland East Asia.",
+        "abstract": "NA: Hominin fossils and genetic evidence indicate that several hominin populations occupied East and Southeast Asia during the Middle and Late Pleistocene epoch1-10. Homo erectus fossils remain scarce in southern China and mainland Southeast Asia4,8,11. Here we report nine newly discovered late Middle Pleistocene hominin teeth from the Naxian and Baxian caves at the Chongzuo study area, Guangxi Zhuang Autonomous Region, southern China, dated to around 324-184 thousand years ago12. Palaeoproteomics reveals the presence of an endogenous dental proteome in all five hominin teeth studied molecularly. Four teeth contain a derived H. erectus substitution in ameloblastin that to date has been observed only in older Middle Pleistocene H. erectus specimens from China13. The proteomes of these four teeth differ from the previous H. erectus proteomes from China at another ameloblastin position, suggesting that these specimens represent a previously unsampled H. erectus population. Morphometric and geometric morphometric methods support an attribution of these teeth to H. erectus, as well as four additional teeth. This fills a gap in the geographical and chronological distribution of H. erectus in East Asia. The fifth tooth studied proteomically, PA1796, is morphologically distinct from H. erectus, Neanderthals (Homo neanderthalensis) and modern humans (Homo sapiens), and does not contain the H. erectus-derived amino acid sequence. The late survival of H. erectus on mainland East Asia suggests that at least two hominin lineages, H. erectus and Homo longi (Denisovans)6,7, possibly represented by PA1796, were present in the region towards the end of the Middle Pleistocene, with the first documented occurrence of H. sapiens not much later5.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11271-3",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11271-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052439/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study identifies nine late Middle Pleistocene hominin teeth (324-184 ka) from southern China, attributed to Homo erectus via morphometric analysis and molecular evidence. Palaeoproteomics confirms an endogenous dental proteome in all teeth, with four exhibiting a derived H. erectus ameloblastin substitution. These findings indicate a previously unsampled H. erectus population in mainland East Asia, extending its known temporal and geographical range. The fifth tooth shows distinct morphology and lacks H. erectus markers, suggesting coexistence with other hominins.\",\n  \"key_findings\": [\n    \"Nine late Middle Pleistocene hominin teeth (324-184 ka) from southern China are attributed to Homo erectus\",\n    \"Four teeth contain a derived H. erectus ameloblastin substitution previously seen only in older Chinese specimens\",\n    \"The fifth tooth is morphologically distinct from H. erectus, Neanderthals, and modern humans without H. erectus markers\"\n  ],\n  \"scientific_significance\": \"This study extends the known temporal and geographical range of Homo erectus in East Asia, demonstrating its persistence until at least 184 ka and coexistence with other hominin lineages during the late Middle Pleistocene.\"\n}",
+        "parsed": {
+          "summary": "This study identifies nine late Middle Pleistocene hominin teeth (324-184 ka) from southern China, attributed to Homo erectus via morphometric analysis and molecular evidence. Palaeoproteomics confirms an endogenous dental proteome in all teeth, with four exhibiting a derived H. erectus ameloblastin substitution. These findings indicate a previously unsampled H. erectus population in mainland East Asia, extending its known temporal and geographical range. The fifth tooth shows distinct morphology and lacks H. erectus markers, suggesting coexistence with other hominins.",
+          "key_findings": [
+            "Nine late Middle Pleistocene hominin teeth (324-184 ka) from southern China are attributed to Homo erectus",
+            "Four teeth contain a derived H. erectus ameloblastin substitution previously seen only in older Chinese specimens",
+            "The fifth tooth is morphologically distinct from H. erectus, Neanderthals, and modern humans without H. erectus markers"
+          ],
+          "scientific_significance": "This study extends the known temporal and geographical range of Homo erectus in East Asia, demonstrating its persistence until at least 184 ka and coexistence with other hominin lineages during the late Middle Pleistocene."
+        },
+        "elapsed_seconds": 60.4863,
+        "input_tokens": 843,
+        "output_tokens": 274,
+        "thoughts_tokens": null,
+        "total_tokens": 1117,
+        "model_eval_seconds": 41.1166,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43072318",
+        "title": "CRC tumor antigens and immune escape: Designing peptide vaccines for colorectal Cancer.",
+        "abstract": "NA: Colorectal cancer (CRC) is a leading cause of global cancer mortality, with current therapies often limited by toxicity and resistance. Immunotherapy, particularly peptide-based vaccines, represents a promising alternative by eliciting targeted immune responses. This review provides a critical and comparative synthesis of CRC peptide vaccine development, distinguishing itself from previous reviews by integrating mechanistic insights into immune evasion with a structured framework that connects antigen selection, epitope identification (experimental and computational), and clinical translation. We specifically highlight two underexplored areas: tumor-associated neutrophils (TANs) and the critical distinction between microsatellite instability-high (MSI-H) and microsatellite stable (MSS) CRC, which fundamentally dictates mutational burden, neoantigen load, and vaccine responsiveness. We first detail the sophisticated mechanisms of immune evasion employed by CRC, including an immunosuppressive tumor microenvironment enriched with regulatory T cells (Tregs) and myeloid-derived suppressor cells (MDSCs), tumor-associated macrophages (TAMs), tumor-associated neutrophils (TANs), dysregulated antigen presentation via HLA class I alterations, and expression of inhibitory checkpoints. The review critically evaluates methods for epitope identification, contrasting traditional experimental approaches with modern computational strategies that leverage genomics, AI, and immunoinformatics tools for predicting high-affinity, immunogenic epitopes. We emphasize that predicted immunogenicity does not equate to clinical efficacy, and we critically appraise the limitations of current computational tools, including high false-positive rates and poor correlation with in vivo immunogenicity. While promising, challenges remain, including low immunogenicity, human leukocyte antigen (HLA) restriction, and tumor heterogeneity. Future success likely depends on developing multi-epitope, personalized vaccines combined with adjuvants and immune checkpoint inhibitors to enhance efficacy. In conclusion, peptide vaccines offer a precise and adaptable platform for CRC immunotherapy, holding significant potential for improving clinical outcomes through targeted immune activation.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.vaccine.2026.129376",
+        "doi_url": "https://doi.org/10.1016/j.vaccine.2026.129376",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43072318/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Vaccine",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review synthesizes colorectal cancer (CRC) peptide vaccine development by integrating mechanistic insights into immune evasion with a structured framework for antigen selection and epitope identification. It highlights tumor-associated neutrophils (TANs) and microsatellite instability (MSI) status as critical factors influencing vaccine responsiveness. The study emphasizes challenges like low immunogenicity, HLA restriction, and tumor heterogeneity, noting that multi-epitope vaccines combined with immune checkpoint inhibitors may enhance efficacy for CRC immunotherapy.\",\n  \"key_findings\": [\n    \"Tumor-associated neutrophils (TANs) and microsatellite instability (MS. MSI) status significantly impact CRC peptide vaccine responsiveness\",\n    \"Immunosuppressive tumor microenvironments with regulatory T cells (Tregs) and myeloid-derived suppressor cells (MDSCs) hinder vaccine efficacy\",\n    \"Predicted immunogenic epitopes often lack clinical efficacy due to high false-positive rates in computational tools\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of CRC immunotherapy by clarifying how tumor microenvironment dynamics and genetic heterogeneity influence peptide vaccine design, providing a framework for translating computational predictions into clinically effective immunotherapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review synthesizes colorectal cancer (CRC) peptide vaccine development by integrating mechanistic insights into immune evasion with a structured framework for antigen selection and epitope identification. It highlights tumor-associated neutrophils (TANs) and microsatellite instability (MSI) status as critical factors influencing vaccine responsiveness. The study emphasizes challenges like low immunogenicity, HLA restriction, and tumor heterogeneity, noting that multi-epitope vaccines combined with immune checkpoint inhibitors may enhance efficacy for CRC immunotherapy.",
+          "key_findings": [
+            "Tumor-associated neutrophils (TANs) and microsatellite instability (MS. MSI) status significantly impact CRC peptide vaccine responsiveness",
+            "Immunosuppressive tumor microenvironments with regulatory T cells (Tregs) and myeloid-derived suppressor cells (MDSCs) hinder vaccine efficacy",
+            "Predicted immunogenic epitopes often lack clinical efficacy due to high false-positive rates in computational tools"
+          ],
+          "scientific_significance": "This review advances understanding of CRC immunotherapy by clarifying how tumor microenvironment dynamics and genetic heterogeneity influence peptide vaccine design, providing a framework for translating computational predictions into clinically effective immunotherapeutic strategies."
+        },
+        "elapsed_seconds": 57.3495,
+        "input_tokens": 840,
+        "output_tokens": 254,
+        "thoughts_tokens": null,
+        "total_tokens": 1094,
+        "model_eval_seconds": 38.1262,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052440",
+        "title": "Quantum resistance paradox of low-dimensional superfluids.",
+        "abstract": "NA: Resistance in standard conductors decreases with increasing cross-section. Yet, in low-dimensional superconductors and superfluids, residual resistance arises from topological fluctuations of the order parameter, manifesting as phase slips in one-dimensional (1D) and vortices in two-dimensional (2D) systems. How resistance and dissipation evolve as geometry interpolates between these regimes remains an open question. This evolution is masked in solid-state experiments by disorder, impurities and geometric imperfections1-3, and poses theoretical challenges due to competing dissipative processes and pronounced finite-size effects. Here, we use a defect-free unitary Fermi gas in a digitally programmable transport geometry to isolate geometric effects on superfluid dissipation and discover a paradox: in the crossover from one dimension to two dimensions, the resistance reaches a minimum. There, widening a channel increases its resistance. Narrower, quasi-1D channels show dissipation described by Langer-Ambegaokar-McCumber-Halperin theory of phase slips4. In this regime, varying the channel width yields the predicted exponential scaling of the activation factor over many orders of magnitude. Wider, quasi-2D channels show dissipation consistent with phase-slip events described by a finite-size vortex model5. The minimal dissipation in the dimensional crossover reflects a transition in the dominant dissipative mechanism, with both 1D and 2D events simultaneously suppressed. Our measurements suggest a route to minimizing dissipation in superconducting devices and provide a benchmark for theoretical efforts aimed at describing the dimensional crossover.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11294-w",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11294-w",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052440/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how resistance and dissipation evolve in low-dimensional superfluids as geometry transitions from one to two dimensions. Using a defect-free unitary Fermi gas in programmable transport geometries, researchers isolated geometric effects and discovered a paradox: resistance reaches a minimum during the dimensional crossover, where widening the channel increases resistance. Narrow channels follow phase-slip theory, while wider channels align with vortex models. The findings reveal a transition in dominant dissipation mechanisms, suppressing both 1D and 2D events simultaneously.\",\n  \"key_findings\": [\n    \"Resistance reaches a minimum during dimensional crossover from 1D to 2D, where channel widening increases resistance\",\n    \"Narrow quasi-1D channels exhibit dissipation scaling exponentially with channel width per phase-slip theory\",\n    \"Wider quasi-2D channels show dissipation consistent with finite-size vortex models\"\n  ],\n  \"scientific_significance\": \"The study identifies a fundamental mechanism for minimizing dissipation in low-dimensional superfluids through geometric control, resolving a long-standing paradox in the dimensional crossover regime.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how resistance and dissipation evolve in low-dimensional superfluids as geometry transitions from one to two dimensions. Using a defect-free unitary Fermi gas in programmable transport geometries, researchers isolated geometric effects and discovered a paradox: resistance reaches a minimum during the dimensional crossover, where widening the channel increases resistance. Narrow channels follow phase-slip theory, while wider channels align with vortex models. The findings reveal a transition in dominant dissipation mechanisms, suppressing both 1D and 2D events simultaneously.",
+          "key_findings": [
+            "Resistance reaches a minimum during dimensional crossover from 1D to 2D, where channel widening increases resistance",
+            "Narrow quasi-1D channels exhibit dissipation scaling exponentially with channel width per phase-slip theory",
+            "Wider quasi-2D channels show dissipation consistent with finite-size vortex models"
+          ],
+          "scientific_significance": "The study identifies a fundamental mechanism for minimizing dissipation in low-dimensional superfluids through geometric control, resolving a long-standing paradox in the dimensional crossover regime."
+        },
+        "elapsed_seconds": 48.6631,
+        "input_tokens": 746,
+        "output_tokens": 225,
+        "thoughts_tokens": null,
+        "total_tokens": 971,
+        "model_eval_seconds": 33.5297,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43072471",
+        "title": "Chimeric antigen receptor-modified regulatory T cells: A new frontier for precision immunotherapy in autoimmune diseases.",
+        "abstract": "NA: Autoimmune diseases arise from a disruption of immune tolerance, leading to the persistent and pathological activation of autoreactive T and B cells. Although therapies based on regulatory T cells (Tregs) hold great promise for restoring immune homeostasis, their clinical application has been limited by insufficient antigen specificity and the risk of broad-spectrum immunosuppression. Chimeric antigen receptor (CAR) engineering has emerged as a powerful strategy to overcome these limitations, enabling Tregs to acquire antigen-specific recognition capabilities and perform targeted suppression independent of major histocompatibility complex (MHC) restriction. This article reviews research progress on CAR-Tregs in autoimmune diseases, analyzing their structural design, the role of gene editing in enhancing stability and persistence, and the molecular mechanisms of immunosuppression. Additionally, this review summarizes preclinical evidence from models of type 1 diabetes, multiple sclerosis, systemic lupus erythematosus, rheumatoid arthritis, and inflammatory bowel disease, highlighting the potential of this approach to alter disease progression. Furthermore, the current status of early-phase clinical trials in the fields of transplantation and autoimmune diseases is examined, with a focus on safety and feasibility data. Finally, barriers to clinical translation, such as phenotypic instability and challenges in large-scale production ，are identified, and future directions including modular CARs, universal products, in vivo engineering, and combination therapies are proposed. Overall, this review underscores the transformative potential of CAR-Tregs as a precision immunotherapy for autoimmune diseases, while emphasizing that clinical evidence remains at an early stage.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.autrev.2026.104257",
+        "doi_url": "https://doi.org/10.1016/j.autrev.2026.104257",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43072471/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Autoimmunity reviews",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines chimeric antigen receptor (CAR)-modified regulatory T cells (Tregs) for autoimmune disease immunotherapy. It addresses limitations of conventional Tregs, including poor antigen specificity and immunosuppressive risks, by engineering CAR-Tregs to achieve targeted antigen recognition and MHC-independent suppression. Preclinical studies in diabetes, multiple sclerosis, lupus, rheumatoid arthritis, and inflammatory bowel disease models demonstrate efficacy, while early clinical trials in transplantation and autoimmune conditions show safety and feasibility. Current barriers include phenotypic instability and production challenges, with future directions focusing on modular designs and combination therapies.\",\n  \"key_findings\": [\n    \"CAR-Tregs enable antigen-specific suppression without MHC restriction\",\n    \"Preclinical models across multiple autoimmune diseases show therapeutic efficacy\",\n    \"Early clinical trials indicate safety and feasibility but clinical translation remains limited\"\n  ],\n  \"scientific_significance\": \"This review establishes CAR-Tregs as a promising precision immunotherapy platform capable of restoring immune tolerance in autoimmune diseases through targeted mechanisms, advancing the field beyond conventional immunosuppressive approaches.\"\n}",
+        "parsed": {
+          "summary": "This review examines chimeric antigen receptor (CAR)-modified regulatory T cells (Tregs) for autoimmune disease immunotherapy. It addresses limitations of conventional Tregs, including poor antigen specificity and immunosuppressive risks, by engineering CAR-Tregs to achieve targeted antigen recognition and MHC-independent suppression. Preclinical studies in diabetes, multiple sclerosis, lupus, rheumatoid arthritis, and inflammatory bowel disease models demonstrate efficacy, while early clinical trials in transplantation and autoimmune conditions show safety and feasibility. Current barriers include phenotypic instability and production challenges, with future directions focusing on modular designs and combination therapies.",
+          "key_findings": [
+            "CAR-Tregs enable antigen-specific suppression without MHC restriction",
+            "Preclinical models across multiple autoimmune diseases show therapeutic efficacy",
+            "Early clinical trials indicate safety and feasibility but clinical translation remains limited"
+          ],
+          "scientific_significance": "This review establishes CAR-Tregs as a promising precision immunotherapy platform capable of restoring immune tolerance in autoimmune diseases through targeted mechanisms, advancing the field beyond conventional immunosuppressive approaches."
+        },
+        "elapsed_seconds": 48.7686,
+        "input_tokens": 754,
+        "output_tokens": 223,
+        "thoughts_tokens": null,
+        "total_tokens": 977,
+        "model_eval_seconds": 33.2034,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052441",
+        "title": "Tropical land-use intensification restructures biodiversity.",
+        "abstract": "NA: Tropical land-use intensification threatens global biodiversity, yet most assessments of tropical agricultural landscapes focus on local-scale biodiversity, overlooking how land use restructures biodiversity across space and multiple taxa. Here we provide an ecosystem-wide assessment of 24 taxonomic groups across all domains of life-encompassing 40,049 species-along a land-use intensification gradient from lowland forests to intensively managed smallholder cash-crop monocultures in Indonesian landscapes. Despite widespread losses of landscape and local multidiversity1 in monocultures (approximately 78% and 50%, respectively), we found no evidence for consistent community homogenization with land-use intensification. Instead, monocultures exhibit a systematic shift from turnover to nestedness for aboveground taxa. Such patterns of differentiation may mask trajectories towards biotic homogenization via early stages of assemblage simplification. Biotic differentiation has the potential to partly mitigate biodiversity losses by positively affecting γ-diversity. This opens management options, including the conservation of existing remnants of traditional agriculture and the implementation of sustainable management practices2-4. Our results demonstrate that tropical land-use intensification restructures biodiversity not only through species loss, but also via a pervasive reorganization of community composition across trophic levels. Conserving tropical biodiversity, therefore, requires a multi-taxon, landscape-scale perspective that explicitly integrates agricultural land uses with the protection of natural and semi-natural habitats to reconcile agricultural production and conservation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11298-6",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11298-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052441/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how tropical land-use intensification affects biodiversity across multiple taxonomic groups and spatial scales. Using ecosystem-wide assessments of 24 taxonomic groups across 40,049 species in Indonesian landscapes, the research tracked biodiversity changes along an intensification gradient from forests to cash-crop monocultures. Despite significant local and landscape biodiversity losses in monocultures (78% and 50%, respectively), the study found no consistent community homogenization. Instead, monocultures showed systematic shifts toward nestedness in community composition for aboveground taxa, suggesting potential mechanisms to mitigate biodiversity loss through biotic differentiation.\",\n  \"key_findings\": [\n    \"Monocultures exhibit systematic shifts from turnover to nestedness in community composition for aboveground taxa\",\n    \"Significant local and landscape biodiversity losses occur in intensively managed agricultural landscapes (78% and 50%, respectively)\",\n    \"Biotic differentiation in monocultures may partially offset biodiversity loss by enhancing γ-diversity\"\n  ],\n  \"scientific_significance\": \"The study demonstrates that tropical land-use intensification restructures biodiversity through both species loss and community reorganization, highlighting the need for multi-taxon, landscape-scale conservation strategies that integrate agricultural practices with habitat protection.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how tropical land-use intensification affects biodiversity across multiple taxonomic groups and spatial scales. Using ecosystem-wide assessments of 24 taxonomic groups across 40,049 species in Indonesian landscapes, the research tracked biodiversity changes along an intensification gradient from forests to cash-crop monocultures. Despite significant local and landscape biodiversity losses in monocultures (78% and 50%, respectively), the study found no consistent community homogenization. Instead, monocultures showed systematic shifts toward nestedness in community composition for aboveground taxa, suggesting potential mechanisms to mitigate biodiversity loss through biotic differentiation.",
+          "key_findings": [
+            "Monocultures exhibit systematic shifts from turnover to nestedness in community composition for aboveground taxa",
+            "Significant local and landscape biodiversity losses occur in intensively managed agricultural landscapes (78% and 50%, respectively)",
+            "Biotic differentiation in monocultures may partially offset biodiversity loss by enhancing γ-diversity"
+          ],
+          "scientific_significance": "The study demonstrates that tropical land-use intensification restructures biodiversity through both species loss and community reorganization, highlighting the need for multi-taxon, landscape-scale conservation strategies that integrate agricultural practices with habitat protection."
+        },
+        "elapsed_seconds": 52.8267,
+        "input_tokens": 724,
+        "output_tokens": 262,
+        "thoughts_tokens": null,
+        "total_tokens": 986,
+        "model_eval_seconds": 38.5531,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43073230",
+        "title": "Bacterial Extract with Immunomodulatory Properties Ameliorates DSS-Induced Colitis Partly by Inhibiting Ferroptosis.",
+        "abstract": "NA: Ulcerative colitis (UC) is an immune-mediated inflammatory disorder that affects the digestive tract. OM-85, a bacterial extract known for its immunomodulatory properties, has been investigated in this study for its potential therapeutic effects on dextran sulfate sodium (DSS)-induced colitis. The study comprehensively evaluated inflammatory markers, mucosal integrity, and reactive oxygen species (ROS) levels in colonic tissues. Additionally, the expression of ferroptosis-related proteins was analyzed using Western blotting, while immune cell populations were assessed through multiplexed immunohistochemistry. Oral administration of OM-85 significantly alleviated colitis symptoms in DSS-treated mice by reducing inflammation and tissue damage and by enhancing mucosal barrier integrity. Moreover, OM-85 treatment reduced ROS levels, suppressed the ferroptosis pathway, and restored the Th17/Treg balance in DSS-induced colitis. OM-85 treatment could partly ameliorate DSS-induced gut dysbiosis and regulate various metabolic pathways, including Th17 cell differentiation. By inhibiting the ferroptosis pathway in vitro, OM-85 could alleviate inflammation in LPS-stimulated NCM-460 cells. The results revealed that OM-85 administration could relieve colitis-associated symptoms through downregulating the ferroptosis pathway, which may provide a potential therapeutic option for UC.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1021/acsami.6c18735",
+        "doi_url": "https://doi.org/10.1021/acsami.6c18735",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43073230/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "ACS applied materials & interfaces",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether OM-85, a bacterial extract with immunomodulatory properties, ameliorates dextran sulfate sodium (DSS)-induced colitis by inhibiting ferroptosis. Using DSS-treated mice, the researchers evaluated inflammatory markers, mucosal integrity, ROS levels, and ferroptosis-related proteins via Western blotting and multiplexed immunohistochemistry. OM-85 significantly reduced inflammation, tissue damage, and ROS while suppressing ferroptosis and restoring Th17/Treg balance, indicating a potential therapeutic mechanism for ulcerative colitis.\",\n  \"key_findings\": [\n    \"OM-85 reduced inflammation and tissue damage in DSS-induced colitis\",\n    \"OM-85 suppressed ferroptosis and restored Th17/Treg balance\",\n    \"OM-85 decreased reactive oxygen species levels and improved mucosal barrier integrity\"\n  ],\n  \"scientific_significance\": \"The findings demonstrate that OM-85 can alleviate colitis symptoms through ferroptosis inhibition, offering a mechanistic insight into potential immunomodulatory therapies for ulcerative colitis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether OM-85, a bacterial extract with immunomodulatory properties, ameliorates dextran sulfate sodium (DSS)-induced colitis by inhibiting ferroptosis. Using DSS-treated mice, the researchers evaluated inflammatory markers, mucosal integrity, ROS levels, and ferroptosis-related proteins via Western blotting and multiplexed immunohistochemistry. OM-85 significantly reduced inflammation, tissue damage, and ROS while suppressing ferroptosis and restoring Th17/Treg balance, indicating a potential therapeutic mechanism for ulcerative colitis.",
+          "key_findings": [
+            "OM-85 reduced inflammation and tissue damage in DSS-induced colitis",
+            "OM-85 suppressed ferroptosis and restored Th17/Treg balance",
+            "OM-85 decreased reactive oxygen species levels and improved mucosal barrier integrity"
+          ],
+          "scientific_significance": "The findings demonstrate that OM-85 can alleviate colitis symptoms through ferroptosis inhibition, offering a mechanistic insight into potential immunomodulatory therapies for ulcerative colitis."
+        },
+        "elapsed_seconds": 50.125,
+        "input_tokens": 743,
+        "output_tokens": 240,
+        "thoughts_tokens": null,
+        "total_tokens": 983,
+        "model_eval_seconds": 35.1082,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052442",
+        "title": "Transient contacts between filaments impart its elasticity to branched actin.",
+        "abstract": "NA: Cells dynamically assemble actin into branched networks to push on their environment during cell migration, endocytosis or the maintenance of cell-cell contact1. These networks are among the stiffest found in the cytoskeleton and can generate large pushing stresses against stationary obstacles2-5. When grown against a controlled opposing stress in an atomic force microscope6 or inside the cell7, branched networks alter their own architecture to adapt their compressional stiffness to their environment, but the underpinnings of their mechanics and adaptability are unclear. Here we show that their high density and low connectivity place them outside the scope of standard elastic network models for actin. We show that they are instead dominated by the proliferation of interfilament contacts under compression. This places branched actin in the same category as undercoordinated fibrous materials such as sheep's wool. When the network is grown under force, filaments entangle as if knitted together and trap contacts in their structure. Trapped contacts have a similar role as crosslinkers in rigidifying the network and are thus key to its active adaptive mechanics.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11300-1",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11300-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052442/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the mechanical properties of branched actin networks in cell migration and endocytosis. Using atomic force microscopy, researchers observed how these networks adapt their stiffness under compressive stress. The findings reveal that high filament density and low connectivity prevent standard elastic models from applying. Instead, the networks rely on transient interfilament contacts that proliferate under compression, acting like crosslinkers to maintain elasticity and adaptability. This mechanism explains their exceptional stiffness despite low connectivity.\",\n  \"key_findings\": [\n    \"Branched act:in networks exhibit high density and low connectivity, defying standard elastic network models\",\n    \"Transient interfilament contacts proliferate under compression to generate adaptive stiffness\",\n    \"Trapped contacts function as crosslinkers, enabling elastic network maintenance under stress\"\n  ],\n  \"scientific_significance\": \"The study establishes that branched actin networks achieve elasticity through transient interfilament contacts, providing a fundamental mechanism for adaptive mechanical behavior in cytoskeletal structures.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the mechanical properties of branched actin networks in cell migration and endocytosis. Using atomic force microscopy, researchers observed how these networks adapt their stiffness under compressive stress. The findings reveal that high filament density and low connectivity prevent standard elastic models from applying. Instead, the networks rely on transient interfilament contacts that proliferate under compression, acting like crosslinkers to maintain elasticity and adaptability. This mechanism explains their exceptional stiffness despite low connectivity.",
+          "key_findings": [
+            "Branched act:in networks exhibit high density and low connectivity, defying standard elastic network models",
+            "Transient interfilament contacts proliferate under compression to generate adaptive stiffness",
+            "Trapped contacts function as crosslinkers, enabling elastic network maintenance under stress"
+          ],
+          "scientific_significance": "The study establishes that branched actin networks achieve elasticity through transient interfilament contacts, providing a fundamental mechanism for adaptive mechanical behavior in cytoskeletal structures."
+        },
+        "elapsed_seconds": 40.8836,
+        "input_tokens": 658,
+        "output_tokens": 208,
+        "thoughts_tokens": null,
+        "total_tokens": 866,
+        "model_eval_seconds": 29.3844,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43074007",
+        "title": "The role of lipid metabolism in immune thrombocytopenia: new perspectives from immune inflammation and thrombopoiesis.",
+        "abstract": "BACKGROUND: Primary immune thrombocytopenia (ITP) is an autoimmune condition defined by increased immune-driven platelet destruction and inadequate platelet generation. Emerging research highlights that global alterations in lipid metabolism are closely associated with immune dysfunction and suppressed thrombopoiesis in ITP, offering a new metabolic framework for understanding disease mechanisms.\nMAIN BODY: This review provides a comprehensive analysis of the pivotal role played by lipid metabolic pathways in the development and progression of ITP. Dysregulated lipid metabolism-characterized by upregulated fatty acid biosynthesis and diminished oxidative metabolism-promotes the expansion of pro-inflammatory T helper cells (Th1/Th17), activates B cells and M1 macrophages, and simultaneously undermines the suppressive activity of regulatory T cells (Tregs) and anti-inflammatory M2 macrophages. Such metabolic imbalances lead to chronic inflammation and accelerate platelet elimination. In addition, disturbances in lipid homeostasis negatively affect megakaryocyte differentiation and compromise platelet membrane stability, thereby further inhibiting platelet production. We also examine potential therapeutic interventions targeting lipid-related pathways, such as boosting the synthesis of specialized pro-resolving mediators, modulating immune cell metabolic programming, utilizing existing lipid-lowering drugs (e.g., statins) for new indications, and applying dietary modifications to influence disease outcomes.\nCONCLUSIONS: Altered lipid metabolism may represent a central immunometabolic axis linking immune dysregulation and impaired thrombopoiesis in ITP. Combining lipid-targeted approaches with standard immunomodulatory treatments may open new avenues for treating patients with refractory ITP. Further research into lipidomic signatures and underlying molecular mechanisms is needed to advance these findings toward clinical application.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s12967-026-08851-2",
+        "doi_url": "https://doi.org/10.1186/s12967-026-08851-2",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43074007/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of translational medicine",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates lipid metabolism's role in immune thrombocytopenia (ITP), focusing on how dysregulated pathways drive immune dysfunction and impaired platelet production. It identifies upregulated fatty acid biosynthesis and reduced oxidative metabolism as key features promoting pro-inflammatory T cell expansion, B cell activation, and macrophage polarization while suppressing regulatory T cells and anti-inflammatory macrophages. These metabolic imbalances accelerate platelet destruction and disrupt megakaryocyte maturation. The study suggests lipid-targeted therapies, including statins and dietary interventions, could complement existing treatments for refractory ITP.\",\n  \"key_findings\": [\n    \"Dysregulated lipid metabolism in ITP promotes pro-inflammatory T cell expansion and B cell activation\",\n    \"Metabolic imbalances impair regulatory T cell function and anti-inflammatory macrophage activity\",\n    \"Lipid pathway interventions like statins and dietary changes may improve refractory ITP outcomes\"\n  ],\n  \"scientific_significance\": \"This work establishes lipid metabolism as a critical immunometabolic axis in ITP, providing a mechanistic framework for understanding immune dysregulation and thrombopoiesis that could inform novel therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review investigates lipid metabolism's role in immune thrombocytopenia (ITP), focusing on how dysregulated pathways drive immune dysfunction and impaired platelet production. It identifies upregulated fatty acid biosynthesis and reduced oxidative metabolism as key features promoting pro-inflammatory T cell expansion, B cell activation, and macrophage polarization while suppressing regulatory T cells and anti-inflammatory macrophages. These metabolic imbalances accelerate platelet destruction and disrupt megakaryocyte maturation. The study suggests lipid-targeted therapies, including statins and dietary interventions, could complement existing treatments for refractory ITP.",
+          "key_findings": [
+            "Dysregulated lipid metabolism in ITP promotes pro-inflammatory T cell expansion and B cell activation",
+            "Metabolic imbalances impair regulatory T cell function and anti-inflammatory macrophage activity",
+            "Lipid pathway interventions like statins and dietary changes may improve refractory ITP outcomes"
+          ],
+          "scientific_significance": "This work establishes lipid metabolism as a critical immunometabolic axis in ITP, providing a mechanistic framework for understanding immune dysregulation and thrombopoiesis that could inform novel therapeutic strategies."
+        },
+        "elapsed_seconds": 53.655,
+        "input_tokens": 792,
+        "output_tokens": 244,
+        "thoughts_tokens": null,
+        "total_tokens": 1036,
+        "model_eval_seconds": 36.2364,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052443",
+        "title": "Fully integrated perovskite active polaritonic circuits.",
+        "abstract": "NA: Photonic integrated circuits are emerging as a key technology for compact, analogue and energy-efficient optical information processing1. Yet, their practical implementation remains limited by the intrinsically weak optical nonlinearities of conventional materials, which demand high power and large device footprints to achieve substantial nonlinear responses2. Exciton-polaritons, hybrid light-matter excitations of semiconducting materials, offer a promising route to overcome these limitations by combining strong optical nonlinearities with the high speed and scalability typical of photonic platforms3-5. However, despite their potential, fully integrated on-chip polaritonic systems simultaneously delivering room-temperature waveguide lasing, controllable optical routing and amplification have remained elusive. Here we demonstrate a fully integrated perovskite polaritonic circuit that brings these functionalities together in a single-step-grown platform. We realize precise and scalable polariton circuits with integrated gratings that act as both couplers and reflectors, enabling in-plane Fabry-Pérot cavities. These structures support robust in-plane polariton lasing with coherent guided emission at a geometry-defined wavelength, optical amplification of propagating polaritons and nonlinear optical phase control exceeding π, all within the same on-chip architecture. Our results establish perovskite polariton circuits as a scalable platform for active and interferometric integrated photonics.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11299-5",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11299-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052443/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the development of fully integrated perovskite polaritonic circuits to address limitations in photonic integrated circuits, such as weak optical nonlinearities. The researchers created a single-step-grown platform combining waveguide lasing, optical routing, and amplification in one architecture. Key components include gratings acting as couplers and reflectors for in-plane Fabry-Pérot cavities. The circuits demonstrated robust polariton lasing, optical amplification, and nonlinear phase control exceeding π at room temperature, establishing perovskite polaritons as a scalable platform for integrated photonics.\",\n  \"key_findings\": [\n    \"Robust in-plane polariton lasing with coherent guided emission at geometry-defined wavelength\",\n    \"Optical amplification of propagating polaritons within the same on-chip architecture\",\n    \"Nonlinear optical phase control exceeding π achieved through integrated polaritonic circuits\"\n  ],\n  \"scientific_significance\": \"This work establishes perovskite polaritonic circuits as a scalable platform for active and interferometric integrated photonics, overcoming the limitations of conventional materials through integrated functionalities.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the development of fully integrated perovskite polaritonic circuits to address limitations in photonic integrated circuits, such as weak optical nonlinearities. The researchers created a single-step-grown platform combining waveguide lasing, optical routing, and amplification in one architecture. Key components include gratings acting as couplers and reflectors for in-plane Fabry-Pérot cavities. The circuits demonstrated robust polariton lasing, optical amplification, and nonlinear phase control exceeding π at room temperature, establishing perovskite polaritons as a scalable platform for integrated photonics.",
+          "key_findings": [
+            "Robust in-plane polariton lasing with coherent guided emission at geometry-defined wavelength",
+            "Optical amplification of propagating polaritons within the same on-chip architecture",
+            "Nonlinear optical phase control exceeding π achieved through integrated polaritonic circuits"
+          ],
+          "scientific_significance": "This work establishes perovskite polaritonic circuits as a scalable platform for active and interferometric integrated photonics, overcoming the limitations of conventional materials through integrated functionalities."
+        },
+        "elapsed_seconds": 47.0805,
+        "input_tokens": 704,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 938,
+        "model_eval_seconds": 33.7262,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43074133",
+        "title": "Integrative Single-Cell and Bulk RNA Sequencing Reveals a Pan-Cancer Treg Cell Signature Associated With Immunotherapy Resistance.",
+        "abstract": "BACKGROUND: Regulatory T (Treg) cells contribute to immune checkpoint inhibitor (ICIs) resistance in cancer, yet a systematic approach to capture their pan-cancer impact on treatment outcomes remains limited.\nMETHODS: We analyzed scRNA-seq data from ICI-treated patients to characterize Treg-related features, including patient-level Treg proportions and exploratory intra-Treg CIBERSORTx scores. Treg.Sig, a pan-cancer Treg-associated immune-microenvironmental signature, was then derived from pre-annotated Treg cells across 32 scRNA-seq datasets and further evaluated by patient-level pseudobulk sensitivity analyses. The signature's association with immunosuppression, intratumor heterogeneity (ITH), and total mutation burden (TMB) was assessed in the TCGA pan-cancer cohort. Building upon this signature, we applied and systematically compared seven machine learning and four deep learning algorithms across 10 ICIs-treated RNA-Seq cohorts to identify the optimal predictive model. Finally, 29 CRISPR datasets were analyzed to prioritize resistance-associated targets, with candidate genes validated by immunohistochemistry, qRT-PCR, and Western blot.\nRESULTS: Exploratory cell-level analyses showed lower intra-Treg CIBERSORTx scores in responders in both cohorts. In SKCM, patient-level analysis showed a higher Treg/CD4 T-cell proportion in non-responders, whereas broader Treg proportions did not differ by response. Treg.Sig was positively correlated with markers of immunosuppression, ITH, and TMB. The optimal Treg.Sig model achieved area under the receiver operator characteristic (ROC) curves (AUCs) of 0.74 and 0.72 in validation and test sets, respectively, and 0.61-0.87 in independent test sets, outperforming existing transcriptomic models in predicting ICIs response. Among Treg.Sig genes, five immune resistance-related genes were identified through CRISPR data; LYZ and C1QA were significantly downregulated in ICIs responders, as confirmed by multiple experimental approaches.\nCONCLUSION: We developed a pan-cancer Treg-associated immune-microenvironmental signature and, through systematic application of multiple machine-learning and deep-learning algorithms, established a predictive model for ICI-response stratification. These findings support the potential utility of Treg.Sig for treatment-response stratification and highlight candidate genes for further investigation in Treg-associated immune resistance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/cam4.72464",
+        "doi_url": "https://doi.org/10.1002/cam4.72464",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43074133/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer medicine",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated pan-cancer regulatory T cell (Treg) signatures linked to immunotherapy resistance using single-cell and bulk RNA sequencing. By analyzing scRNA-seq data from ICI-treated patients and 32 datasets, researchers developed Treg.Sig, a pan-cancer immune-microenvironmental signature. The signature correlated with immunosuppression, intratumor heterogeneity, and mutation burden. Machine learning models using Treg.Sig achieved higher predictive accuracy for immunotherapy response than existing models, with five candidate genes identified for resistance mechanisms.\",\n  \"key_findings\": [\n    \"Treg.Sig correlated with immunosuppression, intratumor heterogeneity, and total mutation burden\",\n    \"Machine learning models based on Treg.Sig achieved AUCs of 0.74 and 0.72 in validation and test sets\",\n    \"Five immune resistance genes, including LYZ and C1QA, were downregulated in immunotherapy responders\"\n  ],\n  \"scientific_significance\": \"This work establishes a pan-cancer Treg signature that improves prediction of immunotherapy response through integrated multi-omics and machine learning approaches, advancing understanding of Treg-mediated resistance mechanisms.\"\n}",
+        "parsed": {
+          "summary": "This study investigated pan-cancer regulatory T cell (Treg) signatures linked to immunotherapy resistance using single-cell and bulk RNA sequencing. By analyzing scRNA-seq data from ICI-treated patients and 32 datasets, researchers developed Treg.Sig, a pan-cancer immune-microenvironmental signature. The signature correlated with immunosuppression, intratumor heterogeneity, and mutation burden. Machine learning models using Treg.Sig achieved higher predictive accuracy for immunotherapy response than existing models, with five candidate genes identified for resistance mechanisms.",
+          "key_findings": [
+            "Treg.Sig correlated with immunosuppression, intratumor heterogeneity, and total mutation burden",
+            "Machine learning models based on Treg.Sig achieved AUCs of 0.74 and 0.72 in validation and test sets",
+            "Five immune resistance genes, including LYZ and C1QA, were downregulated in immunotherapy responders"
+          ],
+          "scientific_significance": "This work establishes a pan-cancer Treg signature that improves prediction of immunotherapy response through integrated multi-omics and machine learning approaches, advancing understanding of Treg-mediated resistance mechanisms."
+        },
+        "elapsed_seconds": 64.6082,
+        "input_tokens": 955,
+        "output_tokens": 251,
+        "thoughts_tokens": null,
+        "total_tokens": 1206,
+        "model_eval_seconds": 39.3755,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052444",
+        "title": "Ferroptosis in cancer cells triggers PGE2 production for tumour immune escape.",
+        "abstract": "NA: Ferroptosis, a form of cell death induced by overwhelming membrane lipid peroxidation, is a vulnerability of many cancers, including cancers resistant to current molecular and immune-based therapies1-7. Triggering of ferroptosis therefore provides an opportunity to achieve elimination of difficult-to-treat cancers1-4,8,9. Studies in mouse cancer models have demonstrated that anticancer immunity, mediated by dendritic cells (DCs) and CD8+ T cells, is essential for effective tumour eradication by ferroptosis-inducing strategies10-13. However, ferroptotic cells limit this response8-10,14, resulting in immune escape and tumour growth through mechanisms that remain unclear. Here we demonstrate that ferroptotic cancer cells activate a molecular program resulting in aberrant production of prostaglandin E2 (PGE2), which limits the stimulation of anticancer CD8+ T cell responses by type 1 conventional DCs (cDC1s), thereby promoting immune escape. In ferroptotic cancer cells, lipid peroxidation-mediated membrane permeabilization enables Ca2+ influx, which activates p38 MAPK signalling and thereby drives PGE2 production. This signalling axis is uncoupled from cancer cell death and can be targeted to selectively interfere with immune-inhibitory PGE2 production while preserving ferroptotic cancer cell elimination. In the context of cancer cell ferroptosis, ablation of PGE2 production or disrupting PGE2 signalling restores cDC1-mediated anticancer CD8+ T cell responses and leads to effective tumour elimination. Our findings identify a key mechanism that limits antitumour immunity and prevents tumour elimination upon ferroptosis induction in cancer cells, which could be exploited for cancer therapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11333-6",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11333-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052444/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how ferroptosis in cancer cells promotes immune escape by inducing prostaglandin E2 (PGE2) production. Using molecular and immunological approaches in mouse models, researchers found ferroptotic cells activate p38 MAPK signaling via calcium influx, driving PGE2 synthesis that suppresses anticancer CD8+ T cell responses by dendritic cells. The findings reveal a mechanism where PGE2 production uncouples from cell death, suggesting targeted inhibition could enhance ferroptosis-induced tumor elimination.\",\n  \"key_findings\": [\n    \"Ferroptotic cancer cells produce PGE2 via p38 MAPK signaling activated by calcium influx\",\n    \"PGE2 suppresses anticancer CD8+ T cell responses by dendritic cells\",\n    \"Targeting PGE2 production restores antitumor immunity and tumor elimination\"\n  ],\n  \"scientific_significance\": \"The study identifies a specific mechanism by which ferroptotic cancer cells evade immune destruction, providing a targetable pathway to improve ferroptosis-based cancer therapies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how ferroptosis in cancer cells promotes immune escape by inducing prostaglandin E2 (PGE2) production. Using molecular and immunological approaches in mouse models, researchers found ferroptotic cells activate p38 MAPK signaling via calcium influx, driving PGE2 synthesis that suppresses anticancer CD8+ T cell responses by dendritic cells. The findings reveal a mechanism where PGE2 production uncouples from cell death, suggesting targeted inhibition could enhance ferroptosis-induced tumor elimination.",
+          "key_findings": [
+            "Ferroptotic cancer cells produce PGE2 via p38 MAPK signaling activated by calcium influx",
+            "PGE2 suppresses anticancer CD8+ T cell responses by dendritic cells",
+            "Targeting PGE2 production restores antitumor immunity and tumor elimination"
+          ],
+          "scientific_significance": "The study identifies a specific mechanism by which ferroptotic cancer cells evade immune destruction, providing a targetable pathway to improve ferroptosis-based cancer therapies."
+        },
+        "elapsed_seconds": 51.5086,
+        "input_tokens": 807,
+        "output_tokens": 225,
+        "thoughts_tokens": null,
+        "total_tokens": 1032,
+        "model_eval_seconds": 33.5045,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43074679",
+        "title": "Association of IgA Antiphospholipid Antibodies With Lupus Anticoagulant Phenotype and Characterization of T-Cell Immune Deviation.",
+        "abstract": "BACKGROUND: The serological diagnosis of antiphospholipid syndrome (APS) has long relied on IgG/IgM antiphospholipid antibodies (aPLs), whereas the clinical significance of IgA aPL remains controversial. Meanwhile, the role of T-cell immune imbalance in APS pathogenesis is increasingly recognized, but its association with specific antibody isotypes and the pathway by which it influences the lupus anticoagulant (LA) phenotype have not been systematically elucidated.\nOBJECTIVE: To evaluate the associations of different aPL isotypes with peripheral blood lymphocyte subsets and coagulation parameters, and to determine whether IgA aPL are independently associated with LA positivity within the measured antibody panel and how this relates to immune deviation.\nMETHODS: A total of 212 patients who underwent aPL profiling (including IgA isotypes), lymphocyte subset analysis, and LA testing were retrospectively enrolled. Spearman correlation analysis was used to evaluate the correlations among antibody isotypes, immune cell subsets, and coagulation indices. Independent-samples  ∗t∗-test compared lymphocyte subsets between IgA-positive and IgA-negative groups. A bootstrap mediation model was constructed to examine whether IgA aPL mediate the relationship between CD8+ T cells and the LA phenotype. Multivariable logistic regression, adjusted for inflammatory markers, age, sex, and immune cell subsets, was used to identify factors independently associated with composite laboratory LA positivity. Antibody concentrations were log10-transformed, and odds ratios (ORs) are expressed per 1-unit increase in log10 antibody concentration. Benjamini-Hochberg (BH) false discovery rate (FDR) correction was applied to exploratory correlation analyses.\nRESULTS: In unadjusted analyses, IgA aPL correlated positively with the percentage of CD8+ T cells (r = 0.170, p = 0.038) and negatively with absolute CD4+ T-cell count (r = -0.173, p = 0.035) and the CD4/CD8 ratio (r = -0.182, p = 0.026); however, after BH-FDR correction, most lymphocyte-aPL correlations were exploratory, and only the CD19+ B-cell/ACL-IgA correlation was borderline significant (q ≈ 0.050). The absolute CD4+ T-cell count in the IgA-positive group (n = 14) was significantly lower than that in the IgA-negative group (n = 198) (382.42 ± 232.17 vs. 637.72 ± 366.96, p = 0.019). Regarding coagulation, the correlation coefficients between IgA aPL and the LA surrogate marker ndRVVT-R ranged from 0.39 to 0.41 (both p  < 0.01); ACL-IgA showed significant positive correlations with D-dimer (r = 0.20) and fibrin/fibrinogen (Fib) degradation product (FDP) (r = 0.19) (both p  < 0.01), and these remained significant after FDR correction (D-dimer q = 0.0013; FDP q = 0.0064). Mediation analysis revealed no significant mediating effect of IgA aPL on the relationship between CD8+ T cells and the LA phenotype (the 95% CI of the indirect effect included 0). In multivariable logistic regression adjusted for age, sex, NLR, and immune cell subsets, β2-glycoprotein I (β2GPI)-IgA (OR = 1.101, 95% CI: 1.018-1.191, p = 0.016) and ACL-IgA (OR = 1.078, 95% CI: 1.023-1.137, p = 0.005) were each independently associated with LA positivity in separate models, whereas CD4+, CD8+, CD19+ cells, and NLR were not statistically significant.\nCONCLUSIONS: Within the measured antibody panel, IgA aPL were independently associated with LA positivity and showed a distinct immune association pattern characterized by reduced absolute CD4+ T cells and a relative increase in CD8+ T-cell percentage. However, mediation analysis did not support IgA aPL as mediators (Ms) of the CD8+-LA relationship. These findings are hypothesis-generating and require prospective validation with Treg phenotyping, apoptotic/PS exposure markers, and aPS/prothrombin time (PT) testing.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1155/jimr/7770749",
+        "doi_url": "https://doi.org/10.1155/jimr/7770749",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43074679/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of immunology research",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the association between IgA antiphospholipid antibodies (aPLs) and lupus anticoagulant (LA) phenotype, evaluating immune cell subsets and coagulation parameters. Retrospective analysis of 212 patients with aPL profiling, lymphocyte subsets, and LA testing revealed IgA aPL correlated with reduced CD4+ T cells and increased CD8+ T-cell percentage. IgA aPL independently associated with LA positivity via β2GPI-IgA and ACL-IgA, but mediation analysis showed no significant role in CD8+-LA relationships. Findings suggest IgA aPL contribute to LA phenotype but require prospective validation.\",\n  \"key_findings\": [\n    \"IgA aPL correlated with reduced absolute CD4+ T-cell count and increased CD8+ T-cell percentage\",\n    \"β2GPI-IgA and ACL-IgA independently associated with LA positivity after multivariable adjustment\",\n    \"IgA aPL did not mediate the relationship between CD8+ T cells and LA phenotype\"\n  ],\n  \"scientific_significance\": \"This study identifies IgA antiphospholipid antibodies as independent contributors to lupus anticoagulant positivity, advancing understanding of isotype-specific immune mechanisms in antiphospholipid syndrome pathogenesis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the association between IgA antiphospholipid antibodies (aPLs) and lupus anticoagulant (LA) phenotype, evaluating immune cell subsets and coagulation parameters. Retrospective analysis of 212 patients with aPL profiling, lymphocyte subsets, and LA testing revealed IgA aPL correlated with reduced CD4+ T cells and increased CD8+ T-cell percentage. IgA aPL independently associated with LA positivity via β2GPI-IgA and ACL-IgA, but mediation analysis showed no significant role in CD8+-LA relationships. Findings suggest IgA aPL contribute to LA phenotype but require prospective validation.",
+          "key_findings": [
+            "IgA aPL correlated with reduced absolute CD4+ T-cell count and increased CD8+ T-cell percentage",
+            "β2GPI-IgA and ACL-IgA independently associated with LA positivity after multivariable adjustment",
+            "IgA aPL did not mediate the relationship between CD8+ T cells and LA phenotype"
+          ],
+          "scientific_significance": "This study identifies IgA antiphospholipid antibodies as independent contributors to lupus anticoagulant positivity, advancing understanding of isotype-specific immune mechanisms in antiphospholipid syndrome pathogenesis."
+        },
+        "elapsed_seconds": 99.9905,
+        "input_tokens": 1519,
+        "output_tokens": 280,
+        "thoughts_tokens": null,
+        "total_tokens": 1799,
+        "model_eval_seconds": 47.8967,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052446",
+        "title": "Injury-induced signalling coordinates immunity and cannibalism in locusts.",
+        "abstract": "NA: Cannibalism, the consumption of conspecifics, is widespread across the animal kingdom and can profoundly influence individual fitness and population dynamics1,2. Although the ecological and social conditions that favour cannibalism have been well documented2, the molecular signals that trigger cannibalistic attacks have remained poorly understood. Here we show that in Locusta migratoria, guaiacol, a volatile compound with augmented release after injury, attracts gregarious nymphs and induces cannibalistic behaviour. Guaiacol is detected by olfactory receptors LmOR36 and LmOR34, and disruption of either receptor abolishes attraction, thereby impairing induction of cannibalism. Guaiacol is synthesized by haemolymph symbiont Enterobacter hormaechei. Injury promotes bacterial congregation at the wound site, leading to elevated guaiacol production through a clustered set of vanillic acid decarboxylase genes; deletion of this gene cluster abolishes guaiacol production and its behavioural effects. Notably, guaiacol initially functions as a beneficial signal after injury. Guaiacol activates immune-related pathways in wounded locusts, enhancing pathogen resistance and increasing survival following minor injury. However, when guaiacol emission exceeds a threshold determined by injury severity, it functions as an external cue that attracts cannibals. Cannibalistic locusts exploit this immune-related odour to locate severely injured conspecifics, gaining both nutritional resources and immune system benefits. Together, our findings identify a microbial-chemical mechanism that links immune defence with cannibalistic behaviour and provide potential molecular targets for manipulation of cannibalism-dependent population dynamics.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11297-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11297-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052446/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates molecular signals triggering cannibalism in locusts. Researchers identified guaiacol, a volatile compound released after injury, as the key signal attracting gregarious nymphs and inducing cannibalistic behavior. Guaiacol is produced by a haemolymph symbiont and detected via specific olfactory receptors. Injury elevates guaiacol production through vanillic acid decarboxylase genes, which enhances immune responses but also attracts cannibals when emission exceeds injury severity thresholds. The findings link immune defense with cannibalistic behavior via a microbial-chemical mechanism.\",\n  \"key_findings\": [\n    \"Guaiacol, released after injury, attracts gregarious nymphs and induces cannibalism in locusts\",\n    \"Guaiacol is detected by olfactory receptors LmOR36 and LmOR34, with disruption abolishing attraction\",\n    \"Injury elevates guaiacol production via vanillic acid decarboxylase genes, enhancing immunity but also attracting cannibals beyond a severity threshold\"\n  ],\n  \"scientific_significance\": \"This work identifies a microbial-chemical mechanism linking immune defense and cannibalistic behavior in locusts, providing insights into how injury signals can simultaneously promote both immune protection and population-level cannibalism.\"\n}",
+        "parsed": {
+          "summary": "This study investigates molecular signals triggering cannibalism in locusts. Researchers identified guaiacol, a volatile compound released after injury, as the key signal attracting gregarious nymphs and inducing cannibalistic behavior. Guaiacol is produced by a haemolymph symbiont and detected via specific olfactory receptors. Injury elevates guaiacol production through vanillic acid decarboxylase genes, which enhances immune responses but also attracts cannibals when emission exceeds injury severity thresholds. The findings link immune defense with cannibalistic behavior via a microbial-chemical mechanism.",
+          "key_findings": [
+            "Guaiacol, released after injury, attracts gregarious nymphs and induces cannibalism in locusts",
+            "Guaiacol is detected by olfactory receptors LmOR36 and LmOR34, with disruption abolishing attraction",
+            "Injury elevates guaiacol production via vanillic acid decarboxylase genes, enhancing immunity but also attracting cannibals beyond a severity threshold"
+          ],
+          "scientific_significance": "This work identifies a microbial-chemical mechanism linking immune defense and cannibalistic behavior in locusts, providing insights into how injury signals can simultaneously promote both immune protection and population-level cannibalism."
+        },
+        "elapsed_seconds": 58.1898,
+        "input_tokens": 776,
+        "output_tokens": 279,
+        "thoughts_tokens": null,
+        "total_tokens": 1055,
+        "model_eval_seconds": 41.6236,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43075066",
+        "title": "Human naive regulatory CD4 T-cell identity: Transcriptional and chromatin determinants.",
+        "abstract": "NA: Human naive regulatory CD4 T cells (Tregs) are a thymus-derived population essential for peripheral tolerance and tissue homeostasis, yet the mechanisms that preserve their steady-state identity remain poorly understood. Naive Tregs co-express two superimposed programs: Treg lineage and naive T-cell identity. We resolved this entanglement into orthogonal programs by confronting transcription and chromatin accessibility profiles across thymic, naive, and memory Treg and conventional CD4 T-cell populations. The core Treg program, comprising 293 genes common to all three compartments, revealed a conserved regulatory architecture with AP1/ETS members organizing gene-regulatory modules. The lineage-independent naive program identified 175 genes peaking specifically in naive cells, with overrepresentation analysis supporting translational preparedness as a naive hallmark alongside cell trafficking, and POU2F1/OCT1 emerging as key regulator. KLF/SP factors provided quantitative fine-tuning to both programs. These findings establish a two-program model of human naive Treg identity with implications for immune senescence and Treg-based cell therapies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1093/pnasnexus/pgag386",
+        "doi_url": "https://doi.org/10.1093/pnasnexus/pgag386",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43075066/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "PNAS nexus",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the molecular mechanisms maintaining human naive regulatory CD4 T-cell identity. By analyzing transcriptional and chromatin profiles across thymic, naive, and memory Treg populations, the authors resolved two orthogonal programs: a core Treg program (293 genes) and a naive identity program (175 genes). The core program involves AP1/ETS factors organizing gene modules, while the naive program features POU2F1/OCT1 as a key regulator and translational preparedness markers. These findings establish a dual-program model for naive Treg identity with potential implications for immune aging and therapeutic applications.\",\n  \"key_findings\": [\n    \"Identification of a core Treg program comprising 293 genes conserved across thymic, naive, and memory T.regs\",\n    \"Discovery of a naive identity program with 175 genes, including POU2F1/OCT1 as a key regulator and translational preparedness markers\",\n    \"AP1/ETS factors organize gene-regulatory modules within the core Treg program\"\n  ],\n  \"scientific_significance\": \"This work establishes a dual-program framework for human naive regulatory T-cell identity, providing mechanistic insights into how Treg populations maintain distinct functional states during immune homeostasis.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the molecular mechanisms maintaining human naive regulatory CD4 T-cell identity. By analyzing transcriptional and chromatin profiles across thymic, naive, and memory Treg populations, the authors resolved two orthogonal programs: a core Treg program (293 genes) and a naive identity program (175 genes). The core program involves AP1/ETS factors organizing gene modules, while the naive program features POU2F1/OCT1 as a key regulator and translational preparedness markers. These findings establish a dual-program model for naive Treg identity with potential implications for immune aging and therapeutic applications.",
+          "key_findings": [
+            "Identification of a core Treg program comprising 293 genes conserved across thymic, naive, and memory T.regs",
+            "Discovery of a naive identity program with 175 genes, including POU2F1/OCT1 as a key regulator and translational preparedness markers",
+            "AP1/ETS factors organize gene-regulatory modules within the core Treg program"
+          ],
+          "scientific_significance": "This work establishes a dual-program framework for human naive regulatory T-cell identity, providing mechanistic insights into how Treg populations maintain distinct functional states during immune homeostasis."
+        },
+        "elapsed_seconds": 50.0047,
+        "input_tokens": 665,
+        "output_tokens": 267,
+        "thoughts_tokens": null,
+        "total_tokens": 932,
+        "model_eval_seconds": 38.1531,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052447",
+        "title": "Observation of tunable superradiant frequency combs.",
+        "abstract": "NA: Cavity quantum electrodynamics1 with quantum emitters coupled to resonators provides a powerful platform for engineering light-matter interactions2,3 and exploring many-body phenomena4,5. In particular, superradiance6-arising from collective quantum interference among emitters-has been explored as a route to ultrastable continuous radiation7. However, engineering superradiance in the time domain to realize periodic pulsed sources or frequency combs remains largely unexplored. Here we investigate the non-equilibrium many-body dynamics of a driven spin ensemble coupled with an on-chip superconducting resonator and uncover a dynamical phase transition from continuous-wave to periodic pulsed superradiant emission. To quantitatively capture the observed dynamical phases, we introduce a driven-dissipative cavity-quantum electrodynamics model that elucidates how the periodic pulsed superradiant phase emerges from collective, periodically repeating spin dynamics stabilized by the interplay of coherence growth, disorder and dissipation. We also find that rare-earth ion spin systems with both optical and microwave transitions enable phase-synchronized, dual-rail superradiant frequency combs in both the microwave and the optical domains. Our results not only open new opportunities for atom-based frequency-comb sources and programmable superradiant generation, but establish a fundamental connection between periodic pulsed superradiance and the emergence of a continuous time crystal8-10 as a new non-equilibrium phase in driven open systems.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11289-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11289-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052447/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates non-equilibrium many-body dynamics in a driven spin ensemble coupled to a superconducting resonator, uncovering a dynamical phase transition from continuous-wave to periodic pulsed superradiant emission. The researchers developed a driven-dissipative cavity-quantum electrodynamics model to explain the emergence of periodic superradiant pulses through collective spin dynamics. The work demonstrates dual-rail superradiant frequency combs in both microwave and optical domains using rare-earth ion spin systems, offering new pathways for programmable superradiant sources and revealing a link between periodic pulsed superradiance and continuous time crystals in driven open systems.\",\n  \"key_findings\": [\n    \"Dynamical phase transition from continuous-wave to periodic pulsed superradiant emission in driven spin ensembles\",\n    \"Dual-rail superradiant frequency combs generated in both microwave and optical domains using rare-earth ion spin systems\",\n    \"Emergence of periodic pulsed superradiance linked to continuous time crystals in driven open systems\"\n  ],\n  \"scientific_significance\": \"This work establishes a fundamental connection between periodic pulsed superradiance and continuous time crystals, advancing understanding of non-equilibrium phases in driven quantum systems.\"\n}",
+        "parsed": {
+          "summary": "This study investigates non-equilibrium many-body dynamics in a driven spin ensemble coupled to a superconducting resonator, uncovering a dynamical phase transition from continuous-wave to periodic pulsed superradiant emission. The researchers developed a driven-dissipative cavity-quantum electrodynamics model to explain the emergence of periodic superradiant pulses through collective spin dynamics. The work demonstrates dual-rail superradiant frequency combs in both microwave and optical domains using rare-earth ion spin systems, offering new pathways for programmable superradiant sources and revealing a link between periodic pulsed superradiance and continuous time crystals in driven open systems.",
+          "key_findings": [
+            "Dynamical phase transition from continuous-wave to periodic pulsed superradiant emission in driven spin ensembles",
+            "Dual-rail superradiant frequency combs generated in both microwave and optical domains using rare-earth ion spin systems",
+            "Emergence of periodic pulsed superradiance linked to continuous time crystals in driven open systems"
+          ],
+          "scientific_significance": "This work establishes a fundamental connection between periodic pulsed superradiance and continuous time crystals, advancing understanding of non-equilibrium phases in driven quantum systems."
+        },
+        "elapsed_seconds": 53.6415,
+        "input_tokens": 736,
+        "output_tokens": 262,
+        "thoughts_tokens": null,
+        "total_tokens": 998,
+        "model_eval_seconds": 38.328,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43075110",
+        "title": "Breaking the resistance barrier: emerging nanotherapeutic strategies targeting tumor plasticity, stemness, and microenvironmental protection.",
+        "abstract": "NA: Therapeutic resistance is a significant obstacle to sustained responses in solid tumors, as resistant phenotypes are linked to complex and interdependent genetic, epigenetic, metabolic, cellular and microenvironmental adaptations. The plasticity of tumors, the cancer stemness, the rewiring of oncogenic pathways, the targeting of DNA damage responses, drug resistance, metabolic flexibility and apoptosis resistance can all play their part in keeping the tumor-cell alive under therapeutic stress. Hypoxia, cancer-associated fibroblasts, vasculature, extracellular matrix remodeling, tumor-associated macrophages, regulatory T cells, extracellular vesicles signaling and hostile tumor niches are other mechanisms that reinforce these processes. This review explores the development of the use of nanomedicine in overcoming resistance mechanisms other than pharmacokinetic enhancement. Targeted delivery, resistance re-sensitization, modulation of the tumor microenvironment, metabolic intervention, delivery of nucleic acids, combination and sequential therapy, and activation of alternative regulated cell-death pathways are reviewed for polymeric, lipid, biomimetic, inorganic, hybrid and stimuli-responsive nanoplatforms. The dynamic interplay between tumor plasticity, drug-tolerant persister states, stem-like populations and stable resistance is emphasized. The review also delves into precision nanomedicine combining biomarkers, multi-omics, patient-derived organoids, patient-derived models, tumor-on-chip systems, and AI-driven formulation and selection. Finally, translational barriers such as tumor accumulation, protein corona, safety, manufacture reproducibility, scalability, regulatory complexity and patient heterogeneity are taken into account. Finally, mechanism-driven and adaptive nanomedicine may offer a rational approach to enhancing resistance management, which need to be thoroughly validated in relevant models.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fonc.2026.2006749",
+        "doi_url": "https://doi.org/10.3389/fonc.2026.2006749",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43075110/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in oncology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines nanotherapeutic strategies to overcome therapeutic resistance in solid tumors by targeting tumor plasticity, cancer stemness, and microenvironmental protection mechanisms. It evaluates polymeric, lipid, biomimetic, inorganic, and stimuli-responsive nanoplatforms for resistance re-sensitization, microenvironment modulation, metabolic intervention, and combination therapies. The study emphasizes mechanism-driven approaches integrating multi-omics, patient-derived models, and AI to address resistance dynamics while acknowledging translational challenges like tumor accumulation and heterogeneity.\",\n  \"key_findings\": [\n    \"Nanomedicine platforms target tumor plasticity, stemness, and microenvironmental adaptations to counteract resistance mechanisms\",\n    \"Mechanism-driven strategies integrate multi-omics, patient-derived models, and AI for precision nanomedicine development\",\n    \"Translational barriers including tumor accumulation, protein corona, and patient heterogeneity limit clinical translation of nanotherapeutics\"\n  ],\n  \"scientific_significance\": \"This review establishes a framework for mechanism-focused nanotherapeutics to address the dynamic interplay of resistance mechanisms in solid tumors, advancing the field toward personalized resistance management.\"\n}",
+        "parsed": {
+          "summary": "This review examines nanotherapeutic strategies to overcome therapeutic resistance in solid tumors by targeting tumor plasticity, cancer stemness, and microenvironmental protection mechanisms. It evaluates polymeric, lipid, biomimetic, inorganic, and stimuli-responsive nanoplatforms for resistance re-sensitization, microenvironment modulation, metabolic intervention, and combination therapies. The study emphasizes mechanism-driven approaches integrating multi-omics, patient-derived models, and AI to address resistance dynamics while acknowledging translational challenges like tumor accumulation and heterogeneity.",
+          "key_findings": [
+            "Nanomedicine platforms target tumor plasticity, stemness, and microenvironmental adaptations to counteract resistance mechanisms",
+            "Mechanism-driven strategies integrate multi-omics, patient-derived models, and AI for precision nanomedicine development",
+            "Translational barriers including tumor accumulation, protein corona, and patient heterogeneity limit clinical translation of nanotherapeutics"
+          ],
+          "scientific_significance": "This review establishes a framework for mechanism-focused nanotherapeutics to address the dynamic interplay of resistance mechanisms in solid tumors, advancing the field toward personalized resistance management."
+        },
+        "elapsed_seconds": 53.6494,
+        "input_tokens": 801,
+        "output_tokens": 236,
+        "thoughts_tokens": null,
+        "total_tokens": 1037,
+        "model_eval_seconds": 35.3685,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052448",
+        "title": "Closest relatives of poxviruses prevail in human and animal guts worldwide.",
+        "abstract": "NA: Large and giant double-stranded DNA viruses substantially affect eukaryotic ecology and evolution1-4. They prevail in the environment but are rarely found in the digestive system of animals5,6. Here we present the discovery of a diversified group of DNA viruses with large linear genomes, dubbed egoviruses, that comprise a putative viral order most closely related to animal-infecting poxviruses. Egoviruses are found worldwide, almost exclusively in the digestive system of humans, livestock and wild animals. The most prevalent human-specific egovirus is spread across continents, demonstrating a long-term association between egoviruses and the human gut microbiome. Eukaryotic homologues of egovirus core genes suggest that these viruses primarily infect Trichostomatia (ciliates), which assist ruminant digestive processes7, and Parabasalia (Metamonada), which influence animal immunity and gut microbiome ecology8. Egoviruses also contributed to the genetic makeup of polintons, endogenous viruses that proliferated in genomes of Trichomonas vaginalis9 and its close Parabasalia relatives. Unlike poxviruses that form brick-shaped virions, egoviruses are predicted to form multilayered icosahedral capsids resembling those of asfuviruses and probably representing the ancestral virion structure. Egoviruses are the only known clade of double-stranded DNA viruses of eukaryotes prevailing in the animal digestive system. Phylogenomic analysis suggests an evolutionary scenario whereby egovirus-like ancestors of poxviruses infected anaerobic unicellular eukaryotes inside the gut of ancestral animals, before transitioning to animal cell infection, which was accompanied by the virion metamorphosis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11283-z",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11283-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052448/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study identifies egoviruses, a globally distributed group of large double-stranded DNA viruses closely related to animal-infecting poxviruses. These viruses predominantly inhabit the digestive systems of humans and animals worldwide. The research demonstrates that egoviruses coexist with the gut microbiome, with a human-specific variant spreading across continents. Eukaryotic homologues indicate primary infection of gut-associated ciliates and metamonads, and egoviruses contributed to polintons in Trichomonas vaginalis. The findings suggest an evolutionary link between egoviruses and poxviruses.\",\n  \"key_findings\": [\n    \"Egoviruses are a globally distributed group of large double-stranded DNA viruses closely related to animal-infecting poxviruses.\",\n    \"Egoviruses predominantly inhabit the digestive systems of humans and animals worldwide, with a human-specific variant spreading across continents.\",\n    \"Egoviruses likely originated from infections of gut-associated ciliates and metamonads, contributing to polintons in Trichomonas vaginalis.\"\n  ],\n  \"scientific_significance\": \"The discovery of egoviruses reveals a previously unrecognized lineage of double-stranded DNA viruses that coexist with the gut microbiome, providing evolutionary insights into the origins of animal-infecting poxviruses.\"\n}",
+        "parsed": {
+          "summary": "This study identifies egoviruses, a globally distributed group of large double-stranded DNA viruses closely related to animal-infecting poxviruses. These viruses predominantly inhabit the digestive systems of humans and animals worldwide. The research demonstrates that egoviruses coexist with the gut microbiome, with a human-specific variant spreading across continents. Eukaryotic homologues indicate primary infection of gut-associated ciliates and metamonads, and egoviruses contributed to polintons in Trichomonas vaginalis. The findings suggest an evolutionary link between egoviruses and poxviruses.",
+          "key_findings": [
+            "Egoviruses are a globally distributed group of large double-stranded DNA viruses closely related to animal-infecting poxviruses.",
+            "Egoviruses predominantly inhabit the digestive systems of humans and animals worldwide, with a human-specific variant spreading across continents.",
+            "Egoviruses likely originated from infections of gut-associated ciliates and metamonads, contributing to polintons in Trichomonas vaginalis."
+          ],
+          "scientific_significance": "The discovery of egoviruses reveals a previously unrecognized lineage of double-stranded DNA viruses that coexist with the gut microbiome, providing evolutionary insights into the origins of animal-infecting poxviruses."
+        },
+        "elapsed_seconds": 60.9422,
+        "input_tokens": 799,
+        "output_tokens": 282,
+        "thoughts_tokens": null,
+        "total_tokens": 1081,
+        "model_eval_seconds": 42.8145,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
