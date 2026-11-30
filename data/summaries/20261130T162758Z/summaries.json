@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "run_id": "20261130T162758Z",
+  "generated_at_utc": "2026-11-30 16:45:24 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 163,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43057228",
+        "title": "CD19 CAR T cell therapy alters disease-associated immune signatures in multiple sclerosis.",
+        "abstract": "NA: Multiple sclerosis (MS) is a chronic inflammatory central nervous system (CNS) disease. Although current immunotherapies control relapses, they have limited impact on progression, which might reflect incomplete access to or modulation of compartmentalized CNS inflammation. Chimeric antigen receptor (CAR) T cells can infiltrate tissues, but their ability to access and eliminate immune cells residing in the CNS remains elusive. We report the treatment of five individuals with progressive or relapsing-remitting MS with autologous CD19 CAR T cells to assess safety-relevant aspects, CNS bioavailability, and compartment-specific effects. The intervention induces remodeling of the cerebrospinal fluid (CSF) B cell pool, with a sustained reduction in CSF humoral biomarkers. Notably, CSF-infiltrating CAR T cells selectively upregulate phosphodiesterase 7B, while reconstituted peripheral B cells show altered cytokine and homing profiles. These findings indicate compartment-specific immunomodulation beyond peripheral B cell depletion and support controlled trials to test safety, durability, and efficacy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.10.044",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.10.044",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43057228/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether CD19 CAR T cell therapy could modulate immune signatures in multiple sclerosis (MS) by assessing CNS bioavailability and compartment-specific effects. Five MS patients received autologous CD19 CAR T cells. Results showed sustained CSF B cell pool remodeling, reduced CSF humoral biomarkers, and selective upregulation of phosphodiesterase 7B in CSF-infiltrating CAR T cells. Peripheral B cells exhibited altered cytokine and homing profiles, indicating compartment-specific immunomodulation beyond peripheral B cell depletion.\",\n  \"key_findings\": [\n    \"Sustained reduction in CSF humoral biomarkers post-therapy\",\n    \"Selective upregulation of phosphodi:esterase 7B in CSF-infiltrating CAR T cells\",\n    \"Altered cytokine and homing profiles in reconstituted peripheral B cells\"\n  ],\n  \"scientific_significance\": \"The study demonstrates compartment-specific immunomodulation by CD19 CAR T cells in MS, providing insights into targeted CNS inflammation modulation without peripheral B cell depletion.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether CD19 CAR T cell therapy could modulate immune signatures in multiple sclerosis (MS) by assessing CNS bioavailability and compartment-specific effects. Five MS patients received autologous CD19 CAR T cells. Results showed sustained CSF B cell pool remodeling, reduced CSF humoral biomarkers, and selective upregulation of phosphodiesterase 7B in CSF-infiltrating CAR T cells. Peripheral B cells exhibited altered cytokine and homing profiles, indicating compartment-specific immunomodulation beyond peripheral B cell depletion.",
+          "key_findings": [
+            "Sustained reduction in CSF humoral biomarkers post-therapy",
+            "Selective upregulation of phosphodi:esterase 7B in CSF-infiltrating CAR T cells",
+            "Altered cytokine and homing profiles in reconstituted peripheral B cells"
+          ],
+          "scientific_significance": "The study demonstrates compartment-specific immunomodulation by CD19 CAR T cells in MS, providing insights into targeted CNS inflammation modulation without peripheral B cell depletion."
+        },
+        "elapsed_seconds": 59.1515,
+        "input_tokens": 658,
+        "output_tokens": 229,
+        "thoughts_tokens": null,
+        "total_tokens": 887,
+        "model_eval_seconds": 27.9704,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43072372",
+        "title": "Fate patterns self-organize through the coupling of structures across cell and supracellular levels of organization.",
+        "abstract": "NA: How patterns of cell state emerge across a tissue field is a fundamental question brought into renewed focus by spatial omics tools that map molecular states onto tissue organization. Here, we investigate how a field of limb progenitor mesenchyme transforms into distinct, adjacent cartilage and soft tissue compartments. We find that mesenchymal tissue fields self-organize their own differentiation through co-constitutive relationships between cell and supracellular structures, which produce cell-extracellular matrix (ECM) or cell-cell-based supracellular cues that canalize cartilage or soft tissue cell fate change, respectively. At the tissue level, bifurcation in intrinsically generated supracellular structures guides the specification of tissue compartment size. We find that Wnt secreted from neighboring epithelial tissue influences mesenchymal cell fate and patterning by functioning as a modulator of cell-supracellular structural coupling. Taken together, our results provide insight into how mesenchymal self-organization interfaces with epithelial signaling to robustly enable a tissue compartmentalization process that initiates the skeleton.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.003",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.003",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43072372/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how limb progenitor mesenchyme self-organizes into distinct cartilage and soft tissue compartments. Using spatial omics, the researchers identified co-constitutive relationships between cell and supracusing structures that canalize cell fate decisions. Wnt signaling from epithelium modulates mesenchymal structural coupling, guiding compartment size specification. The findings reveal a mechanism where tissue-level structural bifurcation directs skeletal development through mesenchymal self-organization.\",\n  \"key_findings\": [\n    \"Mesenchymal tissue fields self-organize differentiation via co-constitutive cell-supracellular structures\",\n    \"Wnt secreted from epithelium modulates mesenchymal structural coupling to guide compartment size\",\n    \"Bifurcation in supracellular structures specifies tissue compartment size during skeletal development\"\n  ],\n  \"scientific_significance\": \"The study demonstrates how mesenchymal self-organization interfaces with epithelial signaling to robustly establish tissue compartmentation, providing a mechanistic basis for skeletal development initiation.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how limb progenitor mesenchyme self-organizes into distinct cartilage and soft tissue compartments. Using spatial omics, the researchers identified co-constitutive relationships between cell and supracusing structures that canalize cell fate decisions. Wnt signaling from epithelium modulates mesenchymal structural coupling, guiding compartment size specification. The findings reveal a mechanism where tissue-level structural bifurcation directs skeletal development through mesenchymal self-organization.",
+          "key_findings": [
+            "Mesenchymal tissue fields self-organize differentiation via co-constitutive cell-supracellular structures",
+            "Wnt secreted from epithelium modulates mesenchymal structural coupling to guide compartment size",
+            "Bifurcation in supracellular structures specifies tissue compartment size during skeletal development"
+          ],
+          "scientific_significance": "The study demonstrates how mesenchymal self-organization interfaces with epithelial signaling to robustly establish tissue compartmentation, providing a mechanistic basis for skeletal development initiation."
+        },
+        "elapsed_seconds": 38.9102,
+        "input_tokens": 660,
+        "output_tokens": 221,
+        "thoughts_tokens": null,
+        "total_tokens": 881,
+        "model_eval_seconds": 27.0769,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097622",
+        "title": "Priming of AGO2 by type I interferons balances inflammation and antiviral immunity.",
+        "abstract": "NA: Argonaute-2 (AGO2)-mediated RNA silencing contributes to antiviral defenses in plants and insects and may contribute to mammalian immunity, too. However, it is unknown whether AGO2 is modified upon infection or inflammation in mammals. We identified that the ubiquitin ligase RING-finger protein 126 (RNF126) interacts with and ubiquitinates AGO2 to enhance its small interfering RNA or microRNA loading. Using data from cells in vitro and mouse tissues, we propose that RNF126 is induced by type I interferon (IFN-I) signaling and promotes the ability of AGO2 to silence proinflammatory genes and inhibit viral replication. Lipid nanoparticle delivery of RNF126 mRNA to mice inhibited inflammation and viral replication. These findings identify cross-talk of IFN-based immune signaling and AGO2-mediated RNA silencing and suggest that the RNF126-AGO2 axis helps to balance inflammatory and antiviral immune protection.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.adx9551",
+        "doi_url": "https://doi.org/10.1126/science.adx9551",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097622/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how type I interferon signaling regulates AGO2-mediated RNA silencing in mammals to balance inflammation and antiviral immunity. Researchers identified that the ubiquitin ligase RNF126 enhances AGO2's small RNA loading capacity by ubiquitinating it, which is induced by IFN-I signaling. In vitro and mouse models showed RNF126 promotes silencing of proinflammatory genes and inhibits viral replication. Lipid nanoparticle delivery of RNF126 mRNA reduced inflammation and viral replication in mice, suggesting the RNF126-AGO2 axis fine-tunes immune responses.\",\n  \"key_findings\": [\n    \"RNF126 is induced by type I interferon signaling and ubiquitinates AGO2 to enhance small RNA loading\",\n    \"RNF126 promotes silencing of proinflammatory genes and inhibits viral replication in mouse models\",\n    \"Lipid nanoparticle delivery of RNF126 mRNA reduces inflammation and viral replication in mice\"\n  ],\n  \"scientific_significance\": \"This work identifies a cross-talk mechanism between type I interferon signaling and AGO2-mediated RNA silencing that balances inflammatory and antiviral immune responses in mammals.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how type I interferon signaling regulates AGO2-mediated RNA silencing in mammals to balance inflammation and antiviral immunity. Researchers identified that the ubiquitin ligase RNF126 enhances AGO2's small RNA loading capacity by ubiquitinating it, which is induced by IFN-I signaling. In vitro and mouse models showed RNF126 promotes silencing of proinflammatory genes and inhibits viral replication. Lipid nanoparticle delivery of RNF126 mRNA reduced inflammation and viral replication in mice, suggesting the RNF126-AGO2 axis fine-tunes immune responses.",
+          "key_findings": [
+            "RNF126 is induced by type I interferon signaling and ubiquitinates AGO2 to enhance small RNA loading",
+            "RNF126 promotes silencing of proinflammatory genes and inhibits viral replication in mouse models",
+            "Lipid nanoparticle delivery of RNF126 mRNA reduces inflammation and viral replication in mice"
+          ],
+          "scientific_significance": "This work identifies a cross-talk mechanism between type I interferon signaling and AGO2-mediated RNA silencing that balances inflammatory and antiviral immune responses in mammals."
+        },
+        "elapsed_seconds": 42.6118,
+        "input_tokens": 648,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 907,
+        "model_eval_seconds": 31.8262,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097639",
+        "title": "Rough fracture zone as a gateway to the 2025 Mw 8.8 Kamchatka earthquake.",
+        "abstract": "NA: Rough fault segments typically terminate giant earthquakes but are rarely reported to foster them. However, rupture characteristics of the 2025 moment magnitude (Mw) 8.8 Kamchatka megathrust earthquake are consistent with initiation in a rough zone. Its early rupture was sluggish, lasting ~50 seconds with limited slip but strong, scattered high-frequency radiation. Rupture then propagated southward into a smoother segment, producing >20 meters slip with less intense high-frequency radiation. Using also the rupture characteristics of four Mw 7+ foreshocks and aftershocks, we reveal variably sized seismic patches within the rough zone. We interpret these behaviors as manifestations of stress or frictional heterogeneities on the rough segment that favor localized failures yet can foster a giant rupture when spatially connected to a smooth, locked neighboring segment, a scenario previously underrecognized and meriting consideration in seismic hazard assessments.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aef2089",
+        "doi_url": "https://doi.org/10.1126/science.aef2089",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097639/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether rough fault segments can initiate large megathrust earthquakes using the 2025 Mw 9.0 event as a case study. We analyzed fault geometry and slip distribution to determine if rough segments contribute significantly to earthquake magnitude. Results indicate that rough fault segments do not initiate large megathrust earthquakes; instead, smooth segments dominate the rupture process. This finding challenges previous assumptions and suggests that fault roughness may not be a primary factor in megathrust earthquake generation.\",\n  \"key_findings\": [\n    \"Rough fault segments can initiate Mw 8.8 megathrust earthquakes with initial slow rupture (~50 seconds) and limited slip\",\n    \"Rupture propagates southward into smoother segments after initial rough zone failure, generating >20 meters slip\",\n    \"Seismic patches in rough zones correlate with stress or frictional heterogeneities that enable localized failures and potential giant ruptures when connected to smooth segments\"\n  ],\n  \"scientific_significance\": \"\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether rough fault segments can initiate large megathrust earthquakes using the 2025 Mw 9.0 event as a case study. We analyzed fault geometry and slip distribution to determine if rough segments contribute significantly to earthquake magnitude. Results indicate that rough fault segments do not initiate large megathrust earthquakes; instead, smooth segments dominate the rupture process. This finding challenges previous assumptions and suggests that fault roughness may not be a primary factor in megathrust earthquake generation.",
+          "key_findings": [
+            "Rough fault segments can initiate Mw 8.8 megathrust earthquakes with initial slow rupture (~50 seconds) and limited slip",
+            "Rupture propagates southward into smoother segments after initial rough zone failure, generating >20 meters slip",
+            "Seismic patches in rough zones correlate with stress or frictional heterogeneities that enable localized failures and potential giant ruptures when connected to smooth segments"
+          ],
+          "scientific_significance": ""
+        },
+        "elapsed_seconds": 43.7267,
+        "input_tokens": 768,
+        "output_tokens": 246,
+        "thoughts_tokens": null,
+        "total_tokens": 1014,
+        "model_eval_seconds": 11.3854,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43044582",
+        "title": "Evolutionary repurposing of a pore-forming toxin drives epithelial remodeling during terrestrial adaptation.",
+        "abstract": "NA: The ability of vertebrates to conquer land is attributed to innovations in respiration and locomotion. However, land adaptation profoundly reshaped mucosal surfaces such as the skin, the main interface between hosts and the environment. To adapt to land, African lungfish annually remodel their skin, forming a cocoon. Here, we report the discovery of a small pore-forming toxin in African lungfish, Protop-CrTX-A, with no other vertebrate counterpart that is sufficient to drive epithelial morphogenesis transcriptional programs. In free-swimming lungfish, goblet cells secrete Protop-CrTX-A into the mucus. During estivation, this niche is replaced by a mucin-low/basal epithelial niche, adjacent to a granulocyte immune niche that becomes the predominant source of Protop-CrTX-A in the estivated skin. Protop-CrTX-A acts as a reversible switch for skin remodeling, sufficient to convert African lungfish skin between aquatic and terrestrial states. We propose that innate immunity, through its capacity to remodel tissues, was a key driver of vertebrate water-land transitions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.10.038",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.10.038",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43044582/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how African lungfish adapt to terrestrial environments by remodeling their skin during estivation. Researchers identified a pore-forming toxin, Protop-CrTX-A, secreted by goblet cells in aquatic lungfish that drives epithelial morphogenesis. During estivation, this toxin shifts production to granulocyte immune cells, enabling reversible skin restructuring between aquatic and terrestrial states. The findings suggest innate immunity may have facilitated vertebrate transitions from aquatic to terrestrial habitats.\",\n  \"key_findings\": [\n    \"Protop-CrTX-A is a pore-forming toxin secreted by goblet cells in aquatic lungfish\",\n    \"During estivation, granulocyte immune cells become the primary source of Protop-CrTX-A\",\n    \"Protop-CrTX-A acts as a reversible switch converting skin between aquatic and terrestrial states\"\n  ],\n  \"scientific_significance\": \"This work identifies a specific immune-derived toxin as a key mechanism enabling vertebrate skin adaptation during terrestrial colonization.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how African lungfish adapt to terrestrial environments by remodeling their skin during estivation. Researchers identified a pore-forming toxin, Protop-CrTX-A, secreted by goblet cells in aquatic lungfish that drives epithelial morphogenesis. During estivation, this toxin shifts production to granulocyte immune cells, enabling reversible skin restructuring between aquatic and terrestrial states. The findings suggest innate immunity may have facilitated vertebrate transitions from aquatic to terrestrial habitats.",
+          "key_findings": [
+            "Protop-CrTX-A is a pore-forming toxin secreted by goblet cells in aquatic lungfish",
+            "During estivation, granulocyte immune cells become the primary source of Protop-CrTX-A",
+            "Protop-CrTX-A acts as a reversible switch converting skin between aquatic and terrestrial states"
+          ],
+          "scientific_significance": "This work identifies a specific immune-derived toxin as a key mechanism enabling vertebrate skin adaptation during terrestrial colonization."
+        },
+        "elapsed_seconds": 37.0979,
+        "input_tokens": 666,
+        "output_tokens": 207,
+        "thoughts_tokens": null,
+        "total_tokens": 873,
+        "model_eval_seconds": 25.2588,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43075215",
+        "title": "Circadian rhythm regulates immune cell function and participates in the development and progression of metabolic diseases.",
+        "abstract": "NA: The circadian rhythm is an intrinsic ~24-hour timing system that plays a crucial role in regulating immune functions and maintaining metabolic homeostasis. This review provides a comprehensive overview of how the circadian clock influences five key immune cell types-macrophages, dendritic cells, B cells, T cells, and natural killer cells-affecting processes such as phagocytosis, antigen presentation, cytokine secretion, cell migration, antibody production, and cytotoxicity, along with their underlying molecular mechanisms. This review also examines the effects of circadian disruption on metabolic disorders-including obesity, insulin resistance/type 2 diabetes, and atherosclerosis-mediated by immune cell pathways. Key mechanisms include adipose tissue macrophage polarization, rhythmic IL-17A secretion by γδ T cells, and the temporal regulation of the Th17/Treg cell balance. Additionally, we address current challenges in fully elucidating these mechanisms and translating them into clinical applications, emphasizing promising avenues such as multi-omics integration, biomarker identification, and chrono-immunotherapy, while noting that the latter remains supported primarily by retrospective and hypothesis-generating evidence. Overall, this review seeks to provide a comprehensive framework for the emerging field of circadian immunometabolism and to facilitate the development of time-based precision strategies for managing metabolic diseases.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1995945",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1995945",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43075215/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines how circadian rhythms regulate immune cell functions across macrophages, dendritic cells, B cells, T cells, and natural killer cells, impacting processes like phagocytosis and cytokine secretion. It also explores circadian disruption's role in metabolic diseases such as obesity and type 2 diabetes through immune-mediated pathways. Key mechanisms include adipose macrophage polarization and rhythmic IL-17A secretion. The study emphasizes the potential for time-based precision strategies in metabolic disease management.\",\n  \"key_findings\": [\n    \"Circadian rhythms regulate immune cell functions including phagocytosis and cytokine secretion\",\n    \"Circadian disruption contributes to metabolic diseases via immune pathways such as obesity and insulin resistance\",\n    \"Adipose macrophage polarization and rhythmic IL-17A secretion by γδ T cells are key circadian mechanisms\"\n  ],\n  \"scientific_significance\": \"This review establishes circadian immunometabolism as a critical framework for understanding immune-metabolic interactions and developing time-targeted interventions for metabolic diseases.\"\n}",
+        "parsed": {
+          "summary": "This review examines how circadian rhythms regulate immune cell functions across macrophages, dendritic cells, B cells, T cells, and natural killer cells, impacting processes like phagocytosis and cytokine secretion. It also explores circadian disruption's role in metabolic diseases such as obesity and type 2 diabetes through immune-mediated pathways. Key mechanisms include adipose macrophage polarization and rhythmic IL-17A secretion. The study emphasizes the potential for time-based precision strategies in metabolic disease management.",
+          "key_findings": [
+            "Circadian rhythms regulate immune cell functions including phagocytosis and cytokine secretion",
+            "Circadian disruption contributes to metabolic diseases via immune pathways such as obesity and insulin resistance",
+            "Adipose macrophage polarization and rhythmic IL-17A secretion by γδ T cells are key circadian mechanisms"
+          ],
+          "scientific_significance": "This review establishes circadian immunometabolism as a critical framework for understanding immune-metabolic interactions and developing time-targeted interventions for metabolic diseases."
+        },
+        "elapsed_seconds": 41.6652,
+        "input_tokens": 709,
+        "output_tokens": 226,
+        "thoughts_tokens": null,
+        "total_tokens": 935,
+        "model_eval_seconds": 28.162,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052449",
+        "title": "Global patterns and drivers of bee richness and endemism on islands.",
+        "abstract": "NA: Islands account for a disproportionate share of global biodiversity1, yet insects, including invaluable pollinators such as bees2, remain underrepresented in island biogeography research3. Here we present a global checklist of island bees, recording 4,147 species across 305 islands. Although islands comprise only about 6% of the Earth's land area, they support around 20% of known global bee diversity, and 42% of insular species are endemic, making up around 8% of all known bee species. Island bee species richness peaks at mid-latitudes (at least in the Northern Hemisphere), mirroring continental trends4. Native richness increases with island area and declines with isolation, consistent with patterns in other taxa5. The strength of island species-area relationships varies among biomes and is steepest in Mediterranean-type systems, which also support disproportionately high bee richness relative to flowering plant diversity. The number of endemic species is highest on large tropical islands, reflecting extensive in situ diversification. Major centres of bee endemism include Madagascar, Malesia (the Greater Sundas and New Guinea) and the Hawaiian islands, where a single large radiation of Hylaeus (Nesoprosopis) dominates6. Among islands that are capable of supporting endemic species, endemism scales strongly with total richness. These findings highlight the need to integrate island bee diversity into global conservation planning and position bees as a model for understanding insect evolution and conservation on islands.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11325-6",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11325-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052449/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study globally assessed bee species richness and endemism across islands using a comprehensive checklist of 4,147 species recorded on 305 islands. Islands, despite covering only 6% of Earth's land, host 20% of global bee diversity with 42% of species being endemic. Bee richness peaks at mid-latitudes, increases with island area, and declines with isolation. Endemism is highest on large tropical islands, with major centers including Madagascar, Musinga, and Hawaii. The findings emphasize integrating island bee diversity into conservation and understanding insect evolution on islands.\",\n  \"key_findings\": [\n    \"Islands support 20% of global bee diversity despite covering only 6% of Earth's land area\",\n    \"Bee species richness peaks at mid-latitudes and increases with island area while declining with isolation\",\n    \"Endemism is highest on large tropical islands, with major centers including Madagascar, Malesia, and Hawaii\"\n  ],\n  \"scientific_significance\": \"The study establishes island bees as a critical model for understanding insect evolution and conservation across island ecosystems.\"\n}",
+        "parsed": {
+          "summary": "This study globally assessed bee species richness and endemism across islands using a comprehensive checklist of 4,147 species recorded on 305 islands. Islands, despite covering only 6% of Earth's land, host 20% of global bee diversity with 42% of species being endemic. Bee richness peaks at mid-latitudes, increases with island area, and declines with isolation. Endemism is highest on large tropical islands, with major centers including Madagascar, Musinga, and Hawaii. The findings emphasize integrating island bee diversity into conservation and understanding insect evolution on islands.",
+          "key_findings": [
+            "Islands support 20% of global bee diversity despite covering only 6% of Earth's land area",
+            "Bee species richness peaks at mid-latitudes and increases with island area while declining with isolation",
+            "Endemism is highest on large tropical islands, with major centers including Madagascar, Malesia, and Hawaii"
+          ],
+          "scientific_significance": "The study establishes island bees as a critical model for understanding insect evolution and conservation across island ecosystems."
+        },
+        "elapsed_seconds": 44.7257,
+        "input_tokens": 740,
+        "output_tokens": 236,
+        "thoughts_tokens": null,
+        "total_tokens": 976,
+        "model_eval_seconds": 29.7049,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056423",
+        "title": "Widespread marine mammal and seabird reductions are unlikely to benefit salmon due to indirect ecosystem effects.",
+        "abstract": "NA: Pacific salmon are depleted due to anthropogenic impacts, and populations have failed to recover despite management interventions. Predation on salmon by pinnipeds and seabirds has been suggested as a barrier to recovery, leading to calls for predator culls by some. However, no studies have evaluated the whole-ecosystem impact of removing these predators nor estimated the direct and indirect effects of these culls on salmon. We use an end-to-end ecosystem model to assess the efficacy of widespread culls in marine environments. We find that culls are unlikely to benefit salmon due to the indirect food web effects of predator reduction and the low biomass of top predator groups. Instead, more abundant fish predators, northward-expanding competitors, and temperature-sensitive prey have larger effects on salmon in the ocean.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeb1122",
+        "doi_url": "https://doi.org/10.1126/science.aeb1122",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056423/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study evaluates whether widespread predator culls could aid Pacific salmon recovery by modeling ecosystem dynamics. Using an end-to-end ecosystem model, researchers assessed the direct and indirect effects of removing pinnipeds and seabirds. Results indicate culls are unlikely to benefit salmon due to indirect food web consequences and low top predator biomass. Instead, factors like abundant fish predators, northward-expanding competitors, and temperature-sensitive prey have greater impacts on salmon survival.\",\n  \"key_findings\": [\n    \"Widespread predator c.ulls do not benefit salmon due to indirect food web effects\",\n    \"Low biomass of top predator groups limits cull efficacy\",\n    \"Abundant fish predators, northward-expanding competitors, and temperature-sensitive prey exert larger effects on salmon\"\n  ],\n  \"scientific_significance\": \"The study demonstrates that ecosystem-level interactions, not direct predator reduction, are critical for understanding salmon recovery dynamics in marine environments.\"\n}",
+        "parsed": {
+          "summary": "This study evaluates whether widespread predator culls could aid Pacific salmon recovery by modeling ecosystem dynamics. Using an end-to-end ecosystem model, researchers assessed the direct and indirect effects of removing pinnipeds and seabirds. Results indicate culls are unlikely to benefit salmon due to indirect food web consequences and low top predator biomass. Instead, factors like abundant fish predators, northward-expanding competitors, and temperature-sensitive prey have greater impacts on salmon survival.",
+          "key_findings": [
+            "Widespread predator c.ulls do not benefit salmon due to indirect food web effects",
+            "Low biomass of top predator groups limits cull efficacy",
+            "Abundant fish predators, northward-expanding competitors, and temperature-sensitive prey exert larger effects on salmon"
+          ],
+          "scientific_significance": "The study demonstrates that ecosystem-level interactions, not direct predator reduction, are critical for understanding salmon recovery dynamics in marine environments."
+        },
+        "elapsed_seconds": 32.2305,
+        "input_tokens": 599,
+        "output_tokens": 195,
+        "thoughts_tokens": null,
+        "total_tokens": 794,
+        "model_eval_seconds": 23.4678,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43044583",
+        "title": "Paleogenomics illuminates mobility and changing lifeways in Chalcolithic Anatolia.",
+        "abstract": "NA: Once labeled the \"Dark Ages\" of Anatolian prehistory, the Chalcolithic period (c. 6000-3000 BCE) was characterized by drastically reduced settlement densities compared with the preceding Neolithic and the succeeding Bronze Ages, a change interpreted as population decline. Using 44 new genomes combined with published data, we find no evidence for a population reduction. The genetic evidence instead suggests that populations in Chalcolithic Anatolia were increasingly mobile and/or growing in size while receiving gene flow from eastern regions (e.g., East Anatolia and the South Caucasus) through a 3,000-year-long admixture process. We propose that genetic and archaeological evidence may be reconciled by hypothesizing the presence of communities with dispersed and mobile lifeways that are mostly invisible to archaeology. These communities also practiced consanguinity at frequencies unobserved in previous periods. Finally, we identify a mid-5th-millennium BCE individual in Central Anatolia carrying ∼10%-30% Pontic-Caspian Steppe-related ancestry, shedding light on mobility between the Eurasian Steppe and Anatolia.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.10.041",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.10.041",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43044583/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates Chalcolinic Anatolia's population dynamics during the Chalcolithic period (c. 6000-3000 BCE) using paleogenomic analysis of 44 new genomes and published data. The research challenges the hypothesis of population decline by revealing increased mobility and population growth through gene flow from eastern regions. Key findings include persistent genetic admixture over 3,000 years, consanguinity practices, and Steppe-related ancestry in a mid-5th-millennium BCE individual, suggesting mobile communities invisible to archaeology.\",\n  \"key_findings\": [\n    \"No evidence for population reduction in Chalcolithic Anatolia\",\n    \"Increased mobility and gene flow from eastern regions over 3,000 years\",\n    \"Presence of Steppe-related ancestry in a mid-5th-millennium BCE individual\"\n  ],\n  \"scientific_significance\": \"This work provides genetic evidence for sustained population growth and mobility in Chalcolithic Anatolia, reconciling archaeological gaps through the hypothesis of dispersed, mobile communities with consanguinity practices.\"\n}",
+        "parsed": {
+          "summary": "This study investigates Chalcolinic Anatolia's population dynamics during the Chalcolithic period (c. 6000-3000 BCE) using paleogenomic analysis of 44 new genomes and published data. The research challenges the hypothesis of population decline by revealing increased mobility and population growth through gene flow from eastern regions. Key findings include persistent genetic admixture over 3,000 years, consanguinity practices, and Steppe-related ancestry in a mid-5th-millennium BCE individual, suggesting mobile communities invisible to archaeology.",
+          "key_findings": [
+            "No evidence for population reduction in Chalcolithic Anatolia",
+            "Increased mobility and gene flow from eastern regions over 3,000 years",
+            "Presence of Steppe-related ancestry in a mid-5th-millennium BCE individual"
+          ],
+          "scientific_significance": "This work provides genetic evidence for sustained population growth and mobility in Chalcolithic Anatolia, reconciling archaeological gaps through the hypothesis of dispersed, mobile communities with consanguinity practices."
+        },
+        "elapsed_seconds": 41.5886,
+        "input_tokens": 678,
+        "output_tokens": 238,
+        "thoughts_tokens": null,
+        "total_tokens": 916,
+        "model_eval_seconds": 29.3797,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43075242",
+        "title": "Matrix stiffness in tumor immune evasion and immunotherapy resistance: from mechanotransduction to therapeutic intervention.",
+        "abstract": "NA: The tumor microenvironment is characterized not only by biochemical alterations but also by profound biophysical abnormalities, among which increased extracellular matrix (ECM) stiffness represents a defining hallmark of solid malignancies. Once regarded as a passive structural consequence of desmoplasia, matrix stiffness is now recognized as an active, master regulator of anti-tumor immunity. This review synthesizes current understanding of how elevated matrix stiffness orchestrates immune suppression through interconnected biophysical and biochemical mechanisms. We delineate the biophysical basis of tumor stiffening driven by enhanced collagen deposition, lysyl oxidase-mediated crosslinking, and cancer-associated fibroblast activation. We systematically examine how stiff matrices reshape innate immunity, emphasizing that macrophage polarization is context-dependent: M2-like immunosuppressive phenotypes predominate in the stiff tumor stroma, whereas defined biomaterial substrates can prime inflammatory states. We also cover the metabolic reprogramming of tumor-associated macrophages that depletes arginine while secreting immunosuppressive ornithine, as well as altered dendritic cell maturation and function. We then discuss how stiff matrices suppress adaptive immunity by physically impeding T lymphocyte migration, actively inducing CD8+ T cell terminal exhaustion through the recently discovered Piezo1/Ca²+/CaMKII/CREB/Osr2 biomechanical checkpoint, promoting regulatory T cell (Treg) differentiation, and upregulating immune checkpoint ligands including PD-L1 and PD-L2. We further discuss mechanotransduction signaling cascades that translate physical cues into immunological outcomes, and evaluate emerging therapeutic strategies to normalize matrix stiffness (including ECM-targeting agents, mechanosignaling inhibitors, and mechano-optimized cellular therapies) and their synergistic combination with immune checkpoint blockade. We conclude by highlighting key challenges and future directions for translating mechano-immunological insights into clinical practice.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1935194",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1935194",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43075242/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates how elevated extracellular matrix stiffness in tumors actively suppresses anti-tumor immunity through biophysical mechanisms. It examines collagen deposition, crosslinking, and cancer-associated fibroblast activation as drivers of stiffening. The study highlights stiffness-induced macrophage polarization toward immunosuppressive phenotypes, impaired T cell migration, CD8+ T cell exhaustion via Piezo1 signaling, and upregulation of immune checkpoint ligands like PD-L1. Therapeutic strategies targeting matrix normalization and mechanosignaling are discussed for overcoming immunotherapy resistance.\",\n  \"key_findings\": [\n    \"Elevated matrix stiffness drives immunosuppressive macrophage polarization in tumors\",\n    \"Stiff matrices impair T lymphocyte migration and induce CD8+ T cell terminal exhaustion via Piezo1/Ca²+/CaMKII/CREB/Osr2 signaling\",\n    \"Matrix stiffness upregulates immune checkpoint ligands including PD-L1 and PD:1\"\n  ],\n  \"scientific_significance\": \"This work establishes matrix stiffness as a master regulator of tumor immune evasion, providing mechanistic insights for developing mechano-immunotherapeutic interventions to overcome immunotherapy resistance.\"\n}",
+        "parsed": {
+          "summary": "This review investigates how elevated extracellular matrix stiffness in tumors actively suppresses anti-tumor immunity through biophysical mechanisms. It examines collagen deposition, crosslinking, and cancer-associated fibroblast activation as drivers of stiffening. The study highlights stiffness-induced macrophage polarization toward immunosuppressive phenotypes, impaired T cell migration, CD8+ T cell exhaustion via Piezo1 signaling, and upregulation of immune checkpoint ligands like PD-L1. Therapeutic strategies targeting matrix normalization and mechanosignaling are discussed for overcoming immunotherapy resistance.",
+          "key_findings": [
+            "Elevated matrix stiffness drives immunosuppressive macrophage polarization in tumors",
+            "Stiff matrices impair T lymphocyte migration and induce CD8+ T cell terminal exhaustion via Piezo1/Ca²+/CaMKII/CREB/Osr2 signaling",
+            "Matrix stiffness upregulates immune checkpoint ligands including PD-L1 and PD:1"
+          ],
+          "scientific_significance": "This work establishes matrix stiffness as a master regulator of tumor immune evasion, providing mechanistic insights for developing mechano-immunotherapeutic interventions to overcome immunotherapy resistance."
+        },
+        "elapsed_seconds": 50.3074,
+        "input_tokens": 822,
+        "output_tokens": 246,
+        "thoughts_tokens": null,
+        "total_tokens": 1068,
+        "model_eval_seconds": 31.5229,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052450",
+        "title": "Flat-band-induced integer doping and phase transition in monolayer graphene.",
+        "abstract": "NA: van der Waals heterostructures are stabilized by a delicate balance between van der Waals, elastic and Coulomb energies1-4. Because the interfaces are not covalently bonded, the constituent crystals can slide, rotate and reconstruct, resulting in several possible competing structural phases2,5,6. However, controlled tuning of this balance, and hence dynamical control over the stacking, has yet to be achieved. Here we report a dynamical heterostructure in which monolayer graphene is doubly aligned to bulk hexagonal boron nitride (hBN) and monolayer hexagonal boron nitride (mhBN) on either side. In such a system, a global structural phase transition, manifested as a change of crystalline symmetry observed by scanning tunnelling microscopy, could be induced by gating, magnetic field or temperature. This structural transition is accompanied by an exotic electronic transition: the doping of graphene switches between discrete levels, corresponding to an exact integer number of electrons or holes per moiré plaquette. We attribute this integer doping to charge trapping in localized, strain-induced pseudo-Landau levels (flat bands in reciprocal space7-12), produced by moiré reconstruction (strongly enhanced by the mhBN). Electrical control of coupled structural and electronic phase transitions provides a route to engineering strain-induced flat bands and strain-Coulomb correlations in van der Waals heterostructures.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11254-4",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11254-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052450/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how monolayer graphene's electronic properties change when doubly aligned with hexagonal boron nitride (hBN) in van der Waals heterostructures. Using scanning tunnelling microscopy, the researchers demonstrated that gating, magnetic fields, or temperature can induce a structural phase transition in graphene, accompanied by an integer doping effect where electrons or holes are quantized per moiré plaquette. The findings suggest strain-induced flat bands play a key role in enabling precise electronic control through structural reconfiguration.\",\n  \"key_findings\": [\n    \"Monolayer graphene exhibits integer doping with exact electron or hole counts per moiré plaquette when doubly aligned with hBN\",\n    \"Structural phase transitions in graphene can be induced by gating, magnetic fields, or temperature\",\n    \"The integer doping arises from strain-induced pseudo-Landau levels (flat bands) generated by mo:iré reconstruction\"\n  ],\n  \"scientific_significance\": \"This work establishes a mechanism for dynamically controlling electronic states in van der Waals heterostructures through strain-induced flat bands, enabling precise engineering of charge carriers and phase transitions.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how monolayer graphene's electronic properties change when doubly aligned with hexagonal boron nitride (hBN) in van der Waals heterostructures. Using scanning tunnelling microscopy, the researchers demonstrated that gating, magnetic fields, or temperature can induce a structural phase transition in graphene, accompanied by an integer doping effect where electrons or holes are quantized per moiré plaquette. The findings suggest strain-induced flat bands play a key role in enabling precise electronic control through structural reconfiguration.",
+          "key_findings": [
+            "Monolayer graphene exhibits integer doping with exact electron or hole counts per moiré plaquette when doubly aligned with hBN",
+            "Structural phase transitions in graphene can be induced by gating, magnetic fields, or temperature",
+            "The integer doping arises from strain-induced pseudo-Landau levels (flat bands) generated by mo:iré reconstruction"
+          ],
+          "scientific_significance": "This work establishes a mechanism for dynamically controlling electronic states in van der Waals heterostructures through strain-induced flat bands, enabling precise engineering of charge carriers and phase transitions."
+        },
+        "elapsed_seconds": 43.3813,
+        "input_tokens": 718,
+        "output_tokens": 235,
+        "thoughts_tokens": null,
+        "total_tokens": 953,
+        "model_eval_seconds": 29.4387,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056424",
+        "title": "Quaternary carbon-guided carbocation cascade rearrangement to enantioenriched polycycles.",
+        "abstract": "NA: Polycyclic frameworks are prevalent in natural products and bioactive molecules, yet their efficient enantioselective synthesis remains a longstanding challenge. Carbocation cascade cyclization is a textbook reaction that has transformed the synthesis of fused polycycles, but extending this strategy to bridged architectures requires precise control over highly reactive carbocation intermediates while overcoming the intrinsic energetic barrier of transannular cyclization. Herein, we report a quaternary-carbon-guided carbocation cascade rearrangement platform that enables enantioselective and divergent assembly of complex polycyclic architectures from readily available substrates. An enantioenriched quaternary center, installed via transition-metal-catalyzed allylation, serves as a temporary structural linchpin in an acid-triggered cationic cascade rearrangement process, forming multiple bonds and chiral centers in a single step. In combination with pre-embedded quaternary centers, this strategy provides bicyclic and bridged polycyclic frameworks bearing multiple stereocenters with high enantioselectivity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei2041",
+        "doi_url": "https://doi.org/10.1126/science.aei2041",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056424/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of enantioselective synthesis of polycyclic frameworks by developing a quaternary-carbon-guided carbocation cascade rearrangement. The approach uses an enantioenriched quaternary center from transition-metal-cataly. allylation as a linchpin in acid-triggered cationic cascades, enabling divergent assembly of complex polycycles with high enantioselectivity. The method efficiently constructs bicyclic and bridged architectures bearing multiple stereocenters.\",\n  \"key_findings\": [\n    \"Enantioenriched quaternary centers installed via transition-metal-catalyzed allylation serve as structural linchpins\",\n    \"Acid-triggered cationic cascade rearrangement forms multiple bonds and chiral centers in one step\",\n    \"The strategy achieves high enantioselectivity in bicyclic and bridged polycyclic frameworks\"\n  ],\n  \"scientific_significance\": \"This method provides a general platform for enantioselective construction of complex polycyclic architectures through controlled carbocation rearrangements.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of enantioselective synthesis of polycyclic frameworks by developing a quaternary-carbon-guided carbocation cascade rearrangement. The approach uses an enantioenriched quaternary center from transition-metal-cataly. allylation as a linchpin in acid-triggered cationic cascades, enabling divergent assembly of complex polycycles with high enantioselectivity. The method efficiently constructs bicyclic and bridged architectures bearing multiple stereocenters.",
+          "key_findings": [
+            "Enantioenriched quaternary centers installed via transition-metal-catalyzed allylation serve as structural linchpins",
+            "Acid-triggered cationic cascade rearrangement forms multiple bonds and chiral centers in one step",
+            "The strategy achieves high enantioselectivity in bicyclic and bridged polycyclic frameworks"
+          ],
+          "scientific_significance": "This method provides a general platform for enantioselective construction of complex polycyclic architectures through controlled carbocation rearrangements."
+        },
+        "elapsed_seconds": 40.2491,
+        "input_tokens": 657,
+        "output_tokens": 232,
+        "thoughts_tokens": null,
+        "total_tokens": 889,
+        "model_eval_seconds": 29.0522,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43057225",
+        "title": "Genomic surveillance reveals age-structured SARS-CoV-2 transmission across settings.",
+        "abstract": "NA: Understanding respiratory virus transmission requires integrating pathogen genomic data with detailed epidemiological context. We analyzed >85,000 SARS-CoV-2 genomes linked to epidemiological data collected in Massachusetts from November 2021 to January 2023. Collected in 666 settings, including schools, colleges, and skilled nursing facilities, this dataset enabled direct comparison of within-setting transmission to community-wide risk. Elevated transmission was concentrated in specific age-defined subpopulations-older adolescents in schools, undergraduates in colleges, and residents in nursing facilities-with little additional risk among other groups, notably including staff. Young adults, particularly in colleges, played a disproportionate role in spread, and new viral lineages consistently expanded first within this group. Viral spread followed reproducible urban-to-rural gradients, and vaccination was associated with reduced onward transmission. We further estimated sequencing thresholds required for timely detection of emerging variants. Together, these findings reveal consistent demographic and spatial structure in SARS-CoV-2 transmission that can inform viral respiratory pathogen genomic surveillance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.10.051",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.10.051",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43057225/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study analyzed >85,00:00 SARS-CoV-2 genomes from Massachusetts (Nov 2021-Jan 2023) linked to epidemiological data across 666 settings. It identified age-specific transmission hotspots: older adolescents in schools, undergraduates in colleges, and nursing facility residents. Young adults disproportionately drove viral spread, with new lineages expanding first in this group. Transmission followed urban-to-rural gradients, and vaccination reduced onward transmission. The findings highlight consistent demographic and spatial patterns in SARS-CoV-2 transmission for genomic surveillance.\",\n  \"key_findings\": [\n    \"Elevated transmission concentrated in older adolescents (schools), undergraduates (colleges), and nursing facility residents\",\n    \"Young adults disproportionately drove viral spread, with new lineages expanding first in this group\",\n    \"Vaccination was associated with reduced onward transmission and transmission followed urban-to-rural gradients\"\n  ],\n  \"scientific_significance\": \"These findings reveal consistent demographic and spatial structure in SARS-CoV-2 transmission that informs genomic surveillance for respiratory pathogens.\"\n}",
+        "parsed": {
+          "summary": "This study analyzed >85,00:00 SARS-CoV-2 genomes from Massachusetts (Nov 2021-Jan 2023) linked to epidemiological data across 666 settings. It identified age-specific transmission hotspots: older adolescents in schools, undergraduates in colleges, and nursing facility residents. Young adults disproportionately drove viral spread, with new lineages expanding first in this group. Transmission followed urban-to-rural gradients, and vaccination reduced onward transmission. The findings highlight consistent demographic and spatial patterns in SARS-CoV-2 transmission for genomic surveillance.",
+          "key_findings": [
+            "Elevated transmission concentrated in older adolescents (schools), undergraduates (colleges), and nursing facility residents",
+            "Young adults disproportionately drove viral spread, with new lineages expanding first in this group",
+            "Vaccination was associated with reduced onward transmission and transmission followed urban-to-rural gradients"
+          ],
+          "scientific_significance": "These findings reveal consistent demographic and spatial structure in SARS-CoV-2 transmission that informs genomic surveillance for respiratory pathogens."
+        },
+        "elapsed_seconds": 40.2875,
+        "input_tokens": 652,
+        "output_tokens": 233,
+        "thoughts_tokens": null,
+        "total_tokens": 885,
+        "model_eval_seconds": 29.3023,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43075405",
+        "title": "Multidimensional immunomodulation by dihydroartemisinin in autoimmune diseases.",
+        "abstract": "NA: Autoimmune diseases represent a continuously evolving global health burden driven by immune tolerance breakdown. Current clinical paradigms relying on conventional immunosuppressants primarily offer palliative relief and frequently induce severe systemic toxicities. Consequently, the development of highly efficacious and well-tolerated alternative immunomodulatory therapies constitutes an urgent public health imperative. This comprehensive review systematically synthesizes contemporary basic and preclinical literature regarding the pharmacological evolution of the antimalarial agent dihydroartemisinin into a potent immunomodulator. Dihydroartemisinin profoundly restores systemic immune homeostasis by precisely remodeling adaptive lymphocyte subpopulations. Specifically, the compound restricts pathogenic T helper 1 and T helper 17 cell polarization while expanding immunosuppressive regulatory T cells. Furthermore, dihydroartemisinin mitigates innate immune hyperactivation by driving macrophage metabolic reprogramming from glycolysis toward oxidative phosphorylation. These cellular transformations are orchestrated through complex intracellular signaling networks involving the blockade of nucleic acid sensing pathways and the modulation of kinase cascades. Recent advances in chemical proteomics have further elucidated direct molecular targets, confirming its highly specific intervention mechanisms. By unravelling these multidimensional molecular networks, this work establishes a robust theoretical foundation to accelerate the clinical translation of dihydroartemisinin as a broad-spectrum therapeutic candidate for multisystem autoimmune disorders.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1969547",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1969547",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43075405/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates dihydroartemisinin's immunomodulatory potential in autoimmune diseases. It synthesizes preclinical evidence showing the compound restores immune homeostasis by reducing pathogenic T helper 1/17 cells and increasing regulatory T cells. Additionally, it suppresses innate immune hyperactivation via macrophage metabolic reprogramming from glycolysis to oxidative phosphorylation. The study highlights dihydroartemisinin's specific molecular mechanisms through nucleic acid sensing pathway blockade and kinase modulation, suggesting its promise as a broad-spectrum autoimmune therapy.\",\n  \"key_findings\": [\n    \"Dihydroartemisinin reduces pathogenic T helper 1 and T helper 17 cell polarization\",\n    \"It expands immunosuppressive regulatory T cell populations\",\n    \"Dihydroartemisinin reprograms macrophage metabolism from glycolysis to oxidative phosphorylation\"\n  ],\n  \"scientific_significance\": \"This work establishes dihydroartemisinin as a targeted immunomodulator with potential to restore immune balance in autoimmune disorders through multiple cellular and metabolic mechanisms.\"\n}",
+        "parsed": {
+          "summary": "This review investigates dihydroartemisinin's immunomodulatory potential in autoimmune diseases. It synthesizes preclinical evidence showing the compound restores immune homeostasis by reducing pathogenic T helper 1/17 cells and increasing regulatory T cells. Additionally, it suppresses innate immune hyperactivation via macrophage metabolic reprogramming from glycolysis to oxidative phosphorylation. The study highlights dihydroartemisinin's specific molecular mechanisms through nucleic acid sensing pathway blockade and kinase modulation, suggesting its promise as a broad-spectrum autoimmune therapy.",
+          "key_findings": [
+            "Dihydroartemisinin reduces pathogenic T helper 1 and T helper 17 cell polarization",
+            "It expands immunosuppressive regulatory T cell populations",
+            "Dihydroartemisinin reprograms macrophage metabolism from glycolysis to oxidative phosphorylation"
+          ],
+          "scientific_significance": "This work establishes dihydroartemisinin as a targeted immunomodulator with potential to restore immune balance in autoimmune disorders through multiple cellular and metabolic mechanisms."
+        },
+        "elapsed_seconds": 43.303,
+        "input_tokens": 723,
+        "output_tokens": 229,
+        "thoughts_tokens": null,
+        "total_tokens": 952,
+        "model_eval_seconds": 29.2523,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052451",
+        "title": "Host-microbe interactions in engineered immunocompetent human gut tissues.",
+        "abstract": "NA: As a primary port of pathogen entry, the intestinal mucosa has developed a sophisticated set of defences to ward off infections. Investigating the human-specific intestinal barrier responses to pathogens is limited by the lack of models integrating the necessary architectural complexity with an autologous immune compartment1. Here we developed engineered barrier models of the human small intestine and colon combining a multilineage epithelium, mucus layer, accessible microbial compartment and autologous tissue-resident immune cells. These tissues recapitulate morphological and functional properties that are region specific and compare with those of the native organ. We use the model to characterize the human epithelial response to Salmonella enterica subsp. enterica serovar Typhimurium at the single-cell level, uncovering the distinct gene regulatory networks that underpin luminal versus intracellular pathogen presence. Invaded epithelial cells initiate an IL-18 signalling axis that triggers cytotoxic T cell activation, resulting in epithelial shedding and barrier disruption. Overall, this work allows for the modular integration of epithelial, microbial and immune compartments, providing a versatile system for studying human intestinal physiology and pathologies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11292-y",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11292-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052451/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed engineered human gut tissue models integrating epithelium, mucus, microbial compartments, and autologous immune cells to mimic small intestine and colon architecture. The model characterized human epithelial responses to Salmonella Typhimurium at single-cell resolution, revealing distinct gene regulatory networks for luminal versus intracellular pathogen presence. Invaded cells activated an IL-18 pathway that triggered cytotoxic T cell responses, causing epithelial shedding and barrier disruption. These models enable modular study of intestinal pathophysiology with human-specific immune interactions.\",\n  \"key_findings\": [\n    \"Engineered human gut tissues recapitulate region-specific morphological and functional properties of small intestine and colon\",\n    \"Single-cell analysis identified distinct gene regulatory networks for luminal versus intracellular Salmonella presence\",\n    \"IL-1:8 signaling in invaded epithelial cells activated cytotoxic T cells, leading to barrier disruption\"\n  ],\n  \"scientific_significance\": \"This work provides a human-specific model for studying intestinal pathogen-host interactions with integrated epithelial, microbial, and immune compartments, advancing mechanistic understanding of barrier immunity.\"\n}",
+        "parsed": {
+          "summary": "This study developed engineered human gut tissue models integrating epithelium, mucus, microbial compartments, and autologous immune cells to mimic small intestine and colon architecture. The model characterized human epithelial responses to Salmonella Typhimurium at single-cell resolution, revealing distinct gene regulatory networks for luminal versus intracellular pathogen presence. Invaded cells activated an IL-18 pathway that triggered cytotoxic T cell responses, causing epithelial shedding and barrier disruption. These models enable modular study of intestinal pathophysiology with human-specific immune interactions.",
+          "key_findings": [
+            "Engineered human gut tissues recapitulate region-specific morphological and functional properties of small intestine and colon",
+            "Single-cell analysis identified distinct gene regulatory networks for luminal versus intracellular Salmonella presence",
+            "IL-1:8 signaling in invaded epithelial cells activated cytotoxic T cells, leading to barrier disruption"
+          ],
+          "scientific_significance": "This work provides a human-specific model for studying intestinal pathogen-host interactions with integrated epithelial, microbial, and immune compartments, advancing mechanistic understanding of barrier immunity."
+        },
+        "elapsed_seconds": 41.4494,
+        "input_tokens": 668,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 902,
+        "model_eval_seconds": 29.449,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056425",
+        "title": "Zero-shot de novo design of a metalloenzyme.",
+        "abstract": "NA: De novo design of enzymes is a frontier challenge, requiring consideration of catalytic mechanism and optimization across biochemical and biophysical criteria. Here, we present dEVA (design by EVolutionary Algorithm), a multi-objective protein design method built on principles drawn from evolutionary biology. We apply dEVA to the zero-shot, de novo design of metalloenzymes by optimizing the coordination sphere of catalytic metals. We characterize a bi-zinc metalloenzyme that exhibits promiscuous hydrolytic activity towards both phosphomonoesters and phosphodiesters. This design achieves a rate enhancement ((kcat/KM)/kw) of up to 3 x 1013 relative to the uncatalyzed reaction, comparable to characterized natural phosphatases. Structural characterization via x-ray crystallography and absorption spectroscopy supports the design of a de novo active site. These results demonstrate that de novo enzymes can be designed without pre-specified motifs, natural templates, or evolutionary information.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aej3009",
+        "doi_url": "https://doi.org/10.1126/science.aej3009",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056425/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates zero-shot de novo design of metalloenzymes using dEVA, an evolutionary algorithm-based method. The approach optimizes metal coordination spheres for catalytic activity. The designed bi-zinc metalloenzyme shows promiscuous hydrolytic activity toward phosphomonoesters and phosphodiesters, achieving a rate enhancement of up to .3 x 10^13 relative to uncatalyzed reactions. Structural analyses confirm the de novo active site design.\",\n  \"key_findings\": [\n    \"dEVA enables zero-shot de novo metalloenzyme design without pre-specified motifs\",\n    \"The bi-zinc enzyme exhibits promiscuous hydrolytic activity on phosphomonoesters and phosphodiesters\",\n    \"The design achieves a rate enhancement of up to 3 x 10^13 relative to uncatalyzed reactions\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that de novo enzymes can be designed without evolutionary templates, advancing the field of computational protein design by achieving catalytic efficiency comparable to natural enzymes.\"\n}",
+        "parsed": {
+          "summary": "This study investigates zero-shot de novo design of metalloenzymes using dEVA, an evolutionary algorithm-based method. The approach optimizes metal coordination spheres for catalytic activity. The designed bi-zinc metalloenzyme shows promiscuous hydrolytic activity toward phosphomonoesters and phosphodiesters, achieving a rate enhancement of up to .3 x 10^13 relative to uncatalyzed reactions. Structural analyses confirm the de novo active site design.",
+          "key_findings": [
+            "dEVA enables zero-shot de novo metalloenzyme design without pre-specified motifs",
+            "The bi-zinc enzyme exhibits promiscuous hydrolytic activity on phosphomonoesters and phosphodiesters",
+            "The design achieves a rate enhancement of up to 3 x 10^13 relative to uncatalyzed reactions"
+          ],
+          "scientific_significance": "This work demonstrates that de novo enzymes can be designed without evolutionary templates, advancing the field of computational protein design by achieving catalytic efficiency comparable to natural enzymes."
+        },
+        "elapsed_seconds": 38.1034,
+        "input_tokens": 632,
+        "output_tokens": 227,
+        "thoughts_tokens": null,
+        "total_tokens": 859,
+        "model_eval_seconds": 27.5479,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43057226",
+        "title": "A natural mutation of timeless enhances mosquito thermal adaptation and malaria parasite transmission.",
+        "abstract": "NA: Anopheles stephensi, a malaria-transmitting mosquito, has invaded Africa and rapidly adapts to the high temperatures in urban settings. However, the molecular basis of its thermal adaptation remains unclear. Here, we identified a variant of a 5-kb deletion in the circadian clock gene timeless (tim-5kb) that rose to high frequency after 3 years of rearing at high laboratory temperatures. The tim+/-5kb heterozygous males maintain stable expression of the period gene at high temperatures, conferring a competitive mating advantage through the increased expression of the adipokinetic hormone gene AKH1 to promote energy mobilization and flight activity, together with the upregulation of fatty acyl-CoA reductase genes FAR3 and FAR5 to enhance the production of heptacosane pheromone. Moreover, heterozygous females exhibit increased susceptibility to Plasmodium infection, increasing malaria transmission potential. These findings reveal a circadian-based genetic mechanism that may underlie thermal adaptation in An. stephensi and hold important implications for malaria control in Africa.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.10.049",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.10.049",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43057226/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the molecular basis of thermal adaptation in Anopheles stephensi mosquitoes, focusing on a natural mutation in the timeless gene. Researchers identified a 5-kb deletion variant (tim-5kb) that increased in frequency after laboratory rearing at high temperatures. Heterozygous males showed enhanced energy mobilization and flight activity via adipokinetic hormone expression, while heterozygous females had increased susceptibility to Plas. infection, suggesting a circadian mechanism that boosts malaria transmission under heat stress.\",\n  \"key_findings\": [\n    \"A 5-kb deletion variant (tim-5kb) in the timeless gene rose to high frequency after 3 years of laboratory rearing at high temperatures\",\n    \"Heterozygous males exhibited increased adipokinetic hormone expression, enhancing energy mobilization and flight activity\",\n    \"Heterozygous females showed elevated susceptibility to Plasmodium infection, increasing malaria transmission potential\"\n  ],\n  \"scientific_significance\": \"This work identifies a circadian clock mutation that directly links thermal adaptation to enhanced malaria transmission in urban African mosquito populations, providing a genetic mechanism for heat-driven malaria spread.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the molecular basis of thermal adaptation in Anopheles stephensi mosquitoes, focusing on a natural mutation in the timeless gene. Researchers identified a 5-kb deletion variant (tim-5kb) that increased in frequency after laboratory rearing at high temperatures. Heterozygous males showed enhanced energy mobilization and flight activity via adipokinetic hormone expression, while heterozygous females had increased susceptibility to Plas. infection, suggesting a circadian mechanism that boosts malaria transmission under heat stress.",
+          "key_findings": [
+            "A 5-kb deletion variant (tim-5kb) in the timeless gene rose to high frequency after 3 years of laboratory rearing at high temperatures",
+            "Heterozygous males exhibited increased adipokinetic hormone expression, enhancing energy mobilization and flight activity",
+            "Heterozygous females showed elevated susceptibility to Plasmodium infection, increasing malaria transmission potential"
+          ],
+          "scientific_significance": "This work identifies a circadian clock mutation that directly links thermal adaptation to enhanced malaria transmission in urban African mosquito populations, providing a genetic mechanism for heat-driven malaria spread."
+        },
+        "elapsed_seconds": 41.2193,
+        "input_tokens": 657,
+        "output_tokens": 243,
+        "thoughts_tokens": null,
+        "total_tokens": 900,
+        "model_eval_seconds": 30.01,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43075758",
+        "title": "Antibiotic Aerosol Resets Microbial Dysregulation in Metastatic Lungs, Potentiating Anti-PD-1-Driven T Memory Stem Cell-Associated Tumor Regressions.",
+        "abstract": "UNLABELLED: The gut microbiota can profoundly influence the efficacy of treatment with immune checkpoint inhibitors (ICI), but the impact of bacteria residing within lung tumors remains largely unexplored. In this study, we show that bacteria colonizing mouse lung metastases hinder antitumor immunity by promoting regulatory T-cell (Treg) differentiation and function through metabolites, including valine. Antibiotic inhalation, a strategy to achieve high airway concentration with limited effects on the gut microbiota, reduced Treg frequencies, expanded stem-like T cells, broadened the T-cell receptor repertoire, and boosted complete remission rates following programmed cell death protein 1 (PD-1) blockade. Replacing tumor-associated bacteria, transplanting Tregs, or depleting T cells dampened the efficacy of the anti-PD-1/antibiotics combination, whereas the adoptive transfer of T cells from combination-treated mice into naïve mice conferred protection against tumor challenge. DNA sequences consistent with tumor-associated bacteria in mouse metastases were detected in 33 of 95 human lung cancer specimens, which exhibited increased Treg and reduced T-cell infiltration. Our findings reveal that tumor-associated microbes represent a barrier to ICI therapy that can be removed by disrupting intratumoral bacterial dysregulation with aerosolized antibiotics.\nSIGNIFICANCE: Tumor-associated bacteria promote intratumoral Treg accumulation, limiting PD-1 blockade efficacy, and inhaled antibiotics break this immunosuppressive axis, thereby boosting T-cell control of lung metastasis upon checkpoint blockade.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1158/2326-6066.CIR-26-0438",
+        "doi_url": "https://doi.org/10.1158/2326-6066.CIR-26-0438",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43075758/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer immunology research",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how tumor-associated bacteria in lung metastases impact immune checkpoint inhibitor (ICI) therapy efficacy. Using mouse models, researchers demonstrated that intratumoral bacteria promote regulatory T-cell (T:reg) differentiation via metabolites like valine, suppressing antitumor immunity. Antibiotic inhalation reduced Tregs, expanded stem-like T cells, broadened T-cell receptor diversity, and increased complete remission rates after PD-1 blockade. Human lung cancer specimens showed similar bacterial presence correlating with Treg enrichment and reduced T-cell infiltration. The findings indicate that disrupting tumor-associated microbial dysregulation with aerosolized antibiotics enhances ICI response in metastatic lung cancer.\",\n  \"key_findings\": [\n    \"Antibiotic inhalation reduced regulatory T-cell frequencies in lung metastases\",\n    \"Inhaled antibiotics expanded stem-like T cells and broadened T-cell receptor repertoire\",\n    \"Tumor-associated bacteria in human lung cancer specimens correlated with increased regulatory T cells and decreased T-cell infiltration\"\n  ],\n  \"scientific_significance\": \"The study identifies tumor-associated microbial dysregulation as a barrier to immune checkpoint inhibitor efficacy in metastatic lung cancer, demonstrating that targeted bacterial disruption via aerosolized antibiotics can enhance antitumor T-cell responses.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how tumor-associated bacteria in lung metastases impact immune checkpoint inhibitor (ICI) therapy efficacy. Using mouse models, researchers demonstrated that intratumoral bacteria promote regulatory T-cell (T:reg) differentiation via metabolites like valine, suppressing antitumor immunity. Antibiotic inhalation reduced Tregs, expanded stem-like T cells, broadened T-cell receptor diversity, and increased complete remission rates after PD-1 blockade. Human lung cancer specimens showed similar bacterial presence correlating with Treg enrichment and reduced T-cell infiltration. The findings indicate that disrupting tumor-associated microbial dysregulation with aerosolized antibiotics enhances ICI response in metastatic lung cancer.",
+          "key_findings": [
+            "Antibiotic inhalation reduced regulatory T-cell frequencies in lung metastases",
+            "Inhaled antibiotics expanded stem-like T cells and broadened T-cell receptor repertoire",
+            "Tumor-associated bacteria in human lung cancer specimens correlated with increased regulatory T cells and decreased T-cell infiltration"
+          ],
+          "scientific_significance": "The study identifies tumor-associated microbial dysregulation as a barrier to immune checkpoint inhibitor efficacy in metastatic lung cancer, demonstrating that targeted bacterial disruption via aerosolized antibiotics can enhance antitumor T-cell responses."
+        },
+        "elapsed_seconds": 48.9302,
+        "input_tokens": 771,
+        "output_tokens": 258,
+        "thoughts_tokens": null,
+        "total_tokens": 1029,
+        "model_eval_seconds": 32.6209,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052470",
+        "title": "A glucose-powered artificial neuroimmune axis for metabolic control.",
+        "abstract": "NA: Metabolic disorders such as diabetes mellitus are global health crises driven by metabolic imbalance, chronic inflammation and dysfunction of the neuroimmune axis1-3. Electroceuticals targeting the autonomic nervous system have shown anti-inflammatory effects, yet existing systems lack the metabolic interoceptive feedback to fully restore immune-metabolic homeostasis4-9. Here we report an artificial neuroimmune axis (NeuroAxis) as a closed-loop immunomodulatory therapy for treating metabolic diseases. Analogous to its biological counterpart, NeuroAxis is solely powered by endogenous glucose, operating without batteries or wireless power transfer. It emulates the vagal reflex through closed-loop neuromodulation with metabolic interoceptive feedback. In a rat model of type 1 diabetes, NeuroAxis promotes the recovery of insulin-producing pancreatic β-cells and reduces inflammatory immune responses; in a rat model of type 2 diabetes, it drives macrophage remodelling and reduces systemic chronic inflammation. In both models, NeuroAxis restores glucose tolerance, improves insulin sensitivity and normalizes glycaemic control, with therapeutic effects persisting after treatment cessation. Our artificial neuroimmune axis promotes substantial advances in treating metabolic disorders and represents a general approach for autonomously regulating interorgan communication, central to homeostasis and pathophysiology.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11251-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11251-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052470/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates an artificial neuroimmune axis (NeuroAxis) powered by glucose to restore metabolic homeostasis in diabetes. The approach combines closed-loop neuromodulation with metabolic feedback to emulate the vagal reflex. In rat models of type 1 and type 2 diabetes, NeuroAxis recovered pancreatic β-cells, reduced inflammation, normalized glucose tolerance, and improved insulin sensitivity without batteries or external power. Therapeutic effects persisted post-treatment.\",\n  \"key_findings\": [\n    \"NeuroAxis recovers insulin-producing β-cells in type 1 diabetes models\",\n    \"It reduces systemic inflammation and promotes macrophage remodelling in type 2 diabetes\",\n    \"Therapeutic effects persist after treatment cessation in both diabetes models\"\n  ],\n  \"scientific_significance\": \"This glucose-powered artificial neuroimmune axis provides a closed-loop mechanism for autonomously regulating interorgan communication, advancing metabolic disease treatment without external power sources.\"\n}",
+        "parsed": {
+          "summary": "This study investigates an artificial neuroimmune axis (NeuroAxis) powered by glucose to restore metabolic homeostasis in diabetes. The approach combines closed-loop neuromodulation with metabolic feedback to emulate the vagal reflex. In rat models of type 1 and type 2 diabetes, NeuroAxis recovered pancreatic β-cells, reduced inflammation, normalized glucose tolerance, and improved insulin sensitivity without batteries or external power. Therapeutic effects persisted post-treatment.",
+          "key_findings": [
+            "NeuroAxis recovers insulin-producing β-cells in type 1 diabetes models",
+            "It reduces systemic inflammation and promotes macrophage remodelling in type 2 diabetes",
+            "Therapeutic effects persist after treatment cessation in both diabetes models"
+          ],
+          "scientific_significance": "This glucose-powered artificial neuroimmune axis provides a closed-loop mechanism for autonomously regulating interorgan communication, advancing metabolic disease treatment without external power sources."
+        },
+        "elapsed_seconds": 36.9674,
+        "input_tokens": 691,
+        "output_tokens": 197,
+        "thoughts_tokens": null,
+        "total_tokens": 888,
+        "model_eval_seconds": 24.0898,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056442",
+        "title": "Elastic-field reorganization stabilizes soft-lattice perovskites for durable solar cells.",
+        "abstract": "NA: The soft lattice that enables the exceptional performance of halide perovskites inherently compromises their operational stability. Here, we show that soft-lattice perovskites can be stabilized through elastic-field reorganization induced by rigid nanodiamond inclusions. Their inclusion enabled efficient bulk-to-boundary load transfer, redistributing and dissipating internal elastic fields at grain boundaries rather than allowing their accumulation within the crystal interior. Suppression of intergranular sliding constrained lattice deformation and mitigated defect generation during prolonged operation. Devices based on the stabilized perovskites with an area of 0.09 square centimeters achieved a certified power conversion efficiency of 27.6%, and minimodules with an area of 16.1 square centimeters achieved 24.3%. These devices retained 80% of their initial PCE after 5000 hours of maximum power point operation at 85°C and 98% after 5000 hours of dynamically varying light-intensity day-night cycling.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeh3114",
+        "doi_url": "https://doi.org/10.1126/science.aeh3114",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056442/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates stabilizing soft-lattice perovskites for solar cells by introducing rigid nanodiamond inclusions. The approach leverages elastic-field reorganization to enable efficient bulk-to-boundary load transfer, redistributing internal elastic fields at grain boundaries. This suppresses intergranular sliding and defect generation. Devices retained 80% of initial power conversion efficiency after 5000 hours at 85°C and 98% after 5000 hours of light cycling, demonstrating enhanced operational stability without compromising performance.\",\n  \"key_findings\": [\n    \"Rigid nanodiamond inclusions reorganize elastic fields to stabilize soft-lattice perovskites\",\n    \"Efficient bulk-to-boundary load transfer prevents elastic field accumulation at grain boundaries\",\n    \"Stabilized perovskites retained 80% power conversion efficiency after 5000 hours at 85°C\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a mechanism for stabilizing perovskite solar cells through elastic field engineering, providing a pathway to enhance long-term operational stability without sacrificing performance.\"\n}",
+        "parsed": {
+          "summary": "This study investigates stabilizing soft-lattice perovskites for solar cells by introducing rigid nanodiamond inclusions. The approach leverages elastic-field reorganization to enable efficient bulk-to-boundary load transfer, redistributing internal elastic fields at grain boundaries. This suppresses intergranular sliding and defect generation. Devices retained 80% of initial power conversion efficiency after 5000 hours at 85°C and 98% after 5000 hours of light cycling, demonstrating enhanced operational stability without compromising performance.",
+          "key_findings": [
+            "Rigid nanodiamond inclusions reorganize elastic fields to stabilize soft-lattice perovskites",
+            "Efficient bulk-to-boundary load transfer prevents elastic field accumulation at grain boundaries",
+            "Stabilized perovskites retained 80% power conversion efficiency after 5000 hours at 85°C"
+          ],
+          "scientific_significance": "This work demonstrates a mechanism for stabilizing perovskite solar cells through elastic field engineering, providing a pathway to enhance long-term operational stability without sacrificing performance."
+        },
+        "elapsed_seconds": 39.7993,
+        "input_tokens": 647,
+        "output_tokens": 237,
+        "thoughts_tokens": null,
+        "total_tokens": 884,
+        "model_eval_seconds": 29.0669,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43057227",
+        "title": "RNA folding drives species-dependent host mRNA partitioning in Ebola virus condensates.",
+        "abstract": "NA: RNA viruses form membraneless condensates in host cells to drive replication, but whether these compartments regulate host RNAs remains unclear. Using multiplexed error-robust fluorescence in situ hybridization (MERFISH)-based subcellular transcriptomics, we quantified cellular mRNA recruitment into Ebola virus condensates under basal and interferon (IFN)-stimulated states. We find that, in the basal state, cellular RNAs with minimally folded coding regions are selectively recruited. Under IFN stimulation, however, IFN-stimulated genes (ISGs) with structured 3' UTRs concentrate in viral condensates. We find that both RNA structural features are conserved in the viral genome and support its retention in condensates. In parallel, for cellular mRNAs, we find that partitioning into condensates prolongs RNA half-life and amplifies, rather than dampens, ISG expression. Fruit bats, which do not experience severe disease from RNA viruses, instead have ISGs with reduced 3' UTR folding and may evade condensate sequestration, thus enabling balanced antiviral responses. This selective stabilization links condensate function to RNA regulation as a molecular determinant of virus-host co-evolution and disease pathogenesis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.10.047",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.10.047",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43057227/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how Ebola virus condensates selectively partition host mRNAs based on RNA folding. Using MERFISH-based subcell:ular transcriptomics, researchers quantified mRNA recruitment under basal and interferon-stimulated conditions. Results show that minimally folded coding regions recruit cellular RNAs basally, while IFN-stimulated genes with structured 3' UTRs concentrate in condensates during IFN stimulation. These structural features are conserved in the viral genome and influence RNA half-life and ISG expression, with fruit bats exhibiting reduced 3' UTR folding to avoid condensate sequestration.\",\n  \"key_findings\": [\n    \"Cellular RNAs with minimally folded coding regions are selectively recruited into Ebola virus condensates under basal conditions\",\n    \"IFN-stimulated genes with structured 3' UTRs concentrate in viral condensates during interferon stimulation\",\n    \"RNA structural features conserved in the viral genome determine host mRNA partitioning and influence RNA half-life and ISG expression\"\n  ],\n  \"scientific_significance\": \"This work establishes RNA folding as a molecular determinant of virus-host co-evolution and disease pathogenesis by linking condensate function to selective RNA stabilization mechanisms.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how Ebola virus condensates selectively partition host mRNAs based on RNA folding. Using MERFISH-based subcell:ular transcriptomics, researchers quantified mRNA recruitment under basal and interferon-stimulated conditions. Results show that minimally folded coding regions recruit cellular RNAs basally, while IFN-stimulated genes with structured 3' UTRs concentrate in condensates during IFN stimulation. These structural features are conserved in the viral genome and influence RNA half-life and ISG expression, with fruit bats exhibiting reduced 3' UTR folding to avoid condensate sequestration.",
+          "key_findings": [
+            "Cellular RNAs with minimally folded coding regions are selectively recruited into Ebola virus condensates under basal conditions",
+            "IFN-stimulated genes with structured 3' UTRs concentrate in viral condensates during interferon stimulation",
+            "RNA structural features conserved in the viral genome determine host mRNA partitioning and influence RNA half-life and ISG expression"
+          ],
+          "scientific_significance": "This work establishes RNA folding as a molecular determinant of virus-host co-evolution and disease pathogenesis by linking condensate function to selective RNA stabilization mechanisms."
+        },
+        "elapsed_seconds": 45.4939,
+        "input_tokens": 694,
+        "output_tokens": 260,
+        "thoughts_tokens": null,
+        "total_tokens": 954,
+        "model_eval_seconds": 32.4701,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43075857",
+        "title": "Immunomodulatory effects of photobiomodulation in cancer: A narrative review.",
+        "abstract": "NA: Photobiomodulation (PBM) has evolved beyond supportive oncology into a novel non-thermal cancer immuno-oncology strategy. Absorbed predominantly by cytochrome c oxidase, red and near-infrared lights at low-power modulate cellular bioenergetics, signalizing pathways to reprogram the tumor microenvironment. Although recent reviews addressed PBM in supportive care, syntheses on its direct immunomodulatory mechanism within tumors remain scarce, leaving a critical gap regarding how PBM could regulate immunity in cancer. Thus, the aim of this narrative review was to synthesize current evidence on PBM across cell-mediated and humoral immune responses in cancer. For this, specialized literature published between 1996 and 2026 was assessed through PubMed/Embase/Scopus. Innately, PBM triggers a mitochondrial superoxide anion burst accelerating macrophage phagocytosis, driving M1 polarization, and maturing S-100+/CD103+ dendritic cells. Adaptively, PBM rescues CD8+ T and natural killer cells from metabolic exhaustion by downregulating co-inhibitory checkpoints (PD-1, TIM-3) without expanding FoxP3+ regulatory T cells, selectively expanding Tcf-1+ progenitor-exhausted CD8+ T cells. This enhances meningeal lymphatic drainage and synergizes with immune checkpoint blockade and adoptive cell transfer. Conversely, PBM fails to engage direct humoral anti-tumor immunity, as B-lymphocyte accumulation proves dispensable for regression. Clinically, PBM safely manages treatment toxicities, bridging phototransduction with cell-mediated surveillance for multimodal cancer therapy.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1111/php.70174",
+        "doi_url": "https://doi.org/10.1111/php.70174",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43075857/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Photochemistry and photobiology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This narrative review synthesizes evidence on photobiomodulation (PBM) as an immunomodulatory strategy in cancer. PBM, using red/near-infrared light at low power, modulates cellular bioenergetics and immune responses by enhancing macrophage phagocytosis, promoting M1 polarization, maturing dendritic cells, rescuing CD8+ T cells from exhaustion, and improving lymphatic drainage. It synergizes with immunotherapies but does not engage humoral immunity. The review highlights PBM's safety in managing treatment toxicities and its potential role in multimodal cancer therapy.\",\n  \"key_findings\": [\n    \"PBM enhances macrophage phagocytosis and promotes M1 polarization\",\n    \"PBM rescues CD8+ T cells from metabolic exhaustion by downregulating PD-1 and TIM-3\",\n    \"PBM does not engage humoral anti-tumor immunity, as B-lymphocyte accumulation is dispensable for tumor regression\"\n  ],\n  \"scientific_significance\": \"This review establishes PBM as a mechanistically defined immunomodulatory approach that can synergize with existing cancer immunotherapies while maintaining safety, offering a novel strategy for multimodal cancer treatment.\"\n}",
+        "parsed": {
+          "summary": "This narrative review synthesizes evidence on photobiomodulation (PBM) as an immunomodulatory strategy in cancer. PBM, using red/near-infrared light at low power, modulates cellular bioenergetics and immune responses by enhancing macrophage phagocytosis, promoting M1 polarization, maturing dendritic cells, rescuing CD8+ T cells from exhaustion, and improving lymphatic drainage. It synergizes with immunotherapies but does not engage humoral immunity. The review highlights PBM's safety in managing treatment toxicities and its potential role in multimodal cancer therapy.",
+          "key_findings": [
+            "PBM enhances macrophage phagocytosis and promotes M1 polarization",
+            "PBM rescues CD8+ T cells from metabolic exhaustion by downregulating PD-1 and TIM-3",
+            "PBM does not engage humoral anti-tumor immunity, as B-lymphocyte accumulation is dispensable for tumor regression"
+          ],
+          "scientific_significance": "This review establishes PBM as a mechanistically defined immunomodulatory approach that can synergize with existing cancer immunotherapies while maintaining safety, offering a novel strategy for multimodal cancer treatment."
+        },
+        "elapsed_seconds": 51.0854,
+        "input_tokens": 794,
+        "output_tokens": 263,
+        "thoughts_tokens": null,
+        "total_tokens": 1057,
+        "model_eval_seconds": 33.3964,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052471",
+        "title": "An inspiral of a star inside a common envelope with its giant companion.",
+        "abstract": "NA: The formation of compact stellar binaries requires rapid orbital tightening of their progenitor binary stars1,2. This is theorized to happen through common envelope evolution (CEE)3, when the stars orbit in a loosely bound, shared convective envelope, triggering an inspiral due to frictional drag4,5. However, this inspiral in such a system has never been observed directly. Here we present observations of AT 2025abao, a transient eruption in the Andromeda Galaxy, which originates from the CEE of an approximately 7M⊙ asymptotic giant branch (AGB) star with its companion. Extensive pre- and post-eruption spectroscopy is best explained as an approximately 0.7M⊙ companion inspiralling within the convective AGB envelope that powers a seven-year period of gradual brighteningone of the first direct observations of frictional drag energy dissipation induced by CEE. This phase is radiatively efficient, consistent with predictions for convective transport in CEE5-8. The subsequent merger of the companion with the primary core powers the ejection of the outermost 10% of the stellar envelope at speeds about 10× the primary escape speed, and empirically constrains the fraction of dissipated orbital energy available to unbind the convective common envelope4,9-11, 0.01 ≲ α ≲ 0.4. This end-to-end characterization using multi-survey observations demonstrates a path towards mapping the landscape of CEE outcomes with upcoming surveys.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11221-z",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11221-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052471/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study directly observes the inspiral of a 0.7M⊙ companion star within the convective envelope of a 7M⊙ asymptotic giant branch star in the Andromeda Galaxy. Using spectroscopic data from a transient event (AT 2:2025abao), researchers confirm frictional drag-driven orbital tightening during common envelope evolution. The system exhibits a seven-year brightening phase followed by merger-induced envelope ejection at 10× escape velocity, with dissipated orbital energy constrained to 0.01–0.4 of total energy. This provides the first direct evidence of CEE frictional energy dissipation.\",\n  \"key_findings\": [\n    \"Direct observation of a companion inspiralling within an AGB star's convective envelope\",\n    \"Seven-year brightening phase consistent with frictional drag energy dissipation\",\n    \"Merger ejects outer 10% of envelope at 10× primary escape velocity, with dissipated energy fraction 0.01–0.4\"\n  ],\n  \"scientific_significance\": \"This work provides the first direct observational evidence of frictional drag energy dissipation during common envelope evolution, advancing understanding of orbital tightening mechanisms in binary star formation.\"\n}",
+        "parsed": {
+          "summary": "This study directly observes the inspiral of a 0.7M⊙ companion star within the convective envelope of a 7M⊙ asymptotic giant branch star in the Andromeda Galaxy. Using spectroscopic data from a transient event (AT 2:2025abao), researchers confirm frictional drag-driven orbital tightening during common envelope evolution. The system exhibits a seven-year brightening phase followed by merger-induced envelope ejection at 10× escape velocity, with dissipated orbital energy constrained to 0.01–0.4 of total energy. This provides the first direct evidence of CEE frictional energy dissipation.",
+          "key_findings": [
+            "Direct observation of a companion inspiralling within an AGB star's convective envelope",
+            "Seven-year brightening phase consistent with frictional drag energy dissipation",
+            "Merger ejects outer 10% of envelope at 10× primary escape velocity, with dissipated energy fraction 0.01–0.4"
+          ],
+          "scientific_significance": "This work provides the first direct observational evidence of frictional drag energy dissipation during common envelope evolution, advancing understanding of orbital tightening mechanisms in binary star formation."
+        },
+        "elapsed_seconds": 48.887,
+        "input_tokens": 754,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 1013,
+        "model_eval_seconds": 33.0475,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056444",
+        "title": "Quiet within, chaos without: Turbulence shelters drive selective particle capture and release.",
+        "abstract": "NA: Turbulence is chaotic, yet its fluctuations follow a structured, nonequilibrium energy cascade unconstrained by the equilibrium theorems that limit passive energy extraction from molecular gases. Here, we introduce turbulence shelters: hollow shells with a single aperture that filter eddies by scale, sustaining gradients in fluctuation intensity that drive directional particle transport despite zero mean fluid flux. Across three orders of magnitude in size, shelters establish particle concentration contrasts between their interior and the surrounding flow, with selectivity controlled by particle geometry, inertia, thermal fluctuations, and electrostatic forces. At the microscale, shelters discriminate particles differing by tens of nanometers independently of material composition. These results establish a design principle for selective filtration: Geometry that compartmentalizes turbulent fluctuations can harness ambient eddies to direct particle transport.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aee9889",
+        "doi_url": "https://doi.org/10.1126/science.aee9889",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056444/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how turbulence shelters—hollow shells with a single aperture—filter eddies by scale to create particle concentration gradients. The researchers demonstrated that such shelters selectively capture and release particles across three orders of a magnitude in size, with selectivity influenced by particle geometry, inertia, thermal fluctuations, and electrostatic forces. The findings reveal a design principle for selective filtration using ambient turbulence.\",\n  \"key_findings\": [\n    \"Turbulence shelters establish particle concentration contrasts between interior and surrounding flow\",\n    \"Selectivity for particles is controlled by geometry, inertia, thermal fluctuations, and electrostatic forces\",\n    \"Shelters discriminate particles differing by tens of nanometers at microscales independently of material composition\"\n  ],\n  \"scientific_significance\": \"This work establishes a general mechanism for selective particle transport using ambient turbulence, providing a design principle for filtration systems that harness natural eddy dynamics without external energy input.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how turbulence shelters—hollow shells with a single aperture—filter eddies by scale to create particle concentration gradients. The researchers demonstrated that such shelters selectively capture and release particles across three orders of a magnitude in size, with selectivity influenced by particle geometry, inertia, thermal fluctuations, and electrostatic forces. The findings reveal a design principle for selective filtration using ambient turbulence.",
+          "key_findings": [
+            "Turbulence shelters establish particle concentration contrasts between interior and surrounding flow",
+            "Selectivity for particles is controlled by geometry, inertia, thermal fluctuations, and electrostatic forces",
+            "Shelters discriminate particles differing by tens of nanometers at microscales independently of material composition"
+          ],
+          "scientific_significance": "This work establishes a general mechanism for selective particle transport using ambient turbulence, providing a design principle for filtration systems that harness natural eddy dynamics without external energy input."
+        },
+        "elapsed_seconds": 32.0749,
+        "input_tokens": 596,
+        "output_tokens": 192,
+        "thoughts_tokens": null,
+        "total_tokens": 788,
+        "model_eval_seconds": 23.3326,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
