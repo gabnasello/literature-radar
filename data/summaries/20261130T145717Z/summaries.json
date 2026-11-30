@@ -1,0 +1,981 @@
+{
+  "schema_version": 1,
+  "run_id": "20261130T145717Z",
+  "generated_at_utc": "2026-11-30 15:15:54 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 162,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43085348",
+        "title": "ZMYND8 acts as an epigenetic rheostat restraining TGF-β-induced Foxp3 transcription and peripheral Treg cell differentiation.",
+        "abstract": "NA: Transforming growth factor β (TGF-β) drives Foxp3 induction and peripheral regulatory T (pTreg) cell differentiation, yet how pTreg cell commitment is restricted under suboptimal TGF-β remains unclear. Through sequential genome-wide in vitro and sub-library in vivo CRISPR-Cas9 screens, we identified Zmynd8 as a key negative regulator of pTreg cell differentiation. Zmynd8 deficiency enhanced induced Treg cell differentiation in vitro, particularly at low TGF-β concentrations. In vivo, loss of ZMYND8 skewed T cell fate toward pTreg cells at the expense of Th17 and Th1 populations. Mechanistically, ZMYND8 forms co-repressor complexes with NuRD, LSD1, and KDM5 demethylases. TGF-β-SMAD2/3 signaling recruits these complexes to the Foxp3 super-enhancer to restrain enhancer activity and Foxp3 expression, establishing an epigenetic threshold for pTreg cell commitment. This intrinsic counter-regulatory arm within TGF-β signaling is conserved in human CD4+ T cells. Zmynd8-deficient induced Treg cells showed improved lineage stability and superior control of graft-versus-host disease, suggesting therapeutic potential for ZMYND8 modulation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.11.002",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.11.002",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43085348/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunity",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how TGF-β signaling restricts peripheral regulatory T (pTreg) cell differentiation under suboptimal conditions. Using CRISPR-Cas9 screens in vitro and in vivo, researchers identified ZMYND8 as a key epigenetic repressor that limits Foxp3 transcription. ZMYND8 deficiency enhanced pTreg differentiation at low TGF-β concentrations and shifted T cell fate toward pTregs while reducing Th17 and Th1 cells. Mechanistically, ZMYND8 recruits co-repressors to the Foxp3 super-enhancer to establish an epigenetic threshold for pTreg commitment, with implications for therapeutic modulation of T cell responses.\",\n  \"key_findings\": [\n    \"ZMYND8 deficiency enhances induced Treg cell differentiation at low TGF-β concentrations\",\n    \"Loss of ZMYND8 increases pTreg cell differentiation at the expense of Th17 and Th1 cells\",\n    \"ZMYND8 recruits co-repressors to the Foxp3 super-enhancer to restrain enhancer activity and Foxp3 expression\"\n  ],\n  \"scientific_significance\": \"This work identifies ZMYND8 as an epigenetic rheostat that establishes a threshold for TGF-β-induced pTreg cell commitment, providing a mechanism for fine-tuning regulatory T cell differentiation in response to TGF-β signaling.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how TGF-β signaling restricts peripheral regulatory T (pTreg) cell differentiation under suboptimal conditions. Using CRISPR-Cas9 screens in vitro and in vivo, researchers identified ZMYND8 as a key epigenetic repressor that limits Foxp3 transcription. ZMYND8 deficiency enhanced pTreg differentiation at low TGF-β concentrations and shifted T cell fate toward pTregs while reducing Th17 and Th1 cells. Mechanistically, ZMYND8 recruits co-repressors to the Foxp3 super-enhancer to establish an epigenetic threshold for pTreg commitment, with implications for therapeutic modulation of T cell responses.",
+          "key_findings": [
+            "ZMYND8 deficiency enhances induced Treg cell differentiation at low TGF-β concentrations",
+            "Loss of ZMYND8 increases pTreg cell differentiation at the expense of Th17 and Th1 cells",
+            "ZMYND8 recruits co-repressors to the Foxp3 super-enhancer to restrain enhancer activity and Foxp3 expression"
+          ],
+          "scientific_significance": "This work identifies ZMYND8 as an epigenetic rheostat that establishes a threshold for TGF-β-induced pTreg cell commitment, providing a mechanism for fine-tuning regulatory T cell differentiation in response to TGF-β signaling."
+        },
+        "elapsed_seconds": 59.903,
+        "input_tokens": 719,
+        "output_tokens": 293,
+        "thoughts_tokens": null,
+        "total_tokens": 1012,
+        "model_eval_seconds": 45.8599,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052445",
+        "title": "Hypothalamic volume and cell-type changes in ageing and Alzheimer's disease.",
+        "abstract": "NA: Alterations in metabolism, stress response, sleep, circadian rhythms and neuroendocrine processes are key features of ageing and neurodegeneration1,2. These fundamental processes are regulated by the hypothalamus, yet how its functionally distinct subregions and cell types change during human ageing and Alzheimer's disease (AD) remains largely unexplored. Here we present HypoAD, an atlas of the human hypothalamus in ageing and AD, including high-resolution magnetic resonance imaging from 458 individuals and single-nucleus RNA sequencing of 614,403 nuclei from young participants, patients with AD and age-matched non-dementia control participants. We show that hypothalamic subregions governing metabolism, stress and circadian rhythms are particularly vulnerable, showing notable changes in both volumes and gene expression during ageing and AD. At the molecular level, machine learning models identified the inflammatory response and regulators of circadian rhythms as key cellular predictors of AD. These signatures were reflected in specific cell types: microglia transitioned to a pro-inflammatory state, whereas inhibitory neurons within sleep-regulating and circadian-regulating hypothalamic subregions showed the most profound transcriptional alterations, including disruptions in ligand-receptor interactions and G-protein-coupled receptor signalling. HypoAD provides a high-resolution volumetric map and a transcriptomic atlas of the human hypothalamus in ageing and AD, relating lifestyle and behavioural changes to the relevant volumetric and molecular pathways. In addition, HypoAD provides a framework to investigate hypothalamic dysfunction and establishes a roadmap for targeted interventions aimed at mitigating physiological disruptions to potentially slow disease progression.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11305-w",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11305-w",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052445/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates hypothalamic structural and molecular changes during human ageing and Alzheimer's disease using high-resolution MRI and single-nucleus RNA sequencing. It analyzed 458 individuals across age groups and AD stages, revealing that metabolism, stress, and circadian-regulating hypothalamic subregions show significant volume loss and gene expression shifts. Microglia exhibited pro-inflammatory transitions, while inhibitory neurons in sleep and circadian pathways displayed profound transcriptional alterations, including disrupted signaling pathways. The HypoAD atlas links hypothalamic dysfunction to behavioural changes and offers potential targets for interventions.\",\n  \"key_findings\": [\n    \"Hypothalamic subregions governing metabolism, stress, and circadian rhythms show significant volume loss and gene expression changes in ageing and AD\",\n    \"Microglia transitioned to a pro-inflammatory state in AD\",\n    \"Inhibitory neurons in sleep and circadian-regulating hypothalamic subregions exhibited profound transcriptional alterations, including disrupted ligand-receptor interactions and G-protein-coupled receptor signaling\"\n  ],\n  \"scientific_significance\": \"This study provides a high-resolution atlas of hypothalamic structural and molecular changes in ageing and AD, establishing critical pathways linking hypothalamic dysfunction to behavioural and physiological disruptions.\"\n}",
+        "parsed": {
+          "summary": "This study investigates hypothalamic structural and molecular changes during human ageing and Alzheimer's disease using high-resolution MRI and single-nucleus RNA sequencing. It analyzed 458 individuals across age groups and AD stages, revealing that metabolism, stress, and circadian-regulating hypothalamic subregions show significant volume loss and gene expression shifts. Microglia exhibited pro-inflammatory transitions, while inhibitory neurons in sleep and circadian pathways displayed profound transcriptional alterations, including disrupted signaling pathways. The HypoAD atlas links hypothalamic dysfunction to behavioural changes and offers potential targets for interventions.",
+          "key_findings": [
+            "Hypothalamic subregions governing metabolism, stress, and circadian rhythms show significant volume loss and gene expression changes in ageing and AD",
+            "Microglia transitioned to a pro-inflammatory state in AD",
+            "Inhibitory neurons in sleep and circadian-regulating hypothalamic subregions exhibited profound transcriptional alterations, including disrupted ligand-receptor interactions and G-protein-coupled receptor signaling"
+          ],
+          "scientific_significance": "This study provides a high-resolution atlas of hypothalamic structural and molecular changes in ageing and AD, establishing critical pathways linking hypothalamic dysfunction to behavioural and physiological disruptions."
+        },
+        "elapsed_seconds": 47.9786,
+        "input_tokens": 769,
+        "output_tokens": 262,
+        "thoughts_tokens": null,
+        "total_tokens": 1031,
+        "model_eval_seconds": 41.5573,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086445",
+        "title": "Heterogeneity co-evolves with architecture to determine colon cancer outcome.",
+        "abstract": "NA: Intratumoural heterogeneity, originating from genetic, epigenetic and phenotypic diversity, is pervasive in cancer and a fundamental barrier to curative treatment1,2. How these heterogeneous cell states emerge and co-evolve within tumours remains poorly understood. Here we develop a deep-learning framework that quantifies colorectal cancer tissue architecture and nuclear morphology at subcellular resolution to predict patient outcome. Integrating this with spatial transcriptomics, multiplex immunofluorescence and patient-derived organoids, we identify a co-evolutionary relationship between tumour architecture and cancer cell states. We identify architectural interfaces in colorectal cancer that drive cell state diversification by promoting distinct cancer stem cell programmes. Specifically, tissue fragmentation generates compressive forces that activate YAP, suppressing classical stem cell programmes and inducing fetal/regenerative stem cell states that initially manifest as hybrid states with features of partial epithelial-to-mesenchymal transition (EMT). Subsequent tumour-stroma communication through TGFβ diversifies these into distinct stem cell and EMT states. Reciprocally, β-catenin activity tunes tumour cell responsiveness to architectural cues. Collectively, this work identifies a feedforward loop between cell states and tissue architecture that drives cancer heterogeneity and cell state diversification. Machine-learning-based analyses harness this co-dependency, independently of mutational status or cancer stage, to predict patient outcome.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11301-0",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11301-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086445/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how intratumoral heterogeneity co-evolves with colorectal cancer tissue architecture to influence patient outcomes. Using deep learning to quantify tissue architecture and nuclear morphology at subcellular resolution, the researchers integrated spatial transcriptomics and multiplex immunofluorescence data. They identified architectural interfaces that drive cancer stem cell diversification through YAP activation and TGFβ-mediated communication, leading to hybrid and distinct stem cell states. The framework predicts patient outcomes independently of mutational status or cancer stage.\",\n  \"key_findings\": [\n    \"Architectural interfaces promote cancer stem cell diversification via YAP activation\",\n    \"TGFβ-mediated communication diversifies stem cell and EMT states\",\n    \"Machine learning predicts patient outcomes without considering mutational status or cancer stage\"\n  ],\n  \"scientific_significance\": \"This work establishes a feedforward loop between tissue architecture and cancer cell states that drives heterogeneity, providing a mechanistic basis for predicting patient outcomes in colorectal cancer.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how intratumoral heterogeneity co-evolves with colorectal cancer tissue architecture to influence patient outcomes. Using deep learning to quantify tissue architecture and nuclear morphology at subcellular resolution, the researchers integrated spatial transcriptomics and multiplex immunofluorescence data. They identified architectural interfaces that drive cancer stem cell diversification through YAP activation and TGFβ-mediated communication, leading to hybrid and distinct stem cell states. The framework predicts patient outcomes independently of mutational status or cancer stage.",
+          "key_findings": [
+            "Architectural interfaces promote cancer stem cell diversification via YAP activation",
+            "TGFβ-mediated communication diversifies stem cell and EMT states",
+            "Machine learning predicts patient outcomes without considering mutational status or cancer stage"
+          ],
+          "scientific_significance": "This work establishes a feedforward loop between tissue architecture and cancer cell states that drives heterogeneity, providing a mechanistic basis for predicting patient outcomes in colorectal cancer."
+        },
+        "elapsed_seconds": 36.9819,
+        "input_tokens": 717,
+        "output_tokens": 206,
+        "thoughts_tokens": null,
+        "total_tokens": 923,
+        "model_eval_seconds": 31.8373,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43102909",
+        "title": "ACOD1 counteracts inflammatory programming in intestinal monocyte-derived cells during inflammatory bowel disease.",
+        "abstract": "NA: Monocytes not only replenish intestinal macrophages in health but also accumulate in diseases such as inflammatory bowel disease (IBD). The heterogeneity of intestinal monocyte-derived cells and the molecular pathways governing their behavior across these contexts remain unclear. Here, we identify a discrete monocyte-derived population expanded in human IBD that is marked by CD319, CD274, and CCRL2 expression, is enriched for IBD susceptibility genes, and exhibits hyperinflammatory behavior. We demonstrate concurrent induction of regulatory features within this population, including selective expression of aconitate decarboxylase 1 (ACOD1), which restrained inflammatory behavior. We identify that this regulatory program was induced locally in the inflamed intestine through cell-intrinsic IFN-γ receptor signaling. Loss of Acod1 in mice led to heightened proinflammatory responses within monocytic cells and increased susceptibility to colitis. Thus, IFN-γ instructs elicited monocyte-derived cells to mount simultaneous proinflammatory and regulatory programs, with ACOD1 acting as an intrinsic brake to prevent excessive responses.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.aec6061",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.aec6061",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43102909/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how monocyte-derived cells in inflammatory bowel disease (IBD) balance proinflammatory and regulatory responses. Researchers identified a specific human IBD-associated monocyte population marked by CD319, CD274, and CCRL2, which exhibits hyperinflammatory traits but concurrently expresses aconitate decarboxylase 1 (ACOD1) to suppress inflammation. The study demonstrates that IFN-γ receptor signaling locally induces ACOD1, acting as an intrinsic brake to prevent excessive colitis. ACOD1 loss in mice exacerbated colitis, highlighting its role in restraining inflammatory responses.\",\n  \"key_findings\": [\n    \"Identification of a human IBD-specific monocyte population marked by CD319, CD274, and CCRL2\",\n    \"ACOD1 expression restrains hyperinflammatory behavior in monocytes during IBD\",\n    \"IFN-γ receptor signaling locally induces ACOD1 to balance proinflammatory and regulatory responses\"\n  ],\n  \"scientific_significance\": \"This work reveals a cell-intrinsic mechanism where IFN-γ signaling concurrently activates proinflammatory and regulatory pathways in monocytes, with ACOD1 serving as a critical brake to prevent excessive inflammation in IBD.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how monocyte-derived cells in inflammatory bowel disease (IBD) balance proinflammatory and regulatory responses. Researchers identified a specific human IBD-associated monocyte population marked by CD319, CD274, and CCRL2, which exhibits hyperinflammatory traits but concurrently expresses aconitate decarboxylase 1 (ACOD1) to suppress inflammation. The study demonstrates that IFN-γ receptor signaling locally induces ACOD1, acting as an intrinsic brake to prevent excessive colitis. ACOD1 loss in mice exacerbated colitis, highlighting its role in restraining inflammatory responses.",
+          "key_findings": [
+            "Identification of a human IBD-specific monocyte population marked by CD319, CD274, and CCRL2",
+            "ACOD1 expression restrains hyperinflammatory behavior in monocytes during IBD",
+            "IFN-γ receptor signaling locally induces ACOD1 to balance proinflammatory and regulatory responses"
+          ],
+          "scientific_significance": "This work reveals a cell-intrinsic mechanism where IFN-γ signaling concurrently activates proinflammatory and regulatory pathways in monocytes, with ACOD1 serving as a critical brake to prevent excessive inflammation in IBD."
+        },
+        "elapsed_seconds": 44.619,
+        "input_tokens": 661,
+        "output_tokens": 262,
+        "thoughts_tokens": null,
+        "total_tokens": 923,
+        "model_eval_seconds": 39.8371,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43102910",
+        "title": "An epithelium-intrinsic zinc sensor maintains gut homeostasis by regulating Paneth and tuft cell differentiation.",
+        "abstract": "NA: Zinc (Zn) is an essential micronutrient required for cell proliferation, differentiation, and apoptosis, yet how epithelial Zn sensing governs the constantly renewing intestinal barrier remains unclear. We disrupted Zn homeostasis by deleting metal response element-binding transcription factor-1 (MTF1), a Zn-sensitive master regulator of intracellular metal homeostasis, specifically in intestinal epithelial cells (MTF1ΔIEC). This allowed us to probe how impaired Zn sensing affects epithelial function. MTF1ΔIEC mice showed altered metal homeostasis, heightened sensitivity to dietary Zn, and exaggerated inflammatory profile. Loss of MTF1 depleted Paneth and tuft cell lineages, weakening epithelial defenses against commensal and pathogenic microbes. Using cell type-specific and inducible MTF1 deletion with lineage tracing, we show that MTF1-dependent Zn homeostasis was required for differentiation rather than lineage persistence. Organoids derived from MTF1ΔIEC mice confirmed that loss of MTF1 increases proliferation while reducing tuft and Paneth cells in a Zn-dependent manner, underscoring the role of Zn in maintaining intestinal immune homeostasis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.adv8839",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.adv8839",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43102910/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how epithelial zinc sensing regulates intestinal homeostasis by deleting the zinc-sensitive transcription factor MTF1 specifically in intestinal epithelial cells. MTF1ΔIEC mice exhibited disrupted zinc homeostasis, increased dietary zinc sensitivity, and heightened inflammation. Loss of MTF1 reduced Paneth and tuft cells, compromising barrier defense against microbes. Organoid models confirmed Zn-dependent reduction in these cell types despite increased proliferation, highlighting zinc's role in maintaining gut immune balance.\",\n  \"key_findings\": [\n    \"MTF1 deletion in intestinal epithelial cells impaired zinc homeostasis and increased dietary zinc sensitivity\",\n    \"Loss of MTF1 reduced Paneth and tuft cell populations, weakening epithelial defense against microbes\",\n    \"Organoid models demonstrated Zn-dependent reduction in Paneth and tuft cells with increased proliferation\"\n  ],\n  \"scientific_significance\": \"This work establishes zinc sensing via MTF1 as a critical regulator of intestinal epithelial differentiation, providing mechanistic insight into how zinc homeostasis maintains gut barrier integrity and immune tolerance.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how epithelial zinc sensing regulates intestinal homeostasis by deleting the zinc-sensitive transcription factor MTF1 specifically in intestinal epithelial cells. MTF1ΔIEC mice exhibited disrupted zinc homeostasis, increased dietary zinc sensitivity, and heightened inflammation. Loss of MTF1 reduced Paneth and tuft cells, compromising barrier defense against microbes. Organoid models confirmed Zn-dependent reduction in these cell types despite increased proliferation, highlighting zinc's role in maintaining gut immune balance.",
+          "key_findings": [
+            "MTF1 deletion in intestinal epithelial cells impaired zinc homeostasis and increased dietary zinc sensitivity",
+            "Loss of MTF1 reduced Paneth and tuft cell populations, weakening epithelial defense against microbes",
+            "Organoid models demonstrated Zn-dependent reduction in Paneth and tuft cells with increased proliferation"
+          ],
+          "scientific_significance": "This work establishes zinc sensing via MTF1 as a critical regulator of intestinal epithelial differentiation, providing mechanistic insight into how zinc homeostasis maintains gut barrier integrity and immune tolerance."
+        },
+        "elapsed_seconds": 39.4145,
+        "input_tokens": 691,
+        "output_tokens": 225,
+        "thoughts_tokens": null,
+        "total_tokens": 916,
+        "model_eval_seconds": 34.5358,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43068374",
+        "title": "Adjunctive oral butyrate supplementation in chronic spontaneous urticaria: A randomized, double-blind, placebo-controlled trial.",
+        "abstract": "BACKGROUND: Chronic spontaneous urticaria (CSU) is a chronic inflammatory and mast-cell driven skin disease. Butyrate has been extensively studied for its anti-inflammatory effects and its ability to inhibit mast cell activation.\nOBJECTIVE: To evaluate the efficacy of butyrate supplements as an adjunctive treatment to improve CSU control.\nMETHODS: Adult patients with CSU were enrolled and randomly assigned to receive 2,400 mg of butyrate or placebo. Both groups received 40 mg/day of bilastine for 4 weeks. The Urticaria Activity Score (UAS7) and Dermatology Life Quality Index (DLQI) were measured at baseline and after 4 weeks. Peripheral blood was analyzed for dysfunctional CRTH2+ regulatory T cells (Tregs) and basophil activation test by flow cytometry method.\nRESULTS: Of 29 patients, 15 patients in the butyrate group and 14 patients in the placebo group completed the study. After 4 weeks, no significant differences in UAS7, DLQI, CRP, or D-dimer levels between the two groups were observed. Next, we conducted the subgroup analysis of patients with moderate-to-severe CSU (UAS7 ≥ 16). Patients in the butyrate group showed significant improvement in UAS7 (p = 0.003) and DLQI (p = 0.02) compared to the placebo group. The frequency of CRTH2+ Tregs and basophil activation markers also significantly decreased in the butyrate group compared to the placebo group.\nCONCLUSIONS: Adjunctive oral butyrate supplementation was safe but did not significantly improve the prespecified primary outcomes in the overall CSU population. Post-hoc exploratory findings suggested potential clinical and immunological benefits in moderate-to-severe CSU, warranting confirmation in adequately powered randomized trials.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.12932/AP-090726-2332",
+        "doi_url": "https://doi.org/10.12932/AP-090726-2332",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43068374/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Asian Pacific journal of allergy and immunology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This randomized, double-blind trial evaluated butyrate as an adjunctive treatment for chronic spontaneous urticaria (CSU). Adults received 2,400 mg butyrate or placebo alongside bilastine for 4 weeks. Primary outcomes showed no significant differences in urticaria activity or quality of life scores between groups. However, subgroup analysis of moderate-to-severe CSU patients revealed significant improvements in UAS7 and DLQI with butyrate, along with reduced CRTH2+ Tregs and basophil activation markers.\",\n  \"key_findings\": [\n    \"Butyrate supplementation showed no significant improvement in overall CSU symptoms or quality of life compared to placebo.\",\n    \"Subgroup analysis indicated significant reductions in UAS7 and DLQI for moderate-to-severe CSU patients using butyrate.\",\n    \"Butyrate was associated with decreased CRTH2+ regulatory T cells and basophil activation markers in CSU patients.\"\n  ],\n  \"scientific_significance\": \"This study provides evidence that butyrate may offer immunological benefits specifically for moderate-to-severe chronic spontaneous urticaria, highlighting the need for targeted trials in this patient subset.\"\n}",
+        "parsed": {
+          "summary": "This randomized, double-blind trial evaluated butyrate as an adjunctive treatment for chronic spontaneous urticaria (CSU). Adults received 2,400 mg butyrate or placebo alongside bilastine for 4 weeks. Primary outcomes showed no significant differences in urticaria activity or quality of life scores between groups. However, subgroup analysis of moderate-to-severe CSU patients revealed significant improvements in UAS7 and DLQI with butyrate, along with reduced CRTH2+ Tregs and basophil activation markers.",
+          "key_findings": [
+            "Butyrate supplementation showed no significant improvement in overall CSU symptoms or quality of life compared to placebo.",
+            "Subgroup analysis indicated significant reductions in UAS7 and DLQI for moderate-to-severe CSU patients using butyrate.",
+            "Butyrate was associated with decreased CRTH2+ regulatory T cells and basophil activation markers in CSU patients."
+          ],
+          "scientific_significance": "This study provides evidence that butyrate may offer immunological benefits specifically for moderate-to-severe chronic spontaneous urticaria, highlighting the need for targeted trials in this patient subset."
+        },
+        "elapsed_seconds": 47.7876,
+        "input_tokens": 844,
+        "output_tokens": 248,
+        "thoughts_tokens": null,
+        "total_tokens": 1092,
+        "model_eval_seconds": 40.4009,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43039357",
+        "title": "Architecture of a portal complex embedded in the poxvirus core.",
+        "abstract": "NA: Gene transcription within the viral core is a distinctive feature of poxvirus replication. Following entry into the cytoplasm, the poxvirus core dissociates from the lateral bodies and undergoes expansion, functioning as a compartment for early transcription1. However, how molecules are exchanged between the viral core and the host cytoplasm remains poorly understood. Here, using cryo-electron tomography and sub-tomogram averaging, we determine the structures of the portal complex and its central pore on the vaccinia virus core at 6.7 Å and 4.4 Å resolution, respectively. Guided by structural predictions and experimental density, we identify three viral proteins, E8, E6 and L3, as the principal components of the pore and construct a structural model of their organization. The pore contains a narrow, positively charged constriction formed by conserved lysine residues in L3, substitutions of which impair viral gene expression and propagation. The dimensions and electrostatic properties of the channel are consistent with a potential role in molecular exchange across the core wall. Together, our findings establish a structural framework for understanding the organization and potential function of the poxvirus portal complex.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11399-2",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11399-2",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43039357/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the structural organization of the poxv. Using cryo-electron tomography and sub-tomogram averaging, researchers determined the portal complex structure at 6.7 Å resolution and its central pore at 4.4 Å. They identified E8, E6, and L3 as key pore components, revealing a narrow, positively charged constriction formed by conserved lysines in L3. Mutations here impair gene expression, suggesting a role in molecular exchange between the viral core and host cytoplasm.\",\n  \"key_findings\": [\n    \"The portal complex structure was resolved at 6.7 Å resolution using cryo-electron tomography\",\n    \"E8, E6, and L3 proteins form the central pore with a narrow, positively charged constriction\",\n    \"L3 lysine substitutions disrupt viral gene expression and propagation\"\n  ],\n  \"scientific_significance\": \"The structural framework elucidates how poxviruses facilitate molecular exchange between their core and host cytoplasm, providing insights into viral replication mechanisms.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the structural organization of the poxv. Using cryo-electron tomography and sub-tomogram averaging, researchers determined the portal complex structure at 6.7 Å resolution and its central pore at 4.4 Å. They identified E8, E6, and L3 as key pore components, revealing a narrow, positively charged constriction formed by conserved lysines in L3. Mutations here impair gene expression, suggesting a role in molecular exchange between the viral core and host cytoplasm.",
+          "key_findings": [
+            "The portal complex structure was resolved at 6.7 Å resolution using cryo-electron tomography",
+            "E8, E6, and L3 proteins form the central pore with a narrow, positively charged constriction",
+            "L3 lysine substitutions disrupt viral gene expression and propagation"
+          ],
+          "scientific_significance": "The structural framework elucidates how poxviruses facilitate molecular exchange between their core and host cytoplasm, providing insights into viral replication mechanisms."
+        },
+        "elapsed_seconds": 39.0324,
+        "input_tokens": 673,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 895,
+        "model_eval_seconds": 34.0987,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43063301",
+        "title": "CD36+ Kupffer cells control postprandial lipid clearance and fuel metabolic dysfunction-associated steatotic liver diseases.",
+        "abstract": "NA: Liver macrophages comprise distinct populations with specialized functions. Kupffer cells (KCs) populate liver sinusoids during embryonic development and monitor the blood, clear erythrocytes, and recycle iron. In metabolic dysfunction-associated steatotic liver disease (MASLD), KCs acquire a lipid-associated macrophage phenotype characterized by the expression of CD36. Whether lipid-associated KCs exist at steady state and perform physiological functions remains unclear. Here, we show that CD36+ KCs, previously identified as KC2, are present at steady state in both mice and healthy human livers and that lipid handling is an intrinsic feature of this KC subset. Using KC-specific Cd36 deletion, we demonstrate that CD36 is required for postprandial hepatic lipid retention in healthy mice. CD36+ KCs also promoted lipid accumulation during MASLD, whereas KC-specific CD36 deficiency attenuated hepatic steatosis, identifying this subset as a regulator of physiological lipid homeostasis and metabolic liver disease.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.aef5478",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.aef5478",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43063301/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the role of CD36+ Kupffer cells in lipid metabolism during metabolic dysfunction-associated steatotic liver disease (MASLD). Using mouse models and human liver samples, researchers identified CD36+ Kupffer cells as a steady-state population that clears dietary lipids postprandially. Deletion of CD36 in Kupffer cells impaired postprandial lipid retention and reduced hepatic steatosis in MASLD, indicating these cells regulate lipid homeostasis and disease progression.\",\n  \"key_findings\": [\n    \"CD36+ Kupffer cells are present at steady state in healthy human and mouse livers\",\n    \"CD36 is required for postprandial hepatic lipid retention in healthy mice\",\n    \"CD36+ Kupffer cells promote lipid accumulation during MASLD, with CD36 deficiency reducing steatosis\"\n  ],\n  \"scientific_significance\": \"This work establishes CD36+ Kupffer cells as a critical regulator of postprandial lipid clearance and hepatic steatosis in metabolic dysfunction, advancing understanding of lipid metabolism in liver disease pathogenesis.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the role of CD36+ Kupffer cells in lipid metabolism during metabolic dysfunction-associated steatotic liver disease (MASLD). Using mouse models and human liver samples, researchers identified CD36+ Kupffer cells as a steady-state population that clears dietary lipids postprandially. Deletion of CD36 in Kupffer cells impaired postprandial lipid retention and reduced hepatic steatosis in MASLD, indicating these cells regulate lipid homeostasis and disease progression.",
+          "key_findings": [
+            "CD36+ Kupffer cells are present at steady state in healthy human and mouse livers",
+            "CD36 is required for postprandial hepatic lipid retention in healthy mice",
+            "CD36+ Kupffer cells promote lipid accumulation during MASLD, with CD36 deficiency reducing steatosis"
+          ],
+          "scientific_significance": "This work establishes CD36+ Kupffer cells as a critical regulator of postprandial lipid clearance and hepatic steatosis in metabolic dysfunction, advancing understanding of lipid metabolism in liver disease pathogenesis."
+        },
+        "elapsed_seconds": 40.85,
+        "input_tokens": 657,
+        "output_tokens": 241,
+        "thoughts_tokens": null,
+        "total_tokens": 898,
+        "model_eval_seconds": 36.712,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43068602",
+        "title": "m6A-regulated resistance to immune checkpoint blockade in cancer: Metabolic and RNA-mediated niches in the tumor microenvironment.",
+        "abstract": "NA: Immune checkpoint inhibitors have transformed cancer therapy, yet resistance limits durable benefit. N6-methyladenosine (m6A), the most prevalent internal mRNA modification, dynamically regulates RNA stability, translation, and noncoding RNA function via writers, erasers, and readers, shaping antigen presentation, checkpoint expression, interferon signaling, and immune-cell activation. Emerging evidence indicates that m6A-dependent immune resistance involves tumor-intrinsic programs and multicellular, metabolically conditioned niches. Hypoxia-associated m6A remodeling, lactate/glycolysis-driven suppression, lipid metabolic rewiring, extracellular vesicle-mediated RNA transfer, m6A-regulated circRNAs and lncRNAs, and stromal or spatial immune exclusion collectively promote CD8+ T-cell dysfunction, Treg and myeloid cell enrichment, macrophage polarization, impaired antigen presentation, and resistance predominantly to PD-1/PD-L1 blockade, with more limited direct evidence linking these programs to resistance to CTLA-4 blockade. Here, we synthesize current evidence linking m6A regulators and m6A-modified RNA networks to immune checkpoint therapy failure, emphasizing metabolic and RNA-mediated resistance niches. We also discuss candidate biomarker models integrating m6A regulator expression, target RNA signatures, metabolic features, and immune-context characteristics, as well as therapeutic strategies targeting m6A enzymes, reader proteins, ncRNA circuits, metabolic dependencies, and delivery-based interventions. Key translational challenges, including context-dependent effects, cell-type specificity, spatial heterogeneity, delivery limitations, off-target toxicity, and the need for clinical validation, are highlighted. Understanding m6A as an adaptive epitranscriptomic interface may refine biomarker-guided immunotherapy and rational combination strategies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.neo.2026.101414",
+        "doi_url": "https://doi.org/10.1016/j.neo.2026.101414",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43068602/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Neoplasia (New York, N.Y.)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates m6A-mediated mechanisms contributing to resistance against immune checkpoint blockade in cancer. It synthesizes evidence linking m6A-regulated RNA networks, metabolic reprogramming, and tumor microenvironment interactions to immune evasion. Key findings include m6A's role in CD8+ T-cell dysfunction, Treg enrichment, and metabolic adaptations that promote resistance to PD-1/PD-L1 blockade. The research emphasizes m6A as a central epitranscriptomic regulator influencing immunotherapy response through multiple interconnected pathways.\",\n  \"key_findings\": [\n    \"m6A regulates CD8+ T-cell dysfunction and Treg enrichment in tumor microenvironments\",\n    \"Metabolic rewiring, including lactate/glycolysis and lipid metabolism, drives immune resistance\",\n    \"m6A-modified noncoding RNAs and extracellular vesicle-mediated RNA transfer contribute to PD-1/PD-L1 blockade resistance\"\n  ],\n  \"scientific_significance\": \"This work establishes m6A as a critical epitranscriptomic interface that integrates metabolic and RNA-mediated mechanisms to govern immune checkpoint therapy resistance, providing a foundation for biomarker development and targeted therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates m6A-mediated mechanisms contributing to resistance against immune checkpoint blockade in cancer. It synthesizes evidence linking m6A-regulated RNA networks, metabolic reprogramming, and tumor microenvironment interactions to immune evasion. Key findings include m6A's role in CD8+ T-cell dysfunction, Treg enrichment, and metabolic adaptations that promote resistance to PD-1/PD-L1 blockade. The research emphasizes m6A as a central epitranscriptomic regulator influencing immunotherapy response through multiple interconnected pathways.",
+          "key_findings": [
+            "m6A regulates CD8+ T-cell dysfunction and Treg enrichment in tumor microenvironments",
+            "Metabolic rewiring, including lactate/glycolysis and lipid metabolism, drives immune resistance",
+            "m6A-modified noncoding RNAs and extracellular vesicle-mediated RNA transfer contribute to PD-1/PD-L1 blockade resistance"
+          ],
+          "scientific_significance": "This work establishes m6A as a critical epitranscriptomic interface that integrates metabolic and RNA-mediated mechanisms to govern immune checkpoint therapy resistance, providing a foundation for biomarker development and targeted therapeutic strategies."
+        },
+        "elapsed_seconds": 46.4824,
+        "input_tokens": 809,
+        "output_tokens": 243,
+        "thoughts_tokens": null,
+        "total_tokens": 1052,
+        "model_eval_seconds": 38.9526,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43051294",
+        "title": "Band-Edge-Extended Heterointerfaces for Perovskite Solar Cells and Tandems.",
+        "abstract": "NA: Perovskite solar cells (PSCs) have emerged as a promising photovoltaic technology, with efficiencies rapidly approaching those of established crystalline-silicon solar cells. Further efficiency gains, however, are increasingly limited by charge extraction and recombination at the interface between the perovskite absorber and the electron-transport layer. Interfacial modifiers are widely used to suppress these losses, yet many conventional ammonium-based modifiers are weakly electronically coupled to the perovskite surface and can introduce barriers to electron extraction 1-5. Here we realize electronically coupled heterointerfaces by introducing a family of heteroatom-containing, fully conjugated formamidinium interfacial modulators, establishing band-edge-extending conjugated heterointerfaces that overcome the bottleneck of inefficient interfacial electron transfer. The resulting band-edge-extended heterointerface establishes delocalized electron connectivity at the perovskite/electron transporting layer (ETL) interface and suppresses interfacial non-radiative recombination. We report a certified power-conversion efficiency (PCE) of 27.96% and a stabilized power output (SPO) of 27.84% for inverted PSCs. The corresponding devices retained over 95% of their initial efficiency after 2000 h continuous maximum-power-point tracking under 1-sun irradiation (ISOS-L). Extending this strategy to monolithic perovskite-silicon tandems enables a certified SPO of 34.71%, establishing band-edge extension as a broadly applicable approach to overcoming the conventional trade-off between interfacial passivation and charge extraction.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11427-1",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11427-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43051294/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates enhancing charge extraction in perovskite solar cells (PSCs) by creating electronically coupled heterointerfaces at the perovskite-electron transport layer interface. Using heteroatom-containing conjugated formamidinium modulators, the researchers established band-edge-extending heterointerfaces that suppress non-radiative recombination. The approach achieved certified power conversion efficiencies of 27.96% and 27.84% for inverted PSCs, with over 95% efficiency retention after 2000 hours of operation. Monolithic perovskite-silicon tandems reached 34.71% stabilized power output using this method.\",\n  \"key_findings\": [\n    \"Band-edge-extending heterointerfaces suppress interfacial non-radiative recombination in perovskite solar cells\",\n    \"Inverted perovskite solar cells achieved certified power conversion efficiencies of 27.96% and 27.84%\",\n    \"Monolithic perovskite-silicon tandems reached a stabilized power output of 34.71% using the heterointerface strategy\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a general strategy for overcoming the interfacial passivation versus charge extraction trade-off in perovskite solar cells by engineering band-edge-extending heterointerfaces, enabling higher efficiencies and stability.\"\n}",
+        "parsed": {
+          "summary": "This study investigates enhancing charge extraction in perovskite solar cells (PSCs) by creating electronically coupled heterointerfaces at the perovskite-electron transport layer interface. Using heteroatom-containing conjugated formamidinium modulators, the researchers established band-edge-extending heterointerfaces that suppress non-radiative recombination. The approach achieved certified power conversion efficiencies of 27.96% and 27.84% for inverted PSCs, with over 95% efficiency retention after 2000 hours of operation. Monolithic perovskite-silicon tandems reached 34.71% stabilized power output using this method.",
+          "key_findings": [
+            "Band-edge-extending heterointerfaces suppress interfacial non-radiative recombination in perovskite solar cells",
+            "Inverted perovskite solar cells achieved certified power conversion efficiencies of 27.96% and 27.84%",
+            "Monolithic perovskite-silicon tandems reached a stabilized power output of 34.71% using the heterointerface strategy"
+          ],
+          "scientific_significance": "This work demonstrates a general strategy for overcoming the interfacial passivation versus charge extraction trade-off in perovskite solar cells by engineering band-edge-extending heterointerfaces, enabling higher efficiencies and stability."
+        },
+        "elapsed_seconds": 55.8321,
+        "input_tokens": 787,
+        "output_tokens": 305,
+        "thoughts_tokens": null,
+        "total_tokens": 1092,
+        "model_eval_seconds": 49.1325,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43063302",
+        "title": "Wall teichoic acid regulates DNA-triggered innate immune receptor activation by Staphylococcus aureus.",
+        "abstract": "NA: Cytosolic receptors that stimulate inflammation are commonly activated by ligands derived from microbes within phagosomes. The mechanisms that facilitate immunostimulatory ligand release into the cytosol during intraphagosomal infection are largely undefined. Using the pathogen Staphylococcus aureus, we describe wall teichoic acid (WTA) as a mediator of immune receptor activation during infection. Mechanistically, we find that the α-glycosylated form of WTA, generated by the glycosyltransferase TarM, mediates phagosome damage that enables bacterial escape into the macrophage cytoplasm. Peptidoglycan (PGN) O-acetylation reduces WTA attachment to PGN to prevent phagosomal escape. This competition among PGN-modifying enzymes determines the release of bacterial DNA into the macrophage cytoplasm and the activation of cytosolic DNA receptors AIM2 and cGAS. WTA thus controls the cytosolic exposure of microbe-derived ligands that stimulate innate immunity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.ael7335",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.ael7335",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43063302/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how Staphylococcus aureus triggers innate immune responses via cytosolic DNA receptors. Using macrophages infected with S. aureus, researchers identified wall teichoic acid (WTA) as a key mediator that facilitates bacterial escape from phagosomes. The α-glycosylated WTA form, produced by TarM, causes phagosomal damage, enabling bacterial DNA release and activation of AIM2 and cGAS receptors. PGN O-acetylation reduces W. WTA-mediated phagosomal escape determines cytosolic DNA exposure and subsequent immune activation.\",\n  \"key_findings\": [\n    \"Wall teichoic acid (WTA) enables Staphylococcus aureus to escape phagosomes via α-glycosylated form generated by TarM\",\n    \"Peptidoglycan O-acetylation reduces WTA attachment to PGN, preventing phagosomal escape\",\n    \"WTA-mediated bacterial DNA release activates cytosolic DNA receptors AIM2 and cGAS\"\n  ],\n  \"scientific_significance\": \"This work identifies WTA as a critical regulator of cytosolic bacterial DNA exposure during intracellular infection, clarifying a mechanism for immune receptor activation by pathogens.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how Staphylococcus aureus triggers innate immune responses via cytosolic DNA receptors. Using macrophages infected with S. aureus, researchers identified wall teichoic acid (WTA) as a key mediator that facilitates bacterial escape from phagosomes. The α-glycosylated WTA form, produced by TarM, causes phagosomal damage, enabling bacterial DNA release and activation of AIM2 and cGAS receptors. PGN O-acetylation reduces W. WTA-mediated phagosomal escape determines cytosolic DNA exposure and subsequent immune activation.",
+          "key_findings": [
+            "Wall teichoic acid (WTA) enables Staphylococcus aureus to escape phagosomes via α-glycosylated form generated by TarM",
+            "Peptidoglycan O-acetylation reduces WTA attachment to PGN, preventing phagosomal escape",
+            "WTA-mediated bacterial DNA release activates cytosolic DNA receptors AIM2 and cGAS"
+          ],
+          "scientific_significance": "This work identifies WTA as a critical regulator of cytosolic bacterial DNA exposure during intracellular infection, clarifying a mechanism for immune receptor activation by pathogens."
+        },
+        "elapsed_seconds": 43.6565,
+        "input_tokens": 659,
+        "output_tokens": 261,
+        "thoughts_tokens": null,
+        "total_tokens": 920,
+        "model_eval_seconds": 39.5031,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43068750",
+        "title": "Perivascular-like CD105⁺CD90⁺ adipose stromal cells promote anergy-like CD4⁺ T-cell hyporesponsiveness.",
+        "abstract": "NA: Adipose stromal cells can suppress T-cell responses, but the contribution of stromal heterogeneity to CD4⁺ T-cell restraint remains poorly defined. Here, we show that murine CD105⁺CD90⁺ adipose stromal cells (ASCs) with perivascular-like features more strongly restrain activated CD4⁺ T cells than CD105⁻CD90⁺ ASCs in ex vivo coculture. Within a murine subcutaneous adipose atlas, CD105⁺CD90⁺ ASCs showed the strongest predicted communication with conventional CD4⁺ T cells exhibiting an anergy-biased transcriptional state. In coculture, CD105⁺CD90⁺ ASCs reduced splenic CD4⁺ T-cell proliferation, activation, and cytokine expression while increasing anergy-associated transcripts, consistent with anergy-like hyporesponsiveness. Transcriptomic and proteomic profiling revealed subset-biased stromal responses and reduced proliferation-associated programs in cocultured CD4⁺ T cells. Human breast single-cell and single-nucleus analyses identified partial transcriptional correlates of the murine CD105⁺CD90⁺ ASC (ASC_P) program in fibroblasts and cancer-associated fibroblasts (CAFs). In an exploratory ER-positive tumor cohort, the fraction of CAFs exhibiting a partial ASC_P-like transcriptional program correlated with conventional CD4⁺ T-cell anergy scores. In Luminal B breast cancer, higher ASC_P program scores were associated with higher CD4⁺ T-cell anergy-associated scores, Treg enrichment, and adverse outcomes. These findings identify perivascular-like CD105⁺CD90⁺ ASCs as a functionally specialized adipose stromal subset with an enhanced capacity to promote anergy-like CD4⁺ T-cell hyporesponsiveness.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.phrs.2026.109777",
+        "doi_url": "https://doi.org/10.1016/j.phrs.2026.109777",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43068750/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Pharmacological research",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how specific adipose stromal cell subsets regulate CD4⁺ T-cell responses. Using murine models and human breast cancer data, it demonstrates that perivascular-like CD105⁺CD90⁺ adipose stromal cells (ASCs) more effectively induce anergy-like hyporesponsiveness in activated CD4⁺ T cells compared to other ASC subsets. The cells reduce proliferation, activation, and cytokine production while increasing anergy markers. The findings suggest these specialized ASCs play a key role in T-cell restraint through transcriptional and functional mechanisms.\",\n  \"key_findings\": [\n    \"Perivascular-like CD105⁺CD90⁺ adipose stromal cells more strongly restrain activated CD4⁺ T-cell proliferation and activation than CD105⁻CD90⁺ subsets\",\n    \"CD105⁺CD90⁺ ASCs increase anergy-associated transcripts and reduce cytokine expression in CD4⁺ T cells\",\n    \"In human breast cancer, higher ASC_P program scores correlate with increased CD4⁺ T-cell anergy, Treg enrichment, and adverse outcomes\"\n  ],\n  \"scientific_significance\": \"This work identifies a functionally specialized adipose stromal subset that enhances CD4⁺ T-cell anergy through distinct molecular mechanisms, advancing understanding of stromal-mediated immune regulation in health and disease.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how specific adipose stromal cell subsets regulate CD4⁺ T-cell responses. Using murine models and human breast cancer data, it demonstrates that perivascular-like CD105⁺CD90⁺ adipose stromal cells (ASCs) more effectively induce anergy-like hyporesponsiveness in activated CD4⁺ T cells compared to other ASC subsets. The cells reduce proliferation, activation, and cytokine production while increasing anergy markers. The findings suggest these specialized ASCs play a key role in T-cell restraint through transcriptional and functional mechanisms.",
+          "key_findings": [
+            "Perivascular-like CD105⁺CD90⁺ adipose stromal cells more strongly restrain activated CD4⁺ T-cell proliferation and activation than CD105⁻CD90⁺ subsets",
+            "CD105⁺CD90⁺ ASCs increase anergy-associated transcripts and reduce cytokine expression in CD4⁺ T cells",
+            "In human breast cancer, higher ASC_P program scores correlate with increased CD4⁺ T-cell anergy, Treg enrichment, and adverse outcomes"
+          ],
+          "scientific_significance": "This work identifies a functionally specialized adipose stromal subset that enhances CD4⁺ T-cell anergy through distinct molecular mechanisms, advancing understanding of stromal-mediated immune regulation in health and disease."
+        },
+        "elapsed_seconds": 54.816,
+        "input_tokens": 838,
+        "output_tokens": 289,
+        "thoughts_tokens": null,
+        "total_tokens": 1127,
+        "model_eval_seconds": 47.2491,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052430",
+        "title": "Widespread deciduousness reveals diverse Amazonian phenological strategies.",
+        "abstract": "NA: The Amazon rainforest is a cornerstone of regional and global carbon cycling1 and is widely regarded and modelled as a perennially evergreen ecosystem2,3. This prevailing view, however, masks substantial fine-scale variation in leaf phenology, limiting our capacity to predict ecosystem responses to climate change. Here by combining 10-m Sentinel-2 observations with machine learning, we uncover pervasive, spatially structured seasonal deciduousness across the basin. In 70.0% of the Amazon, leaf shedding precedes leaf flushing by at least 3 months, creating pronounced asynchrony between deciduousness and greenness seasonality, whereas the remainder shows near-synchronous phenology. Hydroclimate emerges as the dominant factor associated with this asynchrony across 51.6% of the area, followed by soil properties (33.2%) and light availability (15.2%). Motivated by this widespread decoupling between deciduousness and canopy greenness, we incorporated deciduousness-constrained leaf turnover and the resulting leaf-age demography into ecophysiological models, yielding spatially widespread improvements in the seasonal agreement between simulated gross primary productivity and satellite-derived photosynthetic seasonality across 79.9% of the basin. These findings challenge the conventional view of Amazonian phenology, demonstrating that previously overlooked deciduousness influences Amazonian carbon dynamics. Incorporating these insights into process-based models is essential for refining projections of climate-forest feedbacks in the Amazon and for understanding its ecological functions under accelerating global change.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11284-y",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11284-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052430/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates Amazonian leaf phenology using Sentinel-2 satellite data and machine learning to identify seasonal deciduousness patterns. It reveals widespread seasonal leaf shedding preceding green-up by at least 3 months in 70% of the basin, creating phenological asynchrony. Hydroclimate drives this asynchrony in 51.6% of the area, with soil and light factors also contributing. Integrating deciduousness into ecophysiological models improved seasonal gross primary productivity predictions across 79.9% of the Amazon, challenging the perennial evergreen paradigm and highlighting the need for phenological complexity in climate models.\",\n  \"key_findings\": [\n    \"70% of the Amazon exhibits seasonal leaf shedding preceding green-up by at least 3 months\",\n    \"Hydroclimate drives phenological asynchrony in 51.6% of the basin, followed by soil properties (33.2%) and light availability (15.2%)\",\n    \"Incorporating deciduousness-constrained leaf turnover improved seasonal gross primary productivity model agreement across 79.9% of the Amazon\"\n  ],\n  \"scientific_significance\": \"The study demonstrates that widespread seasonal deciduousness significantly influences Amazonian carbon dynamics, necessitating phenological complexity in models to accurately project climate-forest feedbacks under global change.\"\n}",
+        "parsed": {
+          "summary": "This study investigates Amazonian leaf phenology using Sentinel-2 satellite data and machine learning to identify seasonal deciduousness patterns. It reveals widespread seasonal leaf shedding preceding green-up by at least 3 months in 70% of the basin, creating phenological asynchrony. Hydroclimate drives this asynchrony in 51.6% of the area, with soil and light factors also contributing. Integrating deciduousness into ecophysiological models improved seasonal gross primary productivity predictions across 79.9% of the Amazon, challenging the perennial evergreen paradigm and highlighting the need for phenological complexity in climate models.",
+          "key_findings": [
+            "70% of the Amazon exhibits seasonal leaf shedding preceding green-up by at least 3 months",
+            "Hydroclimate drives phenological asynchrony in 51.6% of the basin, followed by soil properties (33.2%) and light availability (15.2%)",
+            "Incorporating deciduousness-constrained leaf turnover improved seasonal gross primary productivity model agreement across 79.9% of the Amazon"
+          ],
+          "scientific_significance": "The study demonstrates that widespread seasonal deciduousness significantly influences Amazonian carbon dynamics, necessitating phenological complexity in models to accurately project climate-forest feedbacks under global change."
+        },
+        "elapsed_seconds": 50.6555,
+        "input_tokens": 747,
+        "output_tokens": 281,
+        "thoughts_tokens": null,
+        "total_tokens": 1028,
+        "model_eval_seconds": 44.3391,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43068858",
+        "title": "Microbiota-Derived Butyrate as an Epigenetic and Immunometabolic Orchestrator of Cancer Immunity: From Tumor Microenvironment Remodeling to Precision Immunotherapy.",
+        "abstract": "NA: Among microbiota-derived metabolites, butyrate has emerged as a central regulator of cancer biology through its capacity to integrate epigenetic, metabolic, and immunological signaling. Acting primarily as a histone deacetylase (HDAC) inhibitor and metabolic substrate, butyrate orchestrates extensive transcriptional reprogramming that suppresses tumor proliferation, induces apoptosis, promotes differentiation, and limits metastatic dissemination. Beyond its direct antitumor activity, butyrate modulates the tumor immune microenvironment by enhancing cytotoxic CD8+ T-cell responses, influencing natural killer (NK) cell function in a context-dependent manner, and regulating dendritic-cell biology, macrophage polarization, and regulatory T-cell responses. These effects vary according to the immune-cell population, biological context, and experimental conditions. Preclinical evidence further suggests that butyrate can influence responses to immune checkpoint blockade, chemotherapy, and radiotherapy through distinct immunological, tumor-intrinsic, metabolic, and pharmacokinetic mechanisms; however, the clinical relevance of these effects remains to be established. Recent advances in microbiome engineering, next-generation probiotics, synthetic butyrate analogs, nanoparticle-based delivery systems, and precision microbial therapeutics have accelerated the translation of butyrate-based interventions into clinical oncology. This review integrates current advances in the molecular and cellular mechanisms by which butyrate regulates tumor development and antitumor immunity, critically evaluates its role in overcoming therapeutic resistance and enhancing treatment efficacy, and discusses emerging strategies for incorporating butyrate into precision cancer immunotherapy and microbiome-guided oncology.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1111/imcb.70176",
+        "doi_url": "https://doi.org/10.1111/imcb.70176",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43068858/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunology and cell biology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines butyrate's role as a microbiota-derived metabolite in cancer immunity. It investigates how butyrate acts as a histone deacetylase inhibitor to modulate epigenetic and immunometabolic pathways, influencing tumor microenvironment remodeling. Key effects include enhancing cytotoxic T-cell responses, regulating immune cell functions, and potentially improving immunotherapy efficacy. The study emphasizes butyrate's context-dependent mechanisms and the need for clinical validation of preclinical findings.\",\n  \"key_findings\": [\n    \"Butyrate suppresses tumor proliferation and metastasis via epigenetic reprogramming\",\n    \"Butyrate enhances cytotoxic CD8+ T-cell activity and modulates NK cell function\",\n    \"Butyrate influences immune cell polarization and may improve immunotherapy responses\"\n  ],\n  \"scientific_significance\": \"This review establishes butyrate as a critical microbiota-derived metabolite that integrates epigenetic, metabolic, and immunological pathways to modulate cancer immunity, providing a foundation for microbiome-targeted strategies in precision oncology.\"\n}",
+        "parsed": {
+          "summary": "This review examines butyrate's role as a microbiota-derived metabolite in cancer immunity. It investigates how butyrate acts as a histone deacetylase inhibitor to modulate epigenetic and immunometabolic pathways, influencing tumor microenvironment remodeling. Key effects include enhancing cytotoxic T-cell responses, regulating immune cell functions, and potentially improving immunotherapy efficacy. The study emphasizes butyrate's context-dependent mechanisms and the need for clinical validation of preclinical findings.",
+          "key_findings": [
+            "Butyrate suppresses tumor proliferation and metastasis via epigenetic reprogramming",
+            "Butyrate enhances cytotoxic CD8+ T-cell activity and modulates NK cell function",
+            "Butyrate influences immune cell polarization and may improve immunotherapy responses"
+          ],
+          "scientific_significance": "This review establishes butyrate as a critical microbiota-derived metabolite that integrates epigenetic, metabolic, and immunological pathways to modulate cancer immunity, providing a foundation for microbiome-targeted strategies in precision oncology."
+        },
+        "elapsed_seconds": 42.1624,
+        "input_tokens": 780,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 1002,
+        "model_eval_seconds": 35.4777,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052431",
+        "title": "Conservation of the tumour microenvironment across organs and species.",
+        "abstract": "NA: Current understanding of the host tissue response to solid tumours is largely based on investigations of tumour types in isolation1. Given the breadth and diversity of human tumour pathology and contributions of tumour microenvironment (TME) cells to disease progression, pan-cancer analysis is needed to bridge major themes of stromal and immune cell evolution. To date, however, efforts to compare the TME response across cancers have been limited in scope2,3. Here we conduct a comprehensive pan-cancer analysis by algorithmically screening thousands of publicly available single-cell transcriptomic datasets for stromal and immune signatures across species and tissue types. We demonstrate conserved hallmarks of host cell transcriptional programming in response to malignancy across 42 cancer types in more than 2,000 human and mouse tumour samples. These findings are codified as an interactive web atlas ( tmeatlas.stanford.edu ) and software package (scTME) that will serve as practical resources for the systematic interrogation of the TME in tumours.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11270-4",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11270-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052431/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates pan-cancer conservation of the tumour microenvironment (TME) by algorithmically screening single-cell transcriptomic datasets across 42 cancer types and species. It identifies consistent transcriptional programming in stromal and immune cells despite tissue and species differences. The research provides an interactive web atlas and software for systematic TME analysis, highlighting universal TME responses to malignancy.\",\n  \"key_findings\": [\n    \"Conserved transcriptional programming of stromal and immune cells across 42 cancer types\",\n    \"Identification of universal T:ME responses to malignancy in human and mouse tumours\",\n    \"Development of an interactive web atlas and software package for TME analysis\"\n  ],\n  \"scientific_significance\": \"This work establishes fundamental conservation of tumour microenvironment responses across diverse cancers and species, providing a unified framework for understanding tumour-host interactions.\"\n}",
+        "parsed": {
+          "summary": "This study investigates pan-cancer conservation of the tumour microenvironment (TME) by algorithmically screening single-cell transcriptomic datasets across 42 cancer types and species. It identifies consistent transcriptional programming in stromal and immune cells despite tissue and species differences. The research provides an interactive web atlas and software for systematic TME analysis, highlighting universal TME responses to malignancy.",
+          "key_findings": [
+            "Conserved transcriptional programming of stromal and immune cells across 42 cancer types",
+            "Identification of universal T:ME responses to malignancy in human and mouse tumours",
+            "Development of an interactive web atlas and software package for TME analysis"
+          ],
+          "scientific_significance": "This work establishes fundamental conservation of tumour microenvironment responses across diverse cancers and species, providing a unified framework for understanding tumour-host interactions."
+        },
+        "elapsed_seconds": 31.9713,
+        "input_tokens": 643,
+        "output_tokens": 186,
+        "thoughts_tokens": null,
+        "total_tokens": 829,
+        "model_eval_seconds": 27.8584,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43069281",
+        "title": "Short-chain fatty acid enrichment, TLR4/MyD88/p-JNK inhibition, and gut metabolic modulation: a triple mechanism by which the probiotic ameliorates colorectal cancer.",
+        "abstract": "NA: Chronic intestinal inflammation is a major risk factor for colorectal cancer (CRC). This study investigated the therapeutic potential of the probiotic Streptococcus thermophilus NCU074001 (ST) in a mouse model of colitis-associated CRC. ST supplementation reduced tumor number, preserved colon length, and alleviated clinical disease activity. ST suppressed pro-inflammatory cytokines (TNF-α, IL-1β, and IL-6) and COX-2, while restoring the anti-inflammatory cytokine IL-10 and the tight junction proteins ZO-1 and Claudin-1, indicating potent anti-inflammatory and barrier-protective effects. ST treatment inhibited the TLR4/MyD88/p-JNK pathway, reduced the CD117+FcɛRI+ immune population, and expanded CD25⁺Foxp3⁺ regulatory T cells, thereby rebalancing host immunity. ST also induced a significant microbiome reprogramming, partially ameliorating dysbiosis, enriching beneficial short-chain fatty acid (SCFA)-producing genera (Odoribacter and Lachnospiraceae_NK4A136_group), reducing Escherichia-Shigella, and elevating SCFAs (butyrate, acetate, and propionate). A notable finding was that ST treatment correlated with reduced activity of proteolytic pathways (L-lysine fermentation and creatinine degradation) and increased abundance of pathways related to methanol oxidation (PWY-7616) and decaprenyl phosphate biosynthesis (PWY-6383), both of which are associated with barrier function and colonization resistance. Such functional alterations have rarely been reported in probiotic‑CRC research. Correlation network analysis further identified two opposing regulatory axes, a pathogen-driven pro-inflammatory axis and a protective SCFA-mediated axis, indicating that ST actively redirects the host immunometabolic landscape toward a protective state. Collectively, these findings position ST as a promising next-generation probiotic capable of modulating inflammation, epithelial barrier function, and microbial metabolism to disrupt the cycle of inflammation-driven colorectal carcinogenesis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41538-026-01001-4",
+        "doi_url": "https://doi.org/10.1038/s41538-026-01001-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43069281/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "NPJ science of food",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examined the probiotic Streptococcus thermophilus NCU074001's efficacy in colitis-associated colorectal cancer using a mouse model. It reduced tumor burden, preserved colon integrity, and suppressed inflammation markers while enhancing barrier function. The probiotic inhibited the TLR4/MyD88/p-JNK pathway, modulated immune cell populations, and reprogrammed the gut microbiome to favor SCFA production and reduce pathogenic bacteria. These mechanisms collectively disrupt inflammation-driven colorectal carcinogenesis.\",\n  \"key_findings\": [\n    \"ST reduced tumor number and preserved colon length in colitis-associated CRC models\",\n    \"ST inhibited the TLR4/MyD88/p-JNK pathway and modulated immune cell populations\",\n    \"ST reprogrammed the gut microbiome to increase SCFA-producing bacteria and reduce pathogenic bacteria\"\n  ],\n  \"scientific_significance\": \"This study identifies a probiotic that concurrently targets inflammation, barrier function, and microbial metabolism to interrupt colorectal carcinogenesis pathways, providing a mechanistic basis for multi-system probiotic interventions in cancer prevention.\"\n}",
+        "parsed": {
+          "summary": "This study examined the probiotic Streptococcus thermophilus NCU074001's efficacy in colitis-associated colorectal cancer using a mouse model. It reduced tumor burden, preserved colon integrity, and suppressed inflammation markers while enhancing barrier function. The probiotic inhibited the TLR4/MyD88/p-JNK pathway, modulated immune cell populations, and reprogrammed the gut microbiome to favor SCFA production and reduce pathogenic bacteria. These mechanisms collectively disrupt inflammation-driven colorectal carcinogenesis.",
+          "key_findings": [
+            "ST reduced tumor number and preserved colon length in colitis-associated CRC models",
+            "ST inhibited the TLR4/MyD88/p-JNK pathway and modulated immune cell populations",
+            "ST reprogrammed the gut microbiome to increase SCFA-producing bacteria and reduce pathogenic bacteria"
+          ],
+          "scientific_significance": "This study identifies a probiotic that concurrently targets inflammation, barrier function, and microbial metabolism to interrupt colorectal carcinogenesis pathways, providing a mechanistic basis for multi-system probiotic interventions in cancer prevention."
+        },
+        "elapsed_seconds": 47.4141,
+        "input_tokens": 904,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 1138,
+        "model_eval_seconds": 38.9678,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052432",
+        "title": "Evidence for p-wave magnetism in electronic band structure of metallic EuSi.",
+        "abstract": "NA: One active frontier of quantum-matter research is the realization of p-wave symmetry-breaking phases in fermionic systems, long exemplified by the A phase of superfluid helium-3 (refs. 1-3). Achieving p-wave superconductivity4 and its magnetic analogue5-characterized by a time-reversal-symmetric, p-wave spin-polarized Fermi surface-remains a grand challenge6,7. Despite recent progress in identifying candidate p-wave magnets5,7-10, spin-resolved spectroscopic evidence for their electronic structures remains limited. Here we report angle-resolved photoemission spectroscopy (ARPES) and spin-ARPES evidence for p-wave magnetism in the near-Fermi-level electronic structure of stoichiometric metallic EuSi, supported by symmetry analysis, first-principles calculations and neutron scattering. Neutron diffraction reveals a chiral spiral phase between 33.4 K and 62 K that fulfils archetypal p-wave magnetism criteria: it preserves the combined symmetry of time reversal and lattice translation, while breaking inversion symmetry. Spin-integrated ARPES reveals a pronounced magnetism-driven reconstruction of the electronic structure, with energy separations exceeding 100 meV, and spin-ARPES resolves Sy polarization in near-Fermi-level spectral features. The extracted Sy exhibits a sign-changing modulation across successive magnetic Brillouin zones and is suppressed near the nodal regions, consistent with the predicted p-wave spin texture and unfolded spin-polarization calculations. Magnetic force microscopy and micro-ARPES further reveal approximately 10-μm chiral magnetic domains. These results identify EuSi as a stoichiometric metallic platform for investigating p-wave magnetism in electronic band structures and spin-symmetry-based functionalities in spintronics10, topological matter7, superconductivity11 and beyond.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11295-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11295-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052432/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates p-wave magnetism in metallic EuSi using angle-resolved photoemission spectroscopy (ARPES) and spin-ARPES. The researchers identified a chiral spiral magnetic phase between 33.4 K and 62 K, supported by neutron diffraction and symmetry analysis. Results show a magnetism-driven electronic structure reconstruction with energy separations over 100 meV and spin-polarized features consistent with p-wave symmetry. The findings establish EuSi as a model system for studying p-wave magnetism in electronic band structures and potential applications in spintronics and topological matter.\",\n  \"key_findings\": [\n    \"Neutron diffraction confirms a chiral spiral phase in EuSi between 33.4 K and 62 K\",\n    \"Spin-ARPES reveals energy separations exceeding 100 meV and sign-changing spin polarization\",\n    \"EuSi demonstrates p-wave magnetism consistent with predicted spin textures and symmetry criteria\"\n  ],\n  \"scientific_significance\": \"This work provides the first direct spectroscopic evidence of p-wave magnetism in a stoichiometric metallic system, advancing understanding of spin-polarized electronic structures and chiral magnetic phases relevant to topological matter and spintronics.\"\n}",
+        "parsed": {
+          "summary": "This study investigates p-wave magnetism in metallic EuSi using angle-resolved photoemission spectroscopy (ARPES) and spin-ARPES. The researchers identified a chiral spiral magnetic phase between 33.4 K and 62 K, supported by neutron diffraction and symmetry analysis. Results show a magnetism-driven electronic structure reconstruction with energy separations over 100 meV and spin-polarized features consistent with p-wave symmetry. The findings establish EuSi as a model system for studying p-wave magnetism in electronic band structures and potential applications in spintronics and topological matter.",
+          "key_findings": [
+            "Neutron diffraction confirms a chiral spiral phase in EuSi between 33.4 K and 62 K",
+            "Spin-ARPES reveals energy separations exceeding 100 meV and sign-changing spin polarization",
+            "EuSi demonstrates p-wave magnetism consistent with predicted spin textures and symmetry criteria"
+          ],
+          "scientific_significance": "This work provides the first direct spectroscopic evidence of p-wave magnetism in a stoichiometric metallic system, advancing understanding of spin-polarized electronic structures and chiral magnetic phases relevant to topological matter and spintronics."
+        },
+        "elapsed_seconds": 51.5839,
+        "input_tokens": 823,
+        "output_tokens": 275,
+        "thoughts_tokens": null,
+        "total_tokens": 1098,
+        "model_eval_seconds": 44.3406,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43069869",
+        "title": "Research Trends in T-Cell Immune Dysregulation and Adaptive Immune Remodeling in COPD: A Multi-Database Bibliometric Analysis (2006-2026).",
+        "abstract": "OBJECTIVE: T-cell immune dysregulation contributes to persistent inflammation, tissue injury, and COPD progression, but research on T-cell dysfunction and adaptive immune remodeling remains insufficiently characterized. This study mapped publication trends, collaboration networks, the knowledge base, and emerging topics from 2006 to 2026.\nMETHODS: Publications from January 1, 2006, to May 31, 2026, were retrieved from the Web of Science Core Collection (WoSCC) and Scopus. Data for 2026 include publications through May 31 only and do not represent a complete calendar year. The search combined COPD-related terms, T-cell and major subset terms, and terms related to immune dysregulation or adaptive immune remodeling. After merging, deduplication, and manual screening, 327 articles and reviews were included. Bibliometric analyses and visualizations were performed using VOSviewer, CiteSpace, R, and Microsoft Excel.\nRESULTS: COPD-related T-cell immunity research expanded, with annual publications increasing from 4 in 2006 to 31 in 2025 and a more pronounced increase observed during 2023-2025. China, the United States, and the United Kingdom were the leading contributors. The University of São Paulo had the highest output, while Shanghai Jiao Tong University and Ningxia Medical University were prominent in institutional collaboration. Principal journals were Frontiers in Immunology, International Journal of Chronic Obstructive Pulmonary Disease, and Respiratory Research. Influential references formed a knowledge base centered on chronic inflammation, impaired immune homeostasis, airway epithelial dysfunction, and innate immune activation. Core keyword themes included inflammation, T cells, smoking, and immune response; recent directions included T-cell subset imbalance, Th17/Treg dysregulation, oxidative stress, cellular senescence, and T-cell exhaustion.\nCONCLUSION: Within the retrieved literature, keyword analyses identified research attention to T-cell subset imbalance, oxidative stress, senescence, and exhaustion. These patterns are influenced by the predefined search terms and database coverage and may guide further investigation of T-cell dysfunction in COPD.\nKEYWORDS: chronic obstructive pulmonary disease; T cell; adaptive immunity; immune dysregulation; immune remodeling; bibliometrics; CiteSpace; VOSviewer.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.2147/COPD.S643714",
+        "doi_url": "https://doi.org/10.2147/COPD.S643714",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43069869/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of chronic obstructive pulmonary disease",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This bibliometric analysis mapped research trends in T-cell immune dysregulation and adaptive immune remodeling within COPD from 2006 to 2026. Using Web of Science and Scopus, 327 publications were analyzed to identify publication growth, institutional contributions, and key themes. Annual publications increased from 4 in 2006 to 31 in 2025, with notable expansion in 2023-2025. Core findings include T-cell subset imbalance, Th17/Treg dysregulation, oxidative stress, cellular senescence, and T-cell exhaustion as emerging research priorities.\",\n  \"key_findings\": [\n    \"Annual publications on COPD-related T-cell immunity rose from 4 in 2006 to 31 in 2025\",\n    \"China, the United States, and the United Kingdom were leading contributors to the research\",\n    \"Emerging themes include T-cell subset imbalance, Th17/Treg dysregulation, oxidative stress, cellular senescence, and T-cell exhaustion\"\n  ],\n  \"scientific_significance\": \"This study identifies evolving patterns in T-cell dysfunction research within COPD, highlighting critical pathways for targeted therapeutic interventions through comprehensive bibliometric analysis of publication trends and knowledge evolution.\"\n}",
+        "parsed": {
+          "summary": "This bibliometric analysis mapped research trends in T-cell immune dysregulation and adaptive immune remodeling within COPD from 2006 to 2026. Using Web of Science and Scopus, 327 publications were analyzed to identify publication growth, institutional contributions, and key themes. Annual publications increased from 4 in 2006 to 31 in 2025, with notable expansion in 2023-2025. Core findings include T-cell subset imbalance, Th17/Treg dysregulation, oxidative stress, cellular senescence, and T-cell exhaustion as emerging research priorities.",
+          "key_findings": [
+            "Annual publications on COPD-related T-cell immunity rose from 4 in 2006 to 31 in 2025",
+            "China, the United States, and the United Kingdom were leading contributors to the research",
+            "Emerging themes include T-cell subset imbalance, Th17/Treg dysregulation, oxidative stress, cellular senescence, and T-cell exhaustion"
+          ],
+          "scientific_significance": "This study identifies evolving patterns in T-cell dysfunction research within COPD, highlighting critical pathways for targeted therapeutic interventions through comprehensive bibliometric analysis of publication trends and knowledge evolution."
+        },
+        "elapsed_seconds": 56.3432,
+        "input_tokens": 953,
+        "output_tokens": 274,
+        "thoughts_tokens": null,
+        "total_tokens": 1227,
+        "model_eval_seconds": 45.8019,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052433",
+        "title": "Quantum position verification with remote untrusted devices.",
+        "abstract": "NA: Position information underpins many modern technologies, from navigation and timing to authentication and critical infrastructure1-3. However, classical methods of proving that information originates from a particular position are vulnerable to spoofing4-6. This limitation can be overcome with quantum technologies7-16, but current protocols rely on trust in quantum hardware that can be undermined17,18, or require quantum computers and bounds on adversarial computation19. Nevertheless, there has been considerable interest in experimental demonstrations, and aspects of these protocols have been implemented20-22. Here we introduce and experimentally demonstrate the Bell-test quantum position verification protocol for device-independent quantum position verification that guarantees security with only observed correlations from a loophole-free Bell test23-25 across a quantum network. In the experiment, we implement a version of this device-independent protocol against adversaries who, before each trial, are weakly entangled. Our demonstration achieves a one-dimensional localization 2.47(2) times smaller than the best, necessarily non-remote, classical localization protocol. Compared with classical protocols with identical latencies, the localization volume is 4.53(5) times smaller, representing a certifiable quantum advantage. The general Bell-test protocol is loss-tolerant and secure against adversaries with substantial quantum resources. This work allows digital security to be anchored to physically trusted locations, enabling new position-based authentication protocols for applications such as financial transactions, legal agreements and securing critical infrastructure26-29.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11247-3",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11247-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052433/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study experimentally demonstrates a device-independent quantum position verification protocol using a Bell-test to ensure security without trusting quantum hardware. The protocol achieves one-dimensional localization 2.47(2) times smaller than classical methods and reduces localization volume by 4.53(5) times with identical latencies. It is secure against adversaries with quantum resources and enables position-based authentication for critical infrastructure.\",\n  \"key_findings\": [\n    \"Device-independent quantum position verification protocol achieves one-dimensional localization 2.47(2) times smaller than classical protocols\",\n    \"Localization volume is 4.53(5) times smaller than classical protocols with identical latencies\",\n    \"The protocol is secure against adversaries with substantial quantum resources and loss-tolerant\"\n  ],\n  \"scientific_significance\": \"This work establishes a certifiable quantum advantage in position verification, enabling secure authentication without trusting quantum hardware.\"\n}",
+        "parsed": {
+          "summary": "This study experimentally demonstrates a device-independent quantum position verification protocol using a Bell-test to ensure security without trusting quantum hardware. The protocol achieves one-dimensional localization 2.47(2) times smaller than classical methods and reduces localization volume by 4.53(5) times with identical latencies. It is secure against adversaries with quantum resources and enables position-based authentication for critical infrastructure.",
+          "key_findings": [
+            "Device-independent quantum position verification protocol achieves one-dimensional localization 2.47(2) times smaller than classical protocols",
+            "Localization volume is 4.53(5) times smaller than classical protocols with identical latencies",
+            "The protocol is secure against adversaries with substantial quantum resources and loss-tolerant"
+          ],
+          "scientific_significance": "This work establishes a certifiable quantum advantage in position verification, enabling secure authentication without trusting quantum hardware."
+        },
+        "elapsed_seconds": 36.0873,
+        "input_tokens": 730,
+        "output_tokens": 190,
+        "thoughts_tokens": null,
+        "total_tokens": 920,
+        "model_eval_seconds": 29.2887,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43069934",
+        "title": "Immunological Mechanisms in Recurrent Spontaneous Abortion: A Critical Review of Immune-Based Diagnostic and Therapeutic Approaches.",
+        "abstract": "NA: Recurrent spontaneous abortion (RSA), commonly defined as two or more pregnancy losses, is a heterogeneous condition involving genetic, anatomical, endocrine, infectious, and immunological factors. Immune dysregulation at the maternal-fetal interface has been associated with pregnancy loss through altered natural killer (NK) cell phenotypes and activity, imbalances among T-cell subsets, abnormal macrophage polarization, autoantibodies, and complement activation. However, the strength of evidence differs substantially across these pathways: many cellular and cytokine findings are associative, vary with tissue source and gestational timing, and have not been established as independent causes or validated clinical tests. This review examines the current evidence linking innate and adaptive immune responses to RSA and considers how these findings inform immunological assessment and treatment. Established clinical approaches, particularly antithrombotic treatment for appropriately diagnosed obstetric antiphospholipid syndrome, are distinguished from candidate biomarkers and investigational immunotherapies, including NK-cell-directed interventions, intravenous immunoglobulin, and lymphocyte immunotherapy. Important limitations include heterogeneous case definitions, non-standardized assays, small or selected study populations, and inconsistent treatment protocols. By integrating mechanistic findings with the quality and clinical applicability of available evidence, this review identifies priorities for standardized biomarker validation, prospective patient stratification, and adequately powered trials.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.2147/IJGM.S657566",
+        "doi_url": "https://doi.org/10.2147/IJGM.S657566",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43069934/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of general medicine",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines immune mechanisms in recurrent spontaneous abortion (RSA), analyzing evidence for immune dysregulation including NK cell alterations, T-cell imbalances, macrophage polarization, autoantusing antibodies, and complement activation. The study highlights that most immune findings are associative, vary with tissue and timing, and lack validation as independent causes or clinical tests. It distinguishes established treatments like antiphospholipid syndrome management from investigational immunotherapies, emphasizing the need for standardized biomarkers and prospective trials to address current limitations in RSA diagnosis and treatment.\",\n  \"key_findings\": [\n    \"Immune dysregulation at the maternal-fetal interface is implicated in RSA through multiple pathways including NK cell phenotypes, T-cell subsets, macrophage polarization, autoantibodies, and complement activation\",\n    \"Most immune findings are associative, vary with tissue source and gestational timing, and lack validation as independent causes or clinical tests\",\n    \"Established treatments like antiphospholipid syndrome management differ from candidate immunotherapies such as NK-cell interventions and intravenous immunoglobulin\"\n  ],\n  \"scientific_significance\": \"This review clarifies the current evidence landscape for immune mechanisms in RSA, identifying critical gaps in biomarker validation and the need for standardized approaches to improve clinical translation of immunological interventions.\"\n}",
+        "parsed": {
+          "summary": "This review examines immune mechanisms in recurrent spontaneous abortion (RSA), analyzing evidence for immune dysregulation including NK cell alterations, T-cell imbalances, macrophage polarization, autoantusing antibodies, and complement activation. The study highlights that most immune findings are associative, vary with tissue and timing, and lack validation as independent causes or clinical tests. It distinguishes established treatments like antiphospholipid syndrome management from investigational immunotherapies, emphasizing the need for standardized biomarkers and prospective trials to address current limitations in RSA diagnosis and treatment.",
+          "key_findings": [
+            "Immune dysregulation at the maternal-fetal interface is implicated in RSA through multiple pathways including NK cell phenotypes, T-cell subsets, macrophage polarization, autoantibodies, and complement activation",
+            "Most immune findings are associative, vary with tissue source and gestational timing, and lack validation as independent causes or clinical tests",
+            "Established treatments like antiphospholipid syndrome management differ from candidate immunotherapies such as NK-cell interventions and intravenous immunoglobulin"
+          ],
+          "scientific_significance": "This review clarifies the current evidence landscape for immune mechanisms in RSA, identifying critical gaps in biomarker validation and the need for standardized approaches to improve clinical translation of immunological interventions."
+        },
+        "elapsed_seconds": 47.9724,
+        "input_tokens": 723,
+        "output_tokens": 275,
+        "thoughts_tokens": null,
+        "total_tokens": 998,
+        "model_eval_seconds": 42.5656,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052434",
+        "title": "Designing dislocation-driven polar vortex networks in twisted perovskites.",
+        "abstract": "NA: Twisting two atomic layers produces a geometric moiré pattern but bonding-induced interfacial reconstruction fundamentally transforms this into an ordered dislocation network-a distinction obscured in weakly bonded van der Waals systems. Although in-plane topological vortex nanostructures arising from twisting-induced lateral strain modulation have been linked to periodic moiré patterns in freestanding perovskite layers1-3 and 2D bilayers4, their coupling to the interfacial dislocation network in twisted layers remains unresolved. Here we demonstrate that twisted freestanding SrTiO3 (STO) layers undergo interfacial reconstruction into a network of screw dislocations, accompanied by the emergence of in-plane topological vortices. Unlike in previous reports, these vortices are associated with the dislocation network rather than with geometric moiré patterns. Four-dimensional scanning transmission electron microscopy (4DSTEM) reveals a beam deflection texture in registry with the interfacial dislocation network. A machine learning interatomic potential, trained on first-principles calculations, together with phase-field modelling, confirms that competing strains within the dislocation network stabilize polar vortex-antivortex pairs; first-principles calculations further reveal the emergence of an electronic superlattice with a well-defined periodicity. Our results establish twist-controlled dislocation networks as a new and versatile route to designing local polar and electronic structures in oxide materials.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11330-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11330-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052434/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how twisting atomic layers in perovskites creates dislocation networks and topological vortices. Using 4D scanning transmission electron microscopy and machine learning potentials, researchers observed that twisted SrTiO3 layers form screw dislocation networks, which stabilize polar vortex-antivortex pairs. The findings reveal a direct link between interfacial reconstruction and vortex emergence, advancing understanding of strain-driven structural design in oxide materials.\",\n  \"key_findings\": [\n    \"Twisted SrTiO3 layers form screw dislocation networks through interfacial reconstruction\",\n    \"Polar vortex-antivortex pairs are stabilized by competing strains within dislocation networks\",\n    \"First-principles calculations identify a periodic electronic superlattice emerging from the dislocation network\"\n  ],\n  \"scientific_significance\": \"This work establishes twist-controlled dislocation networks as a versatile mechanism for engineering local polar and electronic structures in oxide materials.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how twisting atomic layers in perovskites creates dislocation networks and topological vortices. Using 4D scanning transmission electron microscopy and machine learning potentials, researchers observed that twisted SrTiO3 layers form screw dislocation networks, which stabilize polar vortex-antivortex pairs. The findings reveal a direct link between interfacial reconstruction and vortex emergence, advancing understanding of strain-driven structural design in oxide materials.",
+          "key_findings": [
+            "Twisted SrTiO3 layers form screw dislocation networks through interfacial reconstruction",
+            "Polar vortex-antivortex pairs are stabilized by competing strains within dislocation networks",
+            "First-principles calculations identify a periodic electronic superlattice emerging from the dislocation network"
+          ],
+          "scientific_significance": "This work establishes twist-controlled dislocation networks as a versatile mechanism for engineering local polar and electronic structures in oxide materials."
+        },
+        "elapsed_seconds": 35.0461,
+        "input_tokens": 718,
+        "output_tokens": 195,
+        "thoughts_tokens": null,
+        "total_tokens": 913,
+        "model_eval_seconds": 29.8638,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43071267",
+        "title": "Incomplete microwave ablation triggers systemic immunosuppression through remodeling of the spleen and tumor-draining lymph nodes in a Lewis lung carcinoma model.",
+        "abstract": "NA: While microwave ablation (MWA) is established as a safe and effective treatment for lung cancer, incomplete MWA (iMWA) paradoxically promotes a pro-tumorigenic immunosuppressive microenvironment that accelerates residual disease progression. This study aims to elucidate the cellular mechanism by which iMWA induces systemic immunosuppression, specifically through remodeling the immune landscape of the spleen and tumor-draining lymph nodes (TdLNs) in a Lewis lung carcinoma (LLC) model. Our findings provide insights for developing novel immunomodulatory strategies for lung cancer patients following iMWA. Compared with the control and MWA groups, iMWA significantly elevated the proportion of immunosuppressive cells in both the spleen and TdLNs, as evidenced by increased frequencies of CD8⁺ PD-1⁺ T cells, myeloid-derived suppressor cells (MDSCs), and regulatory T cells (Tregs). Concurrently, iMWA induced mild activation of effector immune cells, characterized by a slight upregulation of effector memory T (TEM) cells, conventional type 1 dendritic cells (cDC1s), and major histocompatibility complex class I (MHC-I) expression on cDC1s. In summary, iMWA primarily establishes an immunosuppressive microenvironment within the spleen and TdLNs in lung cancer, while simultaneously triggering a weak activation of effector immune responses. These findings provide a theoretical basis for developing combinatorial strategies to reverse immunosuppression following iMWA, thereby improving the prognosis of lung cancer patients.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s12032-026-03474-5",
+        "doi_url": "https://doi.org/10.1007/s12032-026-03474-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43071267/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Medical oncology (Northwood, London, England)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated incomplete microwave ablation (iMWA) in Lewis lung carcinoma models to determine its impact on systemic immunosuppression. Using a murine LLC model, researchers analyzed spleen and tumor-draining lymph node (TdLN) immune landscapes. iMWA significantly increased immunosuppressive cell populations, including CD8⁺ PD-1⁺ T cells, myeloid-derived suppressor cells (MDSCs), and regulatory T cells (Tregs), while showing mild activation of effector immune cells. These findings indicate iMWA induces a pro-tumorigenic immunosuppressive microenvironment, suggesting potential for immunomodulatory strategies to improve outcomes post-ablation.\",\n  \"key_findings\": [\n    \"iMWA elevated immunosuppressive cell frequencies in spleen and TdLNs\",\n    \"Increased CD8⁺ PD-1⁺ T cells, MDSCs, and Tregs in iMWA groups\",\n    \"Mild activation of effector immune cells including TEM cells and cDC1s\"\n  ],\n  \"scientific_significance\": \"The study identifies a mechanism by which incomplete microwave ablation induces systemic immunosuppression in lung cancer, providing a foundation for immunomodulatory interventions to counteract residual disease progression after ablation.\"\n}",
+        "parsed": {
+          "summary": "This study investigated incomplete microwave ablation (iMWA) in Lewis lung carcinoma models to determine its impact on systemic immunosuppression. Using a murine LLC model, researchers analyzed spleen and tumor-draining lymph node (TdLN) immune landscapes. iMWA significantly increased immunosuppressive cell populations, including CD8⁺ PD-1⁺ T cells, myeloid-derived suppressor cells (MDSCs), and regulatory T cells (Tregs), while showing mild activation of effector immune cells. These findings indicate iMWA induces a pro-tumorigenic immunosuppressive microenvironment, suggesting potential for immunomodulatory strategies to improve outcomes post-ablation.",
+          "key_findings": [
+            "iMWA elevated immunosuppressive cell frequencies in spleen and TdLNs",
+            "Increased CD8⁺ PD-1⁺ T cells, MDSCs, and Tregs in iMWA groups",
+            "Mild activation of effector immune cells including TEM cells and cDC1s"
+          ],
+          "scientific_significance": "The study identifies a mechanism by which incomplete microwave ablation induces systemic immunosuppression in lung cancer, providing a foundation for immunomodulatory interventions to counteract residual disease progression after ablation."
+        },
+        "elapsed_seconds": 49.7936,
+        "input_tokens": 789,
+        "output_tokens": 270,
+        "thoughts_tokens": null,
+        "total_tokens": 1059,
+        "model_eval_seconds": 42.9011,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052435",
+        "title": "Bogong moths navigate with a light-dependent geomagnetic inclination compass.",
+        "abstract": "NA: Bogong moths (Agrotis infusa) migrate biannually up to 1,000 km between their breeding areas and geographically restricted aestivation sites in the Australian Alps1,2. These moths navigate towards their distant goal using the stars as a compass3 but navigate correctly even when the stars are obscured by clouds3, suggesting that their magnetic sense4 probably harnesses the Earth's magnetic field as a compass. However, the nature of this compass, and of the magnetic sense underlying it, remains unknown. Here we show that Bogong moths, tethered in a flight arena under a full-spectrum randomized starry night sky, navigate in their inherited migratory direction using the geomagnetic field alone. If the geomagnetic field is turned by 180°, or if inclination is inverted, moths fly in the opposite direction. If polarity is inverted, moths fail to turn. Furthermore, if violet-blue light (380 nm < λ < 500 nm) is removed from the illumination spectrum, or if tethered moths are exposed to weak broadband radiofrequency fields (150 kHz to 60 MHz), magnetic orientation is abolished. Our results indicate that Bogong moths use the geomagnetic field as an inclination compass for long-distance navigation at night and possess a light-dependent radical-pair-based magnetic sense5.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11322-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11322-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052435/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"Bogong moths navigate using Earth's magnetic field as an inclination compass during nocturnal migration, independent of stellar cues. Tethered moths in a flight arena maintained magnetic orientation using geomagnetic inclination, reversing direction when inclination was inverted or polarity flipped. Light in the violet-blue spectrum or weak radiofrequency fields disrupted magnetic navigation, indicating a light-dependent radical-pair mechanism for magnetic sensing.\",\n  \"key_findings\": [\n    \"Bogong moths use geomagnetic inclination for navigation when stars are obscured\",\n    \"Magnetic orientation reverses with 180° field rotation or inclination inversion\",\n    \"Violet-blue light or weak radiofrequency fields abolish magnetic navigation\"\n  ],\n  \"scientific_significance\": \"This study identifies a light-dependent radical-pair mechanism enabling precise geomagnetic inclination compass use in long-distance nocturnal migration.\"\n}",
+        "parsed": {
+          "summary": "Bogong moths navigate using Earth's magnetic field as an inclination compass during nocturnal migration, independent of stellar cues. Tethered moths in a flight arena maintained magnetic orientation using geomagnetic inclination, reversing direction when inclination was inverted or polarity flipped. Light in the violet-blue spectrum or weak radiofrequency fields disrupted magnetic navigation, indicating a light-dependent radical-pair mechanism for magnetic sensing.",
+          "key_findings": [
+            "Bogong moths use geomagnetic inclination for navigation when stars are obscured",
+            "Magnetic orientation reverses with 180° field rotation or inclination inversion",
+            "Violet-blue light or weak radiofrequency fields abolish magnetic navigation"
+          ],
+          "scientific_significance": "This study identifies a light-dependent radical-pair mechanism enabling precise geomagnetic inclination compass use in long-distance nocturnal migration."
+        },
+        "elapsed_seconds": 33.4634,
+        "input_tokens": 731,
+        "output_tokens": 179,
+        "thoughts_tokens": null,
+        "total_tokens": 910,
+        "model_eval_seconds": 27.0133,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43071277",
+        "title": "Interleukin-10 in Endometriosis: Mechanistic Insights into Macrophage Plasticity, Immune Tolerance, and Lesion Persistence.",
+        "abstract": "NA: Endometriosis is a chronic inflammatory yet immune-permissive disease in which ectopic endometrial-like lesions persist despite immune activation within the peritoneal cavity. Interleukin-10 (IL-10), traditionally regarded as an anti-inflammatory cytokine, has emerged as a context-dependent regulator of this paradox. This review critically synthesizes mechanistic evidence on IL-10 in endometriosis, with emphasis on macrophage polarization, immune tolerance, angiogenesis, stromal invasion, fibrosis, and lesion persistence. Current data do not support IL-10 as a uniformly elevated systemic biomarker. Instead, circulating IL-10 is inconsistent, whereas peritoneal-fluid and lesion-level IL-10 more closely reflect local immune organization. Macrophage involvement cannot be resolved by a simple M1/M2 axis. Single-cell, high-dimensional, and spatial studies instead identify lesion- and compartment-specific states that combine variable antigen presentation, phagocytosis, metabolic programming, stromal crosstalk, and repair-associated functions. Studies of plasmacytoid dendritic cell (pDC)-derived IL-10 provide mechanistic preclinical evidence for early angiogenic lesion establishment through IL-10R signaling and partly VEGF-dependent endothelial activation. Regulatory T cells (Tregs), IL-10-producing Th17 cells, NK-cell dysfunction, mast cells, myeloid-derived suppressor cells (MDSCs), and stromal cells further contribute to localized IL-10-associated networks that support immune escape and lesion adaptation. Importantly, IL-10 can become profibrotic in deep endometriosis by activating persistent STAT3-dependent myofibroblast and collagen programs in disease-conditioned stromal cells. Preclinical evidence does not support indiscriminate systemic IL-10 blockade or supplementation. Candidate strategies warranting further experimental investigation include local or upstream modulation of IL-10-producing niches, including pDC/CD36 signaling, Treg recruitment, macrophage chemokine and metabolic pathways, IDO1/IL-33 signaling, and fibrosis-associated IL-6/STAT3 contexts. In conclusion, IL-10 should be interpreted as a cellular-source-, compartment-, stage-, and lesion-state-dependent regulator of endometriosis persistence.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1007/s43032-026-02245-x",
+        "doi_url": "https://doi.org/10.1007/s43032-026-02245-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43071277/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Reproductive sciences (Thousand Oaks, Calif.)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines IL-10's role in endometriosis, focusing on its context-dependent regulation of macrophage plasticity, immune tolerance, and lesion persistence. It highlights that IL-10 levels vary by compartment, with peritoneal fluid and lesions showing more consistent local signaling than systemic circulation. The study emphasizes complex, non-uniform mechanisms involving multiple cell types and pathways, including angiogenesis, fibrosis, and immune evasion, without supporting IL-10 as a universal biomarker or target for systemic intervention.\",\n  \"key_findings\": [\n    \"IL-10 levels are compartment-specific, with peritoneal fluid and lesions reflecting local immune activity better than systemic circulation\",\n    \"Macrophage states in endometriosis involve heterogeneous, non-M1/M2 polarization mechanisms combining antigen presentation, phagocytosis, and metabolic programming\",\n    \"IL-10 can drive profibrotic responses in deep endometriosis via STAT3-dependent myofibroblast activation in disease-conditioned stromal cells\"\n  ],\n  \"scientific_significance\": \"This work redefines IL-10 as a context-dependent regulator of endometriosis persistence, emphasizing compartment-specific and lesion-state-dependent mechanisms that challenge simplistic immunological models.\"\n}",
+        "parsed": {
+          "summary": "This review examines IL-10's role in endometriosis, focusing on its context-dependent regulation of macrophage plasticity, immune tolerance, and lesion persistence. It highlights that IL-10 levels vary by compartment, with peritoneal fluid and lesions showing more consistent local signaling than systemic circulation. The study emphasizes complex, non-uniform mechanisms involving multiple cell types and pathways, including angiogenesis, fibrosis, and immune evasion, without supporting IL-10 as a universal biomarker or target for systemic intervention.",
+          "key_findings": [
+            "IL-10 levels are compartment-specific, with peritoneal fluid and lesions reflecting local immune activity better than systemic circulation",
+            "Macrophage states in endometriosis involve heterogeneous, non-M1/M2 polarization mechanisms combining antigen presentation, phagocytosis, and metabolic programming",
+            "IL-10 can drive profibrotic responses in deep endometriosis via STAT3-dependent myofibroblast activation in disease-conditioned stromal cells"
+          ],
+          "scientific_significance": "This work redefines IL-10 as a context-dependent regulator of endometriosis persistence, emphasizing compartment-specific and lesion-state-dependent mechanisms that challenge simplistic immunological models."
+        },
+        "elapsed_seconds": 54.26,
+        "input_tokens": 942,
+        "output_tokens": 266,
+        "thoughts_tokens": null,
+        "total_tokens": 1208,
+        "model_eval_seconds": 44.7462,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
