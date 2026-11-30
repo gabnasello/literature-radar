@@ -82,7 +82,30 @@ send_telegram <- function(message) {
   invisible(payload)
 }
 
-# The weekly overview lists the latest checked report for each journal and keyword.
+# The overview must show only sources processed in the latest retrieval batch.
+# Older journal reports remain available on the site, but must not be presented as
+# journals checked this week.
+journal_latest <- Filter(function(x) !is.null(x$latest_report), site$journals)
+keyword_latest <- Filter(function(x) !is.null(x$latest_report), site$keywords)
+latest_reports <- c(
+  lapply(journal_latest, function(x) x$latest_report),
+  lapply(keyword_latest, function(x) x$latest_report)
+)
+report_dates <- vapply(latest_reports, function(x) {
+  substr(site_text(x$generated_at_utc), 1L, 10L)
+}, character(1))
+report_dates <- report_dates[nzchar(report_dates)]
+latest_batch_date <- if (length(report_dates)) max(report_dates) else ""
+
+journal_latest <- Filter(function(x) {
+  !is.null(x$latest_report) &&
+    identical(substr(site_text(x$latest_report$generated_at_utc), 1L, 10L), latest_batch_date)
+}, journal_latest)
+keyword_latest <- Filter(function(x) {
+  !is.null(x$latest_report) &&
+    identical(substr(site_text(x$latest_report$generated_at_utc), 1L, 10L), latest_batch_date)
+}, keyword_latest)
+
 journal_lines <- vapply(journal_latest, function(journal) {
   report <- journal$latest_report
   sprintf("• %s: <b>%d</b> papers", html_escape(journal$name), as.integer(report$article_count))
@@ -93,6 +116,10 @@ keyword_lines <- vapply(keyword_latest, function(keyword) {
 }, character(1))
 overview <- c(
   "<b>Literature Radar · Weekly update</b>",
+  "",
+  sprintf("<b>This run: %d journal(s) + %d keyword search(es)</b>",
+    length(journal_lines), length(keyword_lines)),
+  "<i>The keyword search covers PubMed across all journals.</i>",
   "",
   "<b>Journals checked</b>",
   if (length(journal_lines)) journal_lines else "• None",
