@@ -72,7 +72,7 @@ test_that("site data joins papers, immutable reports, and successful summaries",
         status = "ok",
         model = "qwen3:4b",
         parsed = list(
-          summary = paste(rep("evidence", 45), collapse = " "),
+          summary = paste0(paste(rep("evidence", 45), collapse = " "), "."),
           key_findings = list("A reported finding."),
           study_type = "Experimental study",
           scientific_significance = "The study adds evidence about the process under investigation."
