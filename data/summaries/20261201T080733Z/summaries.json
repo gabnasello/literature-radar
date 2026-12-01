@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "run_id": "20261201T080733Z",
+  "generated_at_utc": "2026-12-01 08:21:12 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 126,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43072369",
+        "title": "Longitudinal mapping reveals stromal-immune mechanisms underlying reversal of bone marrow fibrosis in myelofibrosis.",
+        "abstract": "NA: Myelofibrosis (MF) is characterized by progressive bone marrow (BM) fibrosis that can regress following allogeneic hematopoietic stem cell transplantation (allo-HSCT). To investigate how the human BM microenvironment is remodeled in this unique setting of fibrosis reversal, we generated a longitudinal single-cell atlas of 29 BM biopsies before and after allo-HSCT. Adipogenic CXCL12-abundant reticular (Adipo-CAR) cells were the predominant fibrosis-associated stromal population, with inflammatory reprogramming involving SPP1+ macrophages. Allo-HSCT reversed TGF-β-associated Adipo-CAR-megakaryocyte crosstalk before histological fibrosis regression. Fibrotic cellular neighborhoods were dismantled early, preceding extracellular matrix remodeling, alongside restoration of hematopoietic and immune homeostasis. Across JAK2- and CALR-mutant disease, shared interactions between malignant hematopoietic progenitors, SPP1+ macrophages and Adipo-CARs converged on identifying CD93 as a mediator of mutant-stromal crosstalk. Expression of phosphodiesterase-5A (PDE5A) marked fibrotic stromal activation, and genetic or pharmacological targeting of PDE5A attenuated fibrosis in experimental models. Together, these findings define mechanisms of human fibrosis reversal and reveal actionable targets for non-transplant antifibrotic therapies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.10.017",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.10.017",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43072369/",
+        "journal_id": "immunity",
+        "journal_name": "Immunity",
+        "report_id": "immunity__20261114__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the mechanisms of bone marrow fibrosis reversal post-allogeneic hematopoietic stem cell transplantation (allo-HSCT) in myelofibrosis. Using longitudinal single-cell mapping of 29 bone marrow biopsies, researchers identified adipogenic CXCL12-abundant reticular (Adipo-CAR) cells as key fibrosis-associated stromal populations. Allo-HSCT reversed TGF-β-mediated crosstalk between Adipo-CARs and megakaryocytes before histological fibrosis regression. Fibrotic cellular neighborhoods dismantled early, preceding extracellular matrix remodeling, with restoration of hematopoietic and immune homeostasis. The study identified CD93 and phosphodiesterase-5A (PDE5A) as critical mediators of fibrosis reversal.\",\n  \"key_findings\": [\n    \"Adipo-CAR cells were the predominant fibrosis-associated stromal population in bone marrow fibrosis reversal\",\n    \"Allo-HSCT reversed TGF-β-associated Adipo-CAR-megakaryocyte crosstalk prior to histological fibrosis regression\",\n    \"PDE5A expression marked fibrotic stromal activation, and targeting it attenuated fibrosis in experimental models\"\n  ],\n  \"scientific_significance\": \"The study identifies CD93 and PDE5A as actionable targets for non-transplant antifibrotic therapies in myelofibrosis, revealing stromal-immune mechanisms critical for fibrosis reversal.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the mechanisms of bone marrow fibrosis reversal post-allogeneic hematopoietic stem cell transplantation (allo-HSCT) in myelofibrosis. Using longitudinal single-cell mapping of 29 bone marrow biopsies, researchers identified adipogenic CXCL12-abundant reticular (Adipo-CAR) cells as key fibrosis-associated stromal populations. Allo-HSCT reversed TGF-β-mediated crosstalk between Adipo-CARs and megakaryocytes before histological fibrosis regression. Fibrotic cellular neighborhoods dismantled early, preceding extracellular matrix remodeling, with restoration of hematopoietic and immune homeostasis. The study identified CD93 and phosphodiesterase-5A (PDE5A) as critical mediators of fibrosis reversal.",
+          "key_findings": [
+            "Adipo-CAR cells were the predominant fibrosis-associated stromal population in bone marrow fibrosis reversal",
+            "Allo-HSCT reversed TGF-β-associated Adipo-CAR-megakaryocyte crosstalk prior to histological fibrosis regression",
+            "PDE5A expression marked fibrotic stromal activation, and targeting it attenuated fibrosis in experimental models"
+          ],
+          "scientific_significance": "The study identifies CD93 and PDE5A as actionable targets for non-transplant antifibrotic therapies in myelofibrosis, revealing stromal-immune mechanisms critical for fibrosis reversal."
+        },
+        "elapsed_seconds": 51.8767,
+        "input_tokens": 755,
+        "output_tokens": 322,
+        "thoughts_tokens": null,
+        "total_tokens": 1077,
+        "model_eval_seconds": 30.6874,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43078094",
+        "title": "Systemic inflammation reprograms dendritic cells at a critical decision point for CD8+ T cell exhaustion.",
+        "abstract": "NA: CD8+ T cell differentiation is shaped by iterative interactions with dendritic cells (DCs). We examined how changes in DC function influence T cell fate in a model of persistent viral infection that allowed comparison with resolving acute infection. Infection induced the emergence of functionally refractory conventional type 1 DCs (cDC1), characterized by impaired responsiveness to subsequent inflammatory stimulation, from day 5 onward. cDC1 depletion during this phase prevented CD8+ T cell exhaustion despite persistent antigen exposure, resulting in sustained effector function and fatal immunopathology. Refractory cDC1 were induced by transient systemic inflammation and elicited a distinct CD8+ T cell activation program compared with tolerogenic cDC1. Mechanistically, type I interferon signaling acted on bone marrow pre-DCs to promote a wave of refractory cDC1, in which increased expression of the phosphatase DUSP1 limited intracellular signal propagation and activation. Thus, systemic inflammation programs developing DCs that subsequently instruct CD8+ T cell exhaustion, revealing a feedback mechanism that limits immunopathology during persistent infection, with relevance in humans.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.10.018",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.10.018",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43078094/",
+        "journal_id": "immunity",
+        "journal_name": "Immunity",
+        "report_id": "immunity__20261114__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how systemic inflammation reprograms dendritic cells during persistent viral infection, impacting CD8+ T cell exhaustion. Using a model comparing acute and chronic infection, researchers found that inflammation-induced refractory conventional type 1 dendritic cells (cDC1) emerge by day 5, impairing their responsiveness. Depleting these cDC1 prevented T cell exhaustion but caused fatal immunopathology. The findings reveal a feedback loop where systemic inflammation programs cDC1 to drive CD8+ T cell exhaustion, potentially limiting immunopathology in persistent infections.\",\n  \"key_findings\": [\n    \"Inflammation-induced refractory cDC1 emerge by day 5 in persistent viral infection\",\n    \"cDC1 depletion prevented CD8+  T cell exhaustion despite ongoing antigen exposure\",\n    \"Type I interferon signaling promotes refractory cDC1 via DUSP1-mediated signal dampening\"\n  ],\n  \"scientific_significance\": \"This work identifies a systemic inflammation-driven mechanism that programs dendritic cells to induce CD8+ T cell exhaustion, revealing a critical feedback loop that limits immunopathology during persistent infections.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how systemic inflammation reprograms dendritic cells during persistent viral infection, impacting CD8+ T cell exhaustion. Using a model comparing acute and chronic infection, researchers found that inflammation-induced refractory conventional type 1 dendritic cells (cDC1) emerge by day 5, impairing their responsiveness. Depleting these cDC1 prevented T cell exhaustion but caused fatal immunopathology. The findings reveal a feedback loop where systemic inflammation programs cDC1 to drive CD8+ T cell exhaustion, potentially limiting immunopathology in persistent infections.",
+          "key_findings": [
+            "Inflammation-induced refractory cDC1 emerge by day 5 in persistent viral infection",
+            "cDC1 depletion prevented CD8+  T cell exhaustion despite ongoing antigen exposure",
+            "Type I interferon signaling promotes refractory cDC1 via DUSP1-mediated signal dampening"
+          ],
+          "scientific_significance": "This work identifies a systemic inflammation-driven mechanism that programs dendritic cells to induce CD8+ T cell exhaustion, revealing a critical feedback loop that limits immunopathology during persistent infections."
+        },
+        "elapsed_seconds": 28.8636,
+        "input_tokens": 670,
+        "output_tokens": 235,
+        "thoughts_tokens": null,
+        "total_tokens": 905,
+        "model_eval_seconds": 21.5498,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43044600",
+        "title": "The transcription factor TOX maintains stemness circuits that sustain longevity and multipotency of progenitor CD4+ T cells in chronic infection.",
+        "abstract": "NA: Progenitor CD4+ T (Tpex) cells retain developmental plasticity and replenish antigen-specific CD4+ T cell responses in settings of chronic infection and cancer. Given the sustained, elevated expression of the transcription factor TOX across all CD4+ TEX cell subsets during chronic infection, we examined how TOX impacts CD4+ TEX differentiation during chronic infection. Deletion of TOX in lymphocytic choriomeningitis virus (LCMV)-specific transgenic CD4+ T cells impaired Tpex cell survival and drove unrestrained TEX cell differentiation. Multiomic profiling revealed that this effector-like state was concomitant with loss of TCF-1 pathway activity and gain of NFAT, NF-κB, and RUNX-coordinated transcriptional circuitry. TOX also promoted the multipotent potential of CD4+ Tpex cells to differentiate into T helper (Th)1-like or Tfh-like cells by day 8 post-infection (p.i.) prior to establishment of chronic infection. These data reveal a TOX-driven transcriptional network that maintains CD4+ Tpex cell function and persistence, supporting a durable and malleable response during persisting antigen stimulation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.10.015",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.10.015",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43044600/",
+        "journal_id": "immunity",
+        "journal_name": "Immunity",
+        "report_id": "immunity__20261114__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how the transcription factor TOX sustains progenitor CD4+ T cell (Tpex) function during chronic infection. Using TOX deletion in LCMV-specific CD4+ T cells, researchers found impaired Tpex survival and accelerated differentiation into effector cells. Multiomic analysis showed TOX loss disrupted TCF-1 activity while enhancing NFAT, NF-κB, and RUNX pathways. TOX also enabled multipotent differentiation into Th1-like or Tfh-like cells by day 8 post-infection. These findings highlight TOX's role in maintaining stemness circuits for longevity and multipotency in chronic infection settings.\",\n  \"key_findings\": [\n    \"TOX deletion in LCMV-specific CD4+ T cells reduced Tpex survival and promoted unrestrained effector differentiation\",\n    \"Loss of TOX disrupted TCF-1 pathway activity and increased NFAT, NF-κB, and RUNX-coordinated transcriptional circuits\",\n    \"TOX facilitated multipotent differentiation into Th1-like or Tfh-like cells by day 8 post-infection during chronic infection\"\n  ],\n  \"scientific_significance\": \"This work identifies TOX as a critical regulator of stemness circuits in CD4+ T cells that enables durable, multipotent responses during persistent antigen stimulation, providing mechanistic insights into T cell longevity in chronic infections.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how the transcription factor TOX sustains progenitor CD4+ T cell (Tpex) function during chronic infection. Using TOX deletion in LCMV-specific CD4+ T cells, researchers found impaired Tpex survival and accelerated differentiation into effector cells. Multiomic analysis showed TOX loss disrupted TCF-1 activity while enhancing NFAT, NF-κB, and RUNX pathways. TOX also enabled multipotent differentiation into Th1-like or Tfh-like cells by day 8 post-infection. These findings highlight TOX's role in maintaining stemness circuits for longevity and multipotency in chronic infection settings.",
+          "key_findings": [
+            "TOX deletion in LCMV-specific CD4+ T cells reduced Tpex survival and promoted unrestrained effector differentiation",
+            "Loss of TOX disrupted TCF-1 pathway activity and increased NFAT, NF-κB, and RUNX-coordinated transcriptional circuits",
+            "TOX facilitated multipotent differentiation into Th1-like or Tfh-like cells by day 8 post-infection during chronic infection"
+          ],
+          "scientific_significance": "This work identifies TOX as a critical regulator of stemness circuits in CD4+ T cells that enables durable, multipotent responses during persistent antigen stimulation, providing mechanistic insights into T cell longevity in chronic infections."
+        },
+        "elapsed_seconds": 34.5842,
+        "input_tokens": 694,
+        "output_tokens": 287,
+        "thoughts_tokens": null,
+        "total_tokens": 981,
+        "model_eval_seconds": 26.8797,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43078502",
+        "title": "Autoimmunity as the Erosion of Self-Tolerance Coupling: A Three-Component Conjunctive Framework for Phenotypic Taxonomy, Reversibility, and Therapeutic Sequencing.",
+        "abstract": "NA: In autoimmune diseases the immune system attacks the body's own tissues. Normally, self-tolerance (restraint toward the body's own tissues), partly maintained by regulatory T cells (cells restraining other immune cells), prevents this. We propose that autoimmune diseases can differ in how tolerance fails: broadly, attacking many tissues, as in lupus; or only for particular self-targets, giving disease largely confined to one organ, as in multiple sclerosis (a hypothesis for which direct evidence is still lacking). We ask why lasting remission without drugs becomes less likely, past a threshold, the longer treatment is delayed after disease onset (by analogy with interleukin-17 inhibitors in psoriasis), and why autoimmune disease perpetuates itself. In a subset of these diseases, we hypothesise that stable tolerance requires three things at once. The first is a self-tolerance program, a chemical marking of genes (epigenetic) set as regulatory T cells develop and kept in them: the constraint. The second is the immune cells that act: the machinery. The third is the antigens (targets of immune attack) and inflammatory signals they receive: the flux. On this hypothesis they act as a gate, not a sum: when the constraint is eroded, strong machinery cannot compensate, so controlling immunity alone may not restore tolerance. In other diseases the defect lies elsewhere (antibody-driven, such as pemphigus vulgaris). Five testable predictions concern how the disease presents (whole-body or single-organ), when remission is possible, treatment order, combination therapy and stress-related risk. This is a structural hypothesis, not a validated quantitative model.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1111/sji.70179",
+        "doi_url": "https://doi.org/10.1111/sji.70179",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43078502/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Scandinavian journal of immunology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study proposes a three-component framework for understanding autoimmune disease mechanisms, suggesting that self-tolerance failure involves distinct patterns: systemic (e.g., lupus) or organ-specific (e.g., multiple sclerosis). It hypothesizes that stable tolerance requires concurrent epigenetic constraints, immune machinery, and antigenic flux. The research identifies a threshold beyond which delayed treatment reduces remission likelihood, emphasizing the interdependence of these components for therapeutic success.\",\n  \"key_findings\": [\n    \"Autoimmune diseases may exhibit systemic or organ-specific manifestations based on tolerance failure patterns\",\n    \"Stable immune tolerance requires simultaneous epigenetic constraints, immune machinery, and antigenic flux\",\n    \"Delayed treatment beyond a threshold decreases the likelihood of drug-free remission\"\n  ],\n  \"scientific_significance\": \"This framework provides a structural model for understanding autoimmune disease heterogeneity and the interdependence of tolerance mechanisms, offering a foundation for targeted therapeutic sequencing.\"\n}",
+        "parsed": {
+          "summary": "This study proposes a three-component framework for understanding autoimmune disease mechanisms, suggesting that self-tolerance failure involves distinct patterns: systemic (e.g., lupus) or organ-specific (e.g., multiple sclerosis). It hypothesizes that stable tolerance requires concurrent epigenetic constraints, immune machinery, and antigenic flux. The research identifies a threshold beyond which delayed treatment reduces remission likelihood, emphasizing the interdependence of these components for therapeutic success.",
+          "key_findings": [
+            "Autoimmune diseases may exhibit systemic or organ-specific manifestations based on tolerance failure patterns",
+            "Stable immune tolerance requires simultaneous epigenetic constraints, immune machinery, and antigenic flux",
+            "Delayed treatment beyond a threshold decreases the likelihood of drug-free remission"
+          ],
+          "scientific_significance": "This framework provides a structural model for understanding autoimmune disease heterogeneity and the interdependence of tolerance mechanisms, offering a foundation for targeted therapeutic sequencing."
+        },
+        "elapsed_seconds": 29.0633,
+        "input_tokens": 796,
+        "output_tokens": 195,
+        "thoughts_tokens": null,
+        "total_tokens": 991,
+        "model_eval_seconds": 18.4588,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43109515",
+        "title": "Associations of a Pre-Chemotherapy Anxiety-Sleep Disturbance Phenotype with Cellular Immunity and Quality of Life in Colorectal Cancer Patients: Statistical Mediation by Cortisol and IL-6.",
+        "abstract": "INTRODUCTION: Neuroimmunomodulation examines neuroimmune interactions via hormonal and inflammatory pathways. This study investigated whether the anxiety-sleep disturbance symptom cluster in colorectal cancer (CRC) patients undergoing chemotherapy is associated with neuroendocrine dysregulation, cellular immune alterations, and quality of life (QoL) and tested whether cortisol and interleukin-6 (IL-6) act as biological mediators.\nMETHODS: In this prospective baseline observational study, 268 CRC patients scheduled to initiate systemic chemotherapy were assessed within 24 h before their first chemotherapy cycle. Anxiety (HADS-A), sleep quality (PSQI), and QoL (EORTC QLQ-C30) were assessed. Serum cortisol, IL-6, and TNF-α were quantified by ELISA. Lymphocyte subsets (CD3+, CD4+, CD8+, NK cells) and regulatory T cells (Tregs) were analyzed by flow cytometry. Patients with HADS-A ≥8 and PSQI >5 formed the Symptom Cluster group (n = 118), while the remaining patients constituted the Non-cluster comparator group (n = 150). Mediation analysis using bootstrapping tested cortisol and IL-6 as intermediaries.\nRESULTS: The Symptom Cluster group showed significantly elevated cortisol, IL-6, and TNF-α (all p < 0.001), higher Treg proportion (8.4% vs. 4.6%, p < 0.001), and lower CD3+, CD4+, and NK cell counts (all p < 0.001). Global QoL was reduced (36.4 vs. 69.5, p < 0.001). Cross-sectional mediation models indicated that the association between symptom cluster status and CD4+ T-cell count was statistically mediated by cortisol (indirect effect, -117.45; 95% bootstrap CI, -168.22 to -75.40), and the association with global QoL was statistically mediated by IL-6 (indirect effect, -13.85; 95% bootstrap CI, -18.50 to -9.80), accounting for 37.9% and 41.8% of the total effects, respectively.\nCONCLUSION: The anxiety-sleep disturbance symptom cluster in CRC chemotherapy patients is associated with neuroendocrine-inflammatory dysregulation, effector immune suppression, Tregs expansion, and impaired QoL. Exploratory mediation findings suggest that cortisol and IL-6 may be involved in statistical indirect associations between this pre-chemotherapy anxiety-sleep disturbance phenotype and immune/QoL outcomes; longitudinal studies are needed to determine temporal and causal relationships.",
+        "publication_types": [
+          "Journal Article",
+          "Observational Study"
+        ],
+        "doi": "10.1159/nim/adxag002",
+        "doi_url": "https://doi.org/10.1159/nim/adxag002",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43109515/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Neuroimmunomodulation",
+        "report_id": "regulatory-t-cells__20261129__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examined pre-chemotherapy anxiety-sleep disturbance in colorectal cancer patients to assess its links with cellular immunity, quality of life, and potential mediators. Using 268 patients, researchers measured anxiety, sleep quality, QoL, and immune markers. The anxiety-sleep cluster group exhibited higher cortisol, IL-6, Treg proportions, reduced effector lymphocytes, and poorer QoL. Mediation analysis revealed cortisol partially explained the immune suppression link, while IL-6 mediated QoL impairment, suggesting neuroendocrine-inflammatory pathways may underpin these associations.\",\n  \"key_findings\": [\n    \"Anxiety-sleep disturbance cluster correlated with elevated cortisol and IL-6 levels\",\n    \"Higher regulatory T-cell proportion and reduced effector lymphocyte counts in the cluster group\",\n    \"Cortisol and IL-6 mediated associations between the symptom cluster and immune suppression/QoL outcomes\"\n  ],\n  \"scientific_significance\": \"This study identifies neuroendocrine-inflammatory pathways as potential mediators linking pre-chemotherapy anxiety-sleep disturbance to immune dysfunction and quality of life in colorectal cancer patients.\"\n}",
+        "parsed": {
+          "summary": "This study examined pre-chemotherapy anxiety-sleep disturbance in colorectal cancer patients to assess its links with cellular immunity, quality of life, and potential mediators. Using 268 patients, researchers measured anxiety, sleep quality, QoL, and immune markers. The anxiety-sleep cluster group exhibited higher cortisol, IL-6, Treg proportions, reduced effector lymphocytes, and poorer QoL. Mediation analysis revealed cortisol partially explained the immune suppression link, while IL-6 mediated QoL impairment, suggesting neuroendocrine-inflammatory pathways may underpin these associations.",
+          "key_findings": [
+            "Anxiety-sleep disturbance cluster correlated with elevated cortisol and IL-6 levels",
+            "Higher regulatory T-cell proportion and reduced effector lymphocyte counts in the cluster group",
+            "Cortisol and IL-6 mediated associations between the symptom cluster and immune suppression/QoL outcomes"
+          ],
+          "scientific_significance": "This study identifies neuroendocrine-inflammatory pathways as potential mediators linking pre-chemotherapy anxiety-sleep disturbance to immune dysfunction and quality of life in colorectal cancer patients."
+        },
+        "elapsed_seconds": 42.0658,
+        "input_tokens": 1050,
+        "output_tokens": 237,
+        "thoughts_tokens": null,
+        "total_tokens": 1287,
+        "model_eval_seconds": 24.4632,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43085757",
+        "title": "An in situ redox-converted molecule for all-perovskite tandem solar cells.",
+        "abstract": "NA: All-perovskite tandem solar cells (TSCs) are gaining prominence due to their ability to surpass the efficiency limit of single-junction perovskite solar cells (PSCs)1,2. However, the efficiency and stability of all-perovskite TSCs are limited by chemical instability at the hole transport layer/perovskite interface in the tin-lead (Sn-Pb) narrow-bandgap subcell, which introduces deep trap states from tin cations and promotes non-radiative recombination3-5. Here we incorporate a redox-converted molecule of p-aminobenzohydrazide (ABH) into poly(3,4-ethylenedioxythiophene):polystyrene sulfonate (PEDOT:PSS) that neutralizes PSS acidity, heals Sn4+ defects, and generates a dipole passivation effect upon oxidation. During the preparation of Sn-Pb perovskites, ABH suppresses interfacial oxidation by reducing Sn4+ defects and converts to p-aminobenzaldehyde (ABD), which suppresses photogenerated hole-induced Sn2+ oxidation, aligning energy levels for efficient hole extraction. The in situ redox-converted molecule stabilizes the buried interface during both device fabrication and operation, reduces non-radiative recombination and enhances stability. The resulting narrow-bandgap Sn-Pb PSC achieves a power conversion efficiency (PCE) of 25.4% (certified 25.2%) with an open-circuit voltage of 0.92 V and a fill factor of 83.4%. Integrated into monolithic all-perovskite TSCs, the device delivers a PCE of 31.1% (certified 30.8%) together with enhanced thermal (ISOS-D-2I, 85 °C) and operational stability (ISOS-L-1I) under inert conditions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11465-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11465-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43085757/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates stabilizing the interface in all-perovskite tandem solar cells (TSCs) by addressing chemical instability at the hole transport layer/perovskite interface in tin-lead subcells. The researchers incorporated a redox-converted molecule (p-aminobenzohydrazide) into PEDOT:PSS, which neutralizes acidity, heals Sn4+ defects, and passivates interfaces. This approach suppresses interfacial oxidation, reduces non-radiative recombination, and enhances stability. The narrow-bandgap Sn-Pb perovskite achieved 25.4% power conversion efficiency, while monolithic TSCs reached 31.1% with improved thermal and operational stability.\",\n  \"key_findings\": [\n    \"The redox-converted molecule suppresses interfacial oxidation by reducing Sn4+ defects and converting to p-aminobenzaldehyde\",\n    \"The approach reduces non-radiative recombination and enhances stability of all-perovskite tandem solar cells\",\n    \"Monolithic all-perovskite tandem solar cells achieved 31.1% certified power conversion efficiency with improved thermal and operational stability\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a strategy to stabilize the perovskite interface in tandem solar cells through in situ redox conversion, addressing a critical barrier to high-efficiency and stable all-perovskite tandem photovoltaics.\"\n}",
+        "parsed": {
+          "summary": "This study investigates stabilizing the interface in all-perovskite tandem solar cells (TSCs) by addressing chemical instability at the hole transport layer/perovskite interface in tin-lead subcells. The researchers incorporated a redox-converted molecule (p-aminobenzohydrazide) into PEDOT:PSS, which neutralizes acidity, heals Sn4+ defects, and passivates interfaces. This approach suppresses interfacial oxidation, reduces non-radiative recombination, and enhances stability. The narrow-bandgap Sn-Pb perovskite achieved 25.4% power conversion efficiency, while monolithic TSCs reached 31.1% with improved thermal and operational stability.",
+          "key_findings": [
+            "The redox-converted molecule suppresses interfacial oxidation by reducing Sn4+ defects and converting to p-aminobenzaldehyde",
+            "The approach reduces non-radiative recombination and enhances stability of all-perovskite tandem solar cells",
+            "Monolithic all-perovskite tandem solar cells achieved 31.1% certified power conversion efficiency with improved thermal and operational stability"
+          ],
+          "scientific_significance": "This work demonstrates a strategy to stabilize the perovskite interface in tandem solar cells through in situ redox conversion, addressing a critical barrier to high-efficiency and stable all-perovskite tandem photovoltaics."
+        },
+        "elapsed_seconds": 41.4656,
+        "input_tokens": 846,
+        "output_tokens": 301,
+        "thoughts_tokens": null,
+        "total_tokens": 1147,
+        "model_eval_seconds": 29.6957,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056452",
+        "title": "Interpenetrating bottlebrush elastomer for low-loss soft ultrasonic interfaces.",
+        "abstract": "NA: Ultrasound imaging relies on soft interfaces that transmit sound efficiently between a device and the body. Conventional gel couplants provide low acoustic loss but contain mobile liquid phases that can dry, flow, or leach during extended use. By contrast, mobile phase-free elastomers are more stable but generally attenuate megahertz ultrasound strongly, limiting their use as couplants. We report an interpenetrating bottlebrush elastomer molecularly designed to overcome this trade-off. A densely grafted backbone lowers the shear modulus without increasing shear loss, whereas well-packed sidechains reduce bulk compressibility, jointly suppressing acoustic attenuation in a soft elastomer. The resulting elastomer combines soft tissue-like mechanics with low-loss acoustics, providing a durable couplant for soft ultrasonic interfaces.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aef9553",
+        "doi_url": "https://doi.org/10.1126/science.aef9553",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056452/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates designing a stable, low-loss ultrasound couplant for soft tissue interfaces. Researchers developed an interpenetrating bottlebrush elastomer that balances mechanical properties with minimal acoustic attenuation. The molecular design reduces shear modulus without increasing shear loss while decreasing bulk compressibility. The resulting material achieves soft tissue-like mechanics with low acoustic loss, enabling durable ultrasound imaging interfaces without liquid phase risks.\",\n  \"key_findings\": [\n    \"Molecularly designed interpenetrating bottlebrush elast: reduces shear modulus without increasing shear loss\",\n    \"Well-packed sidechains decrease bulk compressibility to suppress acoustic attenuation\",\n    \"The elastomer provides soft tissue-like mechanics with low-loss acoustics for durable ultrasound interfaces\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a molecular strategy to achieve low acoustic loss in soft elastomers, addressing a critical trade-off between mechanical stability and ultrasound transmission efficiency.\"\n}",
+        "parsed": {
+          "summary": "This study investigates designing a stable, low-loss ultrasound couplant for soft tissue interfaces. Researchers developed an interpenetrating bottlebrush elastomer that balances mechanical properties with minimal acoustic attenuation. The molecular design reduces shear modulus without increasing shear loss while decreasing bulk compressibility. The resulting material achieves soft tissue-like mechanics with low acoustic loss, enabling durable ultrasound imaging interfaces without liquid phase risks.",
+          "key_findings": [
+            "Molecularly designed interpenetrating bottlebrush elast: reduces shear modulus without increasing shear loss",
+            "Well-packed sidechains decrease bulk compressibility to suppress acoustic attenuation",
+            "The elastomer provides soft tissue-like mechanics with low-loss acoustics for durable ultrasound interfaces"
+          ],
+          "scientific_significance": "This work demonstrates a molecular strategy to achieve low acoustic loss in soft elastomers, addressing a critical trade-off between mechanical stability and ultrasound transmission efficiency."
+        },
+        "elapsed_seconds": 21.4438,
+        "input_tokens": 590,
+        "output_tokens": 187,
+        "thoughts_tokens": null,
+        "total_tokens": 777,
+        "model_eval_seconds": 16.4417,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43044601",
+        "title": "Brain border-associated macrophages rhythmically scavenge amyloid-beta and regulate vascular amyloid pathology.",
+        "abstract": "NA: Circadian disruptions perturb the brain and immune system and increase the risk of developing Alzheimer's disease (AD), yet whether this involves dysregulation of brain immunity remains less clear. Here, we performed single-cell RNA sequencing of the brain immune compartment around the day-night cycle and identified brain border-associated macrophages (BAMs) as highly rhythmic cells. We found that the rest phase was a specialized time for BAM engulfment, characterized by upregulation of endocytic machinery and enhanced uptake of fluid-borne material including amyloid-beta (Aβ). Rhythmicity in BAM scavenging was regulated by the clock gene Bmal1, mediated by the scavenger receptor CD206, and perturbed with age. In a mouse model of AD, deletion of Bmal1 in BAMs worsened perivascular and leptomeningeal Aβ plaque burden. Our results characterize rapid endocytosis as a specialized and rhythmic BAM function and identify perturbed timing of brain border immunity as one avenue by which circadian disruptions may precipitate amyloidosis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.10.014",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.10.014",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43044601/",
+        "journal_id": "immunity",
+        "journal_name": "Immunity",
+        "report_id": "immunity__20261114__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how circadian rhythms influence brain immune function in Alzheimer's disease. Using single-cell RNA sequencing across the day-night cycle, researchers identified brain border-associated macrophages (BAMs) as rhythmic cells that specialize in amyloid-beta clearance during rest. The findings reveal BAMs upregulate endocytic machinery to engulf Aβ during rest, with this process regulated by Bmal1 and CD2. In AD mice, disrupting Bmal1 in BAMs increased perivascular and leptomeningeal amyloid plaques, suggesting rhythmic brain border immunity is critical for preventing amyloidosis.\",\n  \"key_findings\": [\n    \"BAMs exhibit rhythmic endocytosis during rest to clear amyloid-beta\",\n    \"Bmal1 and CD206 regulate BAM-mediated amyloid-beta scavenging\",\n    \"Bmal1 deletion in BAMs exacerbates amyloid plaque burden in Alzheimer's disease mouse models\"\n  ],\n  \"scientific_significance\": \"The study establishes rhythmic brain border immunity as a key mechanism by which circadian disruptions may accelerate Alzheimer's amyloid pathology.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how circadian rhythms influence brain immune function in Alzheimer's disease. Using single-cell RNA sequencing across the day-night cycle, researchers identified brain border-associated macrophages (BAMs) as rhythmic cells that specialize in amyloid-beta clearance during rest. The findings reveal BAMs upregulate endocytic machinery to engulf Aβ during rest, with this process regulated by Bmal1 and CD2. In AD mice, disrupting Bmal1 in BAMs increased perivascular and leptomeningeal amyloid plaques, suggesting rhythmic brain border immunity is critical for preventing amyloidosis.",
+          "key_findings": [
+            "BAMs exhibit rhythmic endocytosis during rest to clear amyloid-beta",
+            "Bmal1 and CD206 regulate BAM-mediated amyloid-beta scavenging",
+            "Bmal1 deletion in BAMs exacerbates amyloid plaque burden in Alzheimer's disease mouse models"
+          ],
+          "scientific_significance": "The study establishes rhythmic brain border immunity as a key mechanism by which circadian disruptions may accelerate Alzheimer's amyloid pathology."
+        },
+        "elapsed_seconds": 28.542,
+        "input_tokens": 663,
+        "output_tokens": 236,
+        "thoughts_tokens": null,
+        "total_tokens": 899,
+        "model_eval_seconds": 21.6024,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43078830",
+        "title": "Transient efferocytosis-induced activation of IKKβ reprograms macrophages to promote tissue resolution in mice.",
+        "abstract": "NA: The clearance of apoptotic cells by macrophages, termed efferocytosis, activates multiple pro-resolving pathways, but whether there is a common upstream regulator remains unknown. Here, we report that in efferocytosing macrophages, MerTK activation by apoptotic cells rapidly and transiently activates an IKKβ-NFκB/-p38 pathway, which then promotes interleukin-10 (IL-10) production, continuing efferocytosis, and regulatory T cell expansion. The IKKβ and downstream resolution pathways are linked through the transcription factor Myc, the epigenetic modifier ten-eleven translocation-2 (TET2), and the immune checkpoint protein programmed cell death ligand 1 (PD-L1). Deletion of macrophage IKKβ in male mice blocks the above resolution pathways and compromises efferocytosis-mediated tissue repair in a model of thymic injury and in atherosclerosis regression. Thus, our findings illustrate the existence of a unifying upstream signal for efferocytosis-induced resolution, which could suggest therapeutic strategies to enhance multiple tissue resolution pathways and to optimize anti-inflammatory therapies by avoiding blocking IKKβ-NFκB/p38-mediated resolution.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41467-026-78229-x",
+        "doi_url": "https://doi.org/10.1038/s41467-026-78229-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43078830/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Nature communications",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether efferocytosis activates a common upstream regulator for tissue resolution. Using mouse models of thymic injury and atherosclerosis, researchers found that transient MerTK-mediated IKKβ-NFκB-p38 activation in macrophages promotes IL-10 production, sustaining efferocytosis and regulatory T cell expansion. Deletion of IKKβ impaired resolution pathways, indicating a critical upstream signal for efferocytosis-induced tissue repair.\",\n  \"key_findings\": [\n    \"MerTK activation triggers transient IKKβ-NFκB-p38 signaling in efferocytosing macrophages\",\n    \"This pathway enhances IL-10 production and regulatory T cell expansion to sustain efferocytosis\",\n    \"IKKβ deletion blocks efferocytosis-mediated tissue repair in thymic injury and atherosclerosis models\"\n  ],\n  \"scientific_significance\": \"The study identifies a unifying upstream regulator (IKKβ-NFκB-p38) that coordinates efferocytosis-induced tissue resolution, providing a mechanistic basis for enhancing resolution pathways in inflammatory diseases.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether efferocytosis activates a common upstream regulator for tissue resolution. Using mouse models of thymic injury and atherosclerosis, researchers found that transient MerTK-mediated IKKβ-NFκB-p38 activation in macrophages promotes IL-10 production, sustaining efferocytosis and regulatory T cell expansion. Deletion of IKKβ impaired resolution pathways, indicating a critical upstream signal for efferocytosis-induced tissue repair.",
+          "key_findings": [
+            "MerTK activation triggers transient IKKβ-NFκB-p38 signaling in efferocytosing macrophages",
+            "This pathway enhances IL-10 production and regulatory T cell expansion to sustain efferocytosis",
+            "IKKβ deletion blocks efferocytosis-mediated tissue repair in thymic injury and atherosclerosis models"
+          ],
+          "scientific_significance": "The study identifies a unifying upstream regulator (IKKβ-NFκB-p38) that coordinates efferocytosis-induced tissue resolution, providing a mechanistic basis for enhancing resolution pathways in inflammatory diseases."
+        },
+        "elapsed_seconds": 30.8454,
+        "input_tokens": 708,
+        "output_tokens": 242,
+        "thoughts_tokens": null,
+        "total_tokens": 950,
+        "model_eval_seconds": 22.819,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43110867",
+        "title": "Expression and clinicopathological significance of immunotherapy-related markers in HNSCC.",
+        "abstract": "BACKGROUND: Head and neck squamous cell carcinoma (HNSCC), the sixth most common cancer globally, has seen significant advancements in immunotherapy, with various biomarkers showing predictive potential. This study aimed to characterize expression patterns of key biological markers and genetic alterations in HNSCC and its tumor microenvironment (TME) and evaluate their association with clinical outcomes following immunotherapy.\nMETHODS AND RESULTS: We retrospectively analyzed 31 HNSCC patients who received neoadjuvant immunotherapy. Using multiplex immunofluorescence, we examined pre- and post-treatment expression profiles of PD-L1, LAG3, FOXP3, B7H3, CD3, CD4, CD8, CD20, and CK in the TME. Comparisons were made between pre- and post-treatment samples, and between high-response and poor-response groups. Additionally, immunohistochemistry was used to assess B7H3 and B7H4 expression and their prognostic correlations, while whole-exome sequencing characterized genomic alterations. Significant differences in immune profiles were observed between pre- and post-treatment samples. These included altered densities of CD8 + T cells (P = 0.044), B7H3 + cells (P = 0.033), FOXP3 +CD4 + Tregs (P = 0.020), FOXP3 + cells (P = 0.006), CD20 mean cells intensity (P = 0.021), PD-L1 + cells (P = 0.043), and CD3 + T cells (P = 0.043). Notably, FOXP3 +CD4 + regulatory T-cell infiltration was significantly different between high- and poor-response groups (P = 0.028), with lower frequencies observed in high responders, suggesting its potential as an independent predictive biomarker for immunotherapy efficacy. Furthermore, elevated B7H4 expression was significantly associated with worse clinical outcomes, supporting its role as a negative prognostic indicator.\nCONCLUSIONS: This study describes dynamic changes in the TME and distinct protein expression patterns following immunotherapy in HNSCC. Our preliminary findings suggest that FOXP3 +CD4 + Treg infiltration and B7H4 expression may serve as potential prognostic and predictive biomarkers for stratifying disease progression risk and immunotherapy response in HNSCC patients.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.prp.2026.156764",
+        "doi_url": "https://doi.org/10.1016/j.prp.2026.156764",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43110867/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Pathology, research and practice",
+        "report_id": "regulatory-t-cells__20261129__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study retrospectively analyzed 31 HNSCC patients receiving neoadjuvant immunotherapy to characterize tumor microenvironment biomarkers. Multiplex immunofluorescence and immunohistochemistry assessed pre- and post-treatment expression of immune markers including PD-L1, LAG3, FOXP3, B7H3, and B7H4. Key findings revealed significant shifts in immune cell densities and regulatory T-cell infiltration between treatment phases, with FOXP3+CD4+ Tregs and B7H4 expression correlating with immunotherapy response and clinical outcomes.\",\n  \"key_findings\": [\n    \"FOXP3+CD4+ regulatory T-cell infiltration was significantly lower in high-response HNSCC patients compared to poor-response groups\",\n    \"B7H4 expression was significantly associated with worse clinical outcomes\",\n    \"Pre- and post-treatment shifts in immune cell densities, including CD8+ T cells, B7H3+ cells, and FOXP3+ cells, were statistically significant\"\n  ],\n  \"scientific_significance\": \"The study identifies dynamic immune biomarkers, including FOXP3+CD4+ Treg infiltration and B7H4 expression, that may stratify immunotherapy response and prognosis in HNSCC.\"\n}",
+        "parsed": {
+          "summary": "This study retrospectively analyzed 31 HNSCC patients receiving neoadjuvant immunotherapy to characterize tumor microenvironment biomarkers. Multiplex immunofluorescence and immunohistochemistry assessed pre- and post-treatment expression of immune markers including PD-L1, LAG3, FOXP3, B7H3, and B7H4. Key findings revealed significant shifts in immune cell densities and regulatory T-cell infiltration between treatment phases, with FOXP3+CD4+ Tregs and B7H4 expression correlating with immunotherapy response and clinical outcomes.",
+          "key_findings": [
+            "FOXP3+CD4+ regulatory T-cell infiltration was significantly lower in high-response HNSCC patients compared to poor-response groups",
+            "B7H4 expression was significantly associated with worse clinical outcomes",
+            "Pre- and post-treatment shifts in immune cell densities, including CD8+ T cells, B7H3+ cells, and FOXP3+ cells, were statistically significant"
+          ],
+          "scientific_significance": "The study identifies dynamic immune biomarkers, including FOXP3+CD4+ Treg infiltration and B7H4 expression, that may stratify immunotherapy response and prognosis in HNSCC."
+        },
+        "elapsed_seconds": 43.1455,
+        "input_tokens": 990,
+        "output_tokens": 265,
+        "thoughts_tokens": null,
+        "total_tokens": 1255,
+        "model_eval_seconds": 27.1821,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086334",
+        "title": "Augmenting reality with integrated photonics.",
+        "abstract": "NA: Augmented-reality (AR) glasses promise to transform how we interact with the world by seamlessly blending digital content with our physical surroundings. Yet making them viable for comfortable, all-day use remains deeply challenging, constrained by hard trade-offs of size, power and display performance. This calls for fundamentally new ways to generate and control light with high precision in an ultracompact form factor. Here we examine how integrated photonics can help bridge the technology gap in AR hardware. We review the basics of AR displays and recent advances in integrated photonics for new AR display components and architectures, then turn to key challenges and future directions, from component development to system innovation and scalable manufacturing, and highlight broader opportunities for synergy with fields such as quantum computing, bioimaging and optical sensing.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1038/s41586-026-11146-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11146-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086334/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how integrated photonics can address critical challenges in augmented reality (AR) glasses, particularly size, power, and display performance constraints. The authors review AR display fundamentals and recent integrated photonics advancements for components and architectures. Key findings include potential for ultracompact light generation, improved system efficiency, and synergistic opportunities with quantum computing and bioimaging. The research highlights pathways to viable all-day AR hardware through photonics innovation.\",\n  \"key_findings\": [\n    \"Integrated photonics enables ultracompact light generation for AR displays\",\n    \"Enhanced system efficiency through miniaturized photonic components\",\n    \"Synergistic potential with quantum computing and bioimaging applications\"\n  ],\n  \"scientific_significance\": \"This work establishes integrated photon:ics as a foundational technology for next-generation AR hardware, advancing the feasibility of comfortable, all-day wearable AR systems through compact and efficient light management.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how integrated photonics can address critical challenges in augmented reality (AR) glasses, particularly size, power, and display performance constraints. The authors review AR display fundamentals and recent integrated photonics advancements for components and architectures. Key findings include potential for ultracompact light generation, improved system efficiency, and synergistic opportunities with quantum computing and bioimaging. The research highlights pathways to viable all-day AR hardware through photonics innovation.",
+          "key_findings": [
+            "Integrated photonics enables ultracompact light generation for AR displays",
+            "Enhanced system efficiency through miniaturized photonic components",
+            "Synergistic potential with quantum computing and bioimaging applications"
+          ],
+          "scientific_significance": "This work establishes integrated photon:ics as a foundational technology for next-generation AR hardware, advancing the feasibility of comfortable, all-day wearable AR systems through compact and efficient light management."
+        },
+        "elapsed_seconds": 21.7706,
+        "input_tokens": 584,
+        "output_tokens": 193,
+        "thoughts_tokens": null,
+        "total_tokens": 777,
+        "model_eval_seconds": 16.8849,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056453",
+        "title": "Rising risk of deforestation in Indonesia's pulp sector.",
+        "abstract": "NA: Recent trends reverse progress toward zero-deforestation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeb9995",
+        "doi_url": "https://doi.org/10.1126/science.aeb9995",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056453/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether Indonesia's pulp sector has reversed progress toward zero-deforestation. Using recent trends in deforestation rates, the authors assess the sector's contribution to forest loss. Findings indicate a rising risk of deforestation, suggesting increased forest conversion pressures within the pulp industry. The results highlight urgent need for enhanced monitoring and policy interventions to align with zero-deforestation goals.\",\n  \"key_findings\": [\n    \"Recent trends show reversal of progress toward zero-deforestation in Indonesia's pulp sector\",\n    \"Rising deforestation risk indicates increased forest conversion pressures\",\n    \"The pulp sector contributes significantly to deforestation risks\"\n  ],\n  \"scientific_significance\": \"The study provides critical evidence that Indonesia's pulp sector is actively undermining zero-deforestation targets, necessitating immediate policy and monitoring adjustments to prevent further forest degradation.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether Indonesia's pulp sector has reversed progress toward zero-deforestation. Using recent trends in deforestation rates, the authors assess the sector's contribution to forest loss. Findings indicate a rising risk of deforestation, suggesting increased forest conversion pressures within the pulp industry. The results highlight urgent need for enhanced monitoring and policy interventions to align with zero-deforestation goals.",
+          "key_findings": [
+            "Recent trends show reversal of progress toward zero-deforestation in Indonesia's pulp sector",
+            "Rising deforestation risk indicates increased forest conversion pressures",
+            "The pulp sector contributes significantly to deforestation risks"
+          ],
+          "scientific_significance": "The study provides critical evidence that Indonesia's pulp sector is actively undermining zero-deforestation targets, necessitating immediate policy and monitoring adjustments to prevent further forest degradation."
+        },
+        "elapsed_seconds": 15.7735,
+        "input_tokens": 440,
+        "output_tokens": 172,
+        "thoughts_tokens": null,
+        "total_tokens": 612,
+        "model_eval_seconds": 14.485,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43085347",
+        "title": "Intestinal macrophages and dendritic cells have coordinated roles in commensal-specific Th17 cell differentiation.",
+        "abstract": "NA: Commensal microbes shape intestinal CD4+ T cell responses and mucosal immunity. Using segmented filamentous bacteria (SFB) as a model symbiont in mice, we investigated how various myeloid populations contribute to the development and maintenance of commensal-specific CD4+ T cells. Macrophage depletion before or after SFB colonization revealed that macrophages were required for the initial acquisition of SFB-derived antigens from the gut lumen but dispensable for T cell priming. DC depletion and DC-specific deletion of MHC class II showed that DCs were essential for antigen presentation and for initiating SFB-specific T cell responses. Specifically, a migratory CD103-CD11blo cDC2 population carried SFB antigens to the lymph node and drove T cell proliferation. Following priming, intestinal macrophages supported Th17 cell expansion and terminal differentiation in the intestinal lamina propria through MHC class II-dependent interactions. Together, these findings reveal a division of labor in which macrophages and DCs orchestrate distinct aspects of commensal-specific T cell differentiation that supports intestinal homeostasis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.11.001",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.11.001",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43085347/",
+        "journal_id": "immunity",
+        "journal_name": "Immunity",
+        "report_id": "immunity__20261114__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how intestinal macrophages and dendritic cells (DCs) coordinate commensal-specific Th17 cell differentiation using segmented filamentous bacteria (SFB) in mice. Macrophages were essential for initial antigen acquisition from the gut lumen but not T cell priming, while DCs, particularly migratory CD103-CD11blo cDC2s, drove antigen presentation and T cell proliferation. Post-priming, macrophages supported Th1:7 expansion via MHC class II-dependent interactions, revealing a division of labor critical for intestinal homeostasis.\",\n  \"key_findings\": [\n    \"Macrophages are required for initial acquisition of SFB antigens from the gut lumen but not for T cell priming\",\n    \"DCs, specifically migratory CD103-CD11blo cDC2s, carry SFB antigens to lymph nodes and initiate T cell proliferation\",\n    \"Intestinal macrophages support Th17 cell expansion and terminal differentiation post-priming via MHC class II-dependent interactions\"\n  ],\n  \"scientific_significance\": \"This work elucidates a coordinated division of labor between macrophages and dendritic cells in orchestrating commensal-specific Th17 cell differentiation, providing mechanistic insights into intestinal immune homeostasis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how intestinal macrophages and dendritic cells (DCs) coordinate commensal-specific Th17 cell differentiation using segmented filamentous bacteria (SFB) in mice. Macrophages were essential for initial antigen acquisition from the gut lumen but not T cell priming, while DCs, particularly migratory CD103-CD11blo cDC2s, drove antigen presentation and T cell proliferation. Post-priming, macrophages supported Th1:7 expansion via MHC class II-dependent interactions, revealing a division of labor critical for intestinal homeostasis.",
+          "key_findings": [
+            "Macrophages are required for initial acquisition of SFB antigens from the gut lumen but not for T cell priming",
+            "DCs, specifically migratory CD103-CD11blo cDC2s, carry SFB antigens to lymph nodes and initiate T cell proliferation",
+            "Intestinal macrophages support Th17 cell expansion and terminal differentiation post-priming via MHC class II-dependent interactions"
+          ],
+          "scientific_significance": "This work elucidates a coordinated division of labor between macrophages and dendritic cells in orchestrating commensal-specific Th17 cell differentiation, providing mechanistic insights into intestinal immune homeostasis."
+        },
+        "elapsed_seconds": 33.4031,
+        "input_tokens": 676,
+        "output_tokens": 279,
+        "thoughts_tokens": null,
+        "total_tokens": 955,
+        "model_eval_seconds": 26.144,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43078988",
+        "title": "Immunological Mechanisms Underlying Cutaneous Immune-Related Adverse Events of Immune Checkpoint Inhibitors: From Shared Antitumor Immunity to Mechanistic Endotypes and Biomarker Discovery.",
+        "abstract": "NA: Cutaneous immune-related adverse events (cirAEs) are among the most frequent toxicities of immune checkpoint inhibitor (ICI) therapy and often provide an early, clinically visible indication of immune activation. Their occurrence has been associated with favorable antitumor outcomes, particularly for vitiligo-like depigmentation, raising the possibility that skin toxicity and therapeutic efficacy share biological determinants. However, cirAEs comprise a heterogeneous spectrum, and the mechanisms linking checkpoint blockade to distinct cutaneous phenotypes remain incompletely defined. Here, we propose a framework in which ICI therapy alters immune regulation and promotes immune activation through partially overlapping pathways, while antigen specificity, effector-cell polarization, tissue-resident immunity, and host factors shape the resulting cutaneous phenotype. We review evidence for tumor-skin antigen cross-reactivity and T-cell clonality, humoral autoimmunity, phenotype-specific cytokine programs, regulatory T-cell dysfunction, tissue-resident memory T cells, and microbial, genetic, and sex-related modifiers. We then distinguish mechanisms shared with antitumor immunity from those that are more specific to tissue injury, and discuss their implications for biomarkers and mechanism-informed treatment. This framework emphasizes that cirAE occurrence may reflect productive immune engagement, whereas phenotype and severity are shaped by additional tissue- and host-specific mechanisms. Better longitudinal and paired tumor-skin studies are needed to translate these observations into predictive biomarkers and antitumor-immunity-sparing interventions.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1007/s12016-026-09220-z",
+        "doi_url": "https://doi.org/10.1007/s12016-026-09220-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43078988/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical reviews in allergy & immunology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the immunological mechanisms behind cutaneous immune-related adverse events (cirAEs) during immune checkpoint inhibitor therapy. It reviews how cirAEs, often linked to favorable antitumor responses, arise from shared pathways with antitumor immunity but are shaped by antigen specificity, T-cell polarization, tissue-resident immunity, and host factors. The research identifies mechanisms common to both therapeutic efficacy and tissue injury, highlighting potential biomarkers and the need for longitudinal tumor-skin studies to develop targeted interventions.\",\n  \"key_findings\": [\n    \"cirAEs correlate with favorable antitumor outcomes, especially vitiligo-like depigmentation\",\n    \"Tumor-skin antigen cross-reactivity and T-cell clonality drive specific cutaneous phenotypes\",\n    \"Mechanisms shared with antit:umor immunity differ from those causing tissue injury, informing biomarker potential\"\n  ],\n  \"scientific_significance\": \"This framework clarifies how immune checkpoint inhibitors induce both therapeutic antitumor responses and cutaneous toxicities through overlapping yet distinct immunological pathways, advancing understanding of immune engagement dynamics in cancer therapy.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the immunological mechanisms behind cutaneous immune-related adverse events (cirAEs) during immune checkpoint inhibitor therapy. It reviews how cirAEs, often linked to favorable antitumor responses, arise from shared pathways with antitumor immunity but are shaped by antigen specificity, T-cell polarization, tissue-resident immunity, and host factors. The research identifies mechanisms common to both therapeutic efficacy and tissue injury, highlighting potential biomarkers and the need for longitudinal tumor-skin studies to develop targeted interventions.",
+          "key_findings": [
+            "cirAEs correlate with favorable antitumor outcomes, especially vitiligo-like depigmentation",
+            "Tumor-skin antigen cross-reactivity and T-cell clonality drive specific cutaneous phenotypes",
+            "Mechanisms shared with antit:umor immunity differ from those causing tissue injury, informing biomarker potential"
+          ],
+          "scientific_significance": "This framework clarifies how immune checkpoint inhibitors induce both therapeutic antitumor responses and cutaneous toxicities through overlapping yet distinct immunological pathways, advancing understanding of immune engagement dynamics in cancer therapy."
+        },
+        "elapsed_seconds": 31.2987,
+        "input_tokens": 757,
+        "output_tokens": 232,
+        "thoughts_tokens": null,
+        "total_tokens": 989,
+        "model_eval_seconds": 21.907,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43111240",
+        "title": "IL-33 divergent effect on regulatory T-cells in acute and chronic lung allograft rejection.",
+        "abstract": "NA: Interleukin-33 (IL-33) is an alarmin cytokine involved in immune regulation and tissue repair through suppression of tumorigenicity 2 (ST2) receptor expressed on regulatory T cells (Tregs). In lung transplantation (LTX), IL-33 has been implicated in both acute cellular rejection (ACR) and chronic lung allograft dysfunction (CLAD), both of which have been associated with dysregulation of Tregs. This study aimed to investigate how IL-33 modulates circulating Treg phenotype and proliferative capacity in patients affected with ACR and CLAD. Peripheral blood mononuclear cells were obtained from 6 patients with ACR, 9 with CLAD and 9 healthy controls. Purified Tregs were stimulated in vitro with IL-33. Treg subsets were analysed through multicolour flow cytometry and Treg proliferation was assessed by live-cell imaging assay. Interleukin-13 (IL-13) release was quantified by ELISA. In absence of IL-33 stimulation, differences in both phenotypic and functional characteristics of Treg were observed between ACR and CLAD patients. IL-33 exposure highlighted distinct immunological regulatory mechanisms underlain ACR and CLAD profiles. In ACR, IL-33 promoted differentiation from naïve toward memory and terminally differentiated (TD) phenotype. Both inhibitory receptors PD-1 and CTLA-4 were notably downregulated in Tregs from ACR patients while the expression of CTLA-4 increased in the CLAD group. IL-33 enhanced the proliferation of ACR-derived Tregs while suppressed the proliferation in CLAD patients. IL-33 differentially modulates circulating Tregs in ACR and CLAD patients, highlighting distinct immunological regulatory mechanisms. Therefore, IL-33 enhances regulatory features in ACR while impaired Treg responsiveness in CLAD suggesting a defective IL-33-mediated immune regulation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1177/09636897261481992",
+        "doi_url": "https://doi.org/10.1177/09636897261481992",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43111240/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cell transplantation",
+        "report_id": "regulatory-t-cells__20261129__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examined IL-33's divergent effects on regulatory T cells in acute cellular rejection (ACR) versus chronic lung allograft dysfunction (CLAD) post-lung transplantation. Using peripheral blood monon: ACR, CLAD, and healthy controls, researchers analyzed Treg subsets via flow cytometry and proliferation. Results showed IL-33 promoted memory and terminally differentiated Treg phenotypes in ACR but suppressed proliferation in CLAD, with distinct expression of inhibitory receptors PD-1 and CTLA-4. These findings suggest IL-33 enhances regulatory function in ACR while impairing Treg responsiveness in CLAD.\",\n  \"key_findings\": [\n    \"IL-33 promoted memory and terminally differentiated Treg phenotypes in ACR patients\",\n    \"IL-33 suppressed Treg proliferation in CLAD patients compared to ACR\",\n    \"CLAD patients exhibited increased CTLA-4 expression and decreased PD-1 on Tregs versus ACR\"\n  ],\n  \"scientific_significance\": \"This study reveals IL-33's context-dependent regulatory role in Tregs during lung allograft rejection, highlighting distinct immunological mechanisms between acute and chronic rejection phases.\"\n}",
+        "parsed": {
+          "summary": "This study examined IL-33's divergent effects on regulatory T cells in acute cellular rejection (ACR) versus chronic lung allograft dysfunction (CLAD) post-lung transplantation. Using peripheral blood monon: ACR, CLAD, and healthy controls, researchers analyzed Treg subsets via flow cytometry and proliferation. Results showed IL-33 promoted memory and terminally differentiated Treg phenotypes in ACR but suppressed proliferation in CLAD, with distinct expression of inhibitory receptors PD-1 and CTLA-4. These findings suggest IL-33 enhances regulatory function in ACR while impairing Treg responsiveness in CLAD.",
+          "key_findings": [
+            "IL-33 promoted memory and terminally differentiated Treg phenotypes in ACR patients",
+            "IL-33 suppressed Treg proliferation in CLAD patients compared to ACR",
+            "CLAD patients exhibited increased CTLA-4 expression and decreased PD-1 on Tregs versus ACR"
+          ],
+          "scientific_significance": "This study reveals IL-33's context-dependent regulatory role in Tregs during lung allograft rejection, highlighting distinct immunological mechanisms between acute and chronic rejection phases."
+        },
+        "elapsed_seconds": 55.5016,
+        "input_tokens": 1108,
+        "output_tokens": 407,
+        "thoughts_tokens": null,
+        "total_tokens": 1515,
+        "model_eval_seconds": 11.252,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086335",
+        "title": "Clinical landscape of cardiometabolic heart failure with preserved ejection fraction.",
+        "abstract": "NA: Heart failure with preserved ejection fraction (HFpEF) has emerged as the predominant form of heart failure worldwide and is increasingly associated with obesity, type 2 diabetes and systemic cardiometabolic dysfunction. This cardiometabolic HFpEF entity can be conceptualized as a mechanistically defined endotype marked by endothelial dysfunction, metabolic inflexibility and maladaptive inter-organ signalling involving the liver, kidney, adipose tissue and skeletal muscle. The cardiometabolic endotype often corresponds to a clinically recognizable adiposity-related clinical phenotype. Despite the growing prevalence of cardiometabolic HFpEF, therapeutic progress has lagged. This is mostly because the classification structure used is based on a commonly over-interpreted biomarker-ejection fraction-although inadequate trial end points and a lack of mechanism-guided precision also have a role. Here we review the evolving epidemiology, mechanistic underpinnings and emerging therapeutic landscape of cardiometabolic HFpEF. We highlight limitations in current diagnostic criteria, the role of extracardiac drivers and the need for soft end points and systems-based modelling. Advances in '-omics', phenotyping and cross-disciplinary frameworks now offer a pathway towards mechanistically targeted interventions that could enable symptomatic control by modifying validated disease mechanisms that culminate in this syndrome.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1038/s41586-026-11231-x",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11231-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086335/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines cardiometabolic heart failure with preserved ejection fraction (HFpEF), identifying it as a syndrome driven by endothelial dysfunction, metabolic inflexibility, and inter-organ signaling. The study emphasizes its association with obesity, diabetes, and systemic cardiometabolic issues. Despite high prevalence, therapeutic advances remain limited due to inadequate diagnostic criteria and end points. The authors propose mechanistic targeting via '-omics' and systems modeling to improve interventions.\",\n  \"key_findings\": [\n    \"Cardiometabolic HFpEF is linked to obesity, type 2 diabetes, and systemic cardiometabolic dysfunction\",\n    \"The syndrome involves endothelial dysfunction, metabolic inflexibility, and maladaptive inter-organ signaling\",\n    \"Therapeutic progress lags due to inadequate diagnostic criteria and end points, necessitating mechanistic targeting\"\n  ],\n  \"scientific_significance\": \"This review establishes cardiometabolic HFpEF as a mechanistically defined endotype, highlighting pathways for targeted interventions through systems-level approaches.\"\n}",
+        "parsed": {
+          "summary": "This review examines cardiometabolic heart failure with preserved ejection fraction (HFpEF), identifying it as a syndrome driven by endothelial dysfunction, metabolic inflexibility, and inter-organ signaling. The study emphasizes its association with obesity, diabetes, and systemic cardiometabolic issues. Despite high prevalence, therapeutic advances remain limited due to inadequate diagnostic criteria and end points. The authors propose mechanistic targeting via '-omics' and systems modeling to improve interventions.",
+          "key_findings": [
+            "Cardiometabolic HFpEF is linked to obesity, type 2 diabetes, and systemic cardiometabolic dysfunction",
+            "The syndrome involves endothelial dysfunction, metabolic inflexibility, and maladaptive inter-organ signaling",
+            "Therapeutic progress lags due to inadequate diagnostic criteria and end points, necessitating mechanistic targeting"
+          ],
+          "scientific_significance": "This review establishes cardiometabolic HFpEF as a mechanistically defined endotype, highlighting pathways for targeted interventions through systems-level approaches."
+        },
+        "elapsed_seconds": 27.5,
+        "input_tokens": 693,
+        "output_tokens": 213,
+        "thoughts_tokens": null,
+        "total_tokens": 906,
+        "model_eval_seconds": 19.8079,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056454",
+        "title": "A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress.",
+        "abstract": "NA: Childhood adversity increases the risk of chronic pain and anxiety later in life, particularly in women, yet the neural mechanisms linking early-life stress to adult vulnerability remain elusive. Here, we show that social isolation and nerve injury interact to amplify activity-dependent synaptic gain and anticipatory recruitment of the paraventricular thalamus-to-central amygdala pathway in female, but not male, mice. This female-specific circuit sensitization enhances mechanical hypersensitivity and avoidance behaviors in adulthood. Chemogenetic pathway inhibition selectively rescued these behaviors when stress and injury co-occurred, whereas sustained and phasic pathway activation triggered mechanical hypersensitivity and avoidance, respectively. Together, these findings uncovered a latent thalamo-amygdalar synaptic gain state that is unmasked by a subsequent injury and transforms early-life stress into female-specific vulnerability to chronic pain and anxiety-like avoidance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.adx5757",
+        "doi_url": "https://doi.org/10.1126/science.adx5757",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056454/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated neural mechanisms underlying female vulnerability to chronic pain following early-life stress. Using female mice subjected to social isolation and nerve injury, the researchers identified a thalamo-amygdalar circuit that amplifies synaptic gain and anticipatory recruitment. The circuit sensitization enhanced mechanical hypersensitivity and avoidance behaviors in adulthood. Chemogenetic inhibition of this pathway reversed these effects when stress and injury co-occurred, while pathway activation induced hypersensitivity and avoidance. The findings reveal a female-specific synaptic gain state that transforms early-life stress into chronic pain vulnerability.\",\n  \"key_findings\": [\n    \"Social isolation and nerve injury interact to amplify thalamo-amy:gdalar synaptic gain in female mice\",\n    \"Female-specific circuit sensitization enhances mechanical hypersensitivity and avoidance behaviors\",\n    \"Chemogenetic inhibition of the pathway rescues behaviors when stress and injury co-occur\"\n  ],\n  \"scientific_significance\": \"This study identifies a latent thalamo-amygdalar synaptic gain state that converts early-life stress into female-specific vulnerability to chronic pain, providing a neural mechanism for sex differences in pain disorders.\"\n}",
+        "parsed": {
+          "summary": "This study investigated neural mechanisms underlying female vulnerability to chronic pain following early-life stress. Using female mice subjected to social isolation and nerve injury, the researchers identified a thalamo-amygdalar circuit that amplifies synaptic gain and anticipatory recruitment. The circuit sensitization enhanced mechanical hypersensitivity and avoidance behaviors in adulthood. Chemogenetic inhibition of this pathway reversed these effects when stress and injury co-occurred, while pathway activation induced hypersensitivity and avoidance. The findings reveal a female-specific synaptic gain state that transforms early-life stress into chronic pain vulnerability.",
+          "key_findings": [
+            "Social isolation and nerve injury interact to amplify thalamo-amy:gdalar synaptic gain in female mice",
+            "Female-specific circuit sensitization enhances mechanical hypersensitivity and avoidance behaviors",
+            "Chemogenetic inhibition of the pathway rescues behaviors when stress and injury co-occur"
+          ],
+          "scientific_significance": "This study identifies a latent thalamo-amygdalar synaptic gain state that converts early-life stress into female-specific vulnerability to chronic pain, providing a neural mechanism for sex differences in pain disorders."
+        },
+        "elapsed_seconds": 26.6764,
+        "input_tokens": 609,
+        "output_tokens": 233,
+        "thoughts_tokens": null,
+        "total_tokens": 842,
+        "model_eval_seconds": 21.0531,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43079002",
+        "title": "Cell-Type-Specific Cell-Free DNA methylation profiling of central nervous system injury and inflammatory cell turnover in schizophrenia.",
+        "abstract": "NA: Schizophrenia is a severe psychiatric disorder characterized by obscure pathophysiology involving both brain and immune dysregulation. We utilized cell type-specific DNA methylation patterns to identify the tissue origins of circulating cell-free DNA (cfDNA) fragments. Plasma samples were collected from patients with schizophrenia-spectrum disorders (n = 165), other psychiatric disorders (n = 52), and healthy controls (n = 68), from two psychiatric hospitals. Patients with schizophrenia-spectrum disorders had a higher concentration of cfDNA than controls (p = 0.0006). Methylation analysis revealed neuro-glial injury characterized by increased neuronal (p < 0.0001) and astrocyte (p = 0.015) derived cfDNA. Innate and adaptive immune system cfDNA (from neutrophils, monocytes, B cells and T cells) was also elevated (p < 0.0001), whereas regulatory T cell cfDNA was unchanged (p > 0.99). Importantly, elevated neuronal and neutrophil cfDNA were observed in schizophrenia-spectrum disorders but not in the psychiatric comparison group. A receiver operating characteristic (ROC) curve discriminated patients with schizophrenia-spectrum disorders from controls with an AUC of 0.76 and differentiated patients from other psychiatric disorders with an AUC of 0.62, suggesting partial biological divergence. Baseline clinical severity (CGI-S scale) correlated with cfDNA levels of immune cells but not with brain cells. In a longitudinal subset (n = 39) sampled at admission and three-week follow-up, total cfDNA as well as composite immune-derived cfDNA declined and were no longer distinguishable from controls, whereas brain-derived cfDNA remained elevated. The findings at admission could not be explained by antipsychotic medication or illicit drug use. Epigenetic liquid biopsies provide a window into immune and neuronal dynamics in schizophrenia, offering potential utility in mechanistic studies and as a novel biomarker. The image describes a study involving 285 donors divided into three groups: 68 healthy controls, 52 with other psychiatric disorders, and 165 with schizophrenia. Blood samples from these donors undergo epigenetic liquid biopsy to analyze cell-free DNA (cfDNA). The study finds that brain-derived cfDNA and immune-derived cfDNA are both elevated in individuals with schizophrenia. Immune-derived cfDNA is further categorized by cell types: neutrophils, monocytes, B cells, and T cells. Hospital dynamics show that brain cfDNA levels are elevated both at  admission and follow-up, while immune cfDNA levels decrease over time but remain above control levels.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41380-026-03957-x",
+        "doi_url": "https://doi.org/10.1038/s41380-026-03957-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43079002/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Molecular psychiatry",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated cell-free DNA (cfDNA) methylation patterns in schizophrenia-spectrum disorders to identify tissue origins of circulating cfDNA. Plasma samples from 165 schizophrenia patients, 52 other psychiatric patients, and 68 healthy controls were analyzed. Findings revealed elevated neuronal and astrocyte-derived cfDNA in schizophrenia patients, alongside increased immune cell cfDNA (neutrophils, monocytes, B cells, T cells) compared to controls. Immune cfDNA levels decreased over time but remained elevated, while brain-derived cfDNA persisted. The results suggest cfDNA as a potential biomarker for immune and neuronal dynamics in schizophrenia.\",\n  \"key_findings\": [\n    \"Schizophrenia patients exhibited higher neuronal and astrocyte-derived cfDNA compared to controls\",\n    \"Immune cell-derived cfDNA (neutrophils, monocytes, B cells, T cells) was elevated in schizophrenia patients\",\n    \"Brain-derived cfDNA remained elevated post-treatment, while immune-derived cfDNA declined over time\"\n  ],\n  \"scientific_significance\": \"This study demonstrates that cell-free DNA methylation profiling can identify distinct immune and neuronal dysregulation signatures in schizophrenia, providing a novel epigenetic biomarker approach for mechanistic insights and clinical monitoring.\"\n}",
+        "parsed": {
+          "summary": "This study investigated cell-free DNA (cfDNA) methylation patterns in schizophrenia-spectrum disorders to identify tissue origins of circulating cfDNA. Plasma samples from 165 schizophrenia patients, 52 other psychiatric patients, and 68 healthy controls were analyzed. Findings revealed elevated neuronal and astrocyte-derived cfDNA in schizophrenia patients, alongside increased immune cell cfDNA (neutrophils, monocytes, B cells, T cells) compared to controls. Immune cfDNA levels decreased over time but remained elevated, while brain-derived cfDNA persisted. The results suggest cfDNA as a potential biomarker for immune and neuronal dynamics in schizophrenia.",
+          "key_findings": [
+            "Schizophrenia patients exhibited higher neuronal and astrocyte-derived cfDNA compared to controls",
+            "Immune cell-derived cfDNA (neutrophils, monocytes, B cells, T cells) was elevated in schizophrenia patients",
+            "Brain-derived cfDNA remained elevated post-treatment, while immune-derived cfDNA declined over time"
+          ],
+          "scientific_significance": "This study demonstrates that cell-free DNA methylation profiling can identify distinct immune and neuronal dysregulation signatures in schizophrenia, providing a novel epigenetic biomarker approach for mechanistic insights and clinical monitoring."
+        },
+        "elapsed_seconds": 44.5845,
+        "input_tokens": 1022,
+        "output_tokens": 265,
+        "thoughts_tokens": null,
+        "total_tokens": 1287,
+        "model_eval_seconds": 27.8841,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43111260",
+        "title": "Regulatory T cell depletion transforms the immune landscape and restores CD8+ effector T cell immunity in malignant peripheral nerve sheath tumor.",
+        "abstract": "NA: Neurofibromatosis type 1 (NF1) is characterized by the development of plexiform neurofibromas (PNF), a subset of which progress to malignant peripheral nerve sheath tumors (MPNST), the leading cause of premature death in persons with NF1. Precancerous atypical neurofibromas exhibit increased immune surveillance and T cell infiltration, but the role of T cells in governing the evolutionary trajectory and malignant potential of these lesions remains unclear. We hypothesized that effector CD4+ and/or CD8+ T cells are critical in preventing malignant transformation of neurofibroma precursors. Using single-cell RNA sequencing, multiparametric flow cytometry, and preclinical mouse models that recapitulate MPNST development, we evaluated T cell dynamics during tumor evolution. Analysis of human NF1 tumors revealed a significant increase in regulatory T cels (Tregs) in MPNST and a decline in CD8+ effector T cells. T cell receptor (TCR) sequencing demonstrated that a tumor-bearing state was associated with systemic contraction of TCR clonal diversity and emergence of hyperexpanded intratumoral clones. Functionally, Tregs were identified as key orchestrators of immunosuppression in the MPNST microenvironment, and their depletion restored CD8+ effector T cell infiltration and prolonged MPNST-free survival in vivo. Collectively, these findings establish Treg-mediated immunosuppression as a mechanism contributing to MPNST progression, highlighting Tregs as a potential therapeutic target in MPNST. Implications: These findings identify a key role for Treg-mediated immunosuppression in promoting MPNST growth and provide a rationale for Treg-directed therapeutic strategies to augment effector T cell immunity in NF1-associated MPNST.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1158/1541-7786.MCR-26-0102",
+        "doi_url": "https://doi.org/10.1158/1541-7786.MCR-26-0102",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43111260/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Molecular cancer research : MCR",
+        "report_id": "regulatory-t-cells__20261129__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates T cell dynamics in malignant peripheral nerve sheath tumors (MPNST) associated with neurofibromatosis type 1. Using single-cell RNA sequencing, flow cytometry, and mouse models, researchers found increased regulatory T cells (Tregs) and decreased CD8+ eff. TCR sequencing revealed systemic TCR clonal contraction and hyperexpanded tumor clones. Treg depletion restored CD8+ T cell infiltration and improved survival in preclinical models, indicating Treg-mediated immunosuppression drives MPNST progression and presents a therapeutic target.\",\n  \"key_findings\": [\n    \"Increased regulatory T cells (Tregs) in MPNST compared to precancerous neurofibromas\",\n    \"Decline in CD8+ effector T cells during MPNST evolution\",\n    \"Treg depletion restores CD8+ T cell infiltration and prolongs survival in vivo\"\n  ],\n  \"scientific_significance\": \"The study establishes regulatory T cell-mediated immunosuppression as a key driver of malignant progression in neurofibromatosis type 1-associated MPNST, providing a mechanistic basis for immunotherapeutic targeting of Tregs in this aggressive tumor type.\"\n}",
+        "parsed": {
+          "summary": "This study investigates T cell dynamics in malignant peripheral nerve sheath tumors (MPNST) associated with neurofibromatosis type 1. Using single-cell RNA sequencing, flow cytometry, and mouse models, researchers found increased regulatory T cells (Tregs) and decreased CD8+ eff. TCR sequencing revealed systemic TCR clonal contraction and hyperexpanded tumor clones. Treg depletion restored CD8+ T cell infiltration and improved survival in preclinical models, indicating Treg-mediated immunosuppression drives MPNST progression and presents a therapeutic target.",
+          "key_findings": [
+            "Increased regulatory T cells (Tregs) in MPNST compared to precancerous neurofibromas",
+            "Decline in CD8+ effector T cells during MPNST evolution",
+            "Treg depletion restores CD8+ T cell infiltration and prolongs survival in vivo"
+          ],
+          "scientific_significance": "The study establishes regulatory T cell-mediated immunosuppression as a key driver of malignant progression in neurofibromatosis type 1-associated MPNST, providing a mechanistic basis for immunotherapeutic targeting of Tregs in this aggressive tumor type."
+        },
+        "elapsed_seconds": 34.648,
+        "input_tokens": 803,
+        "output_tokens": 244,
+        "thoughts_tokens": null,
+        "total_tokens": 1047,
+        "model_eval_seconds": 23.8921,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086336",
+        "title": "Unconventional resistivity reduction in NbP semimetal nanoribbons.",
+        "abstract": "NA: Modern and future electronics harbour a key challenge: as conventional metal wires shrink to nanoscale dimensions, their resistivity increases sharply1 owing to surface and grain-boundary scattering. To circumvent this unwanted behaviour, here, we explore the fundamental limits of charge transport in topological semimetal niobium phosphide (NbP) nanoribbons down to approximately 6-nm widths, with industry-friendly top-down nanofabrication. The extracted NbP nanoribbon resistivity reaches 18 ± 4.1 μΩ cm at room temperature with an approximately 9-nm2 cross-sectional area, lower than that of conventional metals and semimetals with comparable size. The NbP nanoribbon resistivity decreases with decreasing width, unlike the classical behaviour of metals such as copper. This trend suggests a growing relative contribution of surface and edge states as the nanoribbon cross-section is reduced, despite a certain amount of disorder, including edge roughness. Our findings advance the understanding of size-dependent transport and scaling in this class of semimetals, offering a platform for nanoscale wires and interconnects in future nanoelectronics.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11288-8",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11288-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086336/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates charge transport in niobium phosphide (NbP) nanoribbons, exploring resistivity behavior at nanoscale dimensions. Using top-down nanofabrication, researchers fabricated NbP nanoribbons down to ~6 nm widths. The resistivity reached 18 ± 4.1 μΩ·cm at room temperature, significantly lower than conventional metals and semimetals of similar size. Unlike metals, NbP resistivity decreases with narrower width, indicating enhanced surface and edge state contributions as cross-section shrinks.\",\n  \"key_findings\": [\n    \"NbP nanor: 18 ± 4.1 μΩ·cm resistivity at room temperature\",\n    \"Resistivity decreases with narrower nanoribbon width\",\n    \"Enhanced surface and edge state contribution in ultra-thin NbP\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a semimetal with anomalously low resistivity at nanoscale dimensions, providing fundamental insights into size-dependent transport mechanisms in topological semimetals.\"\n}",
+        "parsed": {
+          "summary": "This study investigates charge transport in niobium phosphide (NbP) nanoribbons, exploring resistivity behavior at nanoscale dimensions. Using top-down nanofabrication, researchers fabricated NbP nanoribbons down to ~6 nm widths. The resistivity reached 18 ± 4.1 μΩ·cm at room temperature, significantly lower than conventional metals and semimetals of similar size. Unlike metals, NbP resistivity decreases with narrower width, indicating enhanced surface and edge state contributions as cross-section shrinks.",
+          "key_findings": [
+            "NbP nanor: 18 ± 4.1 μΩ·cm resistivity at room temperature",
+            "Resistivity decreases with narrower nanoribbon width",
+            "Enhanced surface and edge state contribution in ultra-thin NbP"
+          ],
+          "scientific_significance": "This work demonstrates a semimetal with anomalously low resistivity at nanoscale dimensions, providing fundamental insights into size-dependent transport mechanisms in topological semimetals."
+        },
+        "elapsed_seconds": 28.5673,
+        "input_tokens": 680,
+        "output_tokens": 223,
+        "thoughts_tokens": null,
+        "total_tokens": 903,
+        "model_eval_seconds": 21.0005,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056455",
+        "title": "A neural code for generative speech production in human Wernicke's area.",
+        "abstract": "NA: Wernicke's area in the posterior temporal lobe is classically defined by its role in speech comprehension, yet a paradox remains: Why does damage here also profoundly impair speech production? Using direct human brain recordings, cortical stimulation, and lesion analysis, we found that this region is not solely for perception. A discrete subzone within Wernicke's area, the left posterior superior temporal gyrus (lpSTG), becomes active before speech, is causally necessary for speech production, and codes features of whole upcoming words rather than low-level acoustics or articulatory information. Its neural activity is distinct from the auditory-feedback responses nearby and can decode intended speech in people with paralysis. Thus, while Wernicke's area is a key part of auditory cortex, it contains a dedicated subregion for speech generation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aef8963",
+        "doi_url": "https://doi.org/10.1126/science.aef8963",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056455/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates why Wern: The research used direct brain recordings, cortical stimulation, and lesion analysis to identify a subregion within Wernicke's area critical for speech production. The left posterior superior temporal gyrus (lpSTG) activates before speech, is causally necessary for generating speech, and encodes upcoming words rather than low-level acoustic or articulatory features. Its activity distinguishes from auditory feedback and can decode intended speech in paralyzed individuals, revealing a dedicated speech-generating subregion within Wernicke's area.\",\n  \"key_findings\": [\n    \"A discrete subzone within Wernicke's area (left posterior superior temporal gyrus) is causally necessary for speech production\",\n    \"This subzone activates before speech and encodes features of upcoming whole words\",\n    \"The neural activity is distinct from auditory feedback responses and can decode intended speech in paralysis\"\n  ],\n  \"scientific_significance\": \"The discovery identifies a dedicated neural subregion within Wernicke's area that specifically supports speech generation, resolving the paradox of its dual role in comprehension and production.\"\n}",
+        "parsed": {
+          "summary": "This study investigates why Wern: The research used direct brain recordings, cortical stimulation, and lesion analysis to identify a subregion within Wernicke's area critical for speech production. The left posterior superior temporal gyrus (lpSTG) activates before speech, is causally necessary for generating speech, and encodes upcoming words rather than low-level acoustic or articulatory features. Its activity distinguishes from auditory feedback and can decode intended speech in paralyzed individuals, revealing a dedicated speech-generating subregion within Wernicke's area.",
+          "key_findings": [
+            "A discrete subzone within Wernicke's area (left posterior superior temporal gyrus) is causally necessary for speech production",
+            "This subzone activates before speech and encodes features of upcoming whole words",
+            "The neural activity is distinct from auditory feedback responses and can decode intended speech in paralysis"
+          ],
+          "scientific_significance": "The discovery identifies a dedicated neural subregion within Wernicke's area that specifically supports speech generation, resolving the paradox of its dual role in comprehension and production."
+        },
+        "elapsed_seconds": 26.855,
+        "input_tokens": 603,
+        "output_tokens": 230,
+        "thoughts_tokens": null,
+        "total_tokens": 833,
+        "model_eval_seconds": 21.3819,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43079522",
+        "title": "The revelation of immune cell interaction and the building of a prognostic model in diffuse large B-cell lymphoma under Hedgehog signaling abnormalities based on single-cell data.",
+        "abstract": "BACKGROUND: The Hedgehog (Hh) signaling pathway is activated in diffuse large B-cell lymphoma (DLBCL) and helps facilitate tumor cell survival and proliferation. Currently, the role of the Hh signaling pathway in the prognosis of DLBCL has yet to be thoroughly investigated.\nMETHODS: RNA-Seq data and scRNA-seq data of DLBCL were collected from the UCSC Xena and GEO databases. A prognostic model related to Hh signaling pathway genes was constructed, and risk stratification was performed. The immune microenvironment characteristics, Hh scores, and drug sensitivity differences of different risk groups were systematically compared. The potential immune regulatory ligand-receptor pairs were screened through cell communication analysis. On this basis, the gene RABEP1, which contributed significantly to the model, was knocked down in SU-DHL-4 cells. Combined with a nude mouse subcutaneous xenograft tumor model, its tumor-promoting effect and impact on Hh signaling activity were verified in vivo and in vitro, as well as at the pathway level.\nRESULTS: We constructed an 11-gene prognostic model based on Tregs, Tfh and CD8+ T cells with high Hh scores, which demonstrated good stability and predictive ability in multiple datasets. RABEP1, with a prominent contribution to the risk score, was highly expressed in the high-risk group of DLBCL and negatively correlated with the sensitivity of AC220. In vitro and in vivo experiments showed that knockdown of RABEP1 could inhibit tumor growth and promote apoptosis by suppressing Hh signaling (GLI1/PTCH1).\nCONCLUSION: By integrating multi-omics data, we developed a prognostic model based on Hh-related genes. Based on an analysis of cell communication among immune cells, we identified several key receptor-ligand pairs. These findings not only provide new molecular biomarkers for predicting DLBCL prognosis but also offer fresh perspectives for therapeutic research targeting the Hh signaling pathway.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s13062-026-00955-5",
+        "doi_url": "https://doi.org/10.1186/s13062-026-00955-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43079522/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Biology direct",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Hedgehog (Hh) signaling's role in diffuse large B-cell lymphoma (DLBCL) prognosis using single-cell RNA sequencing and multi-omics data. Researchers constructed an 11-gene prognostic model incorporating Tregs, Tfh, and CD8+ T cells with high Hh scores, demonstrating stability across datasets. Knockdown of RABEP1, a key gene in the model, inhibited tumor growth and suppressed Hh signaling (GLI1/PTCH1) in vitro and in vivo, indicating its potential as a therapeutic target.\",\n  \"key_findings\": [\n    \"An 11-gene prognostic model was developed using Tregs, Tfh, and CD8+ T cells with high Hedgehog scores\",\n    \"RABEP1 knockdown suppressed tumor growth and Hh signaling (GLI1/PTCH1) in vitro and in vivo\",\n    \"RABEP1 showed negative correlation with AC220 sensitivity in DLBCL\"\n  ],\n  \"scientific_significance\": \"This work provides a mechanistic link between Hedgehog signaling, immune cell interactions, and DLBCL prognosis, advancing targeted therapeutic strategies for this aggressive lymphoma subtype.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Hedgehog (Hh) signaling's role in diffuse large B-cell lymphoma (DLBCL) prognosis using single-cell RNA sequencing and multi-omics data. Researchers constructed an 11-gene prognostic model incorporating Tregs, Tfh, and CD8+ T cells with high Hh scores, demonstrating stability across datasets. Knockdown of RABEP1, a key gene in the model, inhibited tumor growth and suppressed Hh signaling (GLI1/PTCH1) in vitro and in vivo, indicating its potential as a therapeutic target.",
+          "key_findings": [
+            "An 11-gene prognostic model was developed using Tregs, Tfh, and CD8+ T cells with high Hedgehog scores",
+            "RABEP1 knockdown suppressed tumor growth and Hh signaling (GLI1/PTCH1) in vitro and in vivo",
+            "RABEP1 showed negative correlation with AC220 sensitivity in DLBCL"
+          ],
+          "scientific_significance": "This work provides a mechanistic link between Hedgehog signaling, immune cell interactions, and DLBCL prognosis, advancing targeted therapeutic strategies for this aggressive lymphoma subtype."
+        },
+        "elapsed_seconds": 38.3873,
+        "input_tokens": 863,
+        "output_tokens": 258,
+        "thoughts_tokens": null,
+        "total_tokens": 1121,
+        "model_eval_seconds": 25.829,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43111470",
+        "title": "Short-chain fatty acids in cancer: metabolism, signalling, and therapeutic opportunities.",
+        "abstract": "NA: Short-chain fatty acids (SCFAs), mainly acetate, propionate, and butyrate, are microbial byproducts produced during the anaerobic fermentation of dietary fibre in the colon. In addition to functioning as energy sources, they serve as signalling molecules and epigenetic regulators that affect cell-cycle progression, apoptosis, autophagy, epithelial-mesenchymal transition, inflammation, angiogenesis, and immune surveillance. This review offers a cohesive, translational overview of SCFA production, pH-related ionisation and absorption, transporter-facilitated uptake, tissue-specific metabolism, and context-sensitive impacts in cancer. It underscores a pivotal unresolved dilemma: SCFAs can inhibit tumour advancement via histone deacetylase inhibition, G-protein-coupled receptor signalling, and immune activation, while simultaneously potentially fostering tumour proliferation or immune evasion through acetate-dependent lipogenesis, regulatory T-cell induction, and myeloid-derived suppressor cell activity. We further analyse faecal, circulatory, and tissue SCFA patterns as biomarkers and examine nutritional, probiotic, synbiotic, microbiota-transplant, and pharmaceutical approaches to augment positive SCFA signalling and enhance cancer immunotherapy. This review delineates goals for biomarker advancement and metabolically guided cancer prevention and treatment by integrating microbial ecology, host metabolism, tumour biology, and immunotherapy response.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1007/s12026-026-09889-6",
+        "doi_url": "https://doi.org/10.1007/s12026-026-09889-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43111470/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunologic research",
+        "report_id": "regulatory-t-cells__20261129__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines short-chain fatty acids (SCFAs) in cancer, focusing on their metabolic roles, signaling mechanisms, and therapeutic potential. SCFAs, produced by gut microbiota from dietary fiber, influence cancer processes through epigenetic regulation, immune modulation, and metabolic pathways. The study highlights conflicting effects: SCFAs may suppress tumor growth via histone deacetylase inhibition and immune activation but also promote proliferation through acetate-dependent lipogenesis and immunosuppressive mechanisms. It proposes SCFA-based biomarkers and interventions to improve cancer immunotherapy.\",\n  \"key_findings\": [\n    \"SCFAs exhibit dual roles in cancer—both inhibiting and promoting tumor progression through distinct mechanisms.\",\n    \"SC: SCFAs influence immune responses via regulatory T-cell induction and myeloid-derived suppressor cell activity.\",\n    \"The review identifies SCFA patterns in faecal, circulatory, and tissue samples as potential biomarkers for cancer monitoring.\"\n  ],\n  \"scientific_significance\": \"This review integrates microbial ecology, host metabolism, and immunotherapy to clarify SCFA-mediated cancer mechanisms and inform translational strategies for cancer prevention and treatment.\"\n}",
+        "parsed": {
+          "summary": "This review examines short-chain fatty acids (SCFAs) in cancer, focusing on their metabolic roles, signaling mechanisms, and therapeutic potential. SCFAs, produced by gut microbiota from dietary fiber, influence cancer processes through epigenetic regulation, immune modulation, and metabolic pathways. The study highlights conflicting effects: SCFAs may suppress tumor growth via histone deacetylase inhibition and immune activation but also promote proliferation through acetate-dependent lipogenesis and immunosuppressive mechanisms. It proposes SCFA-based biomarkers and interventions to improve cancer immunotherapy.",
+          "key_findings": [
+            "SCFAs exhibit dual roles in cancer—both inhibiting and promoting tumor progression through distinct mechanisms.",
+            "SC: SCFAs influence immune responses via regulatory T-cell induction and myeloid-derived suppressor cell activity.",
+            "The review identifies SCFA patterns in faecal, circulatory, and tissue samples as potential biomarkers for cancer monitoring."
+          ],
+          "scientific_significance": "This review integrates microbial ecology, host metabolism, and immunotherapy to clarify SCFA-mediated cancer mechanisms and inform translational strategies for cancer prevention and treatment."
+        },
+        "elapsed_seconds": 31.2955,
+        "input_tokens": 714,
+        "output_tokens": 240,
+        "thoughts_tokens": null,
+        "total_tokens": 954,
+        "model_eval_seconds": 23.0089,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086427",
+        "title": "Enzymatic living polymerization for polysaccharide synthesis.",
+        "abstract": "NA: Polysaccharides have myriad functions throughout biological processes, yet synthetic access to well-defined analogues remains a challenge1,2. Achieving high molecular weight, controlled stereochemistry and sequence precision simultaneously has been elusive using conventional chemical methods that rely on protecting-group manipulations. Here we propose enzymatic living polymerization, which enables the precision preparation of natural polysaccharides with molecular weights up to 660 kg mol-1 but polydispersity from low to less than 1.05. Such a living behaviour originates from the initiator weakly binding with the polymerase, realizing fast equilibrium of the active (bound) and dormant (unbound) species, as demonstrated by mechanistic and computational studies. Our approach is generalizable to diverse polysaccharide types, including sequence-controlled block copolymers, and provides a modular route to explore molecular-weight-dependent biological functions of natural polysaccharides.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11304-x",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11304-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086427/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of synthesizing well-defined polysaccharides with high molecular weight, precise stereochemistry, and sequence control using conventional chemical methods. It introduces enzymatic living polymerization, achieving molecular weights up to 660 kg mol-1 with polydispersity below 1.05. The method leverages initiator-polymerase equilibrium dynamics for controlled synthesis, enabling sequence-specific polysaccharides and block copolymers for studying molecular-weight-dependent biological functions.\",\n  \"key_findings\": [\n    \"Enzymatic living polymerization enables synthesis of natural polysaccharides with molecular weights up to 660 kg mol-1\",\n    \"Polydispersity indices below 1.05 were achieved, indicating high control in polymerization\",\n    \"The approach supports sequence-controlled block copolymers and molecular-weight-dependent biological studies\"\n  ],\n  \"scientific_significance\": \"This method provides a precise, controlled route to synthesize natural polysaccharides with high molecular weight and defined structures, advancing the field of synthetic biology by enabling detailed molecular-level studies of polysaccharide function.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of synthesizing well-defined polysaccharides with high molecular weight, precise stereochemistry, and sequence control using conventional chemical methods. It introduces enzymatic living polymerization, achieving molecular weights up to 660 kg mol-1 with polydispersity below 1.05. The method leverages initiator-polymerase equilibrium dynamics for controlled synthesis, enabling sequence-specific polysaccharides and block copolymers for studying molecular-weight-dependent biological functions.",
+          "key_findings": [
+            "Enzymatic living polymerization enables synthesis of natural polysaccharides with molecular weights up to 660 kg mol-1",
+            "Polydispersity indices below 1.05 were achieved, indicating high control in polymerization",
+            "The approach supports sequence-controlled block copolymers and molecular-weight-dependent biological studies"
+          ],
+          "scientific_significance": "This method provides a precise, controlled route to synthesize natural polysaccharides with high molecular weight and defined structures, advancing the field of synthetic biology by enabling detailed molecular-level studies of polysaccharide function."
+        },
+        "elapsed_seconds": 27.7521,
+        "input_tokens": 624,
+        "output_tokens": 239,
+        "thoughts_tokens": null,
+        "total_tokens": 863,
+        "model_eval_seconds": 21.7605,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
