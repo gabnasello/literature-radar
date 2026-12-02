@@ -8,7 +8,7 @@ Automated PubMed monitoring, Ollama-based paper summaries, and a compact journal
 - **Initial scan:** when the monitoring registry is first set up, all enabled journals receive an initial backfill. After that, the routine schedule is strictly two journals per week.
 - **Keyword retrieval:** the configured PubMed keyword searches run separately every week and search across PubMed journals, not just the two selected journal titles. The current keyword is **Regulatory T cells** (including common Treg wording).
 - **Tracking:** each journal and keyword has its own successful retrieval cursor; reports are immutable and papers are deduplicated by PMID.
-- **Summaries:** Ollama generates summaries in batches of 24 after successful retrieval and every six hours while papers remain in the queue. Manual dispatch is also available.
+- **Summaries:** Ollama generates summaries in batches of 24 after successful retrieval and every six hours while papers remain in the queue. Manual dispatch is also available. This six-hour schedule is for processing summaries only; it does not send daily Telegram updates.
 - **Website:** GitHub Pages is rebuilt after retrieval, summarization, or relevant source changes.
 
 The registry currently contains 10 enabled journals. The weekly journal rotation is two journals per run; the independent keyword search is additional. New journals receive an initial 30-day retrieval window. Summary generation uses Ollama only; no external LLM API key is required.
@@ -31,7 +31,7 @@ The registry currently contains 10 enabled journals. The weekly journal rotation
 
 The homepage separates journal updates from keyword-search updates. Keyword searches cover all PubMed journals; preferred journals and configured publisher groups are shown first, while other matching papers remain included. Opening a journal shows its latest update immediately; older updates are available in a collapsed history. Each paper shows a short AI summary preview, with findings, study type, scientific significance, and the original abstract available in the expanded details.
 
-The weekly Telegram overview should report only the two journals checked in that run, plus the separate keyword search and its paper count. The individual Top 5 paper messages follow when their summaries are ready.
+Telegram is a **Monday-only weekly digest**: one overview listing the two journals checked and their paper counts, plus the separate keyword search and its count; then individual Top 5 paper messages when their summaries are ready. The six-hour summarization schedule never sends a Telegram digest on other days. A Monday-only watchdog checks that the weekly retrieval succeeded and retries only if needed.
 
 The site is published at <https://gabnasello.github.io/literature-radar/>.
 
