@@ -2,8 +2,8 @@ name: Weekly retrieval watchdog
 
 on:
   schedule:
-    # Check every 6 hours so a missed or failed Monday run is retried promptly.
-    - cron: '0 */6 * * *'
+    # Monday-only safety check, after the normal 05:00 UTC retrieval.
+    - cron: '0 8 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -26,8 +26,10 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Monday 00:00 UTC marks the start of the current retrieval week.
-          week_start="$(date -u -d 'monday this week 00:00' +%Y-%m-%dT%H:%M:%SZ)"
+          # Calculate the Monday of the current UTC week (not the next Monday).
+          days_since_monday="$(( $(date -u +%u) - 1 ))"
+          week_start_date="$(date -u -d "${days_since_monday} days ago" +%Y-%m-%d)"
+          week_start="${week_start_date}T00:00:00Z"
           echo "Checking for a successful weekly retrieval since $week_start"
 
           runs="$(gh api "repos/$REPO/actions/workflows/weekly-literature.yml/runs?per_page=50")"
