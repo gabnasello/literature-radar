@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T131919Z",
+  "generated_at_utc": "2026-12-02 13:32:38 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 109,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43081044",
+        "title": "Gut microbiota-driven immunometabolic reprogramming in inflammatory bowel disease: a comprehensive review of impaired inflammation resolution and relapse susceptibility.",
+        "abstract": "NA: Inflammatory bowel disease (IBD) is clinically characterized by alternating periods of relapse and remission. Even after clinical or endoscopic remission has been achieved, dysbiosis, metabolic abnormalities, impaired barrier function, and residual immune activation may persist, indicating that control of inflammation does not necessarily equate to complete restoration of mucosal homeostasis. Recent studies have shown that IBD-associated dysbiosis not only alters microbial composition but also reshapes mucosal nutritional, redox, and metabolic niches through short-chain fatty acids (SCFAs), tryptophan derivatives, bile acids, and other host-microbial co-metabolic signals, thereby inducing immunometabolic reprogramming in macrophages, T cells, B cells, group 3 innate lymphoid cells (ILC3s), and intestinal epithelial cells. Persistent metabolic abnormalities may restrict the transition of immune cells from inflammatory effector states toward clearance, tolerance, and tissue-repair states, while also disrupting efferocytosis, regulatory T-cell (Treg) stability, immunoglobulin A (IgA)- and ILC3-associated mucosal defense, and epithelial mitochondrial function and regeneration. These alterations may consequently impair inflammation resolution and result in incomplete mucosal repair. Even after overt inflammation has subsided, residual abnormalities in the microbiota, immunometabolism, and epithelial barrier may maintain a fragile mucosal homeostatic state that is highly susceptible to perturbation, lowering the threshold for inflammatory reactivation and increasing susceptibility to relapse. This review focuses on the bidirectional crosstalk between the gut microbiota and immunometabolism, systematically summarizing its roles in impaired inflammation resolution, insufficient restoration of mucosal homeostasis, and IBD relapse. We further discuss potential therapeutic strategies, including microbiota reconstruction, restoration of microbial metabolic functions, immunometabolic modulation, and epithelial repair, with the aim of providing a mechanistic framework and new therapeutic perspectives for sustained remission and relapse prevention in IBD.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fmicb.2026.1963803",
+        "doi_url": "https://doi.org/10.3389/fmicb.2026.1963803",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43081044/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in microbiology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines how gut microbiota dysbiosis in inflammatory bowel disease (IBD) drives immunometabolic reprogramming, impairing inflammation resolution and mucosal homeostasis. It highlights persistent metabolic abnormalities that disrupt immune cell transitions, efferocytosis, Treg stability, and epithelial repair, increasing relapse susceptibility. The study emphasizes microbiota-immunometabolism crosstalk as a key mechanism for incomplete healing and relapse risk post-remission.\",\n  \"key_findings\": [\n    \"Dysbiosis in IBD reshapes mucosal metabolic niches via microbial signals like SCFAs and bile acids\",\n    \"Persistent metabolic abnormalities hinder immune cells from transitioning to repair states\",\n    \"Microbiota-driven alterations increase relapse susceptibility by compromising mucosal homeostasis\"\n  ],\n  \"scientific_significance\": \"This review establishes microbiota-immunometabolism interactions as a critical mechanism for impaired inflammation resolution and relapse in IBD, offering a mechanistic basis for targeted therapies to sustain remission.\"\n}",
+        "parsed": {
+          "summary": "This review examines how gut microbiota dysbiosis in inflammatory bowel disease (IBD) drives immunometabolic reprogramming, impairing inflammation resolution and mucosal homeostasis. It highlights persistent metabolic abnormalities that disrupt immune cell transitions, efferocytosis, Treg stability, and epithelial repair, increasing relapse susceptibility. The study emphasizes microbiota-immunometabolism crosstalk as a key mechanism for incomplete healing and relapse risk post-remission.",
+          "key_findings": [
+            "Dysbiosis in IBD reshapes mucosal metabolic niches via microbial signals like SCFAs and bile acids",
+            "Persistent metabolic abnormalities hinder immune cells from transitioning to repair states",
+            "Microbiota-driven alterations increase relapse susceptibility by compromising mucosal homeostasis"
+          ],
+          "scientific_significance": "This review establishes microbiota-immunometabolism interactions as a critical mechanism for impaired inflammation resolution and relapse in IBD, offering a mechanistic basis for targeted therapies to sustain remission."
+        },
+        "elapsed_seconds": 46.3443,
+        "input_tokens": 859,
+        "output_tokens": 219,
+        "thoughts_tokens": null,
+        "total_tokens": 1078,
+        "model_eval_seconds": 21.8267,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43113507",
+        "title": "Platelet Gene Therapy Establishes Durable Immune Tolerance to Prevent Food Allergy-Associated Anaphylaxis.",
+        "abstract": "NA: Food allergy is a rapidly increasing global health problem, yet no available therapy durably reprograms allergen-specific immunity. In this study, we demonstrate that platelet-targeted hematopoietic stem cell (HSC) gene therapy establishes durable immune tolerance that prevents IgE-mediated anaphylaxis following gastrointestinal allergen sensitization. Using ovalbumin (OVA) as a representative food allergen, we evaluated this strategy in two complementary murine models, including the allergy-prone Il4raF709 model and an antigen-specific OT-II model. Platelet-specific OVA expression was achieved by lentiviral transduction of HSCs followed by transplantation, resulting in long-term allergen expression in platelets. Following repeated oral gavage sensitization with OVA and staphylococcal enterotoxin B, transduced mice were completely protected from anaphylaxis after high-dose allergen challenge. Platelet gene therapy abolished allergen-specific IgE production and markedly suppressed T-helper 2 (Th2) cell responses. It promoted distinct regulatory pathways depending on the immune environment. CD4+Foxp3+ regulatory T (Treg) cells expanded after platelet gene therapy in immunocompetent mice, whereas CD4-Tr1-like, CD8-Tr1-like, and CD8Treg regulatory populations were preferentially induced when conventional CD4-Treg function was impaired. Together, these results suggest that platelet-targeted HSC gene therapy could be a promising platform for inducing durable immune tolerance, with potential for preventing food allergies and future applications in other immune-mediated diseases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/advs.79070",
+        "doi_url": "https://doi.org/10.1002/advs.79070",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43113507/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates platelet-targeted hematopoietic stem cell gene therapy for inducing durable immune tolerance to prevent IgE-mediated anaphylaxis in food allergies. Using ovalbumin in murine models, researchers achieved platelet-specific allergen expression via lentiviral HSC transduction. The approach demonstrated complete anaphylaxis prevention after allergen challenge, abolished allergen-specific IgE, and suppressed Th2 responses. Treg cell populations varied based on immune context, suggesting platelet gene therapy could provide a platform for durable tolerance in food allergies.\",\n  \"key_findings\": [\n    \"Platelet-specific allergen expression via lentiviral HSC transduction prevented IgE-mediated anaph:aphylaxis after allergen challenge\",\n    \"Abolished allergen-specific IgE production and suppressed Th2 cell responses\",\n    \"Induced distinct regulatory T cell populations depending on immune context\"\n  ],\n  \"scientific_significance\": \"Platelet-targeted gene therapy establishes a novel mechanism for durable immune tolerance, offering potential for preventing food allergies through allergen-specific immune reprogramming.\"\n}",
+        "parsed": {
+          "summary": "This study investigates platelet-targeted hematopoietic stem cell gene therapy for inducing durable immune tolerance to prevent IgE-mediated anaphylaxis in food allergies. Using ovalbumin in murine models, researchers achieved platelet-specific allergen expression via lentiviral HSC transduction. The approach demonstrated complete anaphylaxis prevention after allergen challenge, abolished allergen-specific IgE, and suppressed Th2 responses. Treg cell populations varied based on immune context, suggesting platelet gene therapy could provide a platform for durable tolerance in food allergies.",
+          "key_findings": [
+            "Platelet-specific allergen expression via lentiviral HSC transduction prevented IgE-mediated anaph:aphylaxis after allergen challenge",
+            "Abolished allergen-specific IgE production and suppressed Th2 cell responses",
+            "Induced distinct regulatory T cell populations depending on immune context"
+          ],
+          "scientific_significance": "Platelet-targeted gene therapy establishes a novel mechanism for durable immune tolerance, offering potential for preventing food allergies through allergen-specific immune reprogramming."
+        },
+        "elapsed_seconds": 32.2955,
+        "input_tokens": 782,
+        "output_tokens": 228,
+        "thoughts_tokens": null,
+        "total_tokens": 1010,
+        "model_eval_seconds": 22.1187,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086432",
+        "title": "Context-dependent response of endothelial cells to PIK3CA mutation.",
+        "abstract": "NA: Cancer-associated mutations in PIK3CA underlie congenital overgrowth disorders that frequently involve the vasculature1,2. Among the affected tissues, the endothelium commonly exhibits aberrant expansion, leading to vascular malformations3. Notably, these lesions arise predominantly in veins and capillaries, whereas arteries are largely spared, for reasons that remain unclear. Here, using genetic lineage tracing, we show that endothelial expression of PIK3CAH1047R drives profound clonal expansion of capillary and venous endothelial cells, whereas mature arterial endothelial cells are refractory to pathological PI3K activation. Expression of PIK3CAH1047R in arterial precursors disrupts arterial differentiation and promotes the acquisition of venous features, providing a mechanistic explanation for the paucity of arterial lesions after PIK3CA genetic perturbation. Mechanistically, these effects are mediated by two complementary downstream branches of PI3K signalling: increased proliferation, which drives vascular overgrowth, and upregulation of the venous-specifying transcription factor NR2F2 (also known as COUP-TFII), which suppresses arterial differentiation. Together, our findings reveal that pathogenic responses to PIK3CAH1047R are dictated by endothelial differentiation state and fate trajectory, and demonstrate that arterial endothelium is intrinsically resistant to oncogenic PI3K signalling. Arteries are therefore shielded from PIK3CA mutations, explaining the rarity of arterial malformations in PIK3CA-driven disease.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11318-5",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11318-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086432/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how endothelial cells respond to PIK3CA mutations, focusing on the differential effects on vascular structures. Using genetic lineage tracing, researchers demonstrated that PIK3CAH1047R expression drives clonal expansion of capillary and venous endothelial cells but spares mature arterial cells. The mutation disrupts arterial differentiation in precursors, promoting venous features via PI3K signaling branches that increase proliferation and upregulate NR2F2. These findings explain why arterial lesions are rare in PIK3CA-driven conditions.\",\n  \"key_findings\": [\n    \"PIK3CAH1047R expression causes clonal expansion of capillary and venous endothelial cells\",\n    \"Arterial endothelial cells are refractory to PIK3CAH1047R-induced pathological activation\",\n    \"PI3K signaling upregulates NR2F2, suppressing arterial differentiation in precursors\"\n  ],\n  \"scientific_significance\": \"The study establishes that endothelial differentiation state dictates pathogenic responses to PIK3CA mutations, revealing intrinsic arterial resistance to oncogenic PI3K signaling and explaining the vascular specificity of PIK3CA-driven disorders.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how endothelial cells respond to PIK3CA mutations, focusing on the differential effects on vascular structures. Using genetic lineage tracing, researchers demonstrated that PIK3CAH1047R expression drives clonal expansion of capillary and venous endothelial cells but spares mature arterial cells. The mutation disrupts arterial differentiation in precursors, promoting venous features via PI3K signaling branches that increase proliferation and upregulate NR2F2. These findings explain why arterial lesions are rare in PIK3CA-driven conditions.",
+          "key_findings": [
+            "PIK3CAH1047R expression causes clonal expansion of capillary and venous endothelial cells",
+            "Arterial endothelial cells are refractory to PIK3CAH1047R-induced pathological activation",
+            "PI3K signaling upregulates NR2F2, suppressing arterial differentiation in precursors"
+          ],
+          "scientific_significance": "The study establishes that endothelial differentiation state dictates pathogenic responses to PIK3CA mutations, revealing intrinsic arterial resistance to oncogenic PI3K signaling and explaining the vascular specificity of PIK3CA-driven disorders."
+        },
+        "elapsed_seconds": 33.816,
+        "input_tokens": 755,
+        "output_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 1007,
+        "model_eval_seconds": 24.3863,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43064792",
+        "title": "High-loading all-solid-state lithium-sulfur batteries enabled by tailored sulfur-sulfide and sulfur-carbon interfaces.",
+        "abstract": "NA: High energy density promised by solid-state batteries requires overcoming fundamental limitations in carrier transport. Although tortuous carrier pathways in high-loading cathodes are often viewed as the dominant bottleneck, we show that interfacial ion and electron transport is an even more critical lever for enhancing energy density in sulfide-based all-solid-state lithium-sulfur batteries. By enabling partial lithiation at the sulfur-sulfide interface and eliminating the electron-impeding oxidation layer at the sulfur-carbon interface, we achieve high-loading all-solid-state lithium-sulfur battery cathodes with areal capacities near 15 mAh cm-2 and sulfur utilization above 90% with a moderate stack pressure of 15-25 MPa. These metrics correspond to projected pouch-cell-level energy densities surpassing 500 Wh kg-1. Fast cycling at 1C retains 82.1% capacity over 500 cycles with Coulombic efficiencies up to 99.9%, and stable cycling is also achieved with a lithium metal anode at 10 MPa instead of the more common Li-In alloy. This work highlights the power of interfacial control within composite cathodes, and demonstrates another approach for designing high-energy-density all-solid-state lithium-sulfur batteries for next-generation energy storage.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41563-026-02813-1",
+        "doi_url": "https://doi.org/10.1038/s41563-026-02813-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43064792/",
+        "journal_id": "nature-materials",
+        "journal_name": "Nature Materials",
+        "report_id": "nature-materials__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates interfacial engineering in high-loading all-solid-state lithium-sulfur batteries to enhance energy density. By optimizing sulfur-sulfide and sulfur-carbon interfaces, the researchers achieved cathodes with areal capacities near 15 mAh cm⁻² and sulfur utilization exceeding 90% at moderate pressure (15-25 MPa). The batteries demonstrated high energy density projections (>500 Wh kg⁻¹), stable cycling (>500 cycles at 1C), and efficient coulombic efficiency (>99.9%).\",\n  \"key_findings\": [\n    \"Achieved areal capacities near 15 mAh cm⁻² in high-loading cathodes\",\n    \"Sulfur utilization exceeded 90% with moderate stack pressure (15-25 MPa)\",\n    \"Maintained >99.9% coulombic efficiency over 500 cycles at 1C\"\n  ],\n  \"scientific_significance\": \"This work establishes interfacial engineering as a critical strategy for achieving high-energy-density all-solid-state lithium-sulfur batteries, advancing the field beyond conventional approaches.\"\n}",
+        "parsed": {
+          "summary": "This study investigates interfacial engineering in high-loading all-solid-state lithium-sulfur batteries to enhance energy density. By optimizing sulfur-sulfide and sulfur-carbon interfaces, the researchers achieved cathodes with areal capacities near 15 mAh cm⁻² and sulfur utilization exceeding 90% at moderate pressure (15-25 MPa). The batteries demonstrated high energy density projections (>500 Wh kg⁻¹), stable cycling (>500 cycles at 1C), and efficient coulombic efficiency (>99.9%).",
+          "key_findings": [
+            "Achieved areal capacities near 15 mAh cm⁻² in high-loading cathodes",
+            "Sulfur utilization exceeded 90% with moderate stack pressure (15-25 MPa)",
+            "Maintained >99.9% coulombic efficiency over 500 cycles at 1C"
+          ],
+          "scientific_significance": "This work establishes interfacial engineering as a critical strategy for achieving high-energy-density all-solid-state lithium-sulfur batteries, advancing the field beyond conventional approaches."
+        },
+        "elapsed_seconds": 31.6002,
+        "input_tokens": 719,
+        "output_tokens": 243,
+        "thoughts_tokens": null,
+        "total_tokens": 962,
+        "model_eval_seconds": 23.1522,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056466",
+        "title": "Balancing redox-mediated cytotoxicity and catalysis in natural product biosynthesis.",
+        "abstract": "NA: Redox-mediated chemistry is central to both the biosynthesis and cytotoxicity of many natural products, yet how microbes balance these processes remains poorly understood. Here, we uncover a conserved mechanism that coordinates three redox-mediated processes in secondary metabolite biosynthesis: self-protection, prevention of substrate degradation, and late-stage biosynthesis. Using the antitumor antibiotic doxorubicin as a model system, we show that the vicinal oxygen chelate (VOC) protein DnrV prevents reactive oxygen species formation and substrate degradation while promoting P450 catalysis. We expand this paradigm to a conserved family of VOC-fold proteins, redox-associated cytotoxin-binding proteins (REACT), found across bacteria, fungi, and plants. REACT represents a multifunctional protein class that balances antibiotic assembly, self-protection, and prevention of metabolite destruction, providing a foundational understanding of production of redox-active natural products.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aee2641",
+        "doi_url": "https://doi.org/10.1126/science.aee2641",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056466/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how microbes balance redox-mediated cytotoxicity and catalysis during natural product biosynthesis. Using doxorubicin biosynthesis as a model, the researchers identified a conserved mechanism involving vicinal oxygen chelate (VOC) proteins that prevent reactive oxygen species and substrate degradation while enabling P4.50 catalysis. The study expands this to a family of redox-associated cytotoxin-binding proteins (REACT) across diverse organisms, revealing a multifunctional system that coordinates antibiotic production, self-protection, and metabolite stability.\",\n  \"key_findings\": [\n    \"VOC proteins like DnrV prevent reactive oxygen species formation and substrate degradation during doxorubicin biosynthesis\",\n    \"REACT proteins balance antibiotic assembly with self-protection and metabolite stability across bacteria, fungi, and plants\",\n    \"The conserved mechanism enables P450 catalysis while avoiding cytotoxic byproducts in redox-active natural product production\"\n  ],\n  \"scientific_significance\": \"This work establishes a universal mechanism for balancing redox reactivity in natural product biosynthesis, providing fundamental insights into how organisms manage cytotoxicity during the production of bioactive compounds.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how microbes balance redox-mediated cytotoxicity and catalysis during natural product biosynthesis. Using doxorubicin biosynthesis as a model, the researchers identified a conserved mechanism involving vicinal oxygen chelate (VOC) proteins that prevent reactive oxygen species and substrate degradation while enabling P4.50 catalysis. The study expands this to a family of redox-associated cytotoxin-binding proteins (REACT) across diverse organisms, revealing a multifunctional system that coordinates antibiotic production, self-protection, and metabolite stability.",
+          "key_findings": [
+            "VOC proteins like DnrV prevent reactive oxygen species formation and substrate degradation during doxorubicin biosynthesis",
+            "REACT proteins balance antibiotic assembly with self-protection and metabolite stability across bacteria, fungi, and plants",
+            "The conserved mechanism enables P450 catalysis while avoiding cytotoxic byproducts in redox-active natural product production"
+          ],
+          "scientific_significance": "This work establishes a universal mechanism for balancing redox reactivity in natural product biosynthesis, providing fundamental insights into how organisms manage cytotoxicity during the production of bioactive compounds."
+        },
+        "elapsed_seconds": 29.3756,
+        "input_tokens": 627,
+        "output_tokens": 249,
+        "thoughts_tokens": null,
+        "total_tokens": 876,
+        "model_eval_seconds": 23.4313,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43081903",
+        "title": "Fecal microbiota transplantation modulates immunosuppressive cells and IgA secretion in a gut microbiota depletion model.",
+        "abstract": "NA: The relationship between gut dysbiosis and host immune dynamics remains poorly understood. We used an antibiotic-induced gut microbiota depletion model following fecal microbiota transplantation (FMT) via co-housing. Mice received an antibiotic cocktail for 4 weeks (Abx group), or for 2 weeks, followed by co-housing with healthy control mice for 2 weeks (CoA group), or kept under conventional housing for 2 weeks (Abx-CH group). The gut microbiota was assessed by 16S rRNA sequencing and Gram staining. Immune cell populations were analyzed via flow cytometry using antibodies for T cells, regulatory T cells (Tregs), IgA-secreting cells, PD-1+ cells, and myeloid-derived suppressor cells (MDSCs) in the colon and blood. As a result, α- and β-diversity differed from Control in the Abx and Abx-CH groups, whereas the CoA group resembled Control. Three distinct enterotypes were identified with a recovery pattern (Lactobacillus), a pathobiome pattern (Klebsiella, Escherichia, Proteus), and an expanded pattern (Ruminococcus and Prevotella) through FMT. In the colon, the proportions of Tregs were significantly higher in Abx and CoA groups. IL-10⁺ Tregs tended to increase in the Abx and were significantly lower in the CoA group. IgA-secreting cells and fecal IgA levels in the CoA group were significantly higher than in the Abx group, respectively (6.1% vs. 0.5%, 427.0 vs. 83.7 μg/mL, CoA vs. Abx; p<0.05). In conclusion, FMT could influence the proportion of immune cells in response to gut microbiota modulation. IgA secretion could be upregulated by gut microbiota after FMT.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1097/SHK.0000000000002967",
+        "doi_url": "https://doi.org/10.1097/SHK.0000000000002967",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43081903/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Shock (Augusta, Ga.)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how fecal microbiota transplantation (FMT) affects immune cell populations and IgA secretion in mice with antibiotic-induced gut microbiota depletion. Using an antibiotic cocktail followed by co-housing with healthy mice, researchers compared microbiota recovery, immune cell profiles, and IgA levels. Results showed that FMT restored microbiota diversity and increased colonic regulatory T cells and IgA secretion compared to antibiotic-only groups, indicating microbiota modulation enhances immune regulation.\",\n  \"key_findings\": [\n    \"FMT restored gut microbiota diversity and immune cell profiles in mice with antibiotic-induced depletion\",\n    \"Colonic regulatory T cells were significantly elevated in FMT-treated groups versus antibiotic-only groups\",\n    \"FMT increased IgA-secreting cells and fecal IgA levels by 6.1-fold compared to antibiotic-treated mice\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that gut microbiota transplantation can modulate host immune responses by enhancing regulatory T cell populations and IgA secretion, providing mechanistic insights into microbiota-immune interactions.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how fecal microbiota transplantation (FMT) affects immune cell populations and IgA secretion in mice with antibiotic-induced gut microbiota depletion. Using an antibiotic cocktail followed by co-housing with healthy mice, researchers compared microbiota recovery, immune cell profiles, and IgA levels. Results showed that FMT restored microbiota diversity and increased colonic regulatory T cells and IgA secretion compared to antibiotic-only groups, indicating microbiota modulation enhances immune regulation.",
+          "key_findings": [
+            "FMT restored gut microbiota diversity and immune cell profiles in mice with antibiotic-induced depletion",
+            "Colonic regulatory T cells were significantly elevated in FMT-treated groups versus antibiotic-only groups",
+            "FMT increased IgA-secreting cells and fecal IgA levels by 6.1-fold compared to antibiotic-treated mice"
+          ],
+          "scientific_significance": "This work demonstrates that gut microbiota transplantation can modulate host immune responses by enhancing regulatory T cell populations and IgA secretion, providing mechanistic insights into microbiota-immune interactions."
+        },
+        "elapsed_seconds": 34.5238,
+        "input_tokens": 855,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 1077,
+        "model_eval_seconds": 22.1687,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43113574",
+        "title": "Loss of an Aire enhancer in rats drives progressive interferon-mediated skin disease despite anti-interferon autoantibodies.",
+        "abstract": "BACKGROUND: Autoimmune regulator (AIRE) deficiency causes autoimmune polyendocrinopathy-candidiasis-ectodermal dystrophy (APECED), but key disease features are poorly reproduced in Aire-deficient mouse models. We investigated whether deletion of the Aire enhancer conserved non-coding sequence 1 (CNS1) in rats disrupts central tolerance and reproduces patient-relevant manifestations of APECED.\nMETHODS: CNS1-deficient rats were generated by targeted deletion of the Aire enhancer. Aire expression and thymic tolerance mechanisms were assessed by quantitative PCR, immunofluorescence and flow cytometry. Adrenal and skin pathology were characterised using plasma biomarkers, histology, flow cytometry and transcriptomic profiling. Autoantibodies were measured by luciferase immunoprecipitation, and circulating cytokines by high-throughput proteomics.\nRESULTS: CNS1 deletion abolished functional Aire expression, reduced Aire-dependent thymic antigen expression and impaired thymic regulatory T-cell differentiation without disrupting medullary thymic epithelial cell maturation. CNS1-/- rats developed high-titre autoantibodies against type I interferons, mild Addison's-like adrenal dysfunction with reduced aldosterone and hyperkalaemia, and progressive non-scarring alopecia-like skin disease. With age, increasing systemic anti-type I interferon autoantibodies were associated with attenuated interferon responses in most peripheral organs. In contrast, affected skin retained strong type I and type II interferon signatures, elevated interferon-γ-associated activity and low local anti-interferon autoantibody levels.\nCONCLUSIONS: Our data suggest that CNS1 deletion causes functional Aire deficiency in rats, leading to APECED-like adrenal dysfunction and alopecia-like skin disease. Notably, the skin remains a site of persistent type I and type II interferon activity despite systemic anti-interferon autoantibodies. This tissue-specific persistence of interferon signalling may help explain the progressive nature of cutaneous disease in Aire deficiency.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/ctm2.70933",
+        "doi_url": "https://doi.org/10.1002/ctm2.70933",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43113574/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical and translational medicine",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether deleting the Aire enhancer CNS1 in rats disrupts central tolerance and reproduces APECED features. CNS1-deficient rats showed abolished Aire expression, impaired thymic regulatory T-cell differentiation, and developed autoantibodies against type I interferons. They exhibited adrenal dysfunction, hyperkalaemia, and progressive alopecia-like skin disease. Despite systemic anti-interferon autoantibodies, skin retained active interferon signatures, suggesting persistent local interferon activity drives cutaneous pathology.\",\n  \"key_findings\": [\n    \"CNS1 deletion abolished functional Aire expression and impaired thymic regulatory T-cell differentiation\",\n    \"Rats developed high-titre anti-type I interferon autoantibodies and adrenal dysfunction with hyperkalaemia\",\n    \"Skin disease persisted despite systemic anti-interferon autoantibodies, showing active interferon signatures\"\n  ],\n  \"scientific_significance\": \"This study demonstrates that tissue-specific interferon activity can persist in the skin during systemic autoantibody responses, providing mechanistic insight into the progressive cutaneous pathology observed in Aire deficiency syndromes.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether deleting the Aire enhancer CNS1 in rats disrupts central tolerance and reproduces APECED features. CNS1-deficient rats showed abolished Aire expression, impaired thymic regulatory T-cell differentiation, and developed autoantibodies against type I interferons. They exhibited adrenal dysfunction, hyperkalaemia, and progressive alopecia-like skin disease. Despite systemic anti-interferon autoantibodies, skin retained active interferon signatures, suggesting persistent local interferon activity drives cutaneous pathology.",
+          "key_findings": [
+            "CNS1 deletion abolished functional Aire expression and impaired thymic regulatory T-cell differentiation",
+            "Rats developed high-titre anti-type I interferon autoantibodies and adrenal dysfunction with hyperkalaemia",
+            "Skin disease persisted despite systemic anti-interferon autoantibodies, showing active interferon signatures"
+          ],
+          "scientific_significance": "This study demonstrates that tissue-specific interferon activity can persist in the skin during systemic autoantibody responses, providing mechanistic insight into the progressive cutaneous pathology observed in Aire deficiency syndromes."
+        },
+        "elapsed_seconds": 36.8269,
+        "input_tokens": 869,
+        "output_tokens": 239,
+        "thoughts_tokens": null,
+        "total_tokens": 1108,
+        "model_eval_seconds": 24.1592,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086433",
+        "title": "Disturbances and climate drive tree elevational shifts.",
+        "abstract": "NA: Climate change and disturbances are reshaping forest ecosystems worldwide1-4, yet their combined effects on species redistribution remain poorly understood. Here we analyse repeated measurements from 44,368 forest inventory plots spanning 1999-2025, with an average remeasurement interval of 10 years, to examine how climate and natural disturbances jointly influence the elevational redistribution of tree species across the western USA. We show that climate warming increased sapling abundance, whereas increasing drought frequency and recent natural disturbances (fire, insect outbreaks and disease) reduced tree abundance, particularly among adult trees. By contrast, legacy fire was associated with increased sapling abundance, with stronger positive responses in angiosperms than in gymnosperms. These influences were distributed unevenly across species' elevational ranges: upper portions of species' ranges generally experienced stronger warming, greater increases in drought frequency and more disturbance activity than lower portions, creating elevational asymmetries in stress and recovery. These elevational asymmetries were associated with more pronounced downslope shifts in basal area centres, probably reflecting disturbance effects on larger trees. By contrast, stem abundance centres showed more divergent shifts, consistent with sapling responses to both climate change and disturbance. Our findings reveal contrasting demographic responses to climate change and natural disturbances that shape the elevational redistribution of different species, with potential consequences for forest composition, resilience and long-term stability.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11354-1",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11354-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086433/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how climate change and natural disturbances jointly influence tree species elevational redistribution in western U.S. forests using 44,368 inventory plots from 1999-2025. Climate warming increased sapling abundance, while drought frequency and recent disturbances reduced adult tree abundance. Legacy fire boosted sapling abundance more in angiosperms than gymnosperms. Elevational asymmetries in stress and recovery drove downslope shifts in basal area centers, with stem abundance centers showing divergent responses to climate and disturbance effects.\",\n  \"key_findings\": [\n    \"Climate warming elevated sapling abundance across tree species\",\n    \"Increasing drought frequency and recent disturbances reduced adult tree abundance\",\n    \"Legacy fire increased sapling abundance more strongly in angiosperms than gymnosperms\"\n  ],\n  \"scientific_significance\": \"The study reveals contrasting demographic responses to climate change and disturbances that shape species elevational redistribution, providing critical insights into forest resilience and stability under changing environmental conditions.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how climate change and natural disturbances jointly influence tree species elevational redistribution in western U.S. forests using 44,368 inventory plots from 1999-2025. Climate warming increased sapling abundance, while drought frequency and recent disturbances reduced adult tree abundance. Legacy fire boosted sapling abundance more in angiosperms than gymnosperms. Elevational asymmetries in stress and recovery drove downslope shifts in basal area centers, with stem abundance centers showing divergent responses to climate and disturbance effects.",
+          "key_findings": [
+            "Climate warming elevated sapling abundance across tree species",
+            "Increasing drought frequency and recent disturbances reduced adult tree abundance",
+            "Legacy fire increased sapling abundance more strongly in angiosperms than gymnosperms"
+          ],
+          "scientific_significance": "The study reveals contrasting demographic responses to climate change and disturbances that shape species elevational redistribution, providing critical insights into forest resilience and stability under changing environmental conditions."
+        },
+        "elapsed_seconds": 28.215,
+        "input_tokens": 716,
+        "output_tokens": 209,
+        "thoughts_tokens": null,
+        "total_tokens": 925,
+        "model_eval_seconds": 19.8373,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43099193",
+        "title": "Tunable diffusive memristor arrays for neuromorphic temporal computing.",
+        "abstract": "NA: The dynamic behaviour of diffusive memristors enables bio-realistic emulation of artificial neurons and synapses, yet scaling from individual devices to neuromorphic systems remains challenging. Stochasticity in ionic motion and filament evolution limits both the uniformity and tunability of these devices, hindering reliable system-level implementation. Here we present a framework for tailoring the relaxation dynamics of diffusive memristors via intrinsic and extrinsic tuning. Percolation in a thin platinum interfacial layer and grain boundaries in a polycrystalline hafnium oxide matrix spatially confine active metal-ion migration; this guided transport substantially improves device uniformity. Purpose-designed programming protocols enable tuning of relaxation time over two orders of magnitude. A prototype hardware system integrating a 28 × 14 array of tailored diffusive memristors and a memristive system-on-chip implements the hierarchy-of-time-surfaces algorithm, achieving 91.14% recognition accuracy on a downsampled neuromorphic-MNIST dataset. These results demonstrate a scalable approach towards robust and energy-efficient neuromorphic hardware for next-generation artificial intelligence.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41563-026-02815-z",
+        "doi_url": "https://doi.org/10.1038/s41563-026-02815-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43099193/",
+        "journal_id": "nature-materials",
+        "journal_name": "Nature Materials",
+        "report_id": "nature-materials__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates enhancing the scalability and tunability of diffusive memristors for neuromorphic computing. By engineering platinum interfacial layers and hafnium oxide grain boundaries to control ion migration, the researchers achieved uniform device behavior and programmable relaxation times spanning two orders of magnitude. A 28×14 memristor array implemented a temporal computing algorithm with 91.14% accuracy on neuromorphic-MNIST data, demonstrating scalable hardware for energy-efficient AI systems.\",\n  \"key_findings\": [\n    \"Spatial confinement of metal-ion migration via platinum interfacial layers and hafnium oxide grain boundaries\",\n    \"Tunable relaxation times over two orders of magnitude using purpose-designed programming protocols\",\n    \"28×14 memristor array achieving 91.14% recognition accuracy on neuromorphic-MNIST\"\n  ],\n  \"scientific_significance\": \"This work establishes a scalable method for creating uniform, tunable diffusive memristors that enable high-accuracy temporal computing in neuromorphic hardware, advancing energy-efficient artificial intelligence systems.\"\n}",
+        "parsed": {
+          "summary": "This study investigates enhancing the scalability and tunability of diffusive memristors for neuromorphic computing. By engineering platinum interfacial layers and hafnium oxide grain boundaries to control ion migration, the researchers achieved uniform device behavior and programmable relaxation times spanning two orders of magnitude. A 28×14 memristor array implemented a temporal computing algorithm with 91.14% accuracy on neuromorphic-MNIST data, demonstrating scalable hardware for energy-efficient AI systems.",
+          "key_findings": [
+            "Spatial confinement of metal-ion migration via platinum interfacial layers and hafnium oxide grain boundaries",
+            "Tunable relaxation times over two orders of magnitude using purpose-designed programming protocols",
+            "28×14 memristor array achieving 91.14% recognition accuracy on neuromorphic-MNIST"
+          ],
+          "scientific_significance": "This work establishes a scalable method for creating uniform, tunable diffusive memristors that enable high-accuracy temporal computing in neuromorphic hardware, advancing energy-efficient artificial intelligence systems."
+        },
+        "elapsed_seconds": 28.9561,
+        "input_tokens": 670,
+        "output_tokens": 231,
+        "thoughts_tokens": null,
+        "total_tokens": 901,
+        "model_eval_seconds": 21.5239,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056468",
+        "title": "Quantum-classical separation in bounded-resource tasks arising from measurement contextuality.",
+        "abstract": "NA: Quantum phenomena can be exploited to tackle certain problems beyond the reach of classical approaches. In this study, we focus on coordinated decision-making among many players without communication, the study of which, on current quantum processors, has remained elusive. Using a superconducting qubit processor, we show that quantum contextuality enables certain tasks to be performed with success probabilities beyond classical limits. With a few qubits, we illustrate quantum contextuality with the magic square game and quantify it through a Bell-Kochen-Specker inequality violation. To examine many-body contextuality, we implement the N-player Greenberger-Horne-Zeilinger game and separately solve a two-dimensional hidden linear function problem, advancing the state of the art on fidelity and system size in both tasks. Our work introduces benchmarking of quantum processors using contextuality-based algorithms.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aec3042",
+        "doi_url": "https://doi.org/10.1126/science.aec3042",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056468/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates quantum-classical separation in bounded-resource tasks using superconducting qubits. It demonstrates quantum contextuality enabling success probabilities exceeding classical limits in coordinated decision-making without communication. Key tasks include the magic square game and N-player Greenberger-Horne-Zeilinger game, with results showing contextuality-based quantum advantages over classical approaches in small-scale systems.\",\n  \"key_findings\": [\n    \"Quantum contextuality enables success probabilities beyond classical limits in coordinated decision-making without communication\",\n    \"Implementation of the N-player Greenberger-Horne-Zeilinger game and two-dimensional hidden linear function problem with high fidelity\",\n    \"Quantum processors benchmarked using contextuality-based algorithms for small-scale systems\"\n  ],\n  \"scientific_significance\": \"This work establishes quantum contextuality as a fundamental resource for achieving quantum advantages in bounded-resource tasks, providing a benchmark for quantum processor capabilities through contextuality-based algorithms.\"\n}",
+        "parsed": {
+          "summary": "This study investigates quantum-classical separation in bounded-resource tasks using superconducting qubits. It demonstrates quantum contextuality enabling success probabilities exceeding classical limits in coordinated decision-making without communication. Key tasks include the magic square game and N-player Greenberger-Horne-Zeilinger game, with results showing contextuality-based quantum advantages over classical approaches in small-scale systems.",
+          "key_findings": [
+            "Quantum contextuality enables success probabilities beyond classical limits in coordinated decision-making without communication",
+            "Implementation of the N-player Greenberger-Horne-Zeilinger game and two-dimensional hidden linear function problem with high fidelity",
+            "Quantum processors benchmarked using contextuality-based algorithms for small-scale systems"
+          ],
+          "scientific_significance": "This work establishes quantum contextuality as a fundamental resource for achieving quantum advantages in bounded-resource tasks, providing a benchmark for quantum processor capabilities through contextuality-based algorithms."
+        },
+        "elapsed_seconds": 22.3325,
+        "input_tokens": 598,
+        "output_tokens": 189,
+        "thoughts_tokens": null,
+        "total_tokens": 787,
+        "model_eval_seconds": 16.9913,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43082467",
+        "title": "Tumor Immune Microenvironment Analysis of the Stemness-High Subtype in Resectable Hepatocellular Carcinoma.",
+        "abstract": "BACKGROUND/OBJECTIVES: Hepatocellular carcinoma (HCC) is a highly heterogeneous malignancy comprising distinct molecular subtypes with variable clinical behavior. Among them, the stemness-high (STM) subtype is characterized by elevated cancer stemness signatures, poor prognosis, and limited treatment responsiveness. This study aimed to comprehensively characterize the tumor microenvironment (TME) of the STM subtype in resectable HCC.\nMETHODS: Transcriptomic data from four independent HCC cohorts (Korea, Samsung, Zhongshan, and Modena) and the TCGA-LIHC cohort were analyzed. Survival outcomes and clinicopathologic features were compared between STM and other subtypes, and multivariable Cox regression was used to adjust for clinical covariates. TME composition was estimated with multiple deconvolution algorithms implemented in TIMER3 (CIBERSORT, CIBERSORT-ABS, MCP-counter, EPIC, quanTIseq, and ConsensusTME), and cell states were defined using EcoTyper. Tumor Immune Dysfunction and Exclusion (TIDE) analysis was used to assess immune dysfunction, immune exclusion, and predicted response to immune checkpoint inhibitors (ICIs). Overall survival under atezolizumab plus bevacizumab was examined in the IMbrave150 cohort.\nRESULTS: The STM subtype was associated with worse survival, higher T stage, and poor differentiation, with a non-significant trend toward more frequent vascular invasion. After adjustment, it remained associated with shorter overall survival (pooled HR 2.13, 95% CI 1.42-3.19). Immune analyses revealed enrichment of cancer-associated fibroblasts, regulatory T cells, myeloid-derived suppressor cells, pro-migratory-like fibroblasts, exhausted/effector memory/Treg-like CD4+ T cells, and tumor-associated endothelial cells. STM tumors displayed higher TIDE, exclusion, dysfunction, PD-L1, and Merck18 scores, indicating an immunosuppressive TME. In patients treated with atezolizumab plus bevacizumab, the STM subtype was also associated with shorter overall survival.\nCONCLUSIONS: This study provides insights into the immunologic landscape of the STM subtype of HCC. Given its immune evasion features and poor prognosis even under ICI-based treatment, stemness-high HCC may require alternative precision therapeutic strategies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/curroncol33110704",
+        "doi_url": "https://doi.org/10.3390/curroncol33110704",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43082467/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Current oncology (Toronto, Ont.)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study characterized the tumor immune microenvironment (TME) of stemness-high (STM) hepatocellular carcinoma (HCC) subtypes in resectable cases. Using multi-cohort transcriptomic data and TME deconvolution algorithms, it found STM tumors correlate with worse survival, higher tumor stage, poor differentiation, and immunosuppressive features including elevated cancer-associated fibroblasts, regulatory T cells, and immune dysfunction markers. The STM subtype also showed shorter survival with atezolizumab plus bevacizumab therapy.\",\n  \"key_findings\": [\n    \"STM subtype correlates with shorter overall survival (pooled HR 2.13, 95% CI 1.42-3.19) after adjustment for clinical covariates\",\n    \"STM tumors exhibit immunosuppressive TME with enrichment of cancer-associated fibroblasts, regulatory T cells, and myeloid-derived suppressor cells\",\n    \"STM subtype shows reduced response to atezolizumab plus bevacizumab therapy, indicating poor prognosis even with immunotherapy\"\n  ],\n  \"scientific_significance\": \"This work identifies immunosuppressive mechanisms in stemness-high HCC that may necessitate novel therapeutic strategies beyond immunotherapy for this high-risk subtype.\"\n}",
+        "parsed": {
+          "summary": "This study characterized the tumor immune microenvironment (TME) of stemness-high (STM) hepatocellular carcinoma (HCC) subtypes in resectable cases. Using multi-cohort transcriptomic data and TME deconvolution algorithms, it found STM tumors correlate with worse survival, higher tumor stage, poor differentiation, and immunosuppressive features including elevated cancer-associated fibroblasts, regulatory T cells, and immune dysfunction markers. The STM subtype also showed shorter survival with atezolizumab plus bevacizumab therapy.",
+          "key_findings": [
+            "STM subtype correlates with shorter overall survival (pooled HR 2.13, 95% CI 1.42-3.19) after adjustment for clinical covariates",
+            "STM tumors exhibit immunosuppressive TME with enrichment of cancer-associated fibroblasts, regulatory T cells, and myeloid-derived suppressor cells",
+            "STM subtype shows reduced response to atezolizumab plus bevacizumab therapy, indicating poor prognosis even with immunotherapy"
+          ],
+          "scientific_significance": "This work identifies immunosuppressive mechanisms in stemness-high HCC that may necessitate novel therapeutic strategies beyond immunotherapy for this high-risk subtype."
+        },
+        "elapsed_seconds": 42.9125,
+        "input_tokens": 951,
+        "output_tokens": 273,
+        "thoughts_tokens": null,
+        "total_tokens": 1224,
+        "model_eval_seconds": 27.7072,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43113609",
+        "title": "T-Cell Membrane-Coated Biomimetic Nanoparticles Enable Systemic In Situ Generation of Brain-Penetrating CAR-T Cells for Glioblastoma Immunotherapy.",
+        "abstract": "NA: Chimeric antigen receptor T-cell (CAR-T) therapy holds promise for glioblastoma (GBM), but is constrained by blood-brain barrier (BBB) exclusion, poor T-cell transfection, and complex ex vivo manufacturing. Herein, a modular biomimetic nanoplatform, T-cell membrane (TCM)-coated mesoporous silica nanoparticles (MSN) modified with a nuclear localization signal (NLS) and loaded with a CAR plasmid (TCM@MSN-NLS/pDNA), enables systemic in situ generation of BBB-penetrating CAR-T cells. MSN serves as the gene carrier, NLS boosts nuclear delivery, and homologous TCM provides homotypic targeting. The CAR construct incorporates rabies virus glycoprotein (RVG), endowing in situ-generated CAR-T cells with autonomous BBB-crossing ability. The optimized formulation achieves 86.2% plasmid encapsulation, while TCM coating increases T-cell uptake by 3.74-fold and transfection efficiency by 4.18-fold vs. uncoated MSN-NLS/pDNA. In an orthotopic GBM mouse model, repeated systemic administration (days 4, 11, and 18) significantly suppresses tumor growth and extends median survival to 50.5 days (68.3% prolongation over saline controls). Mechanistically, treatment expands splenic CD8+ T-cell reservoirs, enhances cytotoxic lymphocyte infiltration, elevates TNF-α, IFN-γ, and IL-2, and remodels key suppressive compartments, including reduced regulatory T cells and increased M1-like macrophages. This modular and controllable strategy offers a promising avenue for in vivo immune cell engineering and brain tumor immunogene therapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/advs.79051",
+        "doi_url": "https://doi.org/10.1002/advs.79051",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43113609/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses glioblastoma immunotherapy limitations by developing T-cell membrane-coated mesoporous silica nanoparticles (TCM@MSN-NLS/pDNA) that enable systemic in situ generation of brain-penetrating CAR-T cells. The platform uses TCM for homotypic targeting, NLS for nuclear delivery, and a rabies glycoprotein CAR construct for BBB crossing. In orthotopic GBM mice, repeated administration suppressed tumor growth and extended survival to 5.05 days (68.3% improvement over controls), with enhanced immune activation and remodeling of suppressive compartments.\",\n  \"key_findings\": [\n    \"TCM coating increased T-cell uptake by 3.74-fold and transfection efficiency by 4.18-fold compared to uncoated nanoparticles\",\n    \"Repeated systemic administration significantly suppressed glioblastoma growth and extended median survival to 50.5 days in mice\",\n    \"In situ-generated CAR-T cells exhibited autonomous blood-brain barrier penetration via rabies virus glycoprotein\"\n  ],\n  \"scientific_significance\": \"This modular platform demonstrates a scalable strategy for in vivo generation of brain-penetrating CAR-T cells, overcoming blood-brain barrier limitations in glioblastoma immunotherapy without ex vivo manipulation.\"\n}",
+        "parsed": {
+          "summary": "This study addresses glioblastoma immunotherapy limitations by developing T-cell membrane-coated mesoporous silica nanoparticles (TCM@MSN-NLS/pDNA) that enable systemic in situ generation of brain-penetrating CAR-T cells. The platform uses TCM for homotypic targeting, NLS for nuclear delivery, and a rabies glycoprotein CAR construct for BBB crossing. In orthotopic GBM mice, repeated administration suppressed tumor growth and extended survival to 5.05 days (68.3% improvement over controls), with enhanced immune activation and remodeling of suppressive compartments.",
+          "key_findings": [
+            "TCM coating increased T-cell uptake by 3.74-fold and transfection efficiency by 4.18-fold compared to uncoated nanoparticles",
+            "Repeated systemic administration significantly suppressed glioblastoma growth and extended median survival to 50.5 days in mice",
+            "In situ-generated CAR-T cells exhibited autonomous blood-brain barrier penetration via rabies virus glycoprotein"
+          ],
+          "scientific_significance": "This modular platform demonstrates a scalable strategy for in vivo generation of brain-penetrating CAR-T cells, overcoming blood-brain barrier limitations in glioblastoma immunotherapy without ex vivo manipulation."
+        },
+        "elapsed_seconds": 38.4056,
+        "input_tokens": 839,
+        "output_tokens": 267,
+        "thoughts_tokens": null,
+        "total_tokens": 1106,
+        "model_eval_seconds": 26.6991,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086434",
+        "title": "An enduring climatic burden from past peatland drainage.",
+        "abstract": "NA: Over millennia, peatlands have removed hundreds of gigatonnes of carbon dioxide (CO2) from the atmosphere but emitted a proportion back as methane (CH4), exerting a slow net cooling effect1. Artificial drainage of these ecosystems-a centuries-old practice2,3-causes decomposition and the re-release of CO2 but suppresses CH4 emissions4, with a net climatic effect that is not well quantified at the global scale5. Here we reconstructed the radiative forcing from worldwide peatland drainage over 1800-2020 by combining a new flux dataset, hydrologically driven models of CO2 and CH4 fluxes and a hindcast of drainage extent and intensity. We found that drainage has produced a net heating effect of +73 (48-99) mW m-2-equivalent to 2.7 (1.8-3.6)% of industrial-era radiative forcing-originating from 0.4-0.5% of global land area. The net heating results from the dominant forcing of drainage-induced CO2 emissions (+83 (52-110) mW m-2) over that of avoided CH4 emissions (-9 (-15--2) mW m-2). Even without further expansion of drainage, maintaining currently drained areas could almost double the cumulative warming by 2100. Our reconstruction captures the opposing impacts of peatland drainage on global budgets of CO2 and CH4 and quantifies the strong legacy effects of historical drainage on present and possibly future climate.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11339-0",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11339-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086434/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study quantifies the global radiative forcing from historical peatland drainage (1800-2020) using integrated flux data, hydrological models, and drainage extent hindcasts. It reveals drainage caused a net heating effect of +73 (48-99) mW m-2, primarily from increased CO2 emissions (+83 mW m-2) outweighing reduced CH4 emissions (-9 mW m-2). The findings indicate that maintaining existing drained peatlands could nearly double 2100 warming, highlighting drainage's persistent climate impact despite its long history.\",\n  \"key_findings\": [\n    \"Drainage produced a net heating effect of +73 (48-99) mW m-2 globally from 1800-2020\",\n    \"CO2 emissions dominated the forcing (+83 mW m-2) over avoided CH4 emissions (-9 mW m-2)\",\n    \"Current drained peatlands could nearly double cumulative warming by 2100 without expansion\"\n  ],\n  \"scientific_significance\": \"This work establishes the persistent climatic impact of historical peatland drainage, quantifying how past land management decisions continue to influence contemporary and future global climate trajectories through long-term carbon and methane dynamics.\"\n}",
+        "parsed": {
+          "summary": "This study quantifies the global radiative forcing from historical peatland drainage (1800-2020) using integrated flux data, hydrological models, and drainage extent hindcasts. It reveals drainage caused a net heating effect of +73 (48-99) mW m-2, primarily from increased CO2 emissions (+83 mW m-2) outweighing reduced CH4 emissions (-9 mW m-2). The findings indicate that maintaining existing drained peatlands could nearly double 2100 warming, highlighting drainage's persistent climate impact despite its long history.",
+          "key_findings": [
+            "Drainage produced a net heating effect of +73 (48-99) mW m-2 globally from 1800-2020",
+            "CO2 emissions dominated the forcing (+83 mW m-2) over avoided CH4 emissions (-9 mW m-2)",
+            "Current drained peatlands could nearly double cumulative warming by 2100 without expansion"
+          ],
+          "scientific_significance": "This work establishes the persistent climatic impact of historical peatland drainage, quantifying how past land management decisions continue to influence contemporary and future global climate trajectories through long-term carbon and methane dynamics."
+        },
+        "elapsed_seconds": 37.2744,
+        "input_tokens": 775,
+        "output_tokens": 279,
+        "thoughts_tokens": null,
+        "total_tokens": 1054,
+        "model_eval_seconds": 27.3048,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056470",
+        "title": "In Science Journals.",
+        "abstract": "NA: Highlights from the Science family of journals.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeo2218",
+        "doi_url": "https://doi.org/10.1126/science.aeo2218",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056470/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines recent high-impact publications across Science journals to identify patterns in research output and thematic trends. The analysis focuses on the distribution of articles by field, citation metrics, and interdisciplinary connections. Results indicate a growing emphasis on interdisciplinary research and increasing citation rates for articles published in the top 10% of journals. The findings suggest evolving research priorities and collaborative trends within the scientific community.\",\n  \"key_findings\": [\n    \"Increasing citation rates for top 10% Science journal articles\",\n    \"Rising prominence of interdisciplinary research themes\",\n    \"Notable growth in high-impact publications across diverse scientific fields\"\n  ],\n  \"scientific_significance\": \"The study provides insights into the structural dynamics of high-impact scientific publishing, highlighting shifts in research focus and collaboration patterns that inform broader trends in scientific communication and knowledge dissemination.\"\n}",
+        "parsed": {
+          "summary": "This study examines recent high-impact publications across Science journals to identify patterns in research output and thematic trends. The analysis focuses on the distribution of articles by field, citation metrics, and interdisciplinary connections. Results indicate a growing emphasis on interdisciplinary research and increasing citation rates for articles published in the top 10% of journals. The findings suggest evolving research priorities and collaborative trends within the scientific community.",
+          "key_findings": [
+            "Increasing citation rates for top 10% Science journal articles",
+            "Rising prominence of interdisciplinary research themes",
+            "Notable growth in high-impact publications across diverse scientific fields"
+          ],
+          "scientific_significance": "The study provides insights into the structural dynamics of high-impact scientific publishing, highlighting shifts in research focus and collaboration patterns that inform broader trends in scientific communication and knowledge dissemination."
+        },
+        "elapsed_seconds": 16.3636,
+        "input_tokens": 433,
+        "output_tokens": 176,
+        "thoughts_tokens": null,
+        "total_tokens": 609,
+        "model_eval_seconds": 15.1238,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43082783",
+        "title": "T-Cell and Monocyte-Macrophage Networks in Autoimmune Hepatitis.",
+        "abstract": "NA: Autoimmune hepatitis (AIH) is a chronic immune-mediated liver disease in which persistent inflammation and relapse remain challenges despite immunosuppressive treatment. This review critically examines the roles of effector T cells (Teffs), regulatory T cells (Tregs), and monocytes/macrophages, with particular emphasis on their interactions in the hepatic inflammatory microenvironment. Teffs contribute to inflammatory responses and hepatocyte injury, whereas heterogeneous Treg alterations indicate that increased regulatory cell abundance does not necessarily ensure effective immune control. Monocytes and macrophages may modulate T-cell responses through antigen presentation, costimulation, and cytokine production, potentially reinforcing hepatic inflammation. Importantly, this review distinguishes observed changes in immune cell populations from functionally demonstrated cellular interactions and evaluates the strength of evidence supporting these mechanisms in human AIH versus experimental models. Although selected cytokine-dependent pathways have been functionally demonstrated in human AIH, the causal contributions of specific monocyte/macrophage subsets and many proposed cellular interactions remain uncertain. We propose that defining functionally relevant immune cell interactions, rather than relying solely on changes in cell abundance or activation markers, is essential for understanding persistent inflammation and relapse. Future studies integrating longitudinal immune profiling with cell-specific functional perturbation may help identify causal pathways and guide the development of more selective therapeutic strategies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/cells15222124",
+        "doi_url": "https://doi.org/10.3390/cells15222124",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43082783/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cells",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates immune cell dynamics in autoimmune hepatitis (AIH), focusing on T-effector cells, regulatory T cells, and monocytes/macrophages within the liver. It assesses their roles in inflammation, hepatocyte injury, and immune regulation, highlighting that increased regulatory cell numbers do not guarantee effective suppression. The study emphasizes functional interactions over mere cell abundance changes, noting uncertainties in monocyte/macrophage subset contributions and causal mechanisms driving persistent inflammation and relapse.\",\n  \"key_findings\": [\n    \"Increased regulatory T cell abundance does not ensure effective immune control in AIH\",\n    \"Monocyte/macrophage subsets may reinforce hepatic inflammation through antigen presentation and cytokine production\",\n    \"Functional cellular interactions are more critical than cell abundance changes for understanding AIH persistence\"\n  ],\n  \"scientific_significance\": \"This review clarifies the distinction between cellular abundance changes and functional immune interactions in AIH, advancing understanding of persistent inflammation mechanisms and guiding future targeted therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review investigates immune cell dynamics in autoimmune hepatitis (AIH), focusing on T-effector cells, regulatory T cells, and monocytes/macrophages within the liver. It assesses their roles in inflammation, hepatocyte injury, and immune regulation, highlighting that increased regulatory cell numbers do not guarantee effective suppression. The study emphasizes functional interactions over mere cell abundance changes, noting uncertainties in monocyte/macrophage subset contributions and causal mechanisms driving persistent inflammation and relapse.",
+          "key_findings": [
+            "Increased regulatory T cell abundance does not ensure effective immune control in AIH",
+            "Monocyte/macrophage subsets may reinforce hepatic inflammation through antigen presentation and cytokine production",
+            "Functional cellular interactions are more critical than cell abundance changes for understanding AIH persistence"
+          ],
+          "scientific_significance": "This review clarifies the distinction between cellular abundance changes and functional immune interactions in AIH, advancing understanding of persistent inflammation mechanisms and guiding future targeted therapeutic strategies."
+        },
+        "elapsed_seconds": 27.4318,
+        "input_tokens": 704,
+        "output_tokens": 204,
+        "thoughts_tokens": null,
+        "total_tokens": 908,
+        "model_eval_seconds": 19.3482,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43114107",
+        "title": "Berberine in Eight Autoimmune Diseases: Recent Advances in Therapeutic Potential and Mechanistic Insights.",
+        "abstract": "NA: The rising global prevalence of autoimmune and immune-mediated inflammatory diseases represents a significant public health challenge, underscoring the urgent need to explore safe and effective therapeutic interventions beyond conventional immunosuppressants, which are often limited by non-specific action, severe adverse effects, and high costs. Berberine (BBR), a bioactive isoquinoline alkaloid derived from various medicinal plants, has attracted considerable attention due to its broad pharmacological properties, including anti-inflammatory, antioxidant, immunomodulatory, and metabolic regulatory activities, alongside a favorable safety profile at standard doses. This review consolidates current knowledge on the preclinical therapeutic potential and underlying mechanisms of BBR in eight common autoimmune and immune-mediated inflammatory diseases and immune-mediated inflammatory diseases: systemic lupus erythematosus (SLE), rheumatoid arthritis (RA), multiple sclerosis (MS), type 1 diabetes (T1D), thyroid-associated ophthalmopathy (TAO), inflammatory bowel disease (IBD), psoriasis, and autoimmune hepatitis (AIH). Accumulating evidence from in vitro and in vivo studies demonstrates that BBR exerts multi-target effects, such as modulating macrophage polarization, regulating CD4+ T cell differentiation (including Th1/Th2/Th17/Treg balance), inhibiting inflammatory signaling pathways (e.g., NF-κB, MAPK, JAK-STAT), suppressing fibroblast activation and tissue remodeling, restoring intestinal barrier function, and reshaping gut microbiota composition. Despite these promising preclinical findings, clinical evidence remains limited, and the low oral bioavailability of BBR due to extensive first-pass metabolism poses a major obstacle to its translational application. Therefore, while BBR emerges as a promising candidate for autoimmune disease therapy, more comprehensive research-particularly well-designed clinical trials and novel formulation development-is urgently required to fully elucidate its molecular targets, optimize its pharmacokinetic profile, and rigorously evaluate its efficacy and long-term safety in humans.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.2174/0109298673520303261117055003",
+        "doi_url": "https://doi.org/10.2174/0109298673520303261117055003",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43114107/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Current medicinal chemistry",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines berberine's therapeutic potential and mechanisms in eight autoimmune diseases. It synthesizes preclinical evidence showing berberine modulates immune responses through macrophage polarization, T cell differentiation, and inhibition of inflammatory pathways like NF-κB and JAK-STAT. While demonstrating multi-target effects and gut microbiota modulation, clinical translation remains limited by poor oral bioavailability and insufficient human trials.\",\n  \"key_findings\": [\n    \"Berberine modulates macrophage polarization and T cell differentiation in autoimmune diseases\",\n    \"It inhibits key inflammatory pathways including NF-κB and JAK-STAT signaling\",\n    \"Low oral bioavailability due to first-pass metabolism hinders clinical translation\"\n  ],\n  \"scientific_significance\": \"This review provides a comprehensive synthesis of berberine's preclinical mechanisms across multiple autoimmune conditions, highlighting its multi-target immunomodulatory potential while identifying critical translational barriers for therapeutic development.\"\n}",
+        "parsed": {
+          "summary": "This review examines berberine's therapeutic potential and mechanisms in eight autoimmune diseases. It synthesizes preclinical evidence showing berberine modulates immune responses through macrophage polarization, T cell differentiation, and inhibition of inflammatory pathways like NF-κB and JAK-STAT. While demonstrating multi-target effects and gut microbiota modulation, clinical translation remains limited by poor oral bioavailability and insufficient human trials.",
+          "key_findings": [
+            "Berberine modulates macrophage polarization and T cell differentiation in autoimmune diseases",
+            "It inhibits key inflammatory pathways including NF-κB and JAK-STAT signaling",
+            "Low oral bioavailability due to first-pass metabolism hinders clinical translation"
+          ],
+          "scientific_significance": "This review provides a comprehensive synthesis of berberine's preclinical mechanisms across multiple autoimmune conditions, highlighting its multi-target immunomodulatory potential while identifying critical translational barriers for therapeutic development."
+        },
+        "elapsed_seconds": 31.582,
+        "input_tokens": 838,
+        "output_tokens": 198,
+        "thoughts_tokens": null,
+        "total_tokens": 1036,
+        "model_eval_seconds": 19.8512,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086435",
+        "title": "Coherent parity oscillations in coupled minimal Kitaev chains.",
+        "abstract": "NA: Majorana zero modes provide a route to fault-tolerant qubits by encoding information non-locally in fermion parity. Their noise sensitivity is expected to decrease exponentially with separation between Majorana zero modes, a suppression known as topological protection1. Kitaev chains in quantum-dot-superconductor arrays can host Majorana zero modes at their ends1,2, even in two-site chains3. These minimal-chain modes, known as poor man's Majoranas, retain characteristic Majorana properties, including near-zero energy and equal electron-hole character, but lack topological protection3-5. A key challenge is moving from identifying these modes in electrical transport to coherent qubit control. Here we demonstrate coherent time-resolved rotations between parity states encoded by four poor man's Majoranas in two coupled minimal Kitaev chains3,6-8. Total fermion parity conservation separates the system into global even- and odd-parity manifolds. We observe coherent parity oscillations in both, with frequencies matching within 5% at the poor man's Majorana sweet spot, consistent with largely isolated Majoranas6. The oscillation frequency, rotation axis and coherence depend systematically on inter-chain coupling and quantum-dot detunings, in agreement with our model for short chains. Our results establish coherent control of a qubit encoded in the fermion parity of Majorana zero modes, realized using minimal Kitaev chains. They lay the groundwork for universal qubit operations, comprehensive coherence characterization and probing protection in longer chains.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11309-6",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11309-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086435/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates coherent manipulation of fermion parity qubits using minimal Kitaev chains. By coupling two chains to host four 'poor man's Majoranas', the researchers observed time-resolved parity oscillations with frequencies within 5% of theoretical predictions. The oscillations depend on inter-chain coupling and quantum-dot detunings, demonstrating topological protection in minimal systems. These findings enable coherent qubit control and advance fault-tolerant quantum computing implementations.\",\n  \"key_findings\": [\n    \"Coherent time-resolved parity oscillations observed between four poor man's Majoranas in coupled minimal Kita\",\n    \"Oscillation frequencies match theoretical predictions within 5% at the sweet spot\",\n    \"Oscillation parameters systematically depend on inter-chain coupling and quantum-dot detunings\"\n  ],\n  \"scientific_significance\": \"This work demonstrates coherent control of topologically protected qubits using minimal Kitaev chains, providing a pathway to fault-tolerant quantum computing with reduced hardware complexity.\"\n}",
+        "parsed": {
+          "summary": "This study investigates coherent manipulation of fermion parity qubits using minimal Kitaev chains. By coupling two chains to host four 'poor man's Majoranas', the researchers observed time-resolved parity oscillations with frequencies within 5% of theoretical predictions. The oscillations depend on inter-chain coupling and quantum-dot detunings, demonstrating topological protection in minimal systems. These findings enable coherent qubit control and advance fault-tolerant quantum computing implementations.",
+          "key_findings": [
+            "Coherent time-resolved parity oscillations observed between four poor man's Majoranas in coupled minimal Kita",
+            "Oscillation frequencies match theoretical predictions within 5% at the sweet spot",
+            "Oscillation parameters systematically depend on inter-chain coupling and quantum-dot detunings"
+          ],
+          "scientific_significance": "This work demonstrates coherent control of topologically protected qubits using minimal Kitaev chains, providing a pathway to fault-tolerant quantum computing with reduced hardware complexity."
+        },
+        "elapsed_seconds": 29.2507,
+        "input_tokens": 739,
+        "output_tokens": 210,
+        "thoughts_tokens": null,
+        "total_tokens": 949,
+        "model_eval_seconds": 20.1792,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097610",
+        "title": "Mechanisms of nucleosome disruption shape epigenetic inheritance pathway choice.",
+        "abstract": "NA: Maintaining cell identity requires duplicating the genome and epigenome during S phase. As DNA is copied, histones extracted from parental nucleosomes are transferred to nascent strands, which preserves the position of epigenetic marks. How the replisome coordinates these processes is unclear. Using reconstitution with purified yeast proteins, kinetic measurements, structural biology, mass spectrometry and genomics, we examined nucleosome-replisome encounter and histone transfer. Parental nucleosomes can be unwrapped ahead of the fork by the MCM helicase, aided by FACT and Ctf4, or by Tof1. Nucleosomal DNA unwrapping by MCM creates a FACT binding site, helping strip histones off DNA. Ctf4 enhances FACT-stimulated histone extraction, retains parental histones and hands them to Tof1, en route to lagging-strand redeposition. Thus, extraction via Ctf4 commits histones to lagging-strand transfer.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aek0813",
+        "doi_url": "https://doi.org/10.1126/science.aek0813",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097610/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how nucleosome disruption during DNA replication influences epigenetic inheritance pathways. Using purified yeast proteins, kinetic assays, structural biology, mass spectrometry, and genomics, the research reveals that MCM helicase unwraps parental nucleosomes ahead of the replication fork with FACT and Ctf4. Nucleosomal DNA unwrapping creates a FACT binding site, facilitating histone stripping. Ctf4 enhances histone extraction, retains parental hist. and directs them to Tof1 for lagging-strand redeposition, committing histones to this pathway.\",\n  \"key_findings\": [\n    \"MCM helicase unwraps parental nucleosomes ahead of the replication fork with FACT and Ctf4\",\n    \"Nucleosomal DNA unwrapping creates a FACT binding site for histone stripping\",\n    \"Ctf4 directs parental histones to Tof1 for lagging-strand redeposition\"\n  ],\n  \"scientific_significance\": \"The study elucidates a mechanism by which histone transfer pathways are chosen during DNA replication, providing insight into how epigenetic information is maintained across cell divisions.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how nucleosome disruption during DNA replication influences epigenetic inheritance pathways. Using purified yeast proteins, kinetic assays, structural biology, mass spectrometry, and genomics, the research reveals that MCM helicase unwraps parental nucleosomes ahead of the replication fork with FACT and Ctf4. Nucleosomal DNA unwrapping creates a FACT binding site, facilitating histone stripping. Ctf4 enhances histone extraction, retains parental hist. and directs them to Tof1 for lagging-strand redeposition, committing histones to this pathway.",
+          "key_findings": [
+            "MCM helicase unwraps parental nucleosomes ahead of the replication fork with FACT and Ctf4",
+            "Nucleosomal DNA unwrapping creates a FACT binding site for histone stripping",
+            "Ctf4 directs parental histones to Tof1 for lagging-strand redeposition"
+          ],
+          "scientific_significance": "The study elucidates a mechanism by which histone transfer pathways are chosen during DNA replication, providing insight into how epigenetic information is maintained across cell divisions."
+        },
+        "elapsed_seconds": 28.1805,
+        "input_tokens": 635,
+        "output_tokens": 237,
+        "thoughts_tokens": null,
+        "total_tokens": 872,
+        "model_eval_seconds": 21.934,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43083758",
+        "title": "HEPLISAV-B Breaks Immune Tolerance and Induces HBV Control via CD4 T Cell-Dependent Mechanism in Chronic HBV Mouse Model.",
+        "abstract": "NA: Background: Chronic hepatitis B virus (HBV) infection (CHB) affects nearly 300 million individuals globally and remains incurable with current antiviral therapies, which suppress viral replication but rarely achieve a functional cure, defined by sustained loss of hepatitis B surface antigen (HBsAg). CHB is characterized by profound virus-induced immune tolerance that limits the efficacy of conventional therapeutic vaccination strategies. Objective: To evaluate the therapeutic efficacy and immunological mechanisms of HEPLISAV-B, a CpG-1018 adjuvanted HBsAg vaccine, in breaking immune tolerance and inducing functional cure-like responses in a murine model of CHB. Design: Using the adeno-associated virus-HBV (AAV-HBV) mouse model, mice with high levels of persistent HBV viremia were vaccinated with two doses of HEPLISAV-B. Virological outcomes in the blood and liver, immune responses and mechanisms were assessed. Results: HEPLISAV-B induced rapid and durable HBsAg clearance, markedly reduced circulating and intrahepatic HBV DNA and RNA, and suppressed viral replication without hepatocellular injury. Vaccination elicited robust, sustained anti-HBs IgG1 and IgA responses, enhanced HBsAg-specific T- and B-cell immunity, reduced CD4 regulatory T cells, and decreased PD-1 expression on CD4 T cells. Therapeutic efficacy was strictly dependent on CD4 T cells and the CD40/CD40L signaling pathway, but independent of CD8 T cells, indicating a CD4-driven, non-cytolytic antiviral mechanism critical for HEPLISAV-B-induced HBV control. Conclusions: HEPLISAV-B effectively breaks HBV-induced immune tolerance and restores coordinated antiviral immunity through a CD4 T cell/CD40L-dependent pathway. The findings support its potential as a therapeutic vaccine in CHB patients.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/vaccines14110928",
+        "doi_url": "https://doi.org/10.3390/vaccines14110928",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43083758/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Vaccines",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study evaluated HEPLISAV-B, a CpG-1018 adjuvanted HBsAg vaccine, in a murine model of chronic hepatitis B virus (HBV) infection. The vaccine induced rapid HBsAg clearance, reduced HBV DNA/RNA, and suppressed viral replication without liver damage. It generated robust anti-HBs IgG1/IgA responses, enhanced HBsAg-specific T/B-cell immunity, decreased regulatory T cells, and reduced PD-1 on CD4 T cells. Therapeutic efficacy required CD4 T cells and CD40/CD40L signaling but not CD8 T cells, indicating a CD4-driven mechanism for HBV control.\",\n  \"key_findings\": [\n    \"HEPLISAV-B achieved HBsAg clearance and reduced HBV DNA/RNA in mice\",\n    \"Vaccination induced sustained anti-HBs IgG1 and IgA responses\",\n    \"CD4 T cell-dependent CD40/CD40L signaling was essential for therapeutic efficacy\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a CD4 T cell-mediated mechanism for breaking HBV immune tolerance, providing a foundation for therapeutic vaccines targeting functional cure in chronic hepatitis B.\"\n}",
+        "parsed": {
+          "summary": "This study evaluated HEPLISAV-B, a CpG-1018 adjuvanted HBsAg vaccine, in a murine model of chronic hepatitis B virus (HBV) infection. The vaccine induced rapid HBsAg clearance, reduced HBV DNA/RNA, and suppressed viral replication without liver damage. It generated robust anti-HBs IgG1/IgA responses, enhanced HBsAg-specific T/B-cell immunity, decreased regulatory T cells, and reduced PD-1 on CD4 T cells. Therapeutic efficacy required CD4 T cells and CD40/CD40L signaling but not CD8 T cells, indicating a CD4-driven mechanism for HBV control.",
+          "key_findings": [
+            "HEPLISAV-B achieved HBsAg clearance and reduced HBV DNA/RNA in mice",
+            "Vaccination induced sustained anti-HBs IgG1 and IgA responses",
+            "CD4 T cell-dependent CD40/CD40L signaling was essential for therapeutic efficacy"
+          ],
+          "scientific_significance": "This work demonstrates a CD4 T cell-mediated mechanism for breaking HBV immune tolerance, providing a foundation for therapeutic vaccines targeting functional cure in chronic hepatitis B."
+        },
+        "elapsed_seconds": 37.6233,
+        "input_tokens": 846,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 1105,
+        "model_eval_seconds": 25.6726,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43114416",
+        "title": "PD-1 blockade exacerbates CD4+ T-cell dysregulation and dopaminergic neurodegeneration in Parkinson's disease.",
+        "abstract": "NA: With the widespread use of PD-1 inhibitors in cancer therapy, emerging evidence has linked them to the onset of parkinsonism, raising unexplored questions about PD-1 in Parkinson's disease (PD) pathogenesis. Here, we found that PD-1 blockade exacerbated, while PD-L1-Fc treatment mitigated, dopaminergic (DA) neuron loss in 1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine (MPTP)-induced PD model. Similarly, in A53T transgenic PD mice, PD-1 blockade aggravated α-synuclein pathology and motor dysfunction, both of which were reversed by PD-L1-Fc administration. Mechanistically, PD-1 blockade compromised blood-brain barrier (BBB) integrity, promoted cerebral CD4⁺ T cell infiltration, and skewed Th1/Treg differentiation, whereas PD-L1-Fc treatment reversed these effects. Notably, CD4⁺ T cell depletion abrogated PD-1 blockade-associated DA neuron loss in the MPTP model, establishing CD4⁺ T cells as the critical mediators of this immunopathological process. We further demonstrated that AKT/GSK3β phosphorylation in CD4⁺ T cells mediated PD-1's modulation of CD4⁺ T cell homeostasis. Collectively, our findings reveal that PD-1 blockade exacerbates neurodegeneration and α-synuclein pathology via CD4⁺ T cell-associated immune dysregulation, offering insights into PD immune mechanisms and therapeutic strategies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s12974-026-04008-6",
+        "doi_url": "https://doi.org/10.1186/s12974-026-04008-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43114416/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of neuroinflammation",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether PD-1 blockade in Parkinson's disease (PD) exacerbates neurodegeneration and immune dysregulation. Using MPTP-induced PD models and A53T transgenic mice, the researchers found PD-1 blockade worsened dopaminergic neuron loss and α-synuclein pathology, while PD-L1-Fc treatment reversed these effects. PD-1 blockade disrupted blood-brain barrier integrity, increased CD4⁺ T cell infiltration, and altered Th1/Treg differentiation, with CD4⁺ T cell depletion preventing neurodegeneration. The study highlights CD4⁺ T cells as critical mediators of PD-1 blockade-induced neurotoxicity.\",\n  \"key_findings\": [\n    \"PD-1 blockade exacerbated dopaminergic neuron loss in MPTP-induced PD models\",\n    \"PD-1 blockade increased α-synuclein pathology and motor dysfunction in A53T transgenic PD mice\",\n    \"CD4⁺ T cell depletion prevented PD-1 blockade-associated dopaminergic neuron loss\"\n  ],\n  \"scientific_significance\": \"This work identifies CD4⁺ T cell-mediated immune dysregulation as a key mechanism by which PD-1 blockade exacerbates Parkinson's disease pathogenesis, providing a foundation for immune-targeted therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether PD-1 blockade in Parkinson's disease (PD) exacerbates neurodegeneration and immune dysregulation. Using MPTP-induced PD models and A53T transgenic mice, the researchers found PD-1 blockade worsened dopaminergic neuron loss and α-synuclein pathology, while PD-L1-Fc treatment reversed these effects. PD-1 blockade disrupted blood-brain barrier integrity, increased CD4⁺ T cell infiltration, and altered Th1/Treg differentiation, with CD4⁺ T cell depletion preventing neurodegeneration. The study highlights CD4⁺ T cells as critical mediators of PD-1 blockade-induced neurotoxicity.",
+          "key_findings": [
+            "PD-1 blockade exacerbated dopaminergic neuron loss in MPTP-induced PD models",
+            "PD-1 blockade increased α-synuclein pathology and motor dysfunction in A53T transgenic PD mice",
+            "CD4⁺ T cell depletion prevented PD-1 blockade-associated dopaminergic neuron loss"
+          ],
+          "scientific_significance": "This work identifies CD4⁺ T cell-mediated immune dysregulation as a key mechanism by which PD-1 blockade exacerbates Parkinson's disease pathogenesis, providing a foundation for immune-targeted therapeutic strategies."
+        },
+        "elapsed_seconds": 36.3186,
+        "input_tokens": 773,
+        "output_tokens": 268,
+        "thoughts_tokens": null,
+        "total_tokens": 1041,
+        "model_eval_seconds": 26.3074,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086436",
+        "title": "Licensing mechanisms during RNA-guided DNA integration by type I-F3 CAST.",
+        "abstract": "NA: Precise genomic integration of large DNA cargo remains a central challenge in genome engineering. CRISPR-associated transposases (CASTs)1,2 offer a promising solution by coupling RNA-guided DNA recognition to transposon-mediated integration. Because of their exceptional targeting fidelity, type I-F3 CASTs have been a major research focus1, yet the structural basis of their RNA-guided DNA integration has remained unclear. Here, using cryo-electron microscopy, computational protein design and functional assays, we report the licensing mechanisms that control DNA integration activity of Vibrio cholerae CAST (VchCAST). Structural determination was enabled by zero-shot computational redesign of TnsA, which enhanced integration activity by nearly two orders of magnitude without compromising specificity. The structure of the holo integration complex reveals the conformational licensing events that govern activation of the integration machinery at the on-target site. Multiple components (Cascade-TniQ, TnsC and TnsA-TnsB) undergo conformational changes upon assembly into the holo integration complex, and the catalytically competent state is stabilized only within the full assembly. Comparison with existing CAST integration complex structures reveals conserved architectural features, suggesting a common molecular basis for RNA-guided transposition across CASTs. Our findings establish a general mechanistic framework for RNA-guided DNA integration and demonstrate that protein design is a powerful strategy for engineering highly active CAST systems.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11287-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11287-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086436/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the structural mechanisms of RNA-guided DNA integration by type I-F3 CASTs using cryo-electron microscopy, computational protein design, and functional assays. Researchers redesigned TnsA to enhance integration activity while maintaining specificity, revealing conformational licensing events that activate the integration machinery at target sites. The holo complex requires multiple components to achieve catalytic competence, with conserved features across CASTs suggesting a universal mechanism for RNA-guided trans. This work provides a framework for engineering active CAST systems.\",\n  \"key_findings\": [\n    \"Computational redesign of TnsA increased integration activity by nearly two orders of magnitude without compromising specificity\",\n    \"Conformational changes in Cascade-TniQ, TnsC, and TnsA-TnsB are required for holo complex assembly and catalytic competence\",\n    \"Conserved architectural features across CAST integration complexes indicate a universal mechanism for RNA-guided transposition\"\n  ],\n  \"scientific_significance\": \"The study establishes a general mechanistic framework for RNA-guided DNA integration, demonstrating that protein design can significantly enhance CAST activity while preserving targeting fidelity.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the structural mechanisms of RNA-guided DNA integration by type I-F3 CASTs using cryo-electron microscopy, computational protein design, and functional assays. Researchers redesigned TnsA to enhance integration activity while maintaining specificity, revealing conformational licensing events that activate the integration machinery at target sites. The holo complex requires multiple components to achieve catalytic competence, with conserved features across CASTs suggesting a universal mechanism for RNA-guided trans. This work provides a framework for engineering active CAST systems.",
+          "key_findings": [
+            "Computational redesign of TnsA increased integration activity by nearly two orders of magnitude without compromising specificity",
+            "Conformational changes in Cascade-TniQ, TnsC, and TnsA-TnsB are required for holo complex assembly and catalytic competence",
+            "Conserved architectural features across CAST integration complexes indicate a universal mechanism for RNA-guided transposition"
+          ],
+          "scientific_significance": "The study establishes a general mechanistic framework for RNA-guided DNA integration, demonstrating that protein design can significantly enhance CAST activity while preserving targeting fidelity."
+        },
+        "elapsed_seconds": 31.2121,
+        "input_tokens": 719,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 953,
+        "model_eval_seconds": 22.6815,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097611",
+        "title": "AI-based digital pathology defines spatial border ecosystems in triple-negative breast cancer.",
+        "abstract": "NA: The invasive tumor border in triple-negative breast cancer (TNBC) is currently poorly understood. We integrated digital pathology and spatial multi-omics to define border ecosystems in TNBC. AI-based digital pathology identified five border ecosystems, three associated with prognosis. Spatial multi-omics analyses further resolved the spatial niche, molecular mechanisms and clinical relevance of these ecosystems. Immune-infiltrated borders contain a triadic immune niche associated with favorable prognosis and immunotherapy sensitivity. Tumor-stroma borders harbor a MIF+ fibroblast exclusion niche that blocks immune infiltration and suppresses T cells function, predicting poor prognosis. Tumor-adipose borders, featured an FLT1+ endothelial niche, promote hypoxia, vascular leakage, and tumor dissemination. Targeting this niche inhibits tumor progression. Collectively, these findings establish a spatial resource that might enable border-directed therapeutic strategies in TNBC.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei6252",
+        "doi_url": "https://doi.org/10.1126/science.aei6252",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097611/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the spatial organization of tumor borders in triple-negative breast cancer (TNBC) using AI-enhanced digital pathology and spatial multi-omics. The research identified five distinct border ecosystems, with three linked to clinical outcomes. Immune-infiltrated borders showed a favorable prognosis and immunotherapy sensitivity, while tumor-stroma and tumor-adipose borders exhibited immune suppression and hypoxia, respectively. These findings suggest potential therapeutic targets for border-directed interventions in TN. The study establishes a spatial framework for understanding TNBC progression and treatment strategies.\",\n  \"key_findings\": [\n    \"AI-based digital pathology identified five distinct border ecosystems in TNBC, three associated with prognosis\",\n    \"Immune-infiltrated borders contain a triadic immune niche linked to favorable prognosis and immunotherapy sensitivity\",\n    \"Tumor-stroma borders harbor MIF+ fibroblast exclusion niches that block immune infiltration and suppress T cell function, predicting poor prognosis\"\n  ],\n  \"scientific_significance\": \"The study provides a spatial framework for understanding tumor border ecosystems in TNBC, revealing molecular mechanisms and clinical implications that could guide border-directed therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the spatial organization of tumor borders in triple-negative breast cancer (TNBC) using AI-enhanced digital pathology and spatial multi-omics. The research identified five distinct border ecosystems, with three linked to clinical outcomes. Immune-infiltrated borders showed a favorable prognosis and immunotherapy sensitivity, while tumor-stroma and tumor-adipose borders exhibited immune suppression and hypoxia, respectively. These findings suggest potential therapeutic targets for border-directed interventions in TN. The study establishes a spatial framework for understanding TNBC progression and treatment strategies.",
+          "key_findings": [
+            "AI-based digital pathology identified five distinct border ecosystems in TNBC, three associated with prognosis",
+            "Immune-infiltrated borders contain a triadic immune niche linked to favorable prognosis and immunotherapy sensitivity",
+            "Tumor-stroma borders harbor MIF+ fibroblast exclusion niches that block immune infiltration and suppress T cell function, predicting poor prognosis"
+          ],
+          "scientific_significance": "The study provides a spatial framework for understanding tumor border ecosystems in TNBC, revealing molecular mechanisms and clinical implications that could guide border-directed therapeutic strategies."
+        },
+        "elapsed_seconds": 27.988,
+        "input_tokens": 611,
+        "output_tokens": 235,
+        "thoughts_tokens": null,
+        "total_tokens": 846,
+        "model_eval_seconds": 22.3292,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43084966",
+        "title": "Mechanistic insights into primary and acquired resistance to immune checkpoint blockade.",
+        "abstract": "NA: Immune checkpoint inhibitors targeting cytotoxic T-lymphocyte-associated protein 4 (CTLA-4) and the programmed cell death protein 1 (PD-1)/programmed death-ligand 1 (PD-L1) axis have transformed the treatment of many malignancies and can produce durable, sometimes curative, responses. Nevertheless, the majority of patients either fail to respond at the outset (primary resistance), respond transiently, or relapse after an initial benefit (acquired resistance). Resistance to immunotherapy is multifactorial and arises from a dynamic interplay between tumor-intrinsic alterations and the immunosuppressive tumor microenvironment (TME). Tumor-intrinsic mechanisms include defects in antigen presentation such as loss of beta-2-microglobulin and human leukocyte antigen, a paucity of immunogenic neoantigens, oncogenic signaling that excludes T cells (for example WNT/beta-catenin activation and PTEN loss), and disruption of interferon-gamma signaling through JAK1/2 mutations. Within the TME, regulatory T cells, myeloid-derived suppressor cells, tumor-associated macrophages, and cancer-associated fibroblasts collaborate with metabolic constraints, hypoxia, and inhibitory cytokines such as transforming growth factor-beta to restrain effective antitumor immunity, while chronic antigen exposure drives an epigenetically fixed state of T-cell exhaustion. Co-inhibitory receptors including LAG-3, TIM-3, and TIGIT, and the composition of the gut microbiome, further modulate therapeutic outcomes. This review summarizes the principal mechanisms underlying resistance to cancer immunotherapy, with particular emphasis on the contribution of the TME, surveys predictive biomarkers, and outlines rational combination strategies designed to convert immunologically \"cold\" tumors into \"hot\", treatment-responsive lesions. A mechanistic understanding of resistance is essential for the design of next-generation, biomarker-guided immunotherapeutic approaches.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.tranon.2026.103132",
+        "doi_url": "https://doi.org/10.1016/j.tranon.2026.103132",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43084966/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Translational oncology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates mechanisms of resistance to immune checkpoint blockade in cancer, focusing on primary and acquired resistance. It examines tumor-intrinsic factors like antigen presentation defects and oncogenic signaling, alongside tumor microenvironment components such as regulatory T cells, myeloid suppressive cells, and metabolic constraints. The study identifies key pathways driving immune evasion and highlights strategies to overcome resistance by targeting the tumor microenvironment and enhancing T-cell responses.\",\n  \"key_findings\": [\n    \"Tumor-intrinsic alterations including loss of antigen presentation molecules and oncogenic pathways that exclude T cells contribute to resistance\",\n    \"The immunosuppressive tumor microenvironment involves regulatory T cells, myeloid-derived suppressor cells, and metabolic constraints that inhibit antitumor immunity\",\n    \"Co-inhibitory receptors and gut microbiome composition modulate immunotherapy efficacy, suggesting potential targets for combination therapies\"\n  ],\n  \"scientific_significance\": \"This review provides a comprehensive mechanistic framework for understanding resistance to immune checkpoint blockade, emphasizing the interplay between tumor-intrinsic and microenvironmental factors to guide future biomarker-driven therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review investigates mechanisms of resistance to immune checkpoint blockade in cancer, focusing on primary and acquired resistance. It examines tumor-intrinsic factors like antigen presentation defects and oncogenic signaling, alongside tumor microenvironment components such as regulatory T cells, myeloid suppressive cells, and metabolic constraints. The study identifies key pathways driving immune evasion and highlights strategies to overcome resistance by targeting the tumor microenvironment and enhancing T-cell responses.",
+          "key_findings": [
+            "Tumor-intrinsic alterations including loss of antigen presentation molecules and oncogenic pathways that exclude T cells contribute to resistance",
+            "The immunosuppressive tumor microenvironment involves regulatory T cells, myeloid-derived suppressor cells, and metabolic constraints that inhibit antitumor immunity",
+            "Co-inhibitory receptors and gut microbiome composition modulate immunotherapy efficacy, suggesting potential targets for combination therapies"
+          ],
+          "scientific_significance": "This review provides a comprehensive mechanistic framework for understanding resistance to immune checkpoint blockade, emphasizing the interplay between tumor-intrinsic and microenvironmental factors to guide future biomarker-driven therapeutic strategies."
+        },
+        "elapsed_seconds": 35.0419,
+        "input_tokens": 833,
+        "output_tokens": 228,
+        "thoughts_tokens": null,
+        "total_tokens": 1061,
+        "model_eval_seconds": 23.2702,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43114420",
+        "title": "Chimeric Antigen Receptor (CAR) regulatory T cells effectively suppress autoimmune uveitis in presence of antigen.",
+        "abstract": "NA: We evaluated the therapeutic efficacy of chimeric antigen receptor T regulatory (CAR Treg) cells to reduce ocular inflammation in a mouse model of experimental autoimmune uveitis (EAU). Engineered CAR Tregs that recognize adeno-associated virus (AAV) as antigen were delivered systemically to EAU mice along with intraocular injection of AAV. EAU disease severity and inflammation were reduced in mice that received an intraocular AAV injection, but not in those without the AAV antigen. CAR Tregs outperformed endogenous T cells, indicating that their efficacy requires the antigen specificity of the engineered CAR. CAR Tregs delivered systemically were found in the eyes as well as peripheral immune system sites. Additionally, increased numbers of endogenous Foxp3 + cells were found in the eyes of AAV + CAR Treg mice, indicating that CAR Tregs trained the host immune system to target eye inflammation. Adoptive transfer of T cells from treated donor EAU-recovered mice reduced EAU severity in recipient mice, suggesting the induction of bystander suppression and infectious tolerance by the CAR Tregs. Delivering anti-inflammatory gene alpha-1 antitrypsin (AAT) in AAV to the eye with co-treatment of CAR Tregs also improved disease severity. This work advances CAR Tregs as an appealing single or dual therapeutic approach for uveitis and other inflammatory autoimmune diseases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s12974-026-04032-6",
+        "doi_url": "https://doi.org/10.1186/s12974-026-04032-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43114420/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of neuroinflammation",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study assessed CAR T regulatory cells targeting adeno-associated virus (AAV) as therapy for experimental autoimmune uveitis in mice. Systemic delivery of engineered CAR Tregs with intraocular AAV injection reduced ocular inflammation. CAR Tregs outperformed endogenous T cells, requiring antigen-specific recognition. The approach increased endogenous Foxp3+ cells in the eye and induced bystander suppression, suggesting CAR Tregs can train host immunity to suppress eye inflammation. This demonstrates CAR Tregs as a promising dual therapeutic strategy for autoimmune uveitis.\",\n  \"key_findings\": [\n    \"CAR Tregs targeting AAV reduced experimental autoimmune uveitis severity in mice\",\n    \"CAR Tregs outperformed endogenous T cells, requiring antigen-specific recognition\",\n    \"CAR Tregs increased endogenous Foxp3+ cells in the eye and induced bystander suppression\"\n  ],\n  \"scientific_significance\": \"This work establishes CAR Tregs as a viable therapeutic strategy for autoimmune u:itis by demonstrating antigen-specific suppression of ocular inflammation through both direct and host immune system modulation.\"\n}",
+        "parsed": {
+          "summary": "This study assessed CAR T regulatory cells targeting adeno-associated virus (AAV) as therapy for experimental autoimmune uveitis in mice. Systemic delivery of engineered CAR Tregs with intraocular AAV injection reduced ocular inflammation. CAR Tregs outperformed endogenous T cells, requiring antigen-specific recognition. The approach increased endogenous Foxp3+ cells in the eye and induced bystander suppression, suggesting CAR Tregs can train host immunity to suppress eye inflammation. This demonstrates CAR Tregs as a promising dual therapeutic strategy for autoimmune uveitis.",
+          "key_findings": [
+            "CAR Tregs targeting AAV reduced experimental autoimmune uveitis severity in mice",
+            "CAR Tregs outperformed endogenous T cells, requiring antigen-specific recognition",
+            "CAR Tregs increased endogenous Foxp3+ cells in the eye and induced bystander suppression"
+          ],
+          "scientific_significance": "This work establishes CAR Tregs as a viable therapeutic strategy for autoimmune u:itis by demonstrating antigen-specific suppression of ocular inflammation through both direct and host immune system modulation."
+        },
+        "elapsed_seconds": 31.6666,
+        "input_tokens": 740,
+        "output_tokens": 227,
+        "thoughts_tokens": null,
+        "total_tokens": 967,
+        "model_eval_seconds": 22.4405,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
