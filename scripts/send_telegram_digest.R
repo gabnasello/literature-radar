@@ -3,6 +3,13 @@ token <- Sys.getenv("TELEGRAM_BOT_TOKEN")
 chat_id <- Sys.getenv("TELEGRAM_CHAT_ID")
 site_url <- Sys.getenv("SITE_URL", "https://gabnasello.github.io/literature-radar/")
 
+# Telegram is a Monday-only weekly digest. Summarization can run every six hours
+# to drain the queue, but must never send a daily notification.
+if (as.POSIXlt(Sys.time(), tz = "UTC")$wday != 1L) {
+  message("Today is not Monday UTC; weekly Telegram digest skipped.")
+  quit(status = 0L)
+}
+
 if (!nzchar(token) || !nzchar(chat_id)) {
   stop("TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be configured as repository secrets.", call. = FALSE)
 }
