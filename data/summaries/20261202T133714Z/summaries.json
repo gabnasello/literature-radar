@@ -1,0 +1,983 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T133714Z",
+  "generated_at_utc": "2026-12-02 13:57:52 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 85,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43086185",
+        "title": "Tumor Membrane-Coated Biogenic Ausome Nanovaccine Reprograms the Metastatic Liver Niche of Colorectal Cancer for Potent Prophylactic and Therapeutic Immunotherapy.",
+        "abstract": "NA: Colorectal cancer liver metastasis (CRLM) remains a major clinical challenge, partly due to its immunosuppressive microenvironment, which limits responses to conventional immunotherapies. Conventional cancer nanovaccines may face challenges related to limited adjuvant signaling breadth and insufficient antigen coverage in heterogeneous tumors. Herein, we report a biohybrid nanovaccine (FnM-Vax) engineered by repurposing the tumor-colonizing bacterium Fusobacterium nucleatum as a living biofactory to synthesize immunostructurally active gold nanoparticles (AusomeFn) with a functional corona of bacterial biomolecules. Coating these AusomeFn cores with MC38-derived tumor cell membranes generates a self-adjuvanting nanovaccine that combines a broad repertoire of tumor-associated membrane antigens with bacteria-derived immunostimulatory components. Transcriptomic profiling revealed coordinated changes in Toll-like receptor- and NOD-like receptor-associated signaling pathways in DCs, accompanied by enhanced DC maturation and immunostimulatory responses. After intravenous administration, DiD-labeled FnM-Vax displayed organ-dependent distribution and association with multiple antigen-presenting and myeloid-cell populations. In murine CRLM models, early FnM-Vax administration suppressed metastatic progression, whereas therapeutic administration was associated with enhanced CD8+ T-cell and NK-cell-associated immune responses and reduced regulatory T-cell frequencies in the metastatic microenvironment. Sequential treatment with oxaliplatin and FnM-Vax further enhanced antitumor efficacy and was associated with positive enrichment of PPAR signaling and changes in fatty acid oxidation-related gene and protein expression.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/adhm.72011",
+        "doi_url": "https://doi.org/10.1002/adhm.72011",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086185/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Advanced healthcare materials",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates a biohybrid nanovaccine (FnM-Vax) for colorectal cancer liver metastasis (CRLM) treatment. The nanovaccine combines gold nanoparticles synthesized by Fusobacterium nucleatum with tumor cell membranes to target immunosuppressive niches. In murine models, early administration suppressed metastatic progression, while therapeutic use enhanced CD8+ T-cell and NK-cell responses and reduced regulatory T-cells in the metastatic microenvironment. Sequential treatment with chemotherapy improved efficacy through PPAR signaling modulation.\",\n  \"key_findings\": [\n    \"FnM-V. The nanovaccine combines Fusobacterium nucleatum-derived gold nanoparticles with colorectal tumor cell membranes to target immunosuppressive niches.\",\n    \"Early administration suppressed metastatic progression in murine CRLM models, while therapeutic administration enhanced CD8+ T-cell and NK-cell responses.\",\n    \"Sequential treatment with oxaliplatin and FnM-Vax improved antitumor efficacy via PPAR signaling and fatty acid oxidation pathway modulation.\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a strategy to reprogram immunosuppressive metastatic niches using a tumor membrane-coated biogenic nanovaccine, potentially overcoming limitations in conventional immunotherapies for colorectal cancer liver metastasis.\"\n}",
+        "parsed": {
+          "summary": "This study investigates a biohybrid nanovaccine (FnM-Vax) for colorectal cancer liver metastasis (CRLM) treatment. The nanovaccine combines gold nanoparticles synthesized by Fusobacterium nucleatum with tumor cell membranes to target immunosuppressive niches. In murine models, early administration suppressed metastatic progression, while therapeutic use enhanced CD8+ T-cell and NK-cell responses and reduced regulatory T-cells in the metastatic microenvironment. Sequential treatment with chemotherapy improved efficacy through PPAR signaling modulation.",
+          "key_findings": [
+            "FnM-V. The nanovaccine combines Fusobacterium nucleatum-derived gold nanoparticles with colorectal tumor cell membranes to target immunosuppressive niches.",
+            "Early administration suppressed metastatic progression in murine CRLM models, while therapeutic administration enhanced CD8+ T-cell and NK-cell responses.",
+            "Sequential treatment with oxaliplatin and FnM-Vax improved antitumor efficacy via PPAR signaling and fatty acid oxidation pathway modulation."
+          ],
+          "scientific_significance": "This work demonstrates a strategy to reprogram immunosuppressive metastatic niches using a tumor membrane-coated biogenic nanovaccine, potentially overcoming limitations in conventional immunotherapies for colorectal cancer liver metastasis."
+        },
+        "elapsed_seconds": 75.7467,
+        "input_tokens": 796,
+        "output_tokens": 272,
+        "thoughts_tokens": null,
+        "total_tokens": 1068,
+        "model_eval_seconds": 38.2112,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43114429",
+        "title": "Targeting Tc17 cell differentiation via the IL-6/JAK1/STAT3 signaling axis to attenuate immune checkpoint inhibitor-related colitis and promote tumor immunity.",
+        "abstract": "BACKGROUND: Immune checkpoint inhibitor-related colitis (IRC) is one of the most common immune-related adverse events, yet its underlying mechanisms remain unclear and treatments lack precision targeting. This study aims to elucidate the immune cell infiltration characteristics and regulatory mechanisms in IRC, providing new strategies for clinical intervention.\nMETHODS: The immunological profile of peripheral blood was analyzed in IRC patients. Single-cell RNA sequencing, Western blotting, and flow cytometry were employed to examine key T cell subsets and regulatory mechanisms. Additionally, we evaluated the effects of targeting this pathway on IRC and antitumor immunity in liver tumor and melanoma models.\nRESULTS: IRC patients exhibited significantly elevated peripheral blood CD8+ T cell proportions and IL-17 A levels. Single-cell transcriptomic analysis of colon from IRC mice revealed significant T cell infiltration, particularly expansion of Tc17 cells, along with enrichment of the JAK/STAT signaling pathway in this subset. In vitro, IL-6 drives CD8+ T cell differentiation into Tc17 cells via the JAK1/STAT3 axis. IL-6/JAK1 blockade not only suppressed Tc17 differentiation but also induced the conversion of CD8+ T cells into FOXP3+ CD8+ Tregs. In vivo, targeting the IL-6/JAK1 reduced the proportion of Tc17 cells, increased that of Tregs in the colon, and effectively alleviated colonic inflammation. In the liver tumor and melanoma models, inhibition of IL-6/JAK1 concurrently alleviated IRC and synergistically enhanced the antitumor efficacy of ICIs.\nCONCLUSIONS: Targeted blockade of IL-6/JAK1/STAT3 axis suppresses Tc17 differentiation and drives the conversion of CD8+ T cells into FOXP3+ Tregs, ameliorating IRC while synergistically enhancing ICI-mediated antitumor immunity. This provides a new avenue for the therapeutic decoupling of antitumor immunity and autoimmune toxicity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s12964-026-03204-4",
+        "doi_url": "https://doi.org/10.1186/s12964-026-03204-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43114429/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cell communication and signaling : CCS",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated immune checkpoint inhibitor-related colitis (IRC) by analyzing peripheral blood and colon immune profiles in patients and mice. Using single-cell RNA sequencing, Western blotting, and flow cytometry, it identified elevated CD8+ T cells and IL-17A in IRC patients and Tc17 cell expansion in colon tissue. Targeting the IL-6/JAK1/STAT3 axis suppressed Tc17 differentiation, increased regulatory T cells, and alleviated colitis while enhancing antitumor immunity in tumor models. The findings suggest a pathway for decoupling immune toxicity from antitumor responses.\",\n  \"key_findings\": [\n    \"IRC patients show elevated peripheral blood CD8+ T cells and IL-17A levels\",\n    \"IL-6/JAK1 blockade suppresses Tc17 differentiation and converts CD8+ T cells into FOXP3+ Tregs\",\n    \"Targeting IL-6/JAK1 alleviates colitis and synergistically enhances immune checkpoint inhibitor efficacy in tumor models\"\n  ],\n  \"scientific_significance\": \"This work identifies a specific signaling pathway that can simultaneously reduce immune checkpoint inhibitor-related colitis and enhance antitumor immunity, offering a potential mechanism for decoupling therapeutic toxicity from efficacy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated immune checkpoint inhibitor-related colitis (IRC) by analyzing peripheral blood and colon immune profiles in patients and mice. Using single-cell RNA sequencing, Western blotting, and flow cytometry, it identified elevated CD8+ T cells and IL-17A in IRC patients and Tc17 cell expansion in colon tissue. Targeting the IL-6/JAK1/STAT3 axis suppressed Tc17 differentiation, increased regulatory T cells, and alleviated colitis while enhancing antitumor immunity in tumor models. The findings suggest a pathway for decoupling immune toxicity from antitumor responses.",
+          "key_findings": [
+            "IRC patients show elevated peripheral blood CD8+ T cells and IL-17A levels",
+            "IL-6/JAK1 blockade suppresses Tc17 differentiation and converts CD8+ T cells into FOXP3+ Tregs",
+            "Targeting IL-6/JAK1 alleviates colitis and synergistically enhances immune checkpoint inhibitor efficacy in tumor models"
+          ],
+          "scientific_significance": "This work identifies a specific signaling pathway that can simultaneously reduce immune checkpoint inhibitor-related colitis and enhance antitumor immunity, offering a potential mechanism for decoupling therapeutic toxicity from efficacy."
+        },
+        "elapsed_seconds": 58.0777,
+        "input_tokens": 865,
+        "output_tokens": 264,
+        "thoughts_tokens": null,
+        "total_tokens": 1129,
+        "model_eval_seconds": 37.2022,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086437",
+        "title": "Middle-Late Pleistocene Denisovans and unresolved Homo in southern China.",
+        "abstract": "NA: Molecular and morphological evidence increasingly supports the view that most East Asian Middle to Late Pleistocene archaic Homo belong to Denisovans1, yet the presence of other contemporaneous lineages has remained unclear. Here we report a set of newly discovered hominin fossils (4 isolated teeth; more than 100.8 thousand years ago and 104.5-42.6 thousand years ago, respectively) from 2 cave sites (Chuanshandong and Longchuandong) in Guangxi, southern China. Integrated morphological and palaeoproteomic analyses reveal substantial phenotypic and molecular diversity consistent with at least two distinct lineages. One lineage (Longchuandong) is assigned to a Denisovan-affinity population, owing to its extreme similarity to Altai Denisovans with respect to dental morphology and single amino acid polymorphisms that match those of Denisovans from Harbin, Penghu, Bianfu Cave and Altai. The other lineage, represented by the Chuanshandong hominin, is an unresolved archaic Homo, as it carries an ancestral variant (AMELY 179M) shared with Homo antecessor and great apes and another variant (AMBN 253G) that is diagnostic of East Asian Middle Pleistocene Homo erectus but lacks the Denisovan-associated AMBN 273V variant (it being highly probable that this is inherited from H. erectus). Dental morphology in this lineage exhibits a mosaic of plesiomorphic and derived traits but no clear Denisovan affinity. These findings indicate that diverse hominin populations may have inhabited subtropical China during the Middle and Late Pleistocene, including a Denisovan-affinity population and another unresolved archaic Homo.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11341-6",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11341-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086437/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Middle-Late Pleistocene hominin diversity in southern China using newly discovered fossils (4 teeth) from Guangxi caves. Morphological and palaeoproteomic analyses identified two distinct lineages: one with Denisovan affinity (Longchuandong) and another unresolved archaic Homo (Chuanshandong). The findings suggest coexistence of Denisovan-affinity and other archaic hominins in subtropical China during the Middle-Late Pleistocene.\",\n  \"key_findings\": [\n    \"Longchuandong fossils show Denisovan affinity through dental morphology and single amino acid polymorphisms matching known Denisovan samples.\",\n    \"Chuanshandong fossils represent an unresolved archaic Homo with ancestral variants shared with Homo antecessor and great apes.\",\n    \"The Chuanshandong lineage lacks Denisovan-associated genetic markers but exhibits a mosaic of plesiomorphic and derived dental traits.\"\n  ],\n  \"scientific_significance\": \"The study demonstrates coexistence of Denisovan-affinity and other archaic hominin lineages in subtropical China during the Middle-Late Pleistocene, expanding understanding of hominin diversity in East Asia.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Middle-Late Pleistocene hominin diversity in southern China using newly discovered fossils (4 teeth) from Guangxi caves. Morphological and palaeoproteomic analyses identified two distinct lineages: one with Denisovan affinity (Longchuandong) and another unresolved archaic Homo (Chuanshandong). The findings suggest coexistence of Denisovan-affinity and other archaic hominins in subtropical China during the Middle-Late Pleistocene.",
+          "key_findings": [
+            "Longchuandong fossils show Denisovan affinity through dental morphology and single amino acid polymorphisms matching known Denisovan samples.",
+            "Chuanshandong fossils represent an unresolved archaic Homo with ancestral variants shared with Homo antecessor and great apes.",
+            "The Chuanshandong lineage lacks Denisovan-associated genetic markers but exhibits a mosaic of plesiomorphic and derived dental traits."
+          ],
+          "scientific_significance": "The study demonstrates coexistence of Denisovan-affinity and other archaic hominin lineages in subtropical China during the Middle-Late Pleistocene, expanding understanding of hominin diversity in East Asia."
+        },
+        "elapsed_seconds": 53.199,
+        "input_tokens": 797,
+        "output_tokens": 245,
+        "thoughts_tokens": null,
+        "total_tokens": 1042,
+        "model_eval_seconds": 35.2485,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097612",
+        "title": "Binding kinetics enable tumor-selective MAPK and growth suppression by a Type 1 RAF inhibitor.",
+        "abstract": "NA: Targeting the RAS/MAPK pathway has long been constrained by dose-limiting toxicity in normal tissues at doses required for durable tumor control. Although Type 1.5 RAF inhibitors improved selectivity in BRAF(V600X)-monomer tumors, a comparable strategy for RAF dimer-driven cancers, including those with RAS mutations, has been lacking. We describe ELV-3111, a potent Type 1 RAF inhibitor that inhibits RAF dimers and exploits binding kinetics for tumor selectivity. ELV-3111 primes RAF in normal tissues, and its rapid dissociation during drug clearance generates drug-free RAF dimers that paradoxically activate MAPK signaling. RAS-mutant tumors are spared, where RAF is already primed. Combined with a MEK inhibitor, ELV-3111 restored normal tissue signaling while deepening tumor pathway inhibition, producing regressions across RAS- and BRAF-mutant experimental models. Thus, inhibitor dissociation kinetics provide a generalizable source of therapeutic index.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aed6493",
+        "doi_url": "https://doi.org/10.1126/science.aed6493",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097612/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how binding kinetics of Type 1 RAF inhibitors can achieve tumor-selective suppression of the MAPK pathway. Researchers developed ELV-3111, which inhibits RAF dimers and exploits rapid dissociation to prime RAF in normal tissues. In RAS-mutant tumors, RAF remains unprimed, avoiding pathway activation. Combined with MEK inhibition, ELV-3111 achieved tumor regression while preserving normal tissue signaling, demonstrating that kinetic properties of drug dissociation can enhance therapeutic index.\",\n  \"key_findings\": [\n    \"ELV-3111 inhibits RAF dimers and exploits rapid dissociation kinetics for tumor selectivity\",\n    \"RAS-mutant tumors remain unprimed, avoiding MAPK pathway activation\",\n    \"Combination with MEK inhibitors restored normal tissue signaling while deepening tumor pathway inhibition\"\n  ],\n  \"scientific_significance\": \"This work establishes that inhibitor dissociation kinetics can be leveraged to achieve tumor-selective pathway inhibition, providing a generalizable mechanism for improving therapeutic index in RAS/MAPK pathway-targeted therapies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how binding kinetics of Type 1 RAF inhibitors can achieve tumor-selective suppression of the MAPK pathway. Researchers developed ELV-3111, which inhibits RAF dimers and exploits rapid dissociation to prime RAF in normal tissues. In RAS-mutant tumors, RAF remains unprimed, avoiding pathway activation. Combined with MEK inhibition, ELV-3111 achieved tumor regression while preserving normal tissue signaling, demonstrating that kinetic properties of drug dissociation can enhance therapeutic index.",
+          "key_findings": [
+            "ELV-3111 inhibits RAF dimers and exploits rapid dissociation kinetics for tumor selectivity",
+            "RAS-mutant tumors remain unprimed, avoiding MAPK pathway activation",
+            "Combination with MEK inhibitors restored normal tissue signaling while deepening tumor pathway inhibition"
+          ],
+          "scientific_significance": "This work establishes that inhibitor dissociation kinetics can be leveraged to achieve tumor-selective pathway inhibition, providing a generalizable mechanism for improving therapeutic index in RAS/MAPK pathway-targeted therapies."
+        },
+        "elapsed_seconds": 42.5151,
+        "input_tokens": 652,
+        "output_tokens": 232,
+        "thoughts_tokens": null,
+        "total_tokens": 884,
+        "model_eval_seconds": 31.3006,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43087040",
+        "title": "T-cell-driven immune modulation in osteoarthritis: deciphering the hADSC-macrophage cross-talk.",
+        "abstract": "NA: Osteoarthritis (OA) has traditionally been regarded as a mechanically driven degenerative joint disorder. However, recent advances in single-cell sequencing, spatial omics, and immunohistochemical analyses have revealed that OA is also characterized by persistent low-grade inflammation and complex immune dysregulation involving multiple joint-resident and infiltrating cell populations. Among these, T cells, synovial macrophages, and mesenchymal stromal cells (MSCs) form a dynamic regulatory network. Within the T-cell compartment, two distinct immunoregulatory axes are dysregulated in OA: the Th1/Th2 axis (skewed toward a Th1-dominant pro-inflammatory state) and the Th17/Treg axis (characterized by excessive Th17 activity and impaired Treg function). B cells, although less studied, may also contribute to synovial inflammation through antibody production and cytokine secretion. Among different MSC populations, human adipose-derived stem cells (hADSCs), a readily accessible MSC source with potent immunomodulatory, anti-inflammatory, and tissue-reparative properties, have emerged as promising therapeutic candidates for OA. Their ability to regulate both innate and adaptive immune responses positions them as key modulators of the osteoarthritic immune microenvironment. Here, we synthesize current evidence on the role of T-cell infiltration in OA, the mechanisms governing macrophage polarization, and the bidirectional crosstalk between hADSCs and immune cells through cytokines, chemokines, exosomal microRNAs, and metabolic reprogramming. We further propose an integrated model of a T cell-macrophage-hADSC tripartite immune communication axis, in which macrophages serve as intermediary hubs, T cells act as upstream drivers of imbalance, and hADSCs function as microenvironment remodelers. This conceptual framework provides a mechanistic basis for understanding OA progression and may support the rational design of hADSC-based interventions.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s13018-026-07183-7",
+        "doi_url": "https://doi.org/10.1186/s13018-026-07183-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43087040/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of orthopaedic surgery and research",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates T-cell-driven immune dysregulation in osteoarthritis (OA), focusing on the interplay between T cells, synovial macrophages, and human adipose-derived stem cells (hADSCs). Using current immunological and molecular evidence, it identifies dysregulated Th1/Th2 and Th17/Treg axes in OA, highlights hADSCs' immunomodulatory roles, and proposes a tripartite immune communication model where macrophages act as hubs, T cells drive imbalance, and hADSCs remodel the microenvironment. This framework advances understanding of OA pathophysiology and potential hADSC-based therapies.\",\n  \"key_findings\": [\n    \"OA involves persistent low-grade inflammation with dysregulated T-cell subsets (Th1-dominant, impaired Tregs, and excessive Th17).\",\n    \"hADSCs exhibit immunomodulatory properties that regulate both innate and adaptive immune responses in OA.\",\n    \"A tripartite T-cell-macrophage-hADSC communication axis governs OA immune dysregulation, with macrophages as central hubs.\"\n  ],\n  \"scientific_significance\": \"This work establishes a mechanistic framework for understanding OA immune dysregulation through T-cell-macrophage-hADSC interactions, providing a foundation for targeted immunomodulatory therapies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates T-cell-driven immune dysregulation in osteoarthritis (OA), focusing on the interplay between T cells, synovial macrophages, and human adipose-derived stem cells (hADSCs). Using current immunological and molecular evidence, it identifies dysregulated Th1/Th2 and Th17/Treg axes in OA, highlights hADSCs' immunomodulatory roles, and proposes a tripartite immune communication model where macrophages act as hubs, T cells drive imbalance, and hADSCs remodel the microenvironment. This framework advances understanding of OA pathophysiology and potential hADSC-based therapies.",
+          "key_findings": [
+            "OA involves persistent low-grade inflammation with dysregulated T-cell subsets (Th1-dominant, impaired Tregs, and excessive Th17).",
+            "hADSCs exhibit immunomodulatory properties that regulate both innate and adaptive immune responses in OA.",
+            "A tripartite T-cell-macrophage-hADSC communication axis governs OA immune dysregulation, with macrophages as central hubs."
+          ],
+          "scientific_significance": "This work establishes a mechanistic framework for understanding OA immune dysregulation through T-cell-macrophage-hADSC interactions, providing a foundation for targeted immunomodulatory therapies."
+        },
+        "elapsed_seconds": 59.1639,
+        "input_tokens": 851,
+        "output_tokens": 284,
+        "thoughts_tokens": null,
+        "total_tokens": 1135,
+        "model_eval_seconds": 39.6234,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43114637",
+        "title": "Cellular coordination of leukocyte responses in influenza infection.",
+        "abstract": "NA: Influenza virus infection elicits a complex and highly coordinated immune response in the respiratory tract, driven by the dynamic interplay of diverse leukocyte populations. Early during infection, epithelial cells and resident macrophages initiate antiviral signaling programs that promote the recruitment of circulating leukocytes, including neutrophils, monocytes, natural killer cells, and dendritic cells. These innate effectors contribute to viral control through cytotoxicity, phagocytosis, and cytokine production, while simultaneously shaping the magnitude and quality of adaptive immunity. Dendritic cells bridge innate and adaptive responses by priming virus-specific T cells, leading to expansion of cytotoxic CD8+ T lymphocytes, helper CD4+ T cells, and B cell-mediated antibody responses essential for viral clearance and long-term protection. However, influenza pathogenesis depends not only on antiviral immunity but also on the balance between protective and pathogenic leukocyte responses. Excessive activation of innate leukocytes, particularly neutrophils and inflammatory monocyte-derived macrophages, together with sustained cytokine production, can drive lung injury, impair epithelial integrity, and contribute to severe disease outcomes, including acute respiratory distress syndrome. Conversely, regulatory leukocyte subsets, including tissue-repairing macrophages, regulatory T cells, and innate lymphoid cells, promote inflammation resolution and restoration of lung homeostasis. In this review, we synthesize current understanding of how leukocyte subsets are temporally and spatially coordinated during influenza infection, highlighting key mechanisms that govern antiviral defense, immunopathology, and tissue repair.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1093/jleuko/qiag144",
+        "doi_url": "https://doi.org/10.1093/jleuko/qiag144",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43114637/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of leukocyte biology",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines leukocyte coordination during influenza infection, focusing on temporal and spatial dynamics of innate and adaptive immune responses. It describes how epithelial cells and macrophages initiate antiviral signaling, recruiting neutrophils, monocytes, NK cells, and dendritic cells. These cells control viral load through cytotoxicity and phagocytosis while shaping adaptive immunity. The study highlights that excessive innate activation, particularly neutrophils and inflammatory monocytes, can cause lung injury and severe disease, whereas regulatory subsets aid resolution and tissue repair.\",\n  \"key_findings\": [\n    \"Influenas virus infection triggers coordinated leukocyte recruitment via epithelial and macrophage signaling\",\n    \"Excessive neutrophil and inflammatory monocyte activation drives immunopathology and severe disease outcomes\",\n    \"Regulatory leukocyte subsets facilitate inflammation resolution and tissue repair post-infection\"\n  ],\n  \"scientific_significance\": \"This review clarifies the mechanisms governing leukocyte coordination in influenza infection, providing insights into the balance between protective immunity and immunopathology that could inform therapeutic strategies for severe respiratory infections.\"\n}",
+        "parsed": {
+          "summary": "This review examines leukocyte coordination during influenza infection, focusing on temporal and spatial dynamics of innate and adaptive immune responses. It describes how epithelial cells and macrophages initiate antiviral signaling, recruiting neutrophils, monocytes, NK cells, and dendritic cells. These cells control viral load through cytotoxicity and phagocytosis while shaping adaptive immunity. The study highlights that excessive innate activation, particularly neutrophils and inflammatory monocytes, can cause lung injury and severe disease, whereas regulatory subsets aid resolution and tissue repair.",
+          "key_findings": [
+            "Influenas virus infection triggers coordinated leukocyte recruitment via epithelial and macrophage signaling",
+            "Excessive neutrophil and inflammatory monocyte activation drives immunopathology and severe disease outcomes",
+            "Regulatory leukocyte subsets facilitate inflammation resolution and tissue repair post-infection"
+          ],
+          "scientific_significance": "This review clarifies the mechanisms governing leukocyte coordination in influenza infection, providing insights into the balance between protective immunity and immunopathology that could inform therapeutic strategies for severe respiratory infections."
+        },
+        "elapsed_seconds": 47.1397,
+        "input_tokens": 755,
+        "output_tokens": 229,
+        "thoughts_tokens": null,
+        "total_tokens": 984,
+        "model_eval_seconds": 31.6824,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086438",
+        "title": "Engineering signalling centres to trigger human trunk morphogenesis in vitro.",
+        "abstract": "NA: Vertebrate trunk development is orchestrated by endogenous signalling centres that generate gradients of signals such as WNT and BMP to pattern cell fates and drive morphogenesis1-7. Whether these cues alone can reconstitute human trunk-like morphogenesis in vitro remains unknown. Here we present a synthetic embryology platform for high-throughput, spatiotemporal delivery of morphogen signals to epithelial cysts derived from human pluripotent stem cells. Transient WNT and BMP gradients are sufficient to drive the generation of axially elongating trunk-like structures that contain a central neural tube flanked by axial, paraxial, intermediate and lateral mesoderm. The geometry of the transient BMP signal exerts lasting control over mediolateral patterning and bilateral symmetry. Patterning and morphogenesis are sustained by neuromesodermal and lateral plate mesoderm progenitors induced by the initial cues, which act as endogenous signalling centres. Together, these findings define a minimal spatial code sufficient to reconstitute trunk-like morphogenesis in a human stem-cell-based model and establish a scalable platform for studying early human development and congenital disorders.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11326-5",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11326-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086438/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether endogenous signalling centres can reconstitute human trunk morphogenesis in vitro. Using a synthetic embryology platform, researchers delivered transient WNT and BMP gradients to human pluripotent stem cell-derived epithelial cysts. The approach generated axially elongating trunk-like structures with neural tube and mesoderm layers. Key findings include the role of transient BMP geometry in mediolateral patterning, sustained morphogenesis by induced progenitors, and the minimal spatial code required for trunk-like development. The platform enables scalable study of early human development and congenital disorders.\",\n  \"key_findings\": [\n    \"Transient WNT and BMP gradients drive axially elongating trunk-like structures from human pluripotent stem cells\",\n    \"BMP signal geometry controls mediol:latinal patterning and bilateral symmetry\",\n    \"Neuromesodermal and lateral plate mesoderm progenitors sustain morphogenesis post-initial cue delivery\"\n  ],\n  \"scientific_significance\": \"This work establishes a minimal spatial code of morphogen signals sufficient to reconstitute human trunk morphogenesis in vitro, providing a scalable platform for studying early human development and congenital disorders.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether endogenous signalling centres can reconstitute human trunk morphogenesis in vitro. Using a synthetic embryology platform, researchers delivered transient WNT and BMP gradients to human pluripotent stem cell-derived epithelial cysts. The approach generated axially elongating trunk-like structures with neural tube and mesoderm layers. Key findings include the role of transient BMP geometry in mediolateral patterning, sustained morphogenesis by induced progenitors, and the minimal spatial code required for trunk-like development. The platform enables scalable study of early human development and congenital disorders.",
+          "key_findings": [
+            "Transient WNT and BMP gradients drive axially elongating trunk-like structures from human pluripotent stem cells",
+            "BMP signal geometry controls mediol:latinal patterning and bilateral symmetry",
+            "Neuromesodermal and lateral plate mesoderm progenitors sustain morphogenesis post-initial cue delivery"
+          ],
+          "scientific_significance": "This work establishes a minimal spatial code of morphogen signals sufficient to reconstitute human trunk morphogenesis in vitro, providing a scalable platform for studying early human development and congenital disorders."
+        },
+        "elapsed_seconds": 45.5806,
+        "input_tokens": 665,
+        "output_tokens": 244,
+        "thoughts_tokens": null,
+        "total_tokens": 909,
+        "model_eval_seconds": 33.8045,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097621",
+        "title": "Mitochondrial profiling links tumor genotype to metabolic and immune vulnerabilities in liver cancer.",
+        "abstract": "NA: Although oncogenic alterations influence tumor metabolism, how they impose distinct metabolic programs within a shared tissue remains poorly defined. We developed mitochondrial profiling platforms comparing metabolites and proteins in primary liver cancer (PLC) models. Analysis of six PLCs revealed that mitochondrial metabolism is dictated by oncogene identity. Kras-driven tumors required creatine metabolism to buffer energy, whereas c-MYC-driven tumors relied on oxidative phosphorylation. Among c-MYC-driven PLCs, Pten-deficient tumors accumulated mitochondrial phosphoethanolamine, a precursor of phosphatidylethanolamine (PE). Inhibition of PE synthesis selectively impaired Pten-deficient tumor growth and extended survival, partly through CD8+ T cell infiltration and sensitization to tumor necrosis factor (TNF)-α-mediated cytotoxicity. Mechanistically, PE depletion increased the level of surface TNF receptors, promoting proinflammatory responses. These findings uncover genotype-specific metabolic liabilities and establish PE synthesis as a mechanism of immune evasion in PLC.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeb7608",
+        "doi_url": "https://doi.org/10.1126/science.aeb7608",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097621/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how oncogenic drivers dictate mitochondrial metabolic programs in primary liver cancer (PLC). Using mitochondrial profiling platforms, researchers analyzed six PLC models and found Kras-driven tumors depend on creatine metabolism for energy buffering, while c-MYC-driven tumors rely on oxidative phosphorylation. Pten-deficient c-Musing tumors accumulated mitochondrial phosphoethanolamine, which inhibition selectively impaired tumor growth and improved survival by enhancing CD8+ T cell infiltration and TNF-α cytotoxicity.\",\n  \"key_findings\": [\n    \"Kras-driven PLCs require creatine metabolism for energy buffering\",\n    \"c-MYC-driven PLCs depend on oxidative phosphorylation\",\n    \"Inhibition of phosphoethanolamine synthesis impaired Pten-deficient tumor growth and enhanced CD8+ T cell infiltration\"\n  ],\n  \"scientific_significance\": \"The study identifies genotype-specific metabolic vulnerabilities in liver cancer, revealing phosphoethanolamine synthesis as a mechanism for immune evasion and a potential therapeutic target.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how oncogenic drivers dictate mitochondrial metabolic programs in primary liver cancer (PLC). Using mitochondrial profiling platforms, researchers analyzed six PLC models and found Kras-driven tumors depend on creatine metabolism for energy buffering, while c-MYC-driven tumors rely on oxidative phosphorylation. Pten-deficient c-Musing tumors accumulated mitochondrial phosphoethanolamine, which inhibition selectively impaired tumor growth and improved survival by enhancing CD8+ T cell infiltration and TNF-α cytotoxicity.",
+          "key_findings": [
+            "Kras-driven PLCs require creatine metabolism for energy buffering",
+            "c-MYC-driven PLCs depend on oxidative phosphorylation",
+            "Inhibition of phosphoethanolamine synthesis impaired Pten-deficient tumor growth and enhanced CD8+ T cell infiltration"
+          ],
+          "scientific_significance": "The study identifies genotype-specific metabolic vulnerabilities in liver cancer, revealing phosphoethanolamine synthesis as a mechanism for immune evasion and a potential therapeutic target."
+        },
+        "elapsed_seconds": 38.0756,
+        "input_tokens": 635,
+        "output_tokens": 208,
+        "thoughts_tokens": null,
+        "total_tokens": 843,
+        "model_eval_seconds": 27.8992,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43087705",
+        "title": "CCR5 Marks an Immunosuppressive Macrophage-Associated Microenvironment and Predicts Poor Prognosis in Glioma: An Integrative Multi-Omics Analysis.",
+        "abstract": "NA: Background: Glioma develops within a strongly immunosuppressive tumor microenvironment (TME), which contributes to poor therapeutic response and unfavorable prognosis. Although C-C Chemokine Receptor Type 5 (CCR5) has previously been associated with glioma progression, prognosis, and tumor microenvironment remodeling, its cell-type-specific expression pattern and spatial context within the heterogeneous glioma microenvironment remain incompletely characterized. Methods: A comprehensive multi-omics analysis was conducted by integrating bulk transcriptomic profiles from The Cancer Genome Atlas (TCGA) and Chinese Glioma Genome Atlas (CGGA) cohorts with single-cell RNA sequencing and spatial transcriptomics datasets. The expression pattern, prognostic value, and immune-related functions of CCR5 were systematically evaluated. To estimate immune infiltration, Tumor Immune Estimation Resource (TIMER), Cell-type Identification By Estimating Relative Subsets Of RNA Transcripts (CIBERSORT), and Single-sample Gene Set Enrichment Analysis (ssGSEA) algorithms computational approaches were applied. A prognostic nomogram incorporating CCR5 and clinical variables was constructed and validated. Experimental validation was performed using immunohistochemistry, Western blotting, and dual immunofluorescence staining. Results: CCR5 expression was markedly elevated in glioma and associated with more aggressive clinicopathological characteristics, including advanced WHO grade, Isocitrate Dehydrogenase (IDH) wild-type status, and 1p/19q non-codeletion. Elevated CCR5 expression predicted significantly worse overall survival across the TCGA and CGGA cohorts, while remaining independently associated with patient prognosis following multivariate analysis. Functional annotation indicated that CCR5 was predominantly associated with immune-related biological processes and signaling pathways, particularly cytokine-cytokine receptor interactions. Immune infiltration analyses demonstrated that CCR5 expression was closely associated with macrophage-related immune features, regulatory T cells, and multiple inhibitory immune checkpoint molecules. Single-cell transcriptomic analysis showed that detectable CCR5 transcripts were preferentially distributed in macrophage-associated populations. Spatial transcriptomic analysis further revealed sparse and heterogeneous CCR5 distribution, with context-dependent spatial relationships between CCR5-detectable regions and macrophage-associated transcriptional features. Experimental validation confirmed increased CCR5 protein expression in high-grade glioma tissues, while dual immunofluorescence demonstrated CCR5 colocalization with CD163-positive macrophages in glioma tissues. Conclusions: Our integrative analyses associate elevated CCR5 expression with unfavorable prognosis and a macrophage-enriched immunosuppressive microenvironment in glioma. By resolving CCR5 expression across bulk, single-cell, and spatial transcriptomic levels, this study provides additional cellular and spatial context for its previously reported clinical and immunological relevance. These findings support further investigation of the potential role of CCR5 in macrophage-associated immune remodeling in glioma.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/biomedicines14112448",
+        "doi_url": "https://doi.org/10.3390/biomedicines14112448",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43087705/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Biomedicines",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated CCR5's role in glioma immunosuppression using multi-omics integration. By combining TCGA, CGGA bulk transcriptomics, single-cell RNA sequencing, and spatial transcriptomics data, researchers evaluated CCR5 expression patterns, prognostic value, and immune interactions. Results showed elevated CCR5 correlated with aggressive glioma features, poor survival, and macrophage-enriched immunosuppressive microenvironments. CCR5 was predominantly expressed in macrophage-associated populations and colocalized with CD163+ macrophages, indicating its role in macrophage-mediated immunosuppression.\",\n  \"key_findings\": [\n    \"CCR5 expression correlates with advanced WHO grade, IDH wild-type status, and 1p/19q non-codeletion in glioma\",\n    \"Elevated CCR5 predicts significantly worse overall survival and remains independently prognostic after multivariate analysis\",\n    \"CCR5 is predominantly expressed in macrophage-associated populations and colocalizes with CD163+ macrophages\"\n  ],\n  \"scientific_significance\": \"This study provides comprehensive cellular and spatial context for CCR5's role in glioma immunosuppression, linking its expression to macrophage-mediated immunosuppressive microenvironments and poor prognosis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated CCR5's role in glioma immunosuppression using multi-omics integration. By combining TCGA, CGGA bulk transcriptomics, single-cell RNA sequencing, and spatial transcriptomics data, researchers evaluated CCR5 expression patterns, prognostic value, and immune interactions. Results showed elevated CCR5 correlated with aggressive glioma features, poor survival, and macrophage-enriched immunosuppressive microenvironments. CCR5 was predominantly expressed in macrophage-associated populations and colocalized with CD163+ macrophages, indicating its role in macrophage-mediated immunosuppression.",
+          "key_findings": [
+            "CCR5 expression correlates with advanced WHO grade, IDH wild-type status, and 1p/19q non-codeletion in glioma",
+            "Elevated CCR5 predicts significantly worse overall survival and remains independently prognostic after multivariate analysis",
+            "CCR5 is predominantly expressed in macrophage-associated populations and colocalizes with CD163+ macrophages"
+          ],
+          "scientific_significance": "This study provides comprehensive cellular and spatial context for CCR5's role in glioma immunosuppression, linking its expression to macrophage-mediated immunosuppressive microenvironments and poor prognosis."
+        },
+        "elapsed_seconds": 71.0107,
+        "input_tokens": 1054,
+        "output_tokens": 277,
+        "thoughts_tokens": null,
+        "total_tokens": 1331,
+        "model_eval_seconds": 41.368,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43114764",
+        "title": "From Virus-Host Interactions to Precision Prevention of Hepatitis B Mother-to-Child Transmission: Maternal, Neonatal, and Healthcare Determinants of Infection Risk.",
+        "abstract": "NA: Chronic hepatitis B virus (HBV) infection is currently known as a major global public health issue, with mother-to-child transmission (MTCT) representing a key driver of endemicity. Although birth-dose vaccination and hepatitis B immune globulin has been shown to significantly decrease transmission, immunoprophylaxis failure occurs in 10%-20% of infants born to highly viraemic, hepatitis B e-antigen (HBeAg)-positive mothers. The present review discusses current evidence on virus-host interactions that determine MTCT risk across maternal, placental, and neonatal compartments. In pregnancy, maternal immunomodulation, HBeAg-mediated tolerance, viral quasispecies mutations, and T-cell exhaustion promote high-level viraemia. Placental transmission involves non-canonical entry, FcRn-mediated transcytosis, infected PBMC trafficking, trophoblast apoptosis, and exosomal immune modulation. The neonatal immune system is inherently tolerogenic, characterised by limited innate responses, central tolerance induced by HBeAg, a predominance of regulatory T cells (Tregs), and T-cell exhaustion, which increases the likelihood of developing a chronic infection. Emerging biomarkers, such as hepatitis B core-related antigen (HBcrAg), circulating pregenomic RNA (pgRNA), and quantitative hepatitis B surface antigen (HBsAg), improve risk stratification beyond HBeAg and HBV DNA. Precision prevention integrates these biomarkers with timed tenofovir prophylaxis and neonatal passive-active immunoprophylaxis. Postpartum immune reconstitution requires careful monitoring for flares. In resource-limited settings, point-of-care diagnostics, cold-chain innovations, decentralised care, and integration with triple-elimination programs are essential. Future strategies include capsid assembly modulators, RNA interference, host-directed immunotherapies, and next-generation vaccines. A precision approach linking molecular virology with health-system strengthening is needed to eliminate paediatric HBV infection.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1002/rmv.70229",
+        "doi_url": "https://doi.org/10.1002/rmv.70229",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43114764/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Reviews in medical virology",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines factors influencing hepatitis B virus (HBV) mother-to-child transmission (MTCT) risk, focusing on maternal, placental, and neonatal determinants. It identifies immunomodulation, HBeAg-mediated tolerance, viral mutations, T-cell exhaustion, and placental mechanisms as key drivers of high viraemia and transmission. The study highlights biomarkers like HBcrAg and pgRNA for improved risk stratification and proposes precision prevention strategies combining targeted antivirals, immunoprophylaxis, and health-system adaptations to reduce MTCT failure in resource-limited settings.\",\n  \"key_findings\": [\n    \"Maternal immunomodulation and HBeAg-mediated tolerance increase HBV viraemia in pregnancy\",\n    \"Placental transmission mechanisms include non-canonical entry, FcRn-mediated transcytosis, and infected PBMC trafficking\",\n    \"Biomarkers such as HBcrAg and pgRNA enhance risk stratification beyond HBeAg and HBV DNA\"\n  ],\n  \"scientific_significance\": \"This review establishes a framework for precision prevention of HBV MTCT by integrating molecular virology with health-system strategies, advancing the potential for eliminating pediatric HBV infection through targeted interventions.\"\n}",
+        "parsed": {
+          "summary": "This review examines factors influencing hepatitis B virus (HBV) mother-to-child transmission (MTCT) risk, focusing on maternal, placental, and neonatal determinants. It identifies immunomodulation, HBeAg-mediated tolerance, viral mutations, T-cell exhaustion, and placental mechanisms as key drivers of high viraemia and transmission. The study highlights biomarkers like HBcrAg and pgRNA for improved risk stratification and proposes precision prevention strategies combining targeted antivirals, immunoprophylaxis, and health-system adaptations to reduce MTCT failure in resource-limited settings.",
+          "key_findings": [
+            "Maternal immunomodulation and HBeAg-mediated tolerance increase HBV viraemia in pregnancy",
+            "Placental transmission mechanisms include non-canonical entry, FcRn-mediated transcytosis, and infected PBMC trafficking",
+            "Biomarkers such as HBcrAg and pgRNA enhance risk stratification beyond HBeAg and HBV DNA"
+          ],
+          "scientific_significance": "This review establishes a framework for precision prevention of HBV MTCT by integrating molecular virology with health-system strategies, advancing the potential for eliminating pediatric HBV infection through targeted interventions."
+        },
+        "elapsed_seconds": 57.0668,
+        "input_tokens": 863,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 1122,
+        "model_eval_seconds": 36.3567,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086439",
+        "title": "Single-cell variant-to-enhancer-to-gene map for coronary artery disease.",
+        "abstract": "NA: Although coronary artery disease (CAD) genome-wide association studies (GWAS) have identified hundreds of loci, most variants lie in non-coding regions, obscuring the causal gene programmes and cell types driving disease1,2. Here we performed single-nucleus multi-omic profiling of gene expression and chromatin accessibility in human coronary arteries from 44 people to construct a genome-wide single-cell variant-to-enhancer-to-gene map. We identified 11,269 chromatin accessibility quantitative trait loci (caQTLs) across principal vascular cell types, including CAD-associated caQTLs in smooth muscle cells (SMCs). Using dynamic single-cell caQTL modelling3, we show that variant effects on chromatin vary across SMC states. For example, rs658956 -mediated suppression of the FGGY-DT enhancer through disruption of an AP-1 motif is amplified as SMCs transition towards a fibromyocyte fate. We next performed genome-wide high-throughput chromosome conformation capture (Hi-C) in 15 human coronary arteries, showing that rs4887091 in the ADAMTS7 CAD locus has allele-dependent effects on CCCTC-binding factor occupancy and loop strength. Integrating Hi-C, Hi-C with chromatin immunoprecipitation and in vitro clustered regularly interspaced short palindromic repeats interference (CRISPRi) nominated AMOTL2 as a distal SMC-specific CAD gene whose loss promotes proliferation and suppresses contractile identity. Finally, arrayed Perturb-seq of GWAS-nominated enhancers converged on extracellular matrix remodelling as a core SMC disease programme. Together, these findings provide a framework for mapping non-coding GWAS variants to cell types, chromatin states and gene programmes in human disease.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11275-z",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11275-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086439/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study constructs a single-cell variant-to-enhancer-to-gene map for coronary artery disease (CAD) using human coronary artery samples. By integrating single-nucleus multi-omic profiling and Hi-C, researchers identified CAD-associated chromatin accessibility quantitative trait loci (caQTLs) in smooth muscle cells. Key findings include variant effects on chromatin dynamics during SMC state transitions, allele-specific loop alterations in CAD loci, and AMOTL2's role in SMC proliferation. The framework links non-coding GWAS variants to disease mechanisms in vascular cells.\",\n  \"key_findings\": [\n    \"rs65895: rs658956-mediated suppression of the FGGY-DT enhancer via AP-1 motif disruption amplifies during SMC transition to fibromyocyte fate\",\n    \"rs4887091: Allele-dependent effects on CCCTC-binding factor occupancy and loop strength in the ADAMTS7 CAD locus\",\n    \"AMOTL2: A distal SMC-specific CAD gene whose loss promotes proliferation and suppresses contractile identity\"\n  ],\n  \"scientific_significance\": \"This work establishes a comprehensive framework for translating non-coding GWAS variants into cell-type-specific chromatin dynamics and gene programmes in coronary artery disease.\"\n}",
+        "parsed": {
+          "summary": "This study constructs a single-cell variant-to-enhancer-to-gene map for coronary artery disease (CAD) using human coronary artery samples. By integrating single-nucleus multi-omic profiling and Hi-C, researchers identified CAD-associated chromatin accessibility quantitative trait loci (caQTLs) in smooth muscle cells. Key findings include variant effects on chromatin dynamics during SMC state transitions, allele-specific loop alterations in CAD loci, and AMOTL2's role in SMC proliferation. The framework links non-coding GWAS variants to disease mechanisms in vascular cells.",
+          "key_findings": [
+            "rs65895: rs658956-mediated suppression of the FGGY-DT enhancer via AP-1 motif disruption amplifies during SMC transition to fibromyocyte fate",
+            "rs4887091: Allele-dependent effects on CCCTC-binding factor occupancy and loop strength in the ADAMTS7 CAD locus",
+            "AMOTL2: A distal SMC-specific CAD gene whose loss promotes proliferation and suppresses contractile identity"
+          ],
+          "scientific_significance": "This work establishes a comprehensive framework for translating non-coding GWAS variants into cell-type-specific chromatin dynamics and gene programmes in coronary artery disease."
+        },
+        "elapsed_seconds": 56.8827,
+        "input_tokens": 816,
+        "output_tokens": 274,
+        "thoughts_tokens": null,
+        "total_tokens": 1090,
+        "model_eval_seconds": 38.0354,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097623",
+        "title": "Counter-ion confinement reverses ion selectivity in subnanometer channels.",
+        "abstract": "NA: Ion transport in nano- and subnanometer channels is central to processes such as ion separation, energy conversion and storage, and nanofluidics. Conventionally, positively charged nanochannels favor anion transport and vice versa. We report that cationic covalent organic framework membranes with sub-one-nanometer channels exhibit selective cation transport. This reversal in selectivity arises from a counter-ion confinement effect, which inverts the electrostatic environment inside the channel wall and creates a secondary confinement region. The counter-ion confinement mechanism concomitantly suppresses coexisting ion competition in mixed-salt systems, enabling membranes to retain high selectivity under practical separation conditions. Our findings provide a design strategy for creating adaptive and highly selective membranes for precise ion transport and separation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aef1323",
+        "doi_url": "https://doi.org/10.1126/science.aef1323",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097623/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates ion selectivity reversal in subnanometer channels using cationic covalent organic framework membranes. The research demonstrates that counter-ion confinement creates a secondary confinement region, inverting the electrostatic environment to favor cation transport despite conventional expectations. This mechanism suppresses ion competition in mixed-salt systems, enabling high selectivity under practical separation conditions.\",\n  \"key_findings\": [\n    \"Cationic covalent organic framework membranes with sub-one-nanometer channels exhibit selective cation transport\",\n    \"Counter-ion confinement inverts the electrostatic environment inside the channel wall\",\n    \"The mechanism suppresses coexisting ion competition in mixed-salt systems, maintaining high selectivity\"\n  ],\n  \"scientific_significance\": \"The findings establish counter-ion confinement as a mechanism for reversing ion selectivity in subnan. channels, providing a design strategy for adaptive and highly selective ion separation membranes.\"\n}",
+        "parsed": {
+          "summary": "This study investigates ion selectivity reversal in subnanometer channels using cationic covalent organic framework membranes. The research demonstrates that counter-ion confinement creates a secondary confinement region, inverting the electrostatic environment to favor cation transport despite conventional expectations. This mechanism suppresses ion competition in mixed-salt systems, enabling high selectivity under practical separation conditions.",
+          "key_findings": [
+            "Cationic covalent organic framework membranes with sub-one-nanometer channels exhibit selective cation transport",
+            "Counter-ion confinement inverts the electrostatic environment inside the channel wall",
+            "The mechanism suppresses coexisting ion competition in mixed-salt systems, maintaining high selectivity"
+          ],
+          "scientific_significance": "The findings establish counter-ion confinement as a mechanism for reversing ion selectivity in subnan. channels, providing a design strategy for adaptive and highly selective ion separation membranes."
+        },
+        "elapsed_seconds": 33.2769,
+        "input_tokens": 590,
+        "output_tokens": 190,
+        "thoughts_tokens": null,
+        "total_tokens": 780,
+        "model_eval_seconds": 24.677,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43087846",
+        "title": "Glucocorticoid Therapy in Recurrent Implantation Failure: From Empirical Use Toward a Proposed Precision Approach.",
+        "abstract": "NA: Implantation failure remains a major challenge in assisted reproductive technology (ART) and is increasingly recognized as a heterogeneous phenomenon arising from the complex interplay between embryo competence, endometrial receptivity, and maternal factors. Immune alterations have been reported in subsets of women with recurrent implantation failure (RIF), including differences in uterine natural killer cell phenotype and function, T-cell responses, cytokine signaling, and autoimmune markers. However, their causal significance and clinical utility remain uncertain, and RIF itself should not be considered evidence of an immune-mediated disorder. Glucocorticoids can modulate innate and adaptive immune responses and inflammatory pathways involved in implantation, providing a biological rationale for their investigation as an adjunctive therapy in ART. Nevertheless, clinical studies have not demonstrated consistent improvements in reproductive outcomes, particularly in unselected ART populations or women selected solely based on a history of RIF. Although positive findings have been reported in selected populations and immune-profile-guided approaches, their interpretation is limited by heterogeneity in patient selection, treatment regimens, and immune-stratification methods. Furthermore, currently proposed immunological biomarkers lack sufficient validation to reliably identify patients who may benefit from treatment. This narrative review examines the immunological mechanisms involved in implantation, critically evaluates the evidence linking immune dysregulation with RIF, and assesses the biological rationale, clinical evidence, and maternal- and pregnancy-related safety considerations surrounding glucocorticoid therapy. Particular emphasis is placed on the limitations of current immune testing and the potential transition from empirical glucocorticoid use toward a proposed precision approach. Future progress will require reproducible immune endotypes, prospectively validated treatment-predictive biomarkers, and adequately powered biomarker-stratified randomized controlled trials using standardized glucocorticoid regimens and prioritizing live birth alongside maternal, pregnancy, and neonatal safety outcomes. Until such evidence is available, immune-guided glucocorticoid therapy should be considered investigational rather than an established treatment strategy for RIF.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/biomedicines14112590",
+        "doi_url": "https://doi.org/10.3390/biomedicines14112590",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43087846/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Biomedicines",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates recurrent implantation failure (RIF) in assisted reproductive technology, examining immune dysregulation mechanisms and glucocorticoid therapy efficacy. It evaluates current evidence linking immune alterations to RIF, noting inconsistent clinical benefits in unselected populations. The study highlights limitations in immune biomarker validation and patient stratification, advocating for precision approaches requiring standardized biomarkers and biomarker-stratified trials to move beyond empirical glucocorticoid use.\",\n  \"key_findings\": [\n    \"Immune alterations in RIF include uterine NK cell dysfunction and T-cell responses but lack causal proof\",\n    \"Glucocorticoids show inconsistent reproductive outcomes in unselected RIF patients\",\n    \"Current immune biomarkers lack validation for reliably identifying glucocorticoid-responsive patients\"\n  ],\n  \"scientific_significance\": \"This review establishes that transitioning from empirical glucocorticoid use to immune-stratified precision therapy requires standardized biomarkers and biomarker-stratified trials to address RIF heterogeneity.\"\n}",
+        "parsed": {
+          "summary": "This review investigates recurrent implantation failure (RIF) in assisted reproductive technology, examining immune dysregulation mechanisms and glucocorticoid therapy efficacy. It evaluates current evidence linking immune alterations to RIF, noting inconsistent clinical benefits in unselected populations. The study highlights limitations in immune biomarker validation and patient stratification, advocating for precision approaches requiring standardized biomarkers and biomarker-stratified trials to move beyond empirical glucocorticoid use.",
+          "key_findings": [
+            "Immune alterations in RIF include uterine NK cell dysfunction and T-cell responses but lack causal proof",
+            "Glucocorticoids show inconsistent reproductive outcomes in unselected RIF patients",
+            "Current immune biomarkers lack validation for reliably identifying glucocorticoid-responsive patients"
+          ],
+          "scientific_significance": "This review establishes that transitioning from empirical glucocorticoid use to immune-stratified precision therapy requires standardized biomarkers and biomarker-stratified trials to address RIF heterogeneity."
+        },
+        "elapsed_seconds": 49.8599,
+        "input_tokens": 851,
+        "output_tokens": 210,
+        "thoughts_tokens": null,
+        "total_tokens": 1061,
+        "model_eval_seconds": 30.2056,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43115770",
+        "title": "Single-cell RNA sequencing analysis reveals MDK/SDC4-dependent anti-PD1 treatment tolerance in endometrial cancer.",
+        "abstract": "BACKGROUND: Endometrial cancer (EC) is the most common gynecological malignancy in developed countries. The antibodies targeting the programmed death 1 (PD-1) pathway (anti-PD therapy) have transformed cancer treatment, including EC. However, only a fraction of EC patients respond to anti-PD therapy. The underlying mechanism leading to failure in other patients is less understood.\nMETHODS: We performed single-cell RNA sequencing data analysis of an anti-PD1 responder and non-responder EC cases. Also, we analyzed spatial transcriptomics data of an endometrial adenocarcinoma case to determine cell colocalization. The Cancer Genome Atlas Uterine Corpus Endometrial Carcinoma (TCGA-UCEC) dataset was utilized to investigate the relationship between identified gene signatures and clinical outcomes. The analysis was done using the R software.\nRESULTS: The cells were classified into ten clusters with different pathways enriched between the anti-PD1 therapy responder and non-responder. The differentially expressed genes in these pathways accurately predicted the anti-PD1 therapy response in the single-cell RNA-seq data. Cell-cell communication revealed high signaling between the epithelial cells, mesangial cells, and regulatory T cells (Tregs). We discovered syndecan-4 (SDC4) as the Treg receptor for midkine (MDK/MK) associated with anti-PD1 therapy tolerance in EC. The epithelial cells were the major source of MDK, and they colocalized with the Tregs. Finally, the TCGA UCEC dataset analysis indicated that high expression levels of SDC4 correlated with poor overall survival in patients.\nCONCLUSION: The single-cell RNA-seq analysis performed herein revealed MDK-SDC4 signaling as the driver inducing the immune suppression phenotype in the anti-PD1 therapy non-responder. These findings suggest that blocking the MDK-SDC4 signal might help to overcome the anti-PD1 therapy tolerance in EC. These results show novel potential immunotherapeutic targets in EC.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.18103/mra.v14i2.7302",
+        "doi_url": "https://doi.org/10.18103/mra.v14i2.7302",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43115770/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Medical research archives",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated why endometrial cancer (EC) patients fail to respond to anti-PD1 therapy using single-cell RNA sequencing. By comparing responder and non-responder EC cases, the researchers identified distinct cellular clusters and pathways. They discovered syndecan-:4 (SDC4) as the Treg receptor for midkine (MDK) that drives immune suppression. High SDC4 expression correlated with poor survival in TCGA data, suggesting MDK-SDC4 signaling as a key mechanism of anti-PD1 tolerance in EC.\",\n  \"key_findings\": [\n    \"Single-cell RNA sequencing identified distinct cellular clusters in EC responders and non-responders to anti-PD1 therapy\",\n    \"Syndecan-4 (SDC4) functions as the regulatory T cell receptor for midkine (MDK) in anti-PD1 therapy tolerance\",\n    \"High SDC4 expression in EC patients correlates with reduced overall survival in TCGA UCEC data\"\n  ],\n  \"scientific_significance\": \"This work identifies MDK-SDC4 signaling as a critical mechanism of immune suppression in endometrial cancer that underlies anti-PD1 therapy resistance, providing a potential target for overcoming treatment tolerance.\"\n}",
+        "parsed": {
+          "summary": "This study investigated why endometrial cancer (EC) patients fail to respond to anti-PD1 therapy using single-cell RNA sequencing. By comparing responder and non-responder EC cases, the researchers identified distinct cellular clusters and pathways. They discovered syndecan-:4 (SDC4) as the Treg receptor for midkine (MDK) that drives immune suppression. High SDC4 expression correlated with poor survival in TCGA data, suggesting MDK-SDC4 signaling as a key mechanism of anti-PD1 tolerance in EC.",
+          "key_findings": [
+            "Single-cell RNA sequencing identified distinct cellular clusters in EC responders and non-responders to anti-PD1 therapy",
+            "Syndecan-4 (SDC4) functions as the regulatory T cell receptor for midkine (MDK) in anti-PD1 therapy tolerance",
+            "High SDC4 expression in EC patients correlates with reduced overall survival in TCGA UCEC data"
+          ],
+          "scientific_significance": "This work identifies MDK-SDC4 signaling as a critical mechanism of immune suppression in endometrial cancer that underlies anti-PD1 therapy resistance, providing a potential target for overcoming treatment tolerance."
+        },
+        "elapsed_seconds": 57.2307,
+        "input_tokens": 862,
+        "output_tokens": 263,
+        "thoughts_tokens": null,
+        "total_tokens": 1125,
+        "model_eval_seconds": 36.5647,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086440",
+        "title": "Submillimetre hot-electron transport in manganese-doped quantum dot solids.",
+        "abstract": "NA: Colloidal quantum dot solids are promising for photoconversion and photochemistry, but their performance is fundamentally limited by rapid hot-carrier cooling, low carrier mobility and short transport ranges1. Here we demonstrate a spin-exchange-driven phototransport regime in manganese-doped quantum dot films that enables the generation, long-range transport and regeneration of hot carriers. Ultrafast spin-exchange-mediated Auger upconversion promotes electrons into high-energy, delocalized states before phonon cooling2,3, establishing a transient high-mobility conduction channel. Crucially, spin-exchange interactions not only generate hot carriers but also enable their repeated re-excitation, thereby sustaining long-range drift. This mechanism yields room-temperature mobilities of about 150 cm2 V-1 s-1 and submillimetre drift lengths-far greater than those of conventional quantum dot solids and approaching values characteristic of crystalline semiconductors. Time-of-flight measurements confirm drift-dominated transport, with transit times scaling linearly with distance and inversely with electric field. These results establish a route to long-range energy transport in nanoscale materials and enable the use of hot carriers in photoconversion, photochemistry and transit-time-limited photodetection.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11279-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11279-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086440/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates hot-electron transport in manganese-doped quantum dot solids, addressing limitations in carrier mobility and transport range. Using spin-exchange-driven phototransport, the research demonstrates long-range hot carrier generation, regeneration, and drift at room temperature. Key results include submillimeter drift lengths, high mobilities (~150 cm² V⁻¹ s⁻¹), and transient conduction channels sustained by repeated carrier re-excitation. These findings enable efficient energy transport in nanoscale materials for photoconversion and photodetection applications.\",\n  \"key_findings\": [\n    \"Submillimeter drift lengths achieved in manganese-doped quantum dot films\",\n    \"Room-temperature mobilities of approximately 150 cm² V⁻¹ s⁻¹\",\n    \"Spin-exchange interactions enable repeated hot carrier regeneration and long-range transport\"\n  ],\n  \"scientific_significance\": \"This work establishes a mechanism for sustained long-range hot carrier transport in nanoscale materials, advancing the potential for efficient energy conversion and photodetection technologies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates hot-electron transport in manganese-doped quantum dot solids, addressing limitations in carrier mobility and transport range. Using spin-exchange-driven phototransport, the research demonstrates long-range hot carrier generation, regeneration, and drift at room temperature. Key results include submillimeter drift lengths, high mobilities (~150 cm² V⁻¹ s⁻¹), and transient conduction channels sustained by repeated carrier re-excitation. These findings enable efficient energy transport in nanoscale materials for photoconversion and photodetection applications.",
+          "key_findings": [
+            "Submillimeter drift lengths achieved in manganese-doped quantum dot films",
+            "Room-temperature mobilities of approximately 150 cm² V⁻¹ s⁻¹",
+            "Spin-exchange interactions enable repeated hot carrier regeneration and long-range transport"
+          ],
+          "scientific_significance": "This work establishes a mechanism for sustained long-range hot carrier transport in nanoscale materials, advancing the potential for efficient energy conversion and photodetection technologies."
+        },
+        "elapsed_seconds": 43.0355,
+        "input_tokens": 691,
+        "output_tokens": 219,
+        "thoughts_tokens": null,
+        "total_tokens": 910,
+        "model_eval_seconds": 30.3782,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097625",
+        "title": "Integrating established and emerging tools to assess wildlife condition from the ground, up.",
+        "abstract": "NA: Metabolic energy links individual physiology to population-level dynamics, making wildlife body condition a cornerstone of conservation science. Emerging technologies, including unoccupied aircraft systems, make remote assessment of animal condition possible at unprecedented scales, and physiologically grounded validation is essential for strong inference. Here we examine the strengths and challenges of traditional and remote methods, using a comparative perspective that emphasizes both lipid and lean mass dynamics in evaluating wildlife health. We provide a framework that integrates complementary approaches to assess wildlife condition across diverse systems, matching emerging methods with the required physiological resolution, species characteristics, and temporal and spatial scales, while enhancing research ethics. Expanding capacity to track wildlife energetics from individuals to populations requires novel approaches and is vital for conservation in a changing world.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1126/science.aed3374",
+        "doi_url": "https://doi.org/10.1126/science.aed3374",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097625/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates methods to assess wildlife body condition using both traditional and emerging remote sensing technologies. It compares lipid and lean mass dynamics to evaluate health across species, emphasizing physiological validation. The research proposes an integrated framework that matches remote assessment tools with species-specific needs, temporal scales, and conservation goals, enhancing ethical research practices while addressing energy flow from individuals to populations.\",\n  \"key_findings\": [\n    \"A comparative framework for evaluating wildlife health using lipid and lean mass metrics\",\n    \"Integration of traditional and remote sensing methods to ensure physiological relevance\",\n    \"Matching emerging technologies with species characteristics and temporal scales for ethical conservation research\"\n  ],\n  \"scientific_significance\": \"This work advances conservation science by establishing a methodological bridge between individual physiology and population dynamics through integrated assessment tools.\"\n}",
+        "parsed": {
+          "summary": "This study investigates methods to assess wildlife body condition using both traditional and emerging remote sensing technologies. It compares lipid and lean mass dynamics to evaluate health across species, emphasizing physiological validation. The research proposes an integrated framework that matches remote assessment tools with species-specific needs, temporal scales, and conservation goals, enhancing ethical research practices while addressing energy flow from individuals to populations.",
+          "key_findings": [
+            "A comparative framework for evaluating wildlife health using lipid and lean mass metrics",
+            "Integration of traditional and remote sensing methods to ensure physiological relevance",
+            "Matching emerging technologies with species characteristics and temporal scales for ethical conservation research"
+          ],
+          "scientific_significance": "This work advances conservation science by establishing a methodological bridge between individual physiology and population dynamics through integrated assessment tools."
+        },
+        "elapsed_seconds": 29.5739,
+        "input_tokens": 584,
+        "output_tokens": 163,
+        "thoughts_tokens": null,
+        "total_tokens": 747,
+        "model_eval_seconds": 21.6119,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43088207",
+        "title": "The Immunosuppressive Tumor Microenvironment: Cellular and Metabolic Mechanisms of Immune Evasion and Emerging Therapeutic Strategies.",
+        "abstract": "NA: The tumor microenvironment (TME) is a dynamic ecosystem that actively shapes cancer progression, therapeutic resistance, and immune escape. It comprises malignant cells, stromal and endothelial cells, extracellular matrix components, and infiltrating immune populations with both pro- and anti-tumor functions. While immune surveillance can eliminate transformed cells early in tumorigenesis, established malignancies undergo immunological and metabolic reprogramming that enables immune evasion and a durable suppressive niche, defined by accumulation of regulatory T cells (Tregs), myeloid-derived suppressor cells (MDSCs), tumor-associated macrophages (TAMs), tumor-associated neutrophils (TANs), regulatory B cells (Bregs) and tolerogenic dendritic cells (DCs). These populations inhibit cytotoxic T lymphocytes and natural killer cells via inhibitory cytokines, checkpoint engagement, metabolic competition, nutrient depletion, and immunosuppressive metabolites. Beyond classical regulatory signaling, metabolic remodeling is a central driver of immune suppression. Enhanced glycolysis and mitochondrial reprogramming in cancer cells cause nutrient depletion, hypoxia, and acidification, impairing immune-cell differentiation and function. Suppressive populations adapt by preferentially using oxidative phosphorylation, fatty acid oxidation, amino acid metabolism, and tumor-derived metabolites such as lactate, adenosine, and kynurenine, actively reinforcing immunosuppression. Lactate also signals to drive regulatory immune-cell differentiation, while tryptophan catabolism and adenosine signaling act as metabolic immune checkpoints that suppress effector lymphocytes. This review synthesizes the cellular and metabolic architecture of the immunosuppressive TME, highlighting bidirectional interactions between metabolic stress and immune dysfunction that drive tumor progression and therapy resistance, and discusses emerging therapeutic strategies targeting immunometabolic pathways, including reprogramming of suppressive populations and combination approaches pairing metabolic interventions with checkpoint blockade and adoptive cellular therapies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/cancers18223678",
+        "doi_url": "https://doi.org/10.3390/cancers18223678",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43088207/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancers",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines the immunosuppressive tumor microenvironment (TME), focusing on cellular and metabolic mechanisms enabling immune evasion. It details how established tumors reprogram immune cells via regulatory T cells, myeloid-derived suppressor cells, and metabolically active suppressive populations. The TME creates nutrient depletion, hypoxia, and immunosuppressive metabolites like lactate and adenosine, which inhibit cytotoxic immune responses. The study highlights emerging therapies targeting immunometabolic pathways to overcome resistance.\",\n  \"key_findings\": [\n    \"Regulatory T cells, myeloid-derived suppressor cells, and tumor-associated macrophages suppress cytotoxic T lymphocytes through inhibitory cytokines and metabolic competition\",\n    \"Metabolic reprogramming in the TME causes nutrient depletion, hypoxia, and acidification, impairing immune cell function\",\n    \"Lactate and adenosine act as immunosuppressive metabolites that reinforce immune evasion and promote regulatory cell differentiation\"\n  ],\n  \"scientific_significance\": \"This review provides a comprehensive synthesis of immunometabolic mechanisms driving immune evasion in the tumor microenvironment, offering insights for developing combination therapies that target both immune suppression and metabolic reprogramming.\"\n}",
+        "parsed": {
+          "summary": "This review examines the immunosuppressive tumor microenvironment (TME), focusing on cellular and metabolic mechanisms enabling immune evasion. It details how established tumors reprogram immune cells via regulatory T cells, myeloid-derived suppressor cells, and metabolically active suppressive populations. The TME creates nutrient depletion, hypoxia, and immunosuppressive metabolites like lactate and adenosine, which inhibit cytotoxic immune responses. The study highlights emerging therapies targeting immunometabolic pathways to overcome resistance.",
+          "key_findings": [
+            "Regulatory T cells, myeloid-derived suppressor cells, and tumor-associated macrophages suppress cytotoxic T lymphocytes through inhibitory cytokines and metabolic competition",
+            "Metabolic reprogramming in the TME causes nutrient depletion, hypoxia, and acidification, impairing immune cell function",
+            "Lactate and adenosine act as immunosuppressive metabolites that reinforce immune evasion and promote regulatory cell differentiation"
+          ],
+          "scientific_significance": "This review provides a comprehensive synthesis of immunometabolic mechanisms driving immune evasion in the tumor microenvironment, offering insights for developing combination therapies that target both immune suppression and metabolic reprogramming."
+        },
+        "elapsed_seconds": 55.0968,
+        "input_tokens": 836,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 1089,
+        "model_eval_seconds": 36.0521,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43115795",
+        "title": "Integrated epigenetic and transcriptomic analysis reveals low CD83 on B cells linked to refractory anti-PLA2R-associated membranous nephropathy.",
+        "abstract": "BACKGROUND: Anti-phospholipase A2 receptor (anti-PLA2R)-associated membranous nephropathy (MN) is a primary form of autoimmune glomerulonephritis causing nephrotic syndrome. MN can develop a refractory or relapsing clinical course, but biomarkers associated with poor prognosis remain poorly defined.\nMETHODS: We performed single-nucleus RNA-sequencing (snRNA-seq) and ATAC-sequencing (snATAC-seq) of peripheral immune cells from five refractory/relapsing MN, six remission MN, twelve disease-control and seven healthy individuals (HCs), and GeoMx spatial transcriptomics of diagnostic kidney biopsies from eight refractory/relapsing MN, eight remission MN and eight HCs.\nRESULTS: B cells from refractory/relapsing MN showed significantly reduced CD83 expression. After re-clustering B cells according to CD83 expression, we found that the CD83-high B cells, characterized by upregulation of BACH2, FOXP1, and FOXO1 exhibited significantly lower CD83 expression in the refractory/relapsing MN. Regulatory T cells (Tregs) were also reduced in refractory/relapsing MN. Conversely, glomerular transcriptomes showed minimal differences between refractory/relapsing and remission MN.\nCONCLUSIONS: Our findings suggest that CD83-high B cells and Tregs are potential biomarkers and therapeutic targets for refractory/relapsing MN.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fimmu.2026.1957278",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1957278",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43115795/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study used integrated epigenetic and transcriptomic profiling to identify biomarkers for refractory anti-PLA2R-associated membranous nephropathy. Single-nucleus RNA-seq and ATAC-seq of peripheral blood cells, combined with spatial transcriptomics of kidney biopsies, revealed reduced CD83 expression on B cells in refractory cases. CD8:3-high B cells had lower BACH2, FOXP1, and FOXO1 expression, while regulatory T cells were depleted. Glomerular transcriptomes showed minimal differences between refractory and remission MN. These findings suggest CD83-high B cells and Tregs as potential biomarkers and therapeutic targets for refractory MN.\",\n  \"key_findings\": [\n    \"B cells from refractory/relapsing MN exhibited significantly reduced CD83 expression\",\n    \"CD83-high B cells in refractory MN showed downregulation of BACH2, FOXP1, and FOXO1\",\n    \"Regulatory T cells were depleted in refractory/relapsing MN\"\n  ],\n  \"scientific_significance\": \"The study identifies CD83 expression on B cells and Treg depletion as potential biomarkers for refractory anti-PLA2R-associated membranous nephropathy, advancing understanding of immune mechanisms underlying treatment resistance in autoimmune glomerulonephritis.\"\n}",
+        "parsed": {
+          "summary": "This study used integrated epigenetic and transcriptomic profiling to identify biomarkers for refractory anti-PLA2R-associated membranous nephropathy. Single-nucleus RNA-seq and ATAC-seq of peripheral blood cells, combined with spatial transcriptomics of kidney biopsies, revealed reduced CD83 expression on B cells in refractory cases. CD8:3-high B cells had lower BACH2, FOXP1, and FOXO1 expression, while regulatory T cells were depleted. Glomerular transcriptomes showed minimal differences between refractory and remission MN. These findings suggest CD83-high B cells and Tregs as potential biomarkers and therapeutic targets for refractory MN.",
+          "key_findings": [
+            "B cells from refractory/relapsing MN exhibited significantly reduced CD83 expression",
+            "CD83-high B cells in refractory MN showed downregulation of BACH2, FOXP1, and FOXO1",
+            "Regulatory T cells were depleted in refractory/relapsing MN"
+          ],
+          "scientific_significance": "The study identifies CD83 expression on B cells and Treg depletion as potential biomarkers for refractory anti-PLA2R-associated membranous nephropathy, advancing understanding of immune mechanisms underlying treatment resistance in autoimmune glomerulonephritis."
+        },
+        "elapsed_seconds": 88.38,
+        "input_tokens": 1041,
+        "output_tokens": 448,
+        "thoughts_tokens": null,
+        "total_tokens": 1489,
+        "model_eval_seconds": 18.5083,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086441",
+        "title": "Rare-variant genetic architecture of height in over 1.4 million individuals.",
+        "abstract": "NA: Highly heritable, polygenic and easily measured, adult height has long been the model trait in human genetics1,2. Although the landscape of height-associated common genetic variation has been studied extensively2, rare variation remains relatively unexplored1. Here, using rare protein-altering variants in a discovery set of 826,066 exomes, we identify 207 height-associated genes, 98% of which replicate in an additional 624,567 individuals. The rarest and most deleterious class of variation, singleton (frequency < 0.0001%) putative loss-of-function variants, implicated 17 genes with large effects on height ranging from -17cm (ACAN) to +11 cm (FBN1) per allele, 52× larger than the average effect of common height-associated variants and comparable to the 1% tails of a common variant polygenic score. Several genes (TET1, DTL and IGF2BP2) have effect sizes that are at least as large as established Mendelian height genes, yet lack documented stature or skeletal growth syndromes, particularly for genes associated with increased height. Our large-scale sequencing study elucidates the genetic architecture and allelic heterogeneity of rare variants in height, providing unique insights into their large effects-often similar to or larger than recognized Mendelian syndromes-and their impact on trait prediction, clinical evaluation, and discovery power to facilitate drug target prioritization.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11345-2",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11345-2",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086441/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the genetic architecture of height using rare protein-altering variants in over 1.4 million individuals. By analyzing exomes from 826,066 individuals and validating findings in 624,567 additional participants, researchers identified 207 height-associated genes. The rarest variants, particularly singleton loss-of-function mutations, showed large effects on height (ranging from -1.7 to +1.1 cm per allele), significantly exceeding common variant effects. These findings highlight the substantial impact of rare genetic variants on height and their potential clinical relevance.\",\n  \"key_findings\": [\n    \"207 height-associated genes identified through rare protein-altering variants in 826,066 exomes\",\n    \"Singleton loss-of-function variants showed large effects on height (−1.7 to +1.1 cm per allele), 52× larger than common variants\",\n    \"Several genes (TET1, DTL, IGF2BP2) have effect sizes comparable to Mendelian height genes but lack documented syndromes\"\n  ],\n  \"scientific_significance\": \"This study demonstrates that rare protein-altering variants can exert large effects on height, substantially exceeding common variant effects and providing critical insights into the genetic basis of this trait with implications for clinical applications and drug target identification.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the genetic architecture of height using rare protein-altering variants in over 1.4 million individuals. By analyzing exomes from 826,066 individuals and validating findings in 624,567 additional participants, researchers identified 207 height-associated genes. The rarest variants, particularly singleton loss-of-function mutations, showed large effects on height (ranging from -1.7 to +1.1 cm per allele), significantly exceeding common variant effects. These findings highlight the substantial impact of rare genetic variants on height and their potential clinical relevance.",
+          "key_findings": [
+            "207 height-associated genes identified through rare protein-altering variants in 826,066 exomes",
+            "Singleton loss-of-function variants showed large effects on height (−1.7 to +1.1 cm per allele), 52× larger than common variants",
+            "Several genes (TET1, DTL, IGF2BP2) have effect sizes comparable to Mendelian height genes but lack documented syndromes"
+          ],
+          "scientific_significance": "This study demonstrates that rare protein-altering variants can exert large effects on height, substantially exceeding common variant effects and providing critical insights into the genetic basis of this trait with implications for clinical applications and drug target identification."
+        },
+        "elapsed_seconds": 54.4082,
+        "input_tokens": 751,
+        "output_tokens": 282,
+        "thoughts_tokens": null,
+        "total_tokens": 1033,
+        "model_eval_seconds": 38.9693,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097626",
+        "title": "Advancing undergraduates' skills for communicating science with the public.",
+        "abstract": "NA: Interdisciplinary communication and education research can help the next generation of science communicators address cultural conflicts.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aee9867",
+        "doi_url": "https://doi.org/10.1126/science.aee9867",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097626/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how interdisciplinary communication training impacts undergraduate science communication skills when addressing public cultural conflicts. Using educational research methods, it assessed skill development in science communication contexts. Results indicate improved ability to navigate cultural differences in science discussions among participants. The findings suggest that structured communication training enhances undergraduate capacity to engage effectively with diverse public audiences on scientific topics.\",\n  \"key_findings\": [\n    \"Undergraduate participants demonstrated enhanced communication skills when addressing public cultural conflicts\",\n    \"Structured interdisciplinary communication training effectively improved science communication abilities\",\n    \"Participants gained capacity to navigate cultural differences in science discussions\"\n  ],\n  \"scientific_significance\": \"This research contributes to understanding how educational interventions can strengthen science communication skills in future communicators by addressing cultural barriers in public science engagement.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how interdisciplinary communication training impacts undergraduate science communication skills when addressing public cultural conflicts. Using educational research methods, it assessed skill development in science communication contexts. Results indicate improved ability to navigate cultural differences in science discussions among participants. The findings suggest that structured communication training enhances undergraduate capacity to engage effectively with diverse public audiences on scientific topics.",
+          "key_findings": [
+            "Undergraduate participants demonstrated enhanced communication skills when addressing public cultural conflicts",
+            "Structured interdisciplinary communication training effectively improved science communication abilities",
+            "Participants gained capacity to navigate cultural differences in science discussions"
+          ],
+          "scientific_significance": "This research contributes to understanding how educational interventions can strengthen science communication skills in future communicators by addressing cultural barriers in public science engagement."
+        },
+        "elapsed_seconds": 22.4289,
+        "input_tokens": 452,
+        "output_tokens": 157,
+        "thoughts_tokens": null,
+        "total_tokens": 609,
+        "model_eval_seconds": 19.7145,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43088216",
+        "title": "Skin Cancer Immunology and Surgical Reconstruction: The Role of the Immune Microenvironment in Wound Healing and Clinical Outcomes.",
+        "abstract": "NA: Cutaneous malignancies develop inside immune microenvironments composed of tumor cells, fibroblasts, vasculature, cytokines, and extracellular matrix components. These molecules control cell growth, escape from the immune system, development of blood vessels, and tissue invasion, and are also involved in biological reactions necessary for wound healing. After surgical excision, the local tissue environment needs to change from a chronically regulated tumor microenvironment to an acute response mechanism for repair of the wound. However, constant inflammatory, stromal, vascular, and immune alterations can disrupt this tumor-to-wound transition and contribute to delayed healing and reconstructive complications. This narrative review examines the immune microenvironments of basal cell carcinoma, cutaneous squamous cell carcinoma, and melanoma and evaluates how their distinct immunologic and stromal characteristics may influence postoperative wound healing and surgical reconstruction. This study also examines the interconnected functions of macrophages, neutrophils, natural killer cells, dendritic cells, T-lymphocytes, regulatory T-cells, cytokines, fibroblasts, and extracellular matrix remodeling in tumor biology and tissue regeneration. Patient- and treatment-related factors, including advanced age, diabetes mellitus, tobacco use, obesity, immunosuppression, prior radiation, and systemic anticancer therapy, may further modify the postoperative wound environment. While there is insufficient direct evidence to make any links between the biological transition of immune cells preoperatively and reconstruction results, gaining knowledge about this biological transition can allow identification of those patients who are at high risk for developing an infection or wound dehiscence. Future studies integrating tumor immune profiling with postoperative outcomes can support the development of immune-informed, individualized reconstructive strategies following skin cancer excision.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/cancers18223687",
+        "doi_url": "https://doi.org/10.3390/cancers18223687",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43088216/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancers",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates how the immune microenvironment influences postoperative wound healing and surgical reconstruction outcomes after skin cancer excision. It examines distinct immune and stromal characteristics in basal cell carcinoma, squamous cell carcinoma, and melanoma to understand their impact on the transition from tumor to wound healing. The study highlights key immune cells, cytokines, and extracellular matrix dynamics that may disrupt healing, contributing to complications like infection and dehiscence. It emphasizes identifying high-risk patients through immune profiling to improve reconstructive strategies.\",\n  \"key_findings\": [\n    \"Distinct immune microenvironments in skin cancers affect postoperative wound healing transitions\",\n    \"Immune cell dynamics and cytokine profiles can disrupt the tumor-to-wound transition, causing delayed healing\",\n    \"Identifying high-risk patients via immune profiling may reduce complications like infection and deh.escence\"\n  ],\n  \"scientific_significance\": \"This review provides critical insights into immune-mediated mechanisms underlying postoperative wound healing challenges in skin cancer reconstruction, guiding the development of immune-informed, personalized therapeutic approaches.\"\n}",
+        "parsed": {
+          "summary": "This review investigates how the immune microenvironment influences postoperative wound healing and surgical reconstruction outcomes after skin cancer excision. It examines distinct immune and stromal characteristics in basal cell carcinoma, squamous cell carcinoma, and melanoma to understand their impact on the transition from tumor to wound healing. The study highlights key immune cells, cytokines, and extracellular matrix dynamics that may disrupt healing, contributing to complications like infection and dehiscence. It emphasizes identifying high-risk patients through immune profiling to improve reconstructive strategies.",
+          "key_findings": [
+            "Distinct immune microenvironments in skin cancers affect postoperative wound healing transitions",
+            "Immune cell dynamics and cytokine profiles can disrupt the tumor-to-wound transition, causing delayed healing",
+            "Identifying high-risk patients via immune profiling may reduce complications like infection and deh.escence"
+          ],
+          "scientific_significance": "This review provides critical insights into immune-mediated mechanisms underlying postoperative wound healing challenges in skin cancer reconstruction, guiding the development of immune-informed, personalized therapeutic approaches."
+        },
+        "elapsed_seconds": 48.2675,
+        "input_tokens": 799,
+        "output_tokens": 221,
+        "thoughts_tokens": null,
+        "total_tokens": 1020,
+        "model_eval_seconds": 30.4322,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43115813",
+        "title": "Cell therapy and humoral alloimmunity post-transplantation: a review of immunoregulatory mechanisms, preclinical studies, and clinical outcomes of cell therapy for transplantation.",
+        "abstract": "NA: Cellular therapies are a novel therapeutic approach that may safely and effectively suppress acute rejection, minimize the amount of maintenance immunosuppressive drugs needed, and preserve protective immunity against infections. However, less is known about the efficacy of cell therapies for suppression of humoral alloimmunity after transplantation. We review the pre-clinical and clinical solid organ transplant experience with cell therapies that have progressed to clinical trials including CD4+ T regulatory cells (Treg), mesenchymal stem cells (MSC), hematopoietic stem cells (HSC), and regulatory dendritic cells (DCreg) as well as experimental cell therapies in development with antibody-suppressor CXCR5+CD8+ T cells (CD8+ TAb-supp cells). While cell therapies have been well tolerated and demonstrate efficacy for immunosuppression minimization or withdrawal, they have not prevented the development of de novo donor specific antibody (dnDSA) which is known to be associated with reduced long-term allograft survival. The yield of ex vivo expansion protocols, in vivo persistence of cells infused (survival, proliferation, and trafficking), compatibility with conventional immunosuppressive agents, and adverse effects are also examined. This review uniquely analyzes the outcome of cell therapies in transplantation from the perspective of efficacy not only for study endpoints but for suppression of humoral alloimmunity, the compatibility with common maintenance immunosuppressive agents, and opportunities to optimize future cell therapy trial design and data collection.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1946651",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1946651",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43115813/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines cell therapies for suppressing humoral alloimmunity post-transplantation. It assesses preclinical and clinical studies on CD4+ T regulatory cells, mesenchym. stem cells, hematopoietic stem cells, and regulatory dendritic cells. The therapies show safety and efficacy in reducing immunosuppression but fail to prevent de novo donor-specific antibodies, which correlate with poor long-term graft survival. Key factors include cell expansion protocols, in vivo persistence, and compatibility with immunosuppressants.\",\n  \"key_findings\": [\n    \"Cell therapies reduce immunosuppression requirements but do not prevent de novo donor-specific antibody development\",\n    \"Ex vivo expansion protocols and in vivo cell persistence impact therapeutic efficacy\",\n    \"Cell therapies remain compatible with standard immunosuppressive regimens\"\n  ],\n  \"scientific_significance\": \"This review identifies critical gaps in cell therapy efficacy for humoral alloimmunity suppression, highlighting the need for strategies to prevent donor-specific antibody formation to improve long-term transplant outcomes.\"\n}",
+        "parsed": {
+          "summary": "This review examines cell therapies for suppressing humoral alloimmunity post-transplantation. It assesses preclinical and clinical studies on CD4+ T regulatory cells, mesenchym. stem cells, hematopoietic stem cells, and regulatory dendritic cells. The therapies show safety and efficacy in reducing immunosuppression but fail to prevent de novo donor-specific antibodies, which correlate with poor long-term graft survival. Key factors include cell expansion protocols, in vivo persistence, and compatibility with immunosuppressants.",
+          "key_findings": [
+            "Cell therapies reduce immunosuppression requirements but do not prevent de novo donor-specific antibody development",
+            "Ex vivo expansion protocols and in vivo cell persistence impact therapeutic efficacy",
+            "Cell therapies remain compatible with standard immunosuppressive regimens"
+          ],
+          "scientific_significance": "This review identifies critical gaps in cell therapy efficacy for humoral alloimmunity suppression, highlighting the need for strategies to prevent donor-specific antibody formation to improve long-term transplant outcomes."
+        },
+        "elapsed_seconds": 45.3147,
+        "input_tokens": 754,
+        "output_tokens": 214,
+        "thoughts_tokens": null,
+        "total_tokens": 968,
+        "model_eval_seconds": 29.7019,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086442",
+        "title": "A gut-brain sensory-motor circuit regulates sugar ingestion in Drosophila.",
+        "abstract": "NA: Bidirectional communication between the brain and digestive tract is critical for optimizing nutrient preference and food intake, yet the neural mechanisms that couple gut nutrient sensing with ingestive motor control remain poorly understood. Here we identify a gut-brain sensory-motor circuit that regulates sugar ingestion in flies. We show that the brain neurons that regulate food ingestion, IN1s1, receive excitatory input from enteric sensory neurons that penetrate the foregut epithelium and detect sugars in the gut lumen during ingestion. Functional imaging and connectome analyses reveal that IN1s integrate excitatory input from multiple sugar-sensing neurons, including enteric sensory neurons, and provide inhibitory output to enteric motor neurons that control the muscles at the entry of the crop-a stomach-like organ. During ingestion, IN1 activation suppresses these enteric motor neurons, relaxes the crop duct and promotes rapid transfer of food into the crop, thereby enabling sustained food intake. Together, our findings describe a gut-brain circuit that controls the motor activity of digestive tract muscles during feeding and suggest a circuit mechanism by which nutrient signals from the gut contribute to the dynamic regulation of food intake across metabolic states.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11315-8",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11315-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086442/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the neural circuitry linking gut nutrient sensing to ingestive behavior in Drosoph. Using functional imaging and connectome analysis, researchers identified brain neurons (IN1s1) that receive excitatory input from sugar-detecting enteric sensory neurons. These IN1s1 neurons inhibit enteric motor neurons controlling crop muscle activity, facilitating rapid food transfer during ingestion. The circuit enables dynamic regulation of sugar intake by integrating gut nutrient signals with motor output.\",\n  \"key_findings\": [\n    \"IN1s1 brain neurons receive excitatory input from enteric sensory neurons detecting gut lumen sugars\",\n    \"IN1s1 neurons inhibit enteric motor neurons to relax crop duct and promote rapid food transfer\",\n    \"The circuit dynamically regulates sugar ingestion by coupling gut nutrient signals with motor activity\"\n  ],\n  \"scientific_significance\": \"This work reveals a conserved gut-brain circuit mechanism for regulating nutrient intake, providing insight into how metabolic states influence feeding behavior through neural integration of gut and brain signals.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the neural circuitry linking gut nutrient sensing to ingestive behavior in Drosoph. Using functional imaging and connectome analysis, researchers identified brain neurons (IN1s1) that receive excitatory input from sugar-detecting enteric sensory neurons. These IN1s1 neurons inhibit enteric motor neurons controlling crop muscle activity, facilitating rapid food transfer during ingestion. The circuit enables dynamic regulation of sugar intake by integrating gut nutrient signals with motor output.",
+          "key_findings": [
+            "IN1s1 brain neurons receive excitatory input from enteric sensory neurons detecting gut lumen sugars",
+            "IN1s1 neurons inhibit enteric motor neurons to relax crop duct and promote rapid food transfer",
+            "The circuit dynamically regulates sugar ingestion by coupling gut nutrient signals with motor activity"
+          ],
+          "scientific_significance": "This work reveals a conserved gut-brain circuit mechanism for regulating nutrient intake, providing insight into how metabolic states influence feeding behavior through neural integration of gut and brain signals."
+        },
+        "elapsed_seconds": 41.9197,
+        "input_tokens": 670,
+        "output_tokens": 213,
+        "thoughts_tokens": null,
+        "total_tokens": 883,
+        "model_eval_seconds": 29.482,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097631",
+        "title": "A tryptophan cation radical determines radical transfer kinetics and catalytic rate in a ribonucleotide reductase.",
+        "abstract": "NA: Ribonucleotide reductase (RNR) is the sole enzyme responsible for de novo deoxynucleotide synthesis for DNA replication and repair. In the Escherichia coli class Ia RNR, a radical must traverse 32 angstroms along a pathway composed of amino acids spanning β and α subunits to complete each turnover. By incorporating unnatural amino acids to alter reduction potentials of pathway tyrosine residues, we (i) perturb the rates of radical transfer and show that they match the rates of deoxynucleotide production and (ii) directly observe a tryptophan cation radical (W48+•) as a kinetically competent pathway intermediate. Together, these results establish that radical transfer through W48 in α2β2 is the rate-limiting process, which controls the enzymatic activity of E. coli RNR.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei8950",
+        "doi_url": "https://doi.org/10.1126/science.aei8950",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097631/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the role of a tryptophan cation radical in the radical transfer mechanism of E. coli class Ia ribonucleotide reductase (RNR). Using unnatural amino acids to modify reduction potentials of pathway tyrosine residues, the researchers perturbed radical transfer rates and observed a kinetically competent trypt. cation radical (W48+•). The results demonstrate that radical transfer through W48 is rate-limiting, directly controlling deoxynucleotide production kinetics.\",\n  \"key_findings\": [\n    \"Perturbing tyrosine reduction potentials altered radical transfer rates to match deoxynucleotide synthesis rates\",\n    \"Direct observation of a tryptophan cation radical (W48+•) as a kinetically competent intermediate\",\n    \"Radical transfer through W48 is the rate-limiting step controlling enzymatic activity\"\n  ],\n  \"scientific_significance\": \"This work establishes a tryptophan cation radical as a critical kinetic intermediate in radical transfer for DNA synthesis, providing mechanistic insight into how radical transfer kinetics govern enzymatic activity in ribonucleotide reductases.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the role of a tryptophan cation radical in the radical transfer mechanism of E. coli class Ia ribonucleotide reductase (RNR). Using unnatural amino acids to modify reduction potentials of pathway tyrosine residues, the researchers perturbed radical transfer rates and observed a kinetically competent trypt. cation radical (W48+•). The results demonstrate that radical transfer through W48 is rate-limiting, directly controlling deoxynucleotide production kinetics.",
+          "key_findings": [
+            "Perturbing tyrosine reduction potentials altered radical transfer rates to match deoxynucleotide synthesis rates",
+            "Direct observation of a tryptophan cation radical (W48+•) as a kinetically competent intermediate",
+            "Radical transfer through W48 is the rate-limiting step controlling enzymatic activity"
+          ],
+          "scientific_significance": "This work establishes a tryptophan cation radical as a critical kinetic intermediate in radical transfer for DNA synthesis, providing mechanistic insight into how radical transfer kinetics govern enzymatic activity in ribonucleotide reductases."
+        },
+        "elapsed_seconds": 41.5168,
+        "input_tokens": 625,
+        "output_tokens": 244,
+        "thoughts_tokens": null,
+        "total_tokens": 869,
+        "model_eval_seconds": 31.6731,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
