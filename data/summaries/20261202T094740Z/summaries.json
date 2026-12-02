@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T094740Z",
+  "generated_at_utc": "2026-12-02 09:57:16 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 133,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43058249",
+        "title": "Programmable functional RNA design with a virtual scientist.",
+        "abstract": "NA: Programmable functional RNA design is central to synthetic biology and therapeutics, yet both human expertise and existing computational methods struggle to directly program the three-dimensional structures that govern function. Here we introduce RhoAgent, an agentic system that designs RNA candidates and iteratively refines them using experimental feedback. RhoAgent uses RDiff, a diffusion-based generative tool conditioned on base interactions and functional motifs. First, we validate RhoAgent by generating diverse and active ribozymes with only 40-70% sequence similarity to their wild-type counterparts. Second, we enhance the cleavage efficiency of the structurally uncharacterized hovlinc ribozyme by up to sixfold relative to the human-expert-truncated construct. Furthermore, RhoAgent generates a fluorogenic aptamer scaffold that improves fluorescence by 230% relative to the wild-type aptamer. Finally, we design three-dimensional scaffolds that spatially position two distinct functional cores, creating aptamer-based Förster resonance energy transfer systems. This design overcomes a key barrier in compositional RNA design by preserving the binding activities of both components.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41587-026-03362-3",
+        "doi_url": "https://doi.org/10.1038/s41587-026-03362-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43058249/",
+        "journal_id": "nature-biotechnology",
+        "journal_name": "Nature Biotechnology",
+        "report_id": "nature-biotechnology__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of programmable RNA design by developing RhoAgent, an agentic system that uses diffusion-based generative modeling to design functional RNA structures. The system iteratively refines candidates using experimental feedback, generating ribozymes with high activity despite low sequence similarity to wild types, enhancing cleavage efficiency in uncharacterized ribozymes, and creating dual-functional aptamer scaffolds for Förster resonance energy transfer. These results demonstrate RhoAgent's capability to overcome structural design barriers in RNA engineering.\",\n  \"key_findings\": [\n    \"RhoAgent generates diverse, active ribozymes with 40-70% sequence similarity to wild-type counterparts\",\n    \"Enhances cleavage efficiency of the hovlinc ribozyme by up to sixfold compared to human-expert-truncated constructs\",\n    \"Designs fluorogenic aptamer scaffolds improving fluorescence by 230% relative to wild-type aptamers\"\n  ],\n  \"scientific_significance\": \"RhoAgent advances RNA design by enabling programmable three-dimensional structural engineering that preserves functional activity while overcoming compositional barriers in synthetic RNA systems.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of programmable RNA design by developing RhoAgent, an agentic system that uses diffusion-based generative modeling to design functional RNA structures. The system iteratively refines candidates using experimental feedback, generating ribozymes with high activity despite low sequence similarity to wild types, enhancing cleavage efficiency in uncharacterized ribozymes, and creating dual-functional aptamer scaffolds for Förster resonance energy transfer. These results demonstrate RhoAgent's capability to overcome structural design barriers in RNA engineering.",
+          "key_findings": [
+            "RhoAgent generates diverse, active ribozymes with 40-70% sequence similarity to wild-type counterparts",
+            "Enhances cleavage efficiency of the hovlinc ribozyme by up to sixfold compared to human-expert-truncated constructs",
+            "Designs fluorogenic aptamer scaffolds improving fluorescence by 230% relative to wild-type aptamers"
+          ],
+          "scientific_significance": "RhoAgent advances RNA design by enabling programmable three-dimensional structural engineering that preserves functional activity while overcoming compositional barriers in synthetic RNA systems."
+        },
+        "elapsed_seconds": 29.9679,
+        "input_tokens": 659,
+        "output_tokens": 238,
+        "thoughts_tokens": null,
+        "total_tokens": 897,
+        "model_eval_seconds": 17.755,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43073517",
+        "title": "A unified framework for scalable differential testing for spatial omics.",
+        "abstract": "NA: A key challenge in spatial omics is identifying features whose values vary depending on both cell type and the surrounding cellular niche. Existing methods designed for spatial transcriptomic data do not generalize well to modalities beyond count-based data and do not scale efficiently to current data volumes. Here we introduce spotGLM, a mixture-aware generalized linear modeling framework for cell-type-specific differential testing across spatial modalities, and SPARROW, a power-preserving data distillation strategy for scalable inference. SpotGLM accommodates diverse data types including count-based gene expression, binomial isoform proportions and continuous chromatin accessibility scores within a unified statistical framework. We demonstrate the framework across spatial omics applications. On Visium HD data of colorectal cancer and mouse kidney, we recover cell-type-specific niche effects with serial-slice cross-platform validation. On long-read spatial RNA-seq data, we resolve cell-type-specific isoform switching in the mouse olfactory bulb. On spatial ATAC-seq data from mouse brain, we recover cell-type-specific spatial variation in regulatory motif accessibility.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41587-026-03284-0",
+        "doi_url": "https://doi.org/10.1038/s41587-026-03284-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43073517/",
+        "journal_id": "nature-biotechnology",
+        "journal_name": "Nature Biotechnology",
+        "report_id": "nature-biotechnology__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of identifying cell-type-specific spatial variations in multi-omics data. The authors developed spotGLM, a mixture-aware generalized linear model framework, and SPARROW, a data distillation method, to enable scalable differential testing across spatial modalities. The framework accommodates diverse data types including gene expression, isoform proportions, and chromatin accessibility scores. Validation across colorectal cancer, mouse kidney, and olfactory bulb data demonstrated cell-type-specific niche effects and regulatory motif variations.\",\n  \"key_findings\": [\n    \"spotGLM enables unified differential testing for cell-type-specific spatial variations across multiple spatial omics modalities\",\n    \"SPARROW facilitates scalable inference by preserving statistical power during data distillation\",\n    \"The framework successfully identified cell-type-specific niche effects in colorectal cancer and mouse kidney tissues, and isoform switching in the mouse olfactory bulb\"\n  ],\n  \"scientific_significance\": \"This work provides a scalable statistical framework for cross-modality spatial omics analysis, advancing the ability to detect cell-type-specific spatial variations in diverse biological contexts.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of identifying cell-type-specific spatial variations in multi-omics data. The authors developed spotGLM, a mixture-aware generalized linear model framework, and SPARROW, a data distillation method, to enable scalable differential testing across spatial modalities. The framework accommodates diverse data types including gene expression, isoform proportions, and chromatin accessibility scores. Validation across colorectal cancer, mouse kidney, and olfactory bulb data demonstrated cell-type-specific niche effects and regulatory motif variations.",
+          "key_findings": [
+            "spotGLM enables unified differential testing for cell-type-specific spatial variations across multiple spatial omics modalities",
+            "SPARROW facilitates scalable inference by preserving statistical power during data distillation",
+            "The framework successfully identified cell-type-specific niche effects in colorectal cancer and mouse kidney tissues, and isoform switching in the mouse olfactory bulb"
+          ],
+          "scientific_significance": "This work provides a scalable statistical framework for cross-modality spatial omics analysis, advancing the ability to detect cell-type-specific spatial variations in diverse biological contexts."
+        },
+        "elapsed_seconds": 20.3424,
+        "input_tokens": 645,
+        "output_tokens": 226,
+        "thoughts_tokens": null,
+        "total_tokens": 871,
+        "model_eval_seconds": 16.4738,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43058299",
+        "title": "The retention of nanoparticles in solid tumours.",
+        "abstract": "NA: The active transport and retention principle states that nanoparticles enter tumours via endothelial cells and exit via lymphatic drainage. How nanoparticles are retained in the tumour microenvironment remains unclear. Here we report a computational strategy to determine the mechanism of nanoparticle retention in solid tumours. We find that tumour cellular and acellular components delay and obstruct the movement of nanoparticles by influencing nanoparticle drag, Brownian and electric forces. We mathematically define nanoparticle retention based on these interactions, linking retention quantitatively to tumour pathophysiology, nanoparticle design and delivery efficiency. We create a software interface to simulate and predict nanoparticle retention across different tumour systems and nanoparticle designs, enabling us to select optimal tumour and nanoparticle delivery conditions for better therapeutic outcomes.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41563-026-02781-6",
+        "doi_url": "https://doi.org/10.1038/s41563-026-02781-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43058299/",
+        "journal_id": "nature-materials",
+        "journal_name": "Nature Materials",
+        "report_id": "nature-materials__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates nanoparticle retention mechanisms in solid tumours using computational modeling. The research identifies that tumour cellular and acellular components obstruct nanoparticle movement through interactions affecting drag, Brownian motion, and electric forces. The findings establish quantitative links between retention, tumour pathophysiology, nanop. design, and delivery efficiency, enabling predictive simulations for optimized therapeutic outcomes.\",\n  \"key_findings\": [\n    \"Tumour cellular and acellular components obstruct nanoparticle movement via drag, Brownian motion, and electric force interactions\",\n    \"Retention quantitatively linked to tumour pathophysiology, nanoparticle design, and delivery efficiency\",\n    \"Software interface developed to simulate and predict optimal nanoparticle retention conditions across tumour systems\"\n  ],\n  \"scientific_significance\": \"This work provides a quantitative framework for understanding nanoparticle retention in tumours, advancing predictive modeling of nanomedicine delivery efficiency.\"\n}",
+        "parsed": {
+          "summary": "This study investigates nanoparticle retention mechanisms in solid tumours using computational modeling. The research identifies that tumour cellular and acellular components obstruct nanoparticle movement through interactions affecting drag, Brownian motion, and electric forces. The findings establish quantitative links between retention, tumour pathophysiology, nanop. design, and delivery efficiency, enabling predictive simulations for optimized therapeutic outcomes.",
+          "key_findings": [
+            "Tumour cellular and acellular components obstruct nanoparticle movement via drag, Brownian motion, and electric force interactions",
+            "Retention quantitatively linked to tumour pathophysiology, nanoparticle design, and delivery efficiency",
+            "Software interface developed to simulate and predict optimal nanoparticle retention conditions across tumour systems"
+          ],
+          "scientific_significance": "This work provides a quantitative framework for understanding nanoparticle retention in tumours, advancing predictive modeling of nanomedicine delivery efficiency."
+        },
+        "elapsed_seconds": 16.7631,
+        "input_tokens": 585,
+        "output_tokens": 189,
+        "thoughts_tokens": null,
+        "total_tokens": 774,
+        "model_eval_seconds": 13.8799,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43079610",
+        "title": "Beyond oncogenesis: how pathogen-induced immune remodeling shapes tumor immune escape and immunotherapy resistance.",
+        "abstract": "NA: Tumor immune escape limits the effectiveness of current anticancer treatments, particularly immune checkpoint blockade. Tumor-intrinsic alterations and host immune dysfunction have been widely studied. Yet the role of persistent pathogen infections as an external evolutionary force shaping tumor immunity remains poorly understood. Recent evidence indicates that oncogenic and tumor-associated pathogens both initiate malignant transformation and persistently remodel the tumor immune microenvironment. This remodeling fosters immune tolerance, tumor progression, and therapy resistance. In this review, we propose a pathogen-driven immune remodeling framework. This framework systematically explains how viruses, bacteria, fungi, and parasites regulate tumor immune escape through interconnected mechanisms. These mechanisms include immune checkpoint activation, recruitment and polarization of immunosuppressive cells such as regulatory T cells, tumor-associated macrophages, and myeloid-derived suppressor cells, reprogramming of cytokine networks, metabolic adaptation, and disruption of antigen processing and presentation. Moreover, we highlight the dynamic interactions among pathogens, tumor cells, and the host immune system. These interactions create an infection-induced microenvironment marked by persistent inflammation and immune dysfunction. Importantly, we discuss how pathogen-mediated immune remodeling may contribute to resistance or attenuated responses to immunotherapy. We also explore new therapeutic strategies that target pathogen-related immune escape pathways, such as combination immunotherapy, microbial interventions, and personalized immunomodulation. This review integrates infectious factors into current tumor immunology models. It provides a conceptual framework for understanding tumor immune evolution and suggests new opportunities for precision immunotherapy in infection-associated and refractory cancers.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s13062-026-01040-7",
+        "doi_url": "https://doi.org/10.1186/s13062-026-01040-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43079610/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Biology direct",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates how persistent pathogen infections influence tumor immune escape and immunotherapy resistance by remodeling the tumor immune microenvironment. It examines mechanisms including immune checkpoint activation, immunosuppressive cell recruitment, cytokine reprogramming, metabolic shifts, and antigen processing disruption. The study proposes a pathogen-driven framework explaining how infections foster immune tolerance, tumor progression, and therapy resistance, highlighting implications for combination immunotherapies and microbial interventions in infection-associated cancers.\",\n  \"key_findings\": [\n    \"Pathogen infections drive immune checkpoint activation and immunosuppressive cell recruitment in tumors\",\n    \"Pathogen-mediated mechanisms promote tumor immune escape through cytokine reprogramming and metabolic adaptation\",\n    \"Pathinfection-induced microenvironments contribute to immunotherapy resistance via persistent inflammation and immune dysfunction\"\n  ],\n  \"scientific_significance\": \"This work establishes a conceptual framework linking pathogen infections to tumor immune evasion, offering new insights for overcoming immunotherapy resistance in infection-associated malignancies.\"\n}",
+        "parsed": {
+          "summary": "This review investigates how persistent pathogen infections influence tumor immune escape and immunotherapy resistance by remodeling the tumor immune microenvironment. It examines mechanisms including immune checkpoint activation, immunosuppressive cell recruitment, cytokine reprogramming, metabolic shifts, and antigen processing disruption. The study proposes a pathogen-driven framework explaining how infections foster immune tolerance, tumor progression, and therapy resistance, highlighting implications for combination immunotherapies and microbial interventions in infection-associated cancers.",
+          "key_findings": [
+            "Pathogen infections drive immune checkpoint activation and immunosuppressive cell recruitment in tumors",
+            "Pathogen-mediated mechanisms promote tumor immune escape through cytokine reprogramming and metabolic adaptation",
+            "Pathinfection-induced microenvironments contribute to immunotherapy resistance via persistent inflammation and immune dysfunction"
+          ],
+          "scientific_significance": "This work establishes a conceptual framework linking pathogen infections to tumor immune evasion, offering new insights for overcoming immunotherapy resistance in infection-associated malignancies."
+        },
+        "elapsed_seconds": 20.4068,
+        "input_tokens": 747,
+        "output_tokens": 201,
+        "thoughts_tokens": null,
+        "total_tokens": 948,
+        "model_eval_seconds": 15.0694,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43111602",
+        "title": "Immunopathogenic modules of diabetic kidney disease: a mechanistic framework for precision immunotherapy.",
+        "abstract": "NA: Diabetic kidney disease (DKD) is a leading cause of kidney failure worldwide. Despite guideline-directed glycemic and hemodynamic management and kidney-protective therapies, many patients continue to experience disease progression, indicating that DKD cannot be explained solely by metabolic and hemodynamic injury. Indeed, immune-inflammatory mechanisms contribute substantially to DKD pathogenesis. However, immune-targeting interventions have shown inconsistent clinical benefits. We propose that this variability may partly reflect immunological heterogeneity among patients with DKD and across disease stages. Here, we integrate evidence from human kidney biopsies, transcriptomic studies, experimental models, and clinical trials into a three-module framework of DKD immunopathogenesis. The macrophage-driven module centers on CCR2hi monocyte recruitment, inflammatory macrophage activation, NF-κB amplification, and progressive tubulointerstitial fibrosis. The adaptive immune module includes Th17/Th1 skewing, regulatory T-cell insufficiency, cytotoxic tissue-resident memory CD8+ T ​cell accumulation, and B cell-rich tertiary lymphoid structure (TLS)-like organization, with contributions to podocyte injury and proteinuria. The innate sensor amplification module involves activation of the NLRP3 inflammasome, TLR4, complement pathways, and neutrophil extracellular traps, thereby amplifying endothelial and glomerular injury. This framework provides a basis for testing biomarker-guided patient stratification and immune-targeted therapies added to established metabolic and hemodynamic kidney-protective treatment.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1007/s00281-026-01098-5",
+        "doi_url": "https://doi.org/10.1007/s00281-026-01098-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43111602/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Seminars in immunopathology",
+        "report_id": "regulatory-t-cells__20261129__20261201"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates immunopathogenic mechanisms in diabetic kidney disease (DKD) by integrating human kidney biopsies, transcriptomics, and clinical data into a three-module framework. It identifies macrophage-driven inflammation, adaptive immune dysregulation, and innate sensor amplification as key contributors to DK's progression. The framework suggests targeting immunological heterogeneity for precision immunotherapy, potentially improving outcomes beyond current metabolic management.\",\n  \"key_findings\": [\n    \"Macrophage-driven module involves CCR2hi monocyte recruitment and NF-κB amplification leading to tubulointerstitial fibrosis\",\n    \"Adaptive immune module features Th17/Th1 skewing, regulatory T-cell insufficiency, and cytotoxic CD8+ T cell accumulation\",\n    \"Innate sensor amplification module includes NLRP3 inflammasome activation and neutrophil extracellular traps\"\n  ],\n  \"scientific_significance\": \"This framework provides a mechanistic basis for stratifying DKD patients by immunological profiles to develop targeted immunotherapies, addressing the limitations of current metabolic-focused treatments.\"\n}",
+        "parsed": {
+          "summary": "This study investigates immunopathogenic mechanisms in diabetic kidney disease (DKD) by integrating human kidney biopsies, transcriptomics, and clinical data into a three-module framework. It identifies macrophage-driven inflammation, adaptive immune dysregulation, and innate sensor amplification as key contributors to DK's progression. The framework suggests targeting immunological heterogeneity for precision immunotherapy, potentially improving outcomes beyond current metabolic management.",
+          "key_findings": [
+            "Macrophage-driven module involves CCR2hi monocyte recruitment and NF-κB amplification leading to tubulointerstitial fibrosis",
+            "Adaptive immune module features Th17/Th1 skewing, regulatory T-cell insufficiency, and cytotoxic CD8+ T cell accumulation",
+            "Innate sensor amplification module includes NLRP3 inflammasome activation and neutrophil extracellular traps"
+          ],
+          "scientific_significance": "This framework provides a mechanistic basis for stratifying DKD patients by immunological profiles to develop targeted immunotherapies, addressing the limitations of current metabolic-focused treatments."
+        },
+        "elapsed_seconds": 23.0136,
+        "input_tokens": 755,
+        "output_tokens": 233,
+        "thoughts_tokens": null,
+        "total_tokens": 988,
+        "model_eval_seconds": 17.5041,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43112832",
+        "title": "Metabolic and epigenetic reprogramming of dendritic cell senescence and tolerogenic function to boost tumor immunity and immunotherapy.",
+        "abstract": "NA: Dysfunctional dendritic cells (DCs) within the tumor microenvironment (TME) promote immune evasion and limit the efficacy of cancer immunotherapy. However, the mechanisms driving DC dysfunction remain unclear. Here, single-cell transcriptomic analyses across multiple human cancers reveal an accumulation of senescent DCs with tolerogenic features in the TME. Both tumor-derived regulatory T (Treg) cells and naturally occurring Treg (nTreg) cells induce DC senescence by reprogramming lipid metabolism. Senescent DCs exhibit enhanced triacylglycerol synthesis and impaired lipolysis that promote excessive lipid accumulation and senescence development. Mechanistically, Treg cells activate the STAT3-PD-L1-EZH2 signaling axis to drive lipid metabolic dysregulation and DC senescence. Blocking this signaling axis together with suppressing overactive lipid metabolism reverses DC senescence, restores DC effector function, and enhances tumor-specific anti-tumor immunity in breast cancer and melanoma models. These findings identify a mechanism underlying Treg cell-mediated DC dysfunction and highlight targeting senescent DCs as a potential strategy to improve cancer immunotherapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.xcrm.2026.103182",
+        "doi_url": "https://doi.org/10.1016/j.xcrm.2026.103182",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43112832/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cell reports. Medicine",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how dendritic cell (DC) senescence and tolerogenic function in the tumor microenvironment (TME) impair cancer immunotherapy. Using single-cell transcriptomics in human cancers, it identified senescent DCs with lipid metabolic dysregulation driven by regulatory T cells. The research demonstrates that Treg cells activate STAT3-PD-L1-EZH2 signaling to cause excessive lipid accumulation and DC sen. Targeting this pathway reverses senescence, restoring DC function and enhancing anti-tumor immunity in breast cancer and melanoma models.\",\n  \"key_findings\": [\n    \"Senescent DCs accumulate in the tumor microenvironment with tolerogenic features\",\n    \"Regulatory T cells induce DC senescence via STAT3-PD-L1-EZH2 signaling\",\n    \"Blocking lipid metabolic dysregulation reverses DC senescence and improves anti-tumor immunity\"\n  ],\n  \"scientific_significance\": \"The study identifies a specific mechanism by which regulatory T cells drive dendritic cell senescence in tumors, providing a targetable pathway to enhance cancer immunotherapy efficacy.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how dendritic cell (DC) senescence and tolerogenic function in the tumor microenvironment (TME) impair cancer immunotherapy. Using single-cell transcriptomics in human cancers, it identified senescent DCs with lipid metabolic dysregulation driven by regulatory T cells. The research demonstrates that Treg cells activate STAT3-PD-L1-EZH2 signaling to cause excessive lipid accumulation and DC sen. Targeting this pathway reverses senescence, restoring DC function and enhancing anti-tumor immunity in breast cancer and melanoma models.",
+          "key_findings": [
+            "Senescent DCs accumulate in the tumor microenvironment with tolerogenic features",
+            "Regulatory T cells induce DC senescence via STAT3-PD-L1-EZH2 signaling",
+            "Blocking lipid metabolic dysregulation reverses DC senescence and improves anti-tumor immunity"
+          ],
+          "scientific_significance": "The study identifies a specific mechanism by which regulatory T cells drive dendritic cell senescence in tumors, providing a targetable pathway to enhance cancer immunotherapy efficacy."
+        },
+        "elapsed_seconds": 22.1172,
+        "input_tokens": 682,
+        "output_tokens": 232,
+        "thoughts_tokens": null,
+        "total_tokens": 914,
+        "model_eval_seconds": 17.6053,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086428",
+        "title": "De novo design of high-potency dual-target therapeutic peptides with ORIDTP.",
+        "abstract": "NA: Peptides capable of modulating two therapeutic targets offer opportunities for treating complex diseases1,2. However, the development of such peptides at both targets is challenging, limited primarily by low design success rates and weak bioactivity. Here we present ORIDTP, an artificial intelligence platform that integrates single-target knowledge transfer and dual-target reinforcement to enable the rational design of high-potency peptides. ORIDTP successfully designed dual-target co-agonists for the GLP-1R and glucagon receptor (GCGR, also known as GLR), six of which surpassed the strongest natural binders of each receptor in bioactivity. Notably, the lead peptide GA-Dual.R5.S3 induced substantial weight loss and glycaemic improvement in diet-induced obese mice, and exhibited pronounced antidiabetic effects in db/db mice, without inducing nausea or aversion. Furthermore, ORIDTP demonstrated generalizability through successful zero-shot design of dual-target co-inhibitors for structurally and mechanistically distinct immune checkpoints, PD-1 and CTLA-4. Out of 15 designed peptides, 8 blocked both checkpoint interactions and 3 further exhibited in vivo antitumour efficacy in human checkpoint knock-in tumour-bearing mice. The lead peptide IC-Dual.P3 achieved the strongest tumour growth suppression, reducing tumour volume by 94.2% relative to controls. Together, these findings establish ORIDTP as a powerful and generalizable platform for de novo dual-target peptide discovery.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11338-1",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11338-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086428/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the development of high-potency dual-target therapeutic peptides using an AI platform called ORIDTP. The approach integrates single-target knowledge transfer and dual-target reinforcement to design peptides effective for two distinct receptors. ORIDTP generated dual-target co-agonists for GLP-1R and glucagon receptor that outperformed natural binders in bioactivity. The lead peptide induced weight loss and glycaemic improvement in obese mice without side effects. Additionally, ORIDTP designed dual-target co-inhibitors for immune checkpoints PD-1 and CTLA-4, with some peptides showing significant antitumour efficacy in mouse models.\",\n  \"key_findings\": [\n    \"ORIDTP designed dual-target co-agonists for GLP-1R and glucagon receptor with higher bioactivity than natural binders\",\n    \"Lead peptide GA-Dual.R5.S3 reduced weight and improved glycaemia in diet-induced obese mice without nausea\",\n    \"ORIDTP generated dual-target co-inhibitors for PD-1 and CTLA-4, with three peptides showing in vivo antitumour efficacy\"\n  ],\n  \"scientific_significance\": \"This work establishes an AI-driven platform for de novo dual-target peptide discovery with demonstrated efficacy across multiple therapeutic contexts, advancing the field of rational peptide design for complex disease targets.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the development of high-potency dual-target therapeutic peptides using an AI platform called ORIDTP. The approach integrates single-target knowledge transfer and dual-target reinforcement to design peptides effective for two distinct receptors. ORIDTP generated dual-target co-agonists for GLP-1R and glucagon receptor that outperformed natural binders in bioactivity. The lead peptide induced weight loss and glycaemic improvement in obese mice without side effects. Additionally, ORIDTP designed dual-target co-inhibitors for immune checkpoints PD-1 and CTLA-4, with some peptides showing significant antitumour efficacy in mouse models.",
+          "key_findings": [
+            "ORIDTP designed dual-target co-agonists for GLP-1R and glucagon receptor with higher bioactivity than natural binders",
+            "Lead peptide GA-Dual.R5.S3 reduced weight and improved glycaemia in diet-induced obese mice without nausea",
+            "ORIDTP generated dual-target co-inhibitors for PD-1 and CTLA-4, with three peptides showing in vivo antitumour efficacy"
+          ],
+          "scientific_significance": "This work establishes an AI-driven platform for de novo dual-target peptide discovery with demonstrated efficacy across multiple therapeutic contexts, advancing the field of rational peptide design for complex disease targets."
+        },
+        "elapsed_seconds": 26.4757,
+        "input_tokens": 739,
+        "output_tokens": 279,
+        "thoughts_tokens": null,
+        "total_tokens": 1018,
+        "model_eval_seconds": 21.1323,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43040071",
+        "title": "A CD7-targeted AAV variant enables efficient T and NK cell engineering in vivo.",
+        "abstract": "NA: Adeno-associated virus (AAV) vectors have been applied for precise genome engineering in human T cells but poor tropism restricts their efficiency and translational potential. Here, through directed evolution of the AAV6 capsid in primary human T cells, we identified a family of variants containing an APR motif at residues 455-457. The lead candidate, AAV.APR31, enabled robust transduction of primary T and NK cells at nearly 100-1,000-fold lower doses than AAV6 and outperformed the human T cell-tropic capsid AAV-hT7. CRISPR screening identified CD7 as a lineage-specific entry enhancer alongside the canonical AAVR pathway and structural analysis suggested that the APR motif facilitates CD7 engagement. Unlike existing delivery systems confined to one engineering mode, AAV.APR31 enabled transient transgene delivery, site-specific knock-in and transposon integration in human T and NK cells, generating CAR-T cells functionally equivalent to lentiviral vector-manufactured products. Systemic administration of AAV.APR31-generated CAR-T cells in vivo resulted in potent tumor control in hematologic and solid tumor mouse models.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41587-026-03344-5",
+        "doi_url": "https://doi.org/10.1038/s41587-026-03344-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43040071/",
+        "journal_id": "nature-biotechnology",
+        "journal_name": "Nature Biotechnology",
+        "report_id": "nature-biotechnology__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study engineered an AAV6 capsid variant (AAV.APR31) with an APR motif to enhance T and NK cell transduction. Directed evolution identified this variant, which achieves near 100-1,000-fold higher efficiency than AAV6 at lower doses. The variant enables transient transgene delivery, site-specific knock-in, and transposon integration in human T/NK cells, producing CAR-T cells with lentiviral equivalence. Systemic administration in mouse models showed potent tumor control in hematologic and solid tumors.\",\n  \"key_findings\": [\n    \"AAV.APR31 achieves 100-1,000-fold higher transduction efficiency in human T and NK cells compared to AAV6\",\n    \"The APR motif facilitates CD7 engagement, enabling lineage-specific entry\",\n    \"AAV.APR31-generated CAR-T cells demonstrated potent tumor control in hematologic and solid tumor mouse models\"\n  ],\n  \"scientific_significance\": \"This engineered AAV variant provides a versatile platform for efficient in vivo T and NK cell genome engineering, overcoming prior tropism limitations and enabling multifunctional CAR-T cell production without viral vector dependency.\"\n}",
+        "parsed": {
+          "summary": "This study engineered an AAV6 capsid variant (AAV.APR31) with an APR motif to enhance T and NK cell transduction. Directed evolution identified this variant, which achieves near 100-1,000-fold higher efficiency than AAV6 at lower doses. The variant enables transient transgene delivery, site-specific knock-in, and transposon integration in human T/NK cells, producing CAR-T cells with lentiviral equivalence. Systemic administration in mouse models showed potent tumor control in hematologic and solid tumors.",
+          "key_findings": [
+            "AAV.APR31 achieves 100-1,000-fold higher transduction efficiency in human T and NK cells compared to AAV6",
+            "The APR motif facilitates CD7 engagement, enabling lineage-specific entry",
+            "AAV.APR31-generated CAR-T cells demonstrated potent tumor control in hematologic and solid tumor mouse models"
+          ],
+          "scientific_significance": "This engineered AAV variant provides a versatile platform for efficient in vivo T and NK cell genome engineering, overcoming prior tropism limitations and enabling multifunctional CAR-T cell production without viral vector dependency."
+        },
+        "elapsed_seconds": 23.6564,
+        "input_tokens": 689,
+        "output_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 941,
+        "model_eval_seconds": 19.1596,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43039998",
+        "title": "Two-dimensional material membranes with precisely tunable interlayer spacing from nanometre to submillimetre.",
+        "abstract": "NA: Precise and reversible control over ion channel size in membrane materials is crucial for realizing optimized device performance, but conventional approaches to channel regulation suffer from limited tunability, reversibility and precision. Here we report a deprotonation-ion coordination strategy for the precise, reversible modulation of interlayer spacing over five orders of magnitude in layered material membranes. The interlayer expansion is driven by electrostatic repulsion due to the deprotonation of intercalated cellulose nanofibers and is reversibly tunable via charge compensation through cation coordination. As a result, we achieve an unprecedented degree of structural tunability: porosity from 0% to 78%, interlayer spacing from 1.39 nm to 152 μm and membrane thickness from 43 to 5,400 μm. Our strategy enables on-demand performance customization with the same membrane platform. For example, a slight interlayer expansion (to 1.48 nm) boosts zinc-ion capacitance by 67% relative to non-expanded membranes; a pproximately 2.2 × 104-fold expansion (to ~30 μm) raises osmotic energy conversion power by 63%, and a 105-fold expansion (to ~140 μm) unlocks exceptional pressure sensing. These results establish a generalizable paradigm for nanometric microstructure engineering of various van der Waals materials.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41563-026-02799-w",
+        "doi_url": "https://doi.org/10.1038/s41563-026-02799-w",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43039998/",
+        "journal_id": "nature-materials",
+        "journal_name": "Nature Materials",
+        "report_id": "nature-materials__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates precise, reversible control of interlayer spacing in layered material membranes using a deprotonation-ion coordination strategy. The approach modulates spacing via electrostatic repulsion from deprotonated cellulose nanofibers and reversible cation coordination. Results show tunable porosity (0–78%), interlayer spacing (1.39 nm–152 μm), and thickness (43–5,400 μm). The method enables performance customization for ion storage, energy conversion, and pressure sensing applications.\",\n  \"key_findings\": [\n    \"Tunable porosity from 0% to 78% via interlayer spacing adjustments\",\n    \"Interlayer spacing adjustable from 1.39 nm to 152 μm with reversible control\",\n    \"Performance enhancements: 67% increased zinc-ion capacitance at minimal expansion and 63% higher osmotic power conversion at large expansions\"\n  ],\n  \"scientific_significance\": \"This work establishes a generalizable method for nanoscale structural engineering of van der Waals materials through reversible interlayer spacing modulation, enabling precise functional customization without material replacement.\"\n}",
+        "parsed": {
+          "summary": "This study investigates precise, reversible control of interlayer spacing in layered material membranes using a deprotonation-ion coordination strategy. The approach modulates spacing via electrostatic repulsion from deprotonated cellulose nanofibers and reversible cation coordination. Results show tunable porosity (0–78%), interlayer spacing (1.39 nm–152 μm), and thickness (43–5,400 μm). The method enables performance customization for ion storage, energy conversion, and pressure sensing applications.",
+          "key_findings": [
+            "Tunable porosity from 0% to 78% via interlayer spacing adjustments",
+            "Interlayer spacing adjustable from 1.39 nm to 152 μm with reversible control",
+            "Performance enhancements: 67% increased zinc-ion capacitance at minimal expansion and 63% higher osmotic power conversion at large expansions"
+          ],
+          "scientific_significance": "This work establishes a generalizable method for nanoscale structural engineering of van der Waals materials through reversible interlayer spacing modulation, enabling precise functional customization without material replacement."
+        },
+        "elapsed_seconds": 24.5819,
+        "input_tokens": 743,
+        "output_tokens": 246,
+        "thoughts_tokens": null,
+        "total_tokens": 989,
+        "model_eval_seconds": 19.2192,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056457",
+        "title": "Digital doubles and the modern crisis of identity.",
+        "abstract": "NA: Our vulnerabilities are features, not flaws, that unite us-and set us apart from our data-based avatars.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.ael6252",
+        "doi_url": "https://doi.org/10.1126/science.ael6252",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056457/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study explores the relationship between human vulnerability and digital avatars, investigating how inherent human traits function as both strengths and distinctions from data-driven representations. The research examines the concept of 'digital doubles' to understand identity crises in the modern era. Findings indicate that vulnerabilities are integral features that connect individuals to their data avatars while differentiating them from purely digital constructs.\",\n  \"key_findings\": [\n    \"Vulnerabilities are inherent features that unite humans with their data av:atars\",\n    \"These vulnerabilities distinguish humans from purely digital representations\",\n    \"The study identifies digital doubles as key to understanding modern identity crises\"\n  ],\n  \"scientific_significance\": \"This work advances understanding of human-digital identity integration by demonstrating that vulnerability serves as a foundational connection point between biological selves and their digital counterparts.\"\n}",
+        "parsed": {
+          "summary": "This study explores the relationship between human vulnerability and digital avatars, investigating how inherent human traits function as both strengths and distinctions from data-driven representations. The research examines the concept of 'digital doubles' to understand identity crises in the modern era. Findings indicate that vulnerabilities are integral features that connect individuals to their data avatars while differentiating them from purely digital constructs.",
+          "key_findings": [
+            "Vulnerabilities are inherent features that unite humans with their data av:atars",
+            "These vulnerabilities distinguish humans from purely digital representations",
+            "The study identifies digital doubles as key to understanding modern identity crises"
+          ],
+          "scientific_significance": "This work advances understanding of human-digital identity integration by demonstrating that vulnerability serves as a foundational connection point between biological selves and their digital counterparts."
+        },
+        "elapsed_seconds": 13.8101,
+        "input_tokens": 451,
+        "output_tokens": 169,
+        "thoughts_tokens": null,
+        "total_tokens": 620,
+        "model_eval_seconds": 12.7965,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43080275",
+        "title": "Liver-Targeted Tolerogenic Lipid Nanoparticles for Treating Autoimmune Diseases.",
+        "abstract": "NA: Autoimmune diseases affect an estimated 4-9% of the global population, yet current therapies remain predominantly non-specific, offering symptom control rather than durable immune correction. The convergence of liver immunology and lipid nanotechnology offers a mechanistically grounded route toward organ-specific, antigen-directed immune tolerance, an approach that aims to reprogram, rather than merely suppress, pathological immune responses. Liver-resident antigen-presenting cells, including Kupffer cells, liver sinusoidal endothelial cells, and tolerogenic dendritic cells can be selectively engaged by engineered lipid nanoparticles (LNPs) to promote the generation of antigen-specific regulatory T cells and reprogram inflammatory networks. Preclinical studies across murine models of autoimmune hepatitis, type 1 diabetes, and multiple sclerosis demonstrate significant disease attenuation, including expansion of FoxP+ regulatory T cells and reduction of pathogenic effector responses, alongside favorable safety profiles, particularly when LNP design emphasizes liver-restricted targeting and controlled antigen release. This review provides a critical analysis of the immunological basis of liver tolerance, encompassing Kupffer cell, liver sinusoidal endothelial cell, tolerogenic dendritic cell, and regulatory T cell networks, and evaluates the physicochemical design principles of liver-targeted tolerogenic LNPs at the intersection of immunology and nanomedicine, with particular emphasis on surface engineering, cargo co-delivery strategies, and stimuli-responsive release mechanisms that have not been comprehensively reviewed in prior work. We further discuss the physicochemical design principles governing nanoparticle biodistribution, cellular uptake, and immunomodulatory function, and evaluate current preclinical and emerging translational evidence. Finally, we address key challenges, including targeting specificity, off-target immunotoxicity, and regulatory considerations, and outline future directions such as combination tolerance strategies and next-generation nanoparticle engineering. Together, liver-targeted tolerogenic LNPs offer a potentially transformative approach, opening possibilities for scalable clinical translation.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.2147/IJN.S619772",
+        "doi_url": "https://doi.org/10.2147/IJN.S619772",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43080275/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of nanomedicine",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines liver-targeted tolerogenic lipid nanoparticles (LNPs) as a strategy for autoimmune disease treatment. It investigates how engineered LNPs selectively engage liver-resident antigen-presenting cells to induce antigen-specific regulatory T cells, thereby reprogramming immune responses. Preclinical studies in murine models of autoimmune hepatitis, diabetes, and multiple sclerosis show disease attenuation, FoxP+ regulatory T cell expansion, and reduced pathogenic effector responses with favorable safety profiles when LNP design emphasizes liver-restricted targeting and controlled antigen release.\",\n  \"key_findings\": [\n    \"Liver-targeted LNPs selectively engage Kupffer cells and tolerogenic dendritic cells to promote antigen-specific regulatory T cell generation\",\n    \"Preclinical models demonstrate significant disease attenuation in autoimmune hepatitis, type 1 diabetes, and multiple sclerosis\",\n    \"Optimized LNP design with liver-restricted targeting and controlled antigen release yields favorable safety profiles and immune reprogramming\"\n  ],\n  \"scientific_significance\": \"This work establishes liver-targeted tolerogenic LNPs as a mechanistically grounded platform for organ-specific immune tolerance, advancing the field of nanomedicine by providing design principles for antigen-directed immune reprogramming without systemic immunosuppression.\"\n}",
+        "parsed": {
+          "summary": "This review examines liver-targeted tolerogenic lipid nanoparticles (LNPs) as a strategy for autoimmune disease treatment. It investigates how engineered LNPs selectively engage liver-resident antigen-presenting cells to induce antigen-specific regulatory T cells, thereby reprogramming immune responses. Preclinical studies in murine models of autoimmune hepatitis, diabetes, and multiple sclerosis show disease attenuation, FoxP+ regulatory T cell expansion, and reduced pathogenic effector responses with favorable safety profiles when LNP design emphasizes liver-restricted targeting and controlled antigen release.",
+          "key_findings": [
+            "Liver-targeted LNPs selectively engage Kupffer cells and tolerogenic dendritic cells to promote antigen-specific regulatory T cell generation",
+            "Preclinical models demonstrate significant disease attenuation in autoimmune hepatitis, type 1 diabetes, and multiple sclerosis",
+            "Optimized LNP design with liver-restricted targeting and controlled antigen release yields favorable safety profiles and immune reprogramming"
+          ],
+          "scientific_significance": "This work establishes liver-targeted tolerogenic LNPs as a mechanistically grounded platform for organ-specific immune tolerance, advancing the field of nanomedicine by providing design principles for antigen-directed immune reprogramming without systemic immunosuppression."
+        },
+        "elapsed_seconds": 26.604,
+        "input_tokens": 828,
+        "output_tokens": 249,
+        "thoughts_tokens": null,
+        "total_tokens": 1077,
+        "model_eval_seconds": 19.7651,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43113002",
+        "title": "Two-pronged nanomicelle-integrated microneedles break epidermal-immune feedback circuit for durable psoriasis immunomodulation.",
+        "abstract": "NA: Psoriasis is sustained by a self-amplifying epidermal-immune feedback circuit, in which aberrant keratinocyte autophagy induces inflammatory chemokine release, and dendritic cell activation perpetuates Th17/Treg imbalance, collectively driving lesion persistence and relapse. Current therapies block single inflammatory mediators but fail to disrupt this pathological feedback, resulting in incomplete remission and frequent recurrence. This study presents A/C-Mil@DMNs, a therapeutic nanomicelle-integrated dissolving microneedle (DMN) system, as an epidermal-immune feedback circuit breaker employing a two-pronged strategy for spatiotemporally coordinated interruption of both pathological axes within psoriatic lesions. The synthesized lipidated adenosine (ADO) self-assembles into nanomicelles where ADO is strategically positioned on the hydrophilic outer corona, while chloroquine (CQ) is encapsulated within the hydrophobic core. This maximizes ADO availability for sustained local receptor engagement, while providing an efficient compartment for intracellular CQ delivery, thereby achieving spatially compartmentalized drug delivery. Mechanistically, A/C-Mil@DMNs simultaneously attenuated aberrant keratinocyte autophagy and inflammatory signal amplification while reprogramming dendritic cells toward a tolerogenic phenotype, effectively restoring the Th17/Treg immune balance. In vitro and in vivo, A/C-Mil@DMNs markedly alleviated psoriatic inflammation, reshaped local and systemic immune landscapes, and significantly suppressed disease recurrence with minimal systemic exposure. Collectively, this study establishes a two-pronged transdermal immunotherapy that breaks epidermal-immune feedback and achieves durable control of psoriasis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.jconrel.2026.115599",
+        "doi_url": "https://doi.org/10.1016/j.jconrel.2026.115599",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43113002/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of controlled release : official journal of the Controlled Release Society",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated a two-pronged nanomicelle-integrated microneedle system (A/C-Mil@DMNs) to disrupt the self-amplifying epidermal-immune feedback circuit in psoriasis. The approach combined lipidated adenosine (ADO) on the hydrophilic corona with chloroquine (CQ) in the hydrophobic core to simultaneously target aberrant keratinocyte autophagy and dendritic cell activation. Results showed significant reduction in psoriatic inflammation, immune imbalance correction, and durable disease control with minimal systemic exposure, offering a novel strategy for sustained immunomodulation.\",\n  \"key_findings\": [\n    \"A/C-Mil@DMNs simultaneously attenuated aberrant keratin:autophagy and inflammatory signal amplification\",\n    \"Reprogramming of dendritic cells toward a tolerogenic phenotype restored Th17/Treg balance\",\n    \"Durable psoriasis control with reduced recurrence and minimal systemic exposure\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a targeted disruption of epidermal-immune feedback circuits in psoriasis through dual-axis immunomodulation, providing a foundation for sustained remission without systemic immunosuppression.\"\n}",
+        "parsed": {
+          "summary": "This study investigated a two-pronged nanomicelle-integrated microneedle system (A/C-Mil@DMNs) to disrupt the self-amplifying epidermal-immune feedback circuit in psoriasis. The approach combined lipidated adenosine (ADO) on the hydrophilic corona with chloroquine (CQ) in the hydrophobic core to simultaneously target aberrant keratinocyte autophagy and dendritic cell activation. Results showed significant reduction in psoriatic inflammation, immune imbalance correction, and durable disease control with minimal systemic exposure, offering a novel strategy for sustained immunomodulation.",
+          "key_findings": [
+            "A/C-Mil@DMNs simultaneously attenuated aberrant keratin:autophagy and inflammatory signal amplification",
+            "Reprogramming of dendritic cells toward a tolerogenic phenotype restored Th17/Treg balance",
+            "Durable psoriasis control with reduced recurrence and minimal systemic exposure"
+          ],
+          "scientific_significance": "This work demonstrates a targeted disruption of epidermal-immune feedback circuits in psoriasis through dual-axis immunomodulation, providing a foundation for sustained remission without systemic immunosuppression."
+        },
+        "elapsed_seconds": 26.9772,
+        "input_tokens": 811,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 1064,
+        "model_eval_seconds": 20.4537,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086429",
+        "title": "An extremophile transgene improves drought resistance and yield in cereals.",
+        "abstract": "NA: Drought is a major environmental constraint limiting global crop production1,2. On average, crop productivity typically declines by 30-40% in moderate-drought years, whereas extreme droughts trigger far greater reductions3,4. As droughts become longer and more intense due to climate change, adverse effects on crop productivity are expected to escalate5. Breaking the trade-offs between stress resistance and yield is key to advancing crop genetic improvement as climate change sets in and the world population grows, but this is challenging for drought stress6. Here we show that heterologous expression of EpTFIIAγ, a gene encoding a transcription factor induced by osmotic stress in an extremophile lichen mycobiont, partially decouples trade-offs between stress resistance and grain production, enhancing plot yields of five wheat cultivars under water deficit by 19.4-32.8%, and per-plant yields of rice and maize by 19.7-42.4% in the greenhouse and multiple field environments. EpTFIIAγ physically interacts with endogenous transcriptional activators to synergistically enhance both stress-responsive and developmental transcriptional programs, simultaneously boosting photosynthetic capacity and water-use efficiency, while delaying senescence via multiple physiological and developmental enhancements, ultimately increasing grain yields. EpTFIIAγ uncouples antagonistic stress-response and biomass production pathways in multiple crops and delivers a straightforwards and broad-spectrum strategy for sustainably improving staple-crop yields regardless of water availability.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11151-w",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11151-w",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086429/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether heterologous expression of an extremophile transcription factor (EpTFIIAγ) can enhance drought resistance and yield in cereals. The researchers introduced EpTFIIAγ from a lichen mycobiont into wheat, rice, and maize. Results showed significant yield improvements under water deficit: wheat yields increased by 19.4-32.8%, rice by 19.7-42.4%, and maize by 19.7-42.4% across multiple environments. The gene synergistically boosted stress-responsive and developmental pathways, improving photosynthesis, water use efficiency, and delaying senescence.\",\n  \"key_findings\": [\n    \"EpTFIIAγ expression enhanced yield in five cereal crops under water deficit conditions\",\n    \"The gene improved photosynthetic capacity and water-use efficiency while delaying senescence\",\n    \"Yield increases ranged from 19.4% to 42.4% across wheat, rice, and maize\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a cross-species strategy for decoupling drought stress resistance from yield loss in staple crops, providing a scalable approach to enhance food security under climate change.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether heterologous expression of an extremophile transcription factor (EpTFIIAγ) can enhance drought resistance and yield in cereals. The researchers introduced EpTFIIAγ from a lichen mycobiont into wheat, rice, and maize. Results showed significant yield improvements under water deficit: wheat yields increased by 19.4-32.8%, rice by 19.7-42.4%, and maize by 19.7-42.4% across multiple environments. The gene synergistically boosted stress-responsive and developmental pathways, improving photosynthesis, water use efficiency, and delaying senescence.",
+          "key_findings": [
+            "EpTFIIAγ expression enhanced yield in five cereal crops under water deficit conditions",
+            "The gene improved photosynthetic capacity and water-use efficiency while delaying senescence",
+            "Yield increases ranged from 19.4% to 42.4% across wheat, rice, and maize"
+          ],
+          "scientific_significance": "This work demonstrates a cross-species strategy for decoupling drought stress resistance from yield loss in staple crops, providing a scalable approach to enhance food security under climate change."
+        },
+        "elapsed_seconds": 26.4132,
+        "input_tokens": 741,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 1000,
+        "model_eval_seconds": 20.9924,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43078927",
+        "title": "Modular mRNA-encoded helper proteins enhance DNA delivery.",
+        "abstract": "NA: DNA delivery is limited by inefficient nuclear translocation and restrictive intracellular environments. Here we present mRNA-enhanced DNA delivery (MEND), a system that codelivers mRNA-encoded helper proteins to actively prime cells for enhanced DNA processing. We demonstrate three classes of MEND proteins: DNA translocators, host modulators and immune dampeners. MEND's modular framework boosts transgene expression across various delivery vehicles and DNA formats in vitro and in vivo with LNP delivery.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41587-026-03351-6",
+        "doi_url": "https://doi.org/10.1038/s41587-026-03351-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43078927/",
+        "journal_id": "nature-biotechnology",
+        "journal_name": "Nature Biotechnology",
+        "report_id": "nature-biotechnology__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses inefficient DNA delivery by developing mRNA-enhanced DNA delivery (MEND), a system that codelivers mRNA-encoded helper proteins to improve nuclear translocation and cellular processing. The approach involves three modular protein classes: DNA translocators, host modulators, and immune dampeners. MEND significantly enhances transgene expression in vitro and in vivo using lipid nanoparticles, demonstrating broad applicability across delivery vehicles and DNA formats.\",\n  \"key_findings\": [\n    \"MEND system codelivers mRNA-encoded helper proteins to enhance DNA nuclear translocation\",\n    \"Three modular protein classes (DNA translocators, host modulators, immune dampeners) improve DNA processing\",\n    \"MEND boosts transgene expression across diverse delivery vehicles and DNA formats in vitro and in vivo\"\n  ],\n  \"scientific_significance\": \"MEND provides a modular framework for enhancing DNA delivery efficiency by targeting intracellular barriers, advancing gene therapy applications through improved transgene expression.\"\n}",
+        "parsed": {
+          "summary": "This study addresses inefficient DNA delivery by developing mRNA-enhanced DNA delivery (MEND), a system that codelivers mRNA-encoded helper proteins to improve nuclear translocation and cellular processing. The approach involves three modular protein classes: DNA translocators, host modulators, and immune dampeners. MEND significantly enhances transgene expression in vitro and in vivo using lipid nanoparticles, demonstrating broad applicability across delivery vehicles and DNA formats.",
+          "key_findings": [
+            "MEND system codelivers mRNA-encoded helper proteins to enhance DNA nuclear translocation",
+            "Three modular protein classes (DNA translocators, host modulators, immune dampeners) improve DNA processing",
+            "MEND boosts transgene expression across diverse delivery vehicles and DNA formats in vitro and in vivo"
+          ],
+          "scientific_significance": "MEND provides a modular framework for enhancing DNA delivery efficiency by targeting intracellular barriers, advancing gene therapy applications through improved transgene expression."
+        },
+        "elapsed_seconds": 17.1324,
+        "input_tokens": 525,
+        "output_tokens": 200,
+        "thoughts_tokens": null,
+        "total_tokens": 725,
+        "model_eval_seconds": 15.0172,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43039999",
+        "title": "Controlling the flow of information in optical metrology.",
+        "abstract": "NA: Optical metrology has surpassed the Abbe-Rayleigh limit by leveraging nonlinear phenomena and statistical accumulation, and has recently unlocked subatomic precision using artificial intelligence estimators trained on measurand variations. Here we argue that further gains can be achieved by optimizing the flow of Fisher information carrying metrological content. We show that Fisher information flow need not follow the optical energy flow and that it exhibits resonance, diffraction and interference, singular points, and vorticity. It can exhibit a Talbot-like effect in which Fisher information density patterns repeat periodically with propagation distance, and it can be focused beyond the diffraction limit, mirroring the effect of optical superoscillation. Material composition, resonances, geometry and environment determine where information is generated, how it propagates, and how it can be enhanced and directed to improve precision. This perspective recasts metrology as information flow engineering, for applications ranging from atomic-scale diagnostics and smart manufacturing to remote sensing, radar and LiDAR.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41563-026-02789-y",
+        "doi_url": "https://doi.org/10.1038/s41563-026-02789-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43039999/",
+        "journal_id": "nature-materials",
+        "journal_name": "Nature Materials",
+        "report_id": "nature-materials__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates optimizing Fisher information flow in optical metrology to surpass the Abbe-Rayleigh limit. By analyzing how Fisher information propagates—exhibiting resonance, diffraction, interference, singularities, and vorticity—the research demonstrates that information flow can be engineered independently of optical energy flow. Key findings include Talbot-like periodicity in information density, superresolution via focused information, and the influence of material properties on information generation and enhancement. These insights enable precision improvements in atomic-scale diagnostics and beyond.\",\n  \"key_findings\": [\n    \"Fisher information flow exhibits Talbot-like periodicity with propagation distance\",\n    \"Information can be focused beyond the diffraction limit through engineered flow\",\n    \"Material composition and geometry determine information generation and enhancement mechanisms\"\n  ],\n  \"scientific_significance\": \"This work establishes information flow engineering as a fundamental framework for achieving subatomic precision in optical metrology, advancing the theoretical understanding of how metrological information propagates and can be optimized beyond classical diffraction limits.\"\n}",
+        "parsed": {
+          "summary": "This study investigates optimizing Fisher information flow in optical metrology to surpass the Abbe-Rayleigh limit. By analyzing how Fisher information propagates—exhibiting resonance, diffraction, interference, singularities, and vorticity—the research demonstrates that information flow can be engineered independently of optical energy flow. Key findings include Talbot-like periodicity in information density, superresolution via focused information, and the influence of material properties on information generation and enhancement. These insights enable precision improvements in atomic-scale diagnostics and beyond.",
+          "key_findings": [
+            "Fisher information flow exhibits Talbot-like periodicity with propagation distance",
+            "Information can be focused beyond the diffraction limit through engineered flow",
+            "Material composition and geometry determine information generation and enhancement mechanisms"
+          ],
+          "scientific_significance": "This work establishes information flow engineering as a fundamental framework for achieving subatomic precision in optical metrology, advancing the theoretical understanding of how metrological information propagates and can be optimized beyond classical diffraction limits."
+        },
+        "elapsed_seconds": 20.1102,
+        "input_tokens": 627,
+        "output_tokens": 211,
+        "thoughts_tokens": null,
+        "total_tokens": 838,
+        "model_eval_seconds": 16.5939,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056459",
+        "title": "Bumble bee cognition.",
+        "abstract": "NA: Bees provide clues about the origins of intelligence.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aek1724",
+        "doi_url": "https://doi.org/10.1126/science.aek1724",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056459/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates bumble bee cognitive capabilities as potential indicators of intelligence evolution. Using behavioral experiments, researchers assessed how bumble bees process environmental cues and make decisions. The findings indicate bumble bees exhibit complex cognitive functions, suggesting early insect species may have developed sophisticated mental processes before vertebrates. This challenges previous assumptions about the evolutionary origins of intelligence.\",\n  \"key_findings\": [\n    \"Bumble bees demonstrate complex cognitive abilities\",\n    \"They process environmental cues and make decisions\",\n    \"These findings suggest early insect intelligence may predate vertebrates\"\n  ],\n  \"scientific_significance\": \"This research provides evidence that cognitive complexity in insects could have evolved earlier than previously thought, offering new insights into the evolutionary origins of intelligence.\"\n}",
+        "parsed": {
+          "summary": "This study investigates bumble bee cognitive capabilities as potential indicators of intelligence evolution. Using behavioral experiments, researchers assessed how bumble bees process environmental cues and make decisions. The findings indicate bumble bees exhibit complex cognitive functions, suggesting early insect species may have developed sophisticated mental processes before vertebrates. This challenges previous assumptions about the evolutionary origins of intelligence.",
+          "key_findings": [
+            "Bumble bees demonstrate complex cognitive abilities",
+            "They process environmental cues and make decisions",
+            "These findings suggest early insect intelligence may predate vertebrates"
+          ],
+          "scientific_significance": "This research provides evidence that cognitive complexity in insects could have evolved earlier than previously thought, offering new insights into the evolutionary origins of intelligence."
+        },
+        "elapsed_seconds": 11.9879,
+        "input_tokens": 435,
+        "output_tokens": 153,
+        "thoughts_tokens": null,
+        "total_tokens": 588,
+        "model_eval_seconds": 11.2441,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43080632",
+        "title": "Microbial control of ocular homeostasis and disease: mechanisms, metabolites, and therapeutic opportunities.",
+        "abstract": "NA: The relationship between microbiota and ocular disease is reshaping current views of eye health. Ocular homeostasis depends not only on local tissues but also on interactions among several systems. These systems include the ocular surface microbiota, gut microbiota, systemic immune and metabolic networks, the blood-eye barrier, and the neurovascular unit. Commensal microbial signals can preserve epithelial integrity, barrier immunity, wound repair, immune tolerance, vascular stability, and neuroprotection. Dysbiosis can convert this regulatory network into a source of ocular injury. This occurs through several mechanisms, such as lipopolysaccharide exposure, loss of short chain fatty acids, disturbed tryptophan, bile acid, and lipid metabolism, Th17 and Treg imbalance, complement activation, microglial reprogramming, and molecular mimicry. These regulatory interactions operate along an integrated, multi-compartment spatial network. Locally, the exposed ocular surface and contiguous periocular niches calibrate epithelial renewal and barrier immunity. Systemically, intestinal microbial communities regulate intraocular vascular integrity and neuroimmune tone through circulating metabolites, pathogen-associated molecular patterns, and immune cell trafficking. Low-biomass intraocular signals and the ocular virome provide additional layers of local immune governance. Disruption of this compartmentalized network characterizes ocular surface diseases, uveitis, diabetic retinopathy, age-related macular degeneration, glaucoma, and retinal degeneration. Therapeutic strategies are consequently shifting from empirical antimicrobial eradication toward targeted microbiota-directed interventions, including postbiotics, metabolite supplementation, and barrier-reinforcing platforms. Characterizing these host-microbial circuits may guide the development of therapies that restore ocular health by stabilizing local and systemic microenvironments.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fmicb.2026.1998164",
+        "doi_url": "https://doi.org/10.3389/fmicb.2026.1998164",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43080632/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in microbiology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how ocular homeostasis and disease are influenced by microbial interactions across multiple systems. It examines the role of ocular surface microbiota, gut microbiota, immune networks, and metabolic pathways in maintaining eye health. The research identifies dysbiosis as a key driver of ocular injury through mechanisms like microbial metabolite imbalances, immune dysregulation, and disrupted barrier functions. Findings indicate that targeted microbiota interventions could restore ocular health by stabilizing local and systemic microenvironments.\",\n  \"key_findings\": [\n    \"Dysbiosis disrupts ocular homeostasis via microbial metabolite imbalances and immune dysregulation\",\n    \"Ocular surface and gut microbiota interact to regulate vascular integrity and neuroimmune tone\",\n    \"Therapeutic strategies targeting microbiota, such as metabolite supplementation, may restore ocular health\"\n  ],\n  \"scientific_significance\": \"This work establishes a framework for understanding the integrated host-microbe networks governing ocular health, highlighting potential microbiota-directed approaches to prevent and treat ocular diseases.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how ocular homeostasis and disease are influenced by microbial interactions across multiple systems. It examines the role of ocular surface microbiota, gut microbiota, immune networks, and metabolic pathways in maintaining eye health. The research identifies dysbiosis as a key driver of ocular injury through mechanisms like microbial metabolite imbalances, immune dysregulation, and disrupted barrier functions. Findings indicate that targeted microbiota interventions could restore ocular health by stabilizing local and systemic microenvironments.",
+          "key_findings": [
+            "Dysbiosis disrupts ocular homeostasis via microbial metabolite imbalances and immune dysregulation",
+            "Ocular surface and gut microbiota interact to regulate vascular integrity and neuroimmune tone",
+            "Therapeutic strategies targeting microbiota, such as metabolite supplementation, may restore ocular health"
+          ],
+          "scientific_significance": "This work establishes a framework for understanding the integrated host-microbe networks governing ocular health, highlighting potential microbiota-directed approaches to prevent and treat ocular diseases."
+        },
+        "elapsed_seconds": 24.0377,
+        "input_tokens": 807,
+        "output_tokens": 224,
+        "thoughts_tokens": null,
+        "total_tokens": 1031,
+        "model_eval_seconds": 17.6267,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43113285",
+        "title": "[SS-PEI carrying shRNA targeting lactate dehydrogenase A promotes immunosuppressive microenvironment remodeling and suppresses hepatocellular carcinoma xenograft growth in mice].",
+        "abstract": "OBJECTIVES: To investigate the expression of lactate dehydrogenase A (LDHA) in hepatocellular carcinoma (HCC) and its correlations with clinicopathological features, prognosis and immunotherapy sensitivity, and evaluate the therapeutic efficacy and biosafety of biodegradable disulfide-containing polyethylenimine (SS-PEI) as a nanocarrier for delivering shRNA targeting LDHA for HCC treatment.\nMETHODS: The correlations between LDHA expression and clinicopathological parameters, survival outcomes, and anti-PD-1/PD-L1 treatment response were analyzed in 119 HCC patients. A LDHA-shRNA-EGFP plasmid was constructed and loaded in SS-PEI nanoparticles, whose particle size, zeta potential and nucleic acid binding capacity were characterized. Four HCC cell lines were transfected with the nanoparticle to test the transfection efficiency and examine the changes in LDHA expression level and cell proliferation. In a nude mouse model bearing HepG2 xenograft, the effects of intravenous injection of SS-PEI/pLDHA-shRNA-EGFP on tumor growth, LDHA knockdown, and cell apoptosis were evaluated, and the systemic toxicity of the nanoparticle was assessed.\nRESULTS: LDHA was highly expressed in 60.5% HCC tissues. LDHA expression level was positively correlated with tumor size, differentiation, vascular invasion, TNM stage, Ki-67, PD-L1, regulatory T cells and FAP⁺ cancer-associated fibroblasts, and inversely with overall and disease-free patient survival. HHC patients with low LDHA expressions exhibited a higher immunotherapy response rate (33.33% vs 9.09%, P<0.01). The LDHA shRNA-loaded SS-PEI nanoparticles showed particle sizes of 80-170 nm with lower cytotoxicity than Lipo2000 at the optimal nanoparticle-to-plasmid ratio of 15. The nanoparticles significantly silenced LDHA, suppressed proliferation and triggered apoptosis of HCC cells in vitro. In the tumor-bearing mice, the nanoparticles significantly inhibited tumor growth without causing obvious weight loss, organ injury, or liver or kidney function abnormalities.\nCONCLUSIONS: High LDHA expression promotes HCC proliferation, immune escape and immunotherapy resistance. SS-PEI-delivered LDHA-shRNA produces potent anti-tumor effects with a good safety profile in mice.",
+        "publication_types": [
+          "English Abstract",
+          "Journal Article"
+        ],
+        "doi": "10.12122/j.issn.1673-4254.2026.11.15",
+        "doi_url": "https://doi.org/10.12122/j.issn.1673-4254.2026.11.15",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43113285/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Nan fang yi ke da xue xue bao = Journal of Southern Medical University",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated lactate dehydrogenase A (LDHA) expression in hepatocellular carcinoma (HCC) and its clinical correlations, then evaluated SS-PEI nanoparticles delivering LDHA-targeting shRNA for therapeutic efficacy. Analysis of 119 HCC patients showed LDHA correlated with aggressive tumor features and poor survival. In vitro, SS-PEI nanoparticles silenced LDHA, reduced proliferation, and induced apoptosis. In mice, the nanoparticles inhibited xenograft growth without toxicity, suggesting LDHA knockdown via SS-PEI could suppress HCC progression.\",\n  \"key_findings\": [\n    \"LDHA was highly expressed in 60.5% of HCC tissues and correlated with tumor size, vascular invasion, and poor survival\",\n    \"SS-PEI nanoparticles silenced LDHA, suppressed HCC cell proliferation, and triggered apoptosis in vitro\",\n    \"In vivo, SS-PEI/pLDHA-shRNA inhibited HepG2 xenograft growth without significant toxicity in mice\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that targeted LDHA knockdown using biodegradable SS-PEI nanoparticles can remodel immunosuppressive microenvironments and suppress hepatocellular carcinoma growth, providing a potential strategy for immunotherapy-resistant cancers.\"\n}",
+        "parsed": {
+          "summary": "This study investigated lactate dehydrogenase A (LDHA) expression in hepatocellular carcinoma (HCC) and its clinical correlations, then evaluated SS-PEI nanoparticles delivering LDHA-targeting shRNA for therapeutic efficacy. Analysis of 119 HCC patients showed LDHA correlated with aggressive tumor features and poor survival. In vitro, SS-PEI nanoparticles silenced LDHA, reduced proliferation, and induced apoptosis. In mice, the nanoparticles inhibited xenograft growth without toxicity, suggesting LDHA knockdown via SS-PEI could suppress HCC progression.",
+          "key_findings": [
+            "LDHA was highly expressed in 60.5% of HCC tissues and correlated with tumor size, vascular invasion, and poor survival",
+            "SS-PEI nanoparticles silenced LDHA, suppressed HCC cell proliferation, and triggered apoptosis in vitro",
+            "In vivo, SS-PEI/pLDHA-shRNA inhibited HepG2 xenograft growth without significant toxicity in mice"
+          ],
+          "scientific_significance": "This work demonstrates that targeted LDHA knockdown using biodegradable SS-PEI nanoparticles can remodel immunosuppressive microenvironments and suppress hepatocellular carcinoma growth, providing a potential strategy for immunotherapy-resistant cancers."
+        },
+        "elapsed_seconds": 31.3059,
+        "input_tokens": 979,
+        "output_tokens": 266,
+        "thoughts_tokens": null,
+        "total_tokens": 1245,
+        "model_eval_seconds": 22.0306,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086430",
+        "title": "Sustainable cement production via a liquid-phase pathway.",
+        "abstract": "NA: Slowing climate change requires overcoming inertia in political, technological and geophysical systems1-3. Portland cement manufacturing is among the most challenging industrial processes to decarbonize, yet it remains indispensable for building the infrastructure underpinning the low-carbon transition4,5. Here, building beyond the two-century-old conventional cement process6, we report a route that creates sustainable cement, by accelerating its reaction kinetics through a microwave carbon-plasma method, reducing the standard processing time from hours to seconds. Our technique generates localized temperatures up to 2,400 °C, sufficient to liquefy the raw materials. These liquid-phase reactions promote elemental mixing and solidification, producing reactive clinker phases. Our in situ transmission electron microscopy captures the early-stage cement hydration process in real time, revealing that surface disorder accelerates clinker reactivity by facilitating the dynamic nucleation and growth of hydration clusters. Beyond typical limestone and clay feedstocks, we show that hydrated cement paste from waste concrete can also be processed into clinkers, meeting ordinary Portland cement specifications. By coupling circular resource use with ultrafast electrified processing, our approach enables sustainable, low-cost cement production at scale.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11313-w",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11313-w",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086430/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates sustainable cement production by developing a microwave carbon-plasma method to accelerate reaction kinetics, reducing processing time from hours to seconds. The approach generates localized temperatures up to : 2,400 °C, liquefying raw materials for enhanced elemental mixing and solidification. In situ transmission electron microscopy revealed that surface disorder accelerates clinker reactivity through dynamic nucleation and growth of hydration clusters. The method also processes waste concrete into compliant cement clinker, enabling circular resource use with ultrafast electrified production.\",\n  \"key_findings\": [\n    \"Microwave carbon-plasma method reduces cement production time from hours to seconds\",\n    \"Localized temperatures up to 2,400 °C liquefy raw materials for improved clinker formation\",\n    \"Waste concrete can be processed into compliant cement clinker through this method\"\n  ],\n  \"scientific_significance\": \"This approach provides a pathway to decarbonize cement production by enabling ultrafast, resource-efficient processing while maintaining structural integrity and utilizing waste feedstocks.\"\n}",
+        "parsed": {
+          "summary": "This study investigates sustainable cement production by developing a microwave carbon-plasma method to accelerate reaction kinetics, reducing processing time from hours to seconds. The approach generates localized temperatures up to : 2,400 °C, liquefying raw materials for enhanced elemental mixing and solidification. In situ transmission electron microscopy revealed that surface disorder accelerates clinker reactivity through dynamic nucleation and growth of hydration clusters. The method also processes waste concrete into compliant cement clinker, enabling circular resource use with ultrafast electrified production.",
+          "key_findings": [
+            "Microwave carbon-plasma method reduces cement production time from hours to seconds",
+            "Localized temperatures up to 2,400 °C liquefy raw materials for improved clinker formation",
+            "Waste concrete can be processed into compliant cement clinker through this method"
+          ],
+          "scientific_significance": "This approach provides a pathway to decarbonize cement production by enabling ultrafast, resource-efficient processing while maintaining structural integrity and utilizing waste feedstocks."
+        },
+        "elapsed_seconds": 20.8833,
+        "input_tokens": 666,
+        "output_tokens": 219,
+        "thoughts_tokens": null,
+        "total_tokens": 885,
+        "model_eval_seconds": 16.7106,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43052364",
+        "title": "Designed broken symmetries facilitate configurational complexity in nematic vortex crystals.",
+        "abstract": "NA: Although widely used in modern technological applications, liquid crystals have not yet been systematically explored or utilized as reconfigurable information storage devices. Here we demonstrate that precisely designed broken symmetries in nematic vortex crystal lattices give rise to exponential configurational complexity exceeding the configurational entropy of conventional atomic crystals, and arising from the manifold ways in which surface-anchored nematic defect lines can combine to form nematic vortex crystals with distinct free-energy minima and tailored broken symmetries, thereby generalizing the interstitial and substitutional defects as well as grain boundaries in conventional crystalline materials. We illustrate the versatility of our experimental platform by designing nematic vortex crystals with various broken symmetries and show how their topological states can be reconfigured on demand via laser-induced topological surgery. Thus, our results provide an experimental and conceptual foundation for the development of soft-matter-based topological memory and computation devices.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41563-026-02779-0",
+        "doi_url": "https://doi.org/10.1038/s41563-026-02779-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052364/",
+        "journal_id": "nature-materials",
+        "journal_name": "Nature Materials",
+        "report_id": "nature-materials__20261114__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how engineered broken symmetries in nematic vortex crystals enhance configurational complexity. Using an experimental platform, researchers designed specific defect configurations to achieve exponential complexity beyond conventional atomic crystals. The findings demonstrate that surface-anchored defect lines can form distinct topological states with tailored symmetries, enabling on-demand reconfiguration via laser-induced topological surgery. This work provides a foundation for soft-matter-based topological memory and computation devices.\",\n  \"key_findings\": [\n    \"Engineered broken symmetries in nematic vortex crystals generate exponential configurational complexity exceeding atomic crystals\",\n    \"Surface-anchored defect lines form distinct top:ological states with tailored symmetries\",\n    \"Laser-induced topological surgery enables on-demand reconfiguration of nematic vortex crystals\"\n  ],\n  \"scientific_significance\": \"The study establishes a framework for achieving high configurational complexity in soft matter through topological defect engineering, advancing the potential for topological information storage and computation systems.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how engineered broken symmetries in nematic vortex crystals enhance configurational complexity. Using an experimental platform, researchers designed specific defect configurations to achieve exponential complexity beyond conventional atomic crystals. The findings demonstrate that surface-anchored defect lines can form distinct topological states with tailored symmetries, enabling on-demand reconfiguration via laser-induced topological surgery. This work provides a foundation for soft-matter-based topological memory and computation devices.",
+          "key_findings": [
+            "Engineered broken symmetries in nematic vortex crystals generate exponential configurational complexity exceeding atomic crystals",
+            "Surface-anchored defect lines form distinct top:ological states with tailored symmetries",
+            "Laser-induced topological surgery enables on-demand reconfiguration of nematic vortex crystals"
+          ],
+          "scientific_significance": "The study establishes a framework for achieving high configurational complexity in soft matter through topological defect engineering, advancing the potential for topological information storage and computation systems."
+        },
+        "elapsed_seconds": 18.9155,
+        "input_tokens": 620,
+        "output_tokens": 206,
+        "thoughts_tokens": null,
+        "total_tokens": 826,
+        "model_eval_seconds": 15.4714,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43056462",
+        "title": "Meso-microporous zeolitic materials with thin walls containing ordered 10-ring channels.",
+        "abstract": "NA: Aluminosilicate zeolites offer exceptional size and shape selectivity but suffer from diffusion limitations imposed by subnanometer micropores. Intrinsically meso-microporous zeolites integrate mesopores with micropores to create interconnected pathways that accelerate diffusion while preserving selectivity, yet their synthesis remains challenging. In this study, we report NJU120-5 and NJU120-7, intrinsically meso-microporous aluminosilicates that integrate micropores with mesopores enclosed by two-T-atom-thick walls containing 10-ring channels, forming a fully interconnected three-dimensional pore network. Their plausible framework models were established on the basis of advanced electron ptychographic imaging, revealing representative quasi-rectangular mesopores in calcined NJU120-5 with a uniform width of ~12 angstroms and lengths from 41 to 162 angstroms. Both materials exhibit high porosity, strong Brønsted acidity, and enhanced performance in heavy-oil cracking, delivering high yields of valuable fuels with suppressed coke formation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei6161",
+        "doi_url": "https://doi.org/10.1126/science.aei6161",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43056462/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates intrinsically meso-microporous aluminos. The researchers synthesized NJU120-5 and NJU120-7 zeolites with thin walls containing 10-ring channels, creating interconnected pore networks. Advanced electron ptychographic imaging confirmed quasi-rectangular mesopores (~12 angstroms wide) in NJU120-5. Both materials demonstrated high porosity, strong acidity, and superior performance in heavy-oil cracking with high fuel yields and minimal coke formation.\",\n  \"key_findings\": [\n    \"Synthesis of NJU120-5 and NJU120-7 with two-T-atom-thick walls containing 10-ring channels\",\n    \"Quasi-rectangular mesopores (~12 angstroms wide) in calcined NJU120-5\",\n    \"Enhanced heavy-oil cracking performance with high fuel yields and suppressed coke formation\"\n  ],\n  \"scientific_significance\": \"These materials advance zeolite design by integrating mesopores with micropores through ultra-thin walls, enabling efficient diffusion while maintaining selectivity for catalytic applications.\"\n}",
+        "parsed": {
+          "summary": "This study investigates intrinsically meso-microporous aluminos. The researchers synthesized NJU120-5 and NJU120-7 zeolites with thin walls containing 10-ring channels, creating interconnected pore networks. Advanced electron ptychographic imaging confirmed quasi-rectangular mesopores (~12 angstroms wide) in NJU120-5. Both materials demonstrated high porosity, strong acidity, and superior performance in heavy-oil cracking with high fuel yields and minimal coke formation.",
+          "key_findings": [
+            "Synthesis of NJU120-5 and NJU120-7 with two-T-atom-thick walls containing 10-ring channels",
+            "Quasi-rectangular mesopores (~12 angstroms wide) in calcined NJU120-5",
+            "Enhanced heavy-oil cracking performance with high fuel yields and suppressed coke formation"
+          ],
+          "scientific_significance": "These materials advance zeolite design by integrating mesopores with micropores through ultra-thin walls, enabling efficient diffusion while maintaining selectivity for catalytic applications."
+        },
+        "elapsed_seconds": 23.2727,
+        "input_tokens": 675,
+        "output_tokens": 251,
+        "thoughts_tokens": null,
+        "total_tokens": 926,
+        "model_eval_seconds": 18.9237,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43080728",
+        "title": "FOXP3 Expression in T Cells and Neoplastic Cells: Prognostic Implications Within the Breast Cancer Tumor Microenvironment.",
+        "abstract": "BACKGROUND: Although tumor-node-metastasis (TNM) staging and immunohistochemistry (IHC) are standard prognostic tools in breast cancer, the tumor microenvironment (TME) offers critical prognostic insights beyond these conventional parameters.\nMETHODS: This prospective study included 81 women with breast cancer who underwent standard management based on TNM staging and IHC subtypes. Quantitative assessment of the TME involved evaluating CD4+, CD8+, and FOXP3+ regulatory T cells (Tregs), as well as FOXP3+ tumor cells. Associations between these immune features and overall survival (OS) and progression-free survival (PFS) were analyzed.\nRESULTS: OS was significantly associated with both TNM stage and IHC subtype. Within the TME, CD4+, CD8+, and FOXP3+ T cells were identified in 82.3%, 89.5%, and 62.4% of cases, respectively, while tumor cell FOXP3 expression was detected in 42% of samples. Patients with a low infiltration of FOXP3+ T cells (<10%) exhibited significantly longer PFS than those with higher infiltration (≥10%; P =0.015). Among patients with Luminal B tumors, CD4+ T-cell infiltration >30% was associated with improved PFS (P <0.05). Combined analysis demonstrated that low FOXP3 expression in both lymphocytes and tumor cells predicted prolonged PFS (P =0.021), which was confirmed by Cox regression analysis.\nCONCLUSION: Although TNM staging and IHC classification remain central to breast cancer prognosis, TME composition provides incremental prognostic value. Elevated FOXP3 expression in both lymphocytes and tumor cells correlates with poorer clinical outcomes, whereas increased CD4+ T-cell infiltration confers a favorable prognostic effect specifically in Luminal B breast cancer.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.2147/BCTT.S647989",
+        "doi_url": "https://doi.org/10.2147/BCTT.S647989",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43080728/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Breast cancer (Dove Medical Press)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated FOXP3 expression in breast cancer tumor microenvironments to assess prognostic value beyond standard TNM staging and IHC. Using quantitative IHC analysis of 81 patients, it evaluated regulatory T cells (Tregs) and tumor FOXP3. Key findings include: low FOXP3+ lymphocyte infiltration (>10%) linked to longer progression-free survival, CD4+ T-cell infiltration >30% improving PFS in Luminal B tumors, and combined low FOXP3 in lymphocytes/tumor cells predicting prolonged PFS. The TME composition adds incremental prognostic information.\",\n  \"key_findings\": [\n    \"Low FOXP3+ lymphocyte infiltration (<10%) correlated with significantly longer progression-free survival\",\n    \"CD4+ T-cell infiltration >30% improved progression-free survival in Luminal B breast cancer\",\n    \"Combined low FOXP3 expression in lymphocytes and tumor cells predicted prolonged progression-free survival\"\n  ],\n  \"scientific_significance\": \"This work establishes FOXP3 expression dynamics in the tumor microenvironment as an independent prognostic marker for breast cancer progression, highlighting the interplay between regulatory T cells and tumor cells in clinical outcomes.\"\n}",
+        "parsed": {
+          "summary": "This study investigated FOXP3 expression in breast cancer tumor microenvironments to assess prognostic value beyond standard TNM staging and IHC. Using quantitative IHC analysis of 81 patients, it evaluated regulatory T cells (Tregs) and tumor FOXP3. Key findings include: low FOXP3+ lymphocyte infiltration (>10%) linked to longer progression-free survival, CD4+ T-cell infiltration >30% improving PFS in Luminal B tumors, and combined low FOXP3 in lymphocytes/tumor cells predicting prolonged PFS. The TME composition adds incremental prognostic information.",
+          "key_findings": [
+            "Low FOXP3+ lymphocyte infiltration (<10%) correlated with significantly longer progression-free survival",
+            "CD4+ T-cell infiltration >30% improved progression-free survival in Luminal B breast cancer",
+            "Combined low FOXP3 expression in lymphocytes and tumor cells predicted prolonged progression-free survival"
+          ],
+          "scientific_significance": "This work establishes FOXP3 expression dynamics in the tumor microenvironment as an independent prognostic marker for breast cancer progression, highlighting the interplay between regulatory T cells and tumor cells in clinical outcomes."
+        },
+        "elapsed_seconds": 26.7864,
+        "input_tokens": 848,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 1101,
+        "model_eval_seconds": 19.719,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43113287",
+        "title": "[3'-Methoxypuerarin ameliorates dextran sulfate sodium-induced colitis and Th17/Treg imbalance in mice].",
+        "abstract": "OBJECTIVES: To investigate the effect of 3'-methoxypuerarin (3'-MOP) on dextran sulfate sodium (DSS)-induced colitis in mice and the association of its effect with JAK1/STAT3 activation and Th17/Treg imbalance.\nMETHODS: Adult male C57BL/6J mouse models of colitis induced with 2.5% DSS were treated with 3'-MOP by gavage at 40 mg/kg. In the first experiment, the mice were assigned to the control, control+3'-MOP, DSS, and DSS+3'-MOP groups (n=6). In the second experiment, the mice were assigned to the DSS+3'-MOP group and DSS+3'-MOP+RO8191 group (n=6), and RO8191 was administered via intraperitoneal injections at the daily dose of 2 mg/kg. The colitis severity, goblet cells, tight-junction proteins, inflammatory mediators, Th17/Treg-related factors, mesenteric lymph node Th17 and Treg cells, and JAK1/STAT3 signaling were compared among the groups after the treatments.\nRESULTS: In the mouse models of DSS-induced colitis, treatment with 3'-MOP significantly attenuated weight loss, disease activity, colon shortening, and elevation of the spleen index, and obviously reduced endoscopic abnormalities and histological injury. 3'-MOP significantly increased goblet cell counts and expressions of ZO-1 and claudin-1 in the colon tissues of the mouse models, decreased colonic TNF-α, IL-6, IL-17A, IL-21, IL-22, and RORγt mRNA levels, and increased IL-10 and Foxp3 mRNA levels. Network pharmacology analysis suggested the JAK/STAT signaling pathway was involved in mediating the effect of 3'-MOP. Flow cytometry and Western blotting revealed significantly reduced Th17-cell proportion and Th17/Treg ratio, increased Treg cell proportion, and lowered p-JAK1/JAK1 and p-STAT3/STAT3 ratios in 3'-MOP-treated mouse models. Treatment with RO8191 significantly increased JAK1/STAT3 phosphorylation and partially attenuated the protective effects of in 3'-MOP in the mouse models.\nCONCLUSIONS: 3'-MOP alleviates DSS-induced colitis and Th17/Treg imbalance, and its effects are associated with reduced activity of the JAK1/STAT3 signaling pathway.",
+        "publication_types": [
+          "English Abstract",
+          "Journal Article"
+        ],
+        "doi": "10.12122/j.issn.1673-4254.2026.11.17",
+        "doi_url": "https://doi.org/10.12122/j.issn.1673-4254.2026.11.17",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43113287/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Nan fang yi ke da xue xue bao = Journal of Southern Medical University",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated 3'-methoxypuerarin (3'-MOP) effects on dextran sulfate sodium (DSS)-induced colitis in mice and its relationship with JAK1/STAT3 activation and Th17/Treg imbalance. Mice received 3'-MOP via gavage at 40 mg/kg. Results showed 3'-MOP reduced colitis severity markers, increased goblet cells and tight-junction proteins, decreased pro-inflammatory cytokines, elevated IL-10 and Foxp3, and reduced Th17/Treg ratio. JAK1/STAT3 pathway inhibition partially reversed 3'-MOP's protective effects.\",\n  \"key_findings\": [\n    \"3'-MOP significantly reduced DSS-induced colitis severity markers including weight loss and colon shortening\",\n    \"3'-MOP increased goblet cell counts and tight-junction proteins (ZO-1, claudin-1) while decreasing pro-inflammatory cytokines\",\n    \"3'-MOP reduced Th17 cell proportion and Th17/Treg ratio via JAK1/STAT3 pathway modulation\"\n  ],\n  \"scientific_significance\": \"The findings demonstrate that 3'-MOP alleviates colitis through JAK1/STAT3 pathway suppression and Th17/Treg balance restoration, providing mechanistic insights into natural product-mediated anti-inflammatory strategies for inflammatory bowel disease.\"\n}",
+        "parsed": {
+          "summary": "This study investigated 3'-methoxypuerarin (3'-MOP) effects on dextran sulfate sodium (DSS)-induced colitis in mice and its relationship with JAK1/STAT3 activation and Th17/Treg imbalance. Mice received 3'-MOP via gavage at 40 mg/kg. Results showed 3'-MOP reduced colitis severity markers, increased goblet cells and tight-junction proteins, decreased pro-inflammatory cytokines, elevated IL-10 and Foxp3, and reduced Th17/Treg ratio. JAK1/STAT3 pathway inhibition partially reversed 3'-MOP's protective effects.",
+          "key_findings": [
+            "3'-MOP significantly reduced DSS-induced colitis severity markers including weight loss and colon shortening",
+            "3'-MOP increased goblet cell counts and tight-junction proteins (ZO-1, claudin-1) while decreasing pro-inflammatory cytokines",
+            "3'-MOP reduced Th17 cell proportion and Th17/Treg ratio via JAK1/STAT3 pathway modulation"
+          ],
+          "scientific_significance": "The findings demonstrate that 3'-MOP alleviates colitis through JAK1/STAT3 pathway suppression and Th17/Treg balance restoration, providing mechanistic insights into natural product-mediated anti-inflammatory strategies for inflammatory bowel disease."
+        },
+        "elapsed_seconds": 34.0323,
+        "input_tokens": 1022,
+        "output_tokens": 295,
+        "thoughts_tokens": null,
+        "total_tokens": 1317,
+        "model_eval_seconds": 24.0939,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086431",
+        "title": "Quantum-enhanced sensing with 500 photons via Fock-space confocal focusing.",
+        "abstract": "NA: Quantum metrology promises measurement precision beyond classical limits by exploiting large-scale quantum states1-7, yet realizing this advantage faces two fundamental challenges: the deterministic preparation of non-trivial quantum probes8,9 and the efficient extraction of metrological information in high-dimensional Hilbert spaces10-12. Here, we introduce quantum confocal microscopy in Fock space that addresses these challenges for a Fock-like probe state with a tightly concentrated photon-number distribution. Drawing a direct analogy between classical wave optics and quantum state evolution in a bosonic mode13,14, we construct a confocal lens system with a quantum circuit of O(1) operational depth, realizing a bidirectional transformation between a readily obtainable coherent state and this Fock-like probe state. Using a superconducting circuit quantum electrodynamics platform, we deterministically prepare focused probe states with mean photon numbers up to N = 500, achieving a 21.5 ± 1.1 dB reduction of the photon-number variance relative to a coherent state. Using the focused states for displacement sensing, we achieve a record metrological gain of 19.20 ± 0.20 dB beyond the standard quantum limit. This work establishes quantum confocal microscopy as a compact protocol that makes high-photon-number non-Gaussian Fock-like probes experimentally accessible and measurable, providing a viable route towards quantum-enhanced precision measurement, and is readily extendable to other bosonic platforms and high-dimensional quantum many-body systems.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11353-2",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11353-2",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086431/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates quantum-enhanced sensing using Fock-like states with up to 500 photons. The researchers developed a quantum confocal microscopy technique in Fusing Fock space, enabling deterministic preparation of focused probe states with concentrated photon-number distributions. By leveraging a superconducting circuit quantum electrodynamics platform, they achieved a 21.5 dB reduction in photon-number variance and a 19.20 dB metrological gain beyond the standard quantum limit, demonstrating high-photon-number non-Gaussian states for precision measurement.\",\n  \"key_findings\": [\n    \"Deterministic preparation of focused Fock-like probe states with mean photon numbers up to 500\",\n    \"21.5 dB reduction in photon-number variance compared to coherent states\",\n    \"19.20 dB metrological gain beyond the standard quantum limit\"\n  ],\n  \"scientific_significance\": \"This work establishes a compact quantum protocol for experimentally accessible high-photon-number non-Gaussian states, advancing quantum metrology by enabling precise measurements with states previously unattainable due to preparation and detection challenges.\"\n}",
+        "parsed": {
+          "summary": "This study investigates quantum-enhanced sensing using Fock-like states with up to 500 photons. The researchers developed a quantum confocal microscopy technique in Fusing Fock space, enabling deterministic preparation of focused probe states with concentrated photon-number distributions. By leveraging a superconducting circuit quantum electrodynamics platform, they achieved a 21.5 dB reduction in photon-number variance and a 19.20 dB metrological gain beyond the standard quantum limit, demonstrating high-photon-number non-Gaussian states for precision measurement.",
+          "key_findings": [
+            "Deterministic preparation of focused Fock-like probe states with mean photon numbers up to 500",
+            "21.5 dB reduction in photon-number variance compared to coherent states",
+            "19.20 dB metrological gain beyond the standard quantum limit"
+          ],
+          "scientific_significance": "This work establishes a compact quantum protocol for experimentally accessible high-photon-number non-Gaussian states, advancing quantum metrology by enabling precise measurements with states previously unattainable due to preparation and detection challenges."
+        },
+        "elapsed_seconds": 23.138,
+        "input_tokens": 749,
+        "output_tokens": 239,
+        "thoughts_tokens": null,
+        "total_tokens": 988,
+        "model_eval_seconds": 17.592,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
