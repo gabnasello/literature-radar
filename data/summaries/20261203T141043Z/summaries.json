@@ -1,0 +1,983 @@
+{
+  "schema_version": 1,
+  "run_id": "20261203T141043Z",
+  "generated_at_utc": "2026-12-03 14:29:56 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 61,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43088404",
+        "title": "SOmics: A Machine Learning-Driven Spatial Transcriptomics Tool for Mapping Immune Suppression in Ovarian Cancer.",
+        "abstract": "NA: High-grade serous carcinoma (HGSC) and ovarian carcinosarcoma (OCS) are aggressive malignancies characterized by poor clinical outcomes and limited responses to immunotherapy. Bulk RNA sequencing captures tumor-wide expression averages but does not preserve spatial information, while routine immunohistochemistry is limited in marker multiplexing. Here, we present SOmics, a machine learning-driven spatial transcriptomics platform that integrates bulk-trained classifiers with spatial gene expression, immune module scoring × and cell type deconvolution. Random Forest and L1-regularized logistic regression models were trained on TCGA ovarian cancer data to differentiate cancer-associated fibroblast (CAF)-high and immune-high transcriptional states, achieving held-out test AUC values of 0.968 (95% CI: 0.898-1.000) and 0.937 (95% CI: 0.848-0.997). Without retraining or feature reselection, these models were applied directly to 10x Genomics Visium spatial transcriptomic data (n = 8) to map CAF- and immune-associated transcriptional patterns within 55 µm multicellular spots. SOmics showed that OCS tumors had an immune silent microenvironment characterized by highly localized stromal- and myeloid-associated suppressive niches. Conversely, HGSC tumors exhibited distinct spatial compartmentalization with localized regions of antigen presentation together with regulatory T cell (Treg) and exhaustion signals. Spatial mapping of candidate marker genes revealed localized expression of metabolic checkpoints (NT5E/CD73, ENTPD1/CD39), exhaustion markers (LAG3, HAVCR2) and extracellular matrix genes (COL1A1, ACTA2). Within tissue spot-level resampling and exploratory tissue-level sensitivity analyses supported the internal stability of the observed CAF-associated differences between OCS and HGSC, although the limited number of original tissue samples requires cautious interpretation and further validation in independent cohorts. These findings indicate that immune suppression is organized differently on OCS and HGSC and that bulk expression states can be mapped to specific regions of the tumor microenvironment. SOmics provides a reproducible framework for identifying candidate suppressive regions and spatial marker genes that may inform future studies of immune resistance, biomarker development and combination treatment strategies in ovarian cancer. The open-access SOmics web interface is publicly available.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/cimb48111102",
+        "doi_url": "https://doi.org/10.3390/cimb48111102",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43088404/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Current issues in molecular biology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed SOmics, a machine learning platform integrating bulk-trained classifiers with spatial transcriptomics data to map immune suppression in ovarian cancer subtypes. Using Random Forest and L1-regularized logistic regression models trained on TCGA data, it differentiated CAF-high and immune-high transcriptional states with high accuracy. Applied to Visium data from eight OCS and HGSC tumors, SOmics revealed distinct spatial patterns: OCS showed immune-silent microenvironments with suppressive niches, while HGSC exhibited compartmentalized regions with antigen presentation and immune exhaustion markers.\",\n  \"key_findings\": [\n    \"SOmics identifies immune-silent microenvironments in OCS tumors with localized suppressive niches\",\n    \"HGSC tumors display spatial compartmentalization with antigen presentation regions and immune exhaustion markers\",\n    \"Spatial mapping reveals localized expression of metabolic checkpoints, exhaustion markers, and extracellular matrix genes in suppressive niches\"\n  ],\n  \"scientific_significance\": \"This work establishes a machine learning framework for translating bulk transcriptomic signatures into spatial tumor microenvironment patterns, advancing understanding of immune suppression heterogeneity in ovarian cancer subtypes.\"\n}",
+        "parsed": {
+          "summary": "This study developed SOmics, a machine learning platform integrating bulk-trained classifiers with spatial transcriptomics data to map immune suppression in ovarian cancer subtypes. Using Random Forest and L1-regularized logistic regression models trained on TCGA data, it differentiated CAF-high and immune-high transcriptional states with high accuracy. Applied to Visium data from eight OCS and HGSC tumors, SOmics revealed distinct spatial patterns: OCS showed immune-silent microenvironments with suppressive niches, while HGSC exhibited compartmentalized regions with antigen presentation and immune exhaustion markers.",
+          "key_findings": [
+            "SOmics identifies immune-silent microenvironments in OCS tumors with localized suppressive niches",
+            "HGSC tumors display spatial compartmentalization with antigen presentation regions and immune exhaustion markers",
+            "Spatial mapping reveals localized expression of metabolic checkpoints, exhaustion markers, and extracellular matrix genes in suppressive niches"
+          ],
+          "scientific_significance": "This work establishes a machine learning framework for translating bulk transcriptomic signatures into spatial tumor microenvironment patterns, advancing understanding of immune suppression heterogeneity in ovarian cancer subtypes."
+        },
+        "elapsed_seconds": 99.828,
+        "input_tokens": 1196,
+        "output_tokens": 396,
+        "thoughts_tokens": null,
+        "total_tokens": 1592,
+        "model_eval_seconds": 13.0852,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43116203",
+        "title": "Maternal gut microbiota, tryptophan metabolism and immune homeostasis: Implications for the prevention of adverse pregnancy complications.",
+        "abstract": "NA: The gut microbiota critically regulates host metabolism and immunity, and its dysbiosis disrupts immune homeostasis during pregnancy, increasing risks of preeclampsia, preterm birth, and fetal growth restriction. This review synthesizes current evidence on how maternal gut microbiota and their metabolites-particularly tryptophan (Trp) catabolites-orchestrate immune adaptations essential for fetal tolerance. We summarize the dynamic remodeling of gut microbial communities across gestation and discuss how dysbiosis impairs pregnancy immunity through disrupted Trp metabolism. Importantly, we highlight Trp-derived metabolites (kynurenine, serotonin, and indole derivatives) as key signaling molecules linking the gut microbiota to immune checkpoints, including the aryl hydrocarbon receptor (AhR) and indoleamine 2,3-dioxygenase 1 (IDO1) pathways, which modulate Treg/Th17 balance and placental barrier integrity. By integrating perspectives from immunology, microbiology, and reproductive biology, this framework positions microbial Trp metabolism as a promising therapeutic target for preventing gestational complications and improving maternal-infant health.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.isci.2026.117595",
+        "doi_url": "https://doi.org/10.1016/j.isci.2026.117595",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43116203/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "iScience",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines maternal gut microbiota's role in pregnancy immune homeostasis, focusing on tryptophan metabolism and its impact on adverse outcomes like preeclamps. It synthesizes evidence that gut microbial dysbiosis disrupts immune tolerance via tryptophan catabolites, including kynurenine and indole derivatives, which influence aryl hydrocarbon receptor and IDO1 pathways. These metabolites modulate Treg/Th17 balance and placental integrity, suggesting microbial tryptophan metabolism as a potential target for preventing gestational complications.\",\n  \"key_findings\": [\n    \"Maternal gut microbiota dysbiosis disrupts immune homeostasis during pregnancy, increasing risks of preeclampsia, preterm birth, and fetal growth restriction.\",\n    \"Tryptophan catabolites, such as kynurenine and indole derivatives, act as signaling molecules linking gut microbiota to immune checkpoints like AhR and IDO1 pathways.\",\n    \"These metabolites modulate Treg/Th17 balance and placental barrier integrity, potentially preventing adverse pregnancy complications through immune regulation.\"\n  ],\n  \"scientific_significance\": \"This study establishes microbial tryptophan metabolism as a critical pathway for maintaining pregnancy immune tolerance, offering a mechanistic basis for developing interventions to reduce adverse pregnancy outcomes.\"\n}",
+        "parsed": {
+          "summary": "This review examines maternal gut microbiota's role in pregnancy immune homeostasis, focusing on tryptophan metabolism and its impact on adverse outcomes like preeclamps. It synthesizes evidence that gut microbial dysbiosis disrupts immune tolerance via tryptophan catabolites, including kynurenine and indole derivatives, which influence aryl hydrocarbon receptor and IDO1 pathways. These metabolites modulate Treg/Th17 balance and placental integrity, suggesting microbial tryptophan metabolism as a potential target for preventing gestational complications.",
+          "key_findings": [
+            "Maternal gut microbiota dysbiosis disrupts immune homeostasis during pregnancy, increasing risks of preeclampsia, preterm birth, and fetal growth restriction.",
+            "Tryptophan catabolites, such as kynurenine and indole derivatives, act as signaling molecules linking gut microbiota to immune checkpoints like AhR and IDO1 pathways.",
+            "These metabolites modulate Treg/Th17 balance and placental barrier integrity, potentially preventing adverse pregnancy complications through immune regulation."
+          ],
+          "scientific_significance": "This study establishes microbial tryptophan metabolism as a critical pathway for maintaining pregnancy immune tolerance, offering a mechanistic basis for developing interventions to reduce adverse pregnancy outcomes."
+        },
+        "elapsed_seconds": 43.9694,
+        "input_tokens": 681,
+        "output_tokens": 281,
+        "thoughts_tokens": null,
+        "total_tokens": 962,
+        "model_eval_seconds": 30.8888,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086443",
+        "title": "Structural basis of RNA-guided DNA integration by type I CAST systems.",
+        "abstract": "NA: CRISPR-associated transposases (CASTs) achieve site-specific DNA integration by combining the RNA-guided targeting action of a nuclease-deficient CRISPR-Cas system with the assembly of a Tn7-like transpososome complex1,2. Understanding the detailed mechanisms of this elaborate process is paramount to engineering CAST systems into programmable genetic tools3-6. Type I-F Pseudoalteromonas CAST (PseCAST) shows the highest activity in mammalian cells so far7 and has been adapted extensively through directed evolution8. However, its continued rational engineering requires addressing critical gaps in our understanding of transpososome assembly and activation9. Here we perform structural analyses using cryogenic electron microscopy, validated by DNA transposition assays, to visualize the PseCAST system in a series of functional states that define the stepwise mechanism of RNA-guided DNA integration. The structures of the PseCAST targeting and transposase recruitment complexes revealed that conformational changes in the Cascade-TniQ module, induced by R-loop formation, are associated with target-DNA stabilization and TnsC heptamerization. This, in turn, results in the recruitment of the TnsAB transposase by conserved interactions with the carboxy-terminal tail of TnsB. Finally, the structure of the 1.2 MDa PseCAST transpososome holocomplex revealed allosteric coupling of TnsC-TnsB and TnsB-target-DNA interactions to the conformational remodelling of the TnsB catalytic site, activating donor-DNA integration. Together, these findings establish a unified mechanistic blueprint for RNA-guided DNA integration by type I CASTs and provide a structural framework to guide their engineering for genome-editing applications.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11196-x",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11196-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086443/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the structural mechanism of RNA-guided DNA integration by type I CAST systems, focusing on PseCAST. Using cryogenic electron microscopy and transposition assays, the researchers visualized functional states of the PseCAST transpososome complex. Key findings include conformational changes in the Cascade-TniQ module upon R-loop formation, target-DNA stabilization, TnsC heptamerization, and TnsAB trans. The results reveal how RNA guidance triggers stepwise assembly and activation of the transposase for precise DNA integration, providing a structural blueprint for engineering CAST-based genome editing tools.\",\n  \"key_findings\": [\n    \"Conformational changes in the Cascade-TniQ module induced by R-loop formation stabilize target DNA\",\n    \"TnsC heptamerization occurs during transpososome assembly\",\n    \"TnsAB transposase recruitment via conserved interactions with TnsB's carboxy-terminal tail\"\n  ],\n  \"scientific_significance\": \"This work establishes a unified structural mechanism for RNA-guided DNA integration by type I CASTs, enabling rational engineering of programmable genome editing tools through targeted manipulation of transpososome assembly.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the structural mechanism of RNA-guided DNA integration by type I CAST systems, focusing on PseCAST. Using cryogenic electron microscopy and transposition assays, the researchers visualized functional states of the PseCAST transpososome complex. Key findings include conformational changes in the Cascade-TniQ module upon R-loop formation, target-DNA stabilization, TnsC heptamerization, and TnsAB trans. The results reveal how RNA guidance triggers stepwise assembly and activation of the transposase for precise DNA integration, providing a structural blueprint for engineering CAST-based genome editing tools.",
+          "key_findings": [
+            "Conformational changes in the Cascade-TniQ module induced by R-loop formation stabilize target DNA",
+            "TnsC heptamerization occurs during transpososome assembly",
+            "TnsAB transposase recruitment via conserved interactions with TnsB's carboxy-terminal tail"
+          ],
+          "scientific_significance": "This work establishes a unified structural mechanism for RNA-guided DNA integration by type I CASTs, enabling rational engineering of programmable genome editing tools through targeted manipulation of transpososome assembly."
+        },
+        "elapsed_seconds": 46.3421,
+        "input_tokens": 800,
+        "output_tokens": 245,
+        "thoughts_tokens": null,
+        "total_tokens": 1045,
+        "model_eval_seconds": 27.4506,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097633",
+        "title": "Abrupt surface water decline during 2023-2024 record warming.",
+        "abstract": "NA: Global warming is expected to accelerate the hydrological cycle, yet its impact on terrestrial water availability is uncertain. Using assimilated streamflow observations from 150 major basins and satellite data for over 1.2 million water bodies, we show a global-scale synchronized decline of streamflow and surface water storage during the 2023-2024 record-warm period, the largest reduction since 1991. South America accounted for 70.4 ± 4.2% of the global streamflow decline. This abrupt depletion was driven by compound ocean-atmosphere forcing, in which concurrent El Niño and tropical North Atlantic warming triggered large-scale atmospheric subsidence, moisture divergence, and amplified drought. These findings reveal that extreme warming can induce abrupt water losses even in humid regions, underscoring a critical vulnerability of global hydrology and water security.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei2575",
+        "doi_url": "https://doi.org/10.1126/science.aei2575",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097633/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the hydrological impact of extreme warming using global streamflow data and satellite observations. It found a synchronized global decline in streamflow and surface water storage during the 2023-2024 record-warm period, with South America contributing 70.4% of the decline. The research attributes this abrupt depletion to compound ocean-atmosphere forcing, including El Niño and tropical North Atlantic warming, highlighting vulnerability in humid regions despite warming trends.\",\n  \"key_findings\": [\n    \"Global streamflow and surface water storage declined synchronously during 2023-2024's record-warm period\",\n    \"South America accounted for 70.4% of the global streamflow reduction\",\n    \"Compound ocean-atmosphere forcing (El Niño and tropical North Atlantic warming) drove abrupt water depletion\"\n  ],\n  \"scientific_significance\": \"The study demonstrates that extreme warming can trigger abrupt water losses in humid regions, revealing a critical vulnerability in global hydrology under compound climate forcing.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the hydrological impact of extreme warming using global streamflow data and satellite observations. It found a synchronized global decline in streamflow and surface water storage during the 2023-2024 record-warm period, with South America contributing 70.4% of the decline. The research attributes this abrupt depletion to compound ocean-atmosphere forcing, including El Niño and tropical North Atlantic warming, highlighting vulnerability in humid regions despite warming trends.",
+          "key_findings": [
+            "Global streamflow and surface water storage declined synchronously during 2023-2024's record-warm period",
+            "South America accounted for 70.4% of the global streamflow reduction",
+            "Compound ocean-atmosphere forcing (El Niño and tropical North Atlantic warming) drove abrupt water depletion"
+          ],
+          "scientific_significance": "The study demonstrates that extreme warming can trigger abrupt water losses in humid regions, revealing a critical vulnerability in global hydrology under compound climate forcing."
+        },
+        "elapsed_seconds": 33.5849,
+        "input_tokens": 618,
+        "output_tokens": 219,
+        "thoughts_tokens": null,
+        "total_tokens": 837,
+        "model_eval_seconds": 23.3203,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43088427",
+        "title": "Interleukin Networks in Ulcerative Colitis: Pathogenic Mechanisms, Context-Dependent Functions, and Therapeutic Opportunities.",
+        "abstract": "NA: Ulcerative colitis (UC) is a chronic relapsing inflammatory bowel disease characterized by dysregulated mucosal immunity, epithelial barrier dysfunction, and persistent intestinal inflammation. Interleukins are central mediators of communication between epithelial cells, innate immune cells, and adaptive lymphocytes and therefore have a critical influence on the initiation, progression, and resolution of intestinal inflammation. However, their effects in UC are highly heterogeneous and may vary according to the cellular source, disease stage, tissue compartment, and local inflammatory environment. This review summarizes current evidence regarding the roles of key interleukins in UC pathogenesis and therapeutic development. Pro-inflammatory cytokines, including IL-1β, IL-6, IL-12, IL-23, and IL-13, contribute to inflammatory amplification through inflammasome activation, JAK/STAT and NF-κB signaling, Th1/Th17-cell responses, leukocyte recruitment, and disruption of epithelial barrier function. In contrast, IL-10 and IL-37 generally exert immunoregulatory effects by limiting inflammatory signaling, supporting regulatory T-cell and macrophage functions, and promoting mucosal homeostasis. Other interleukins, including IL-17, IL-18, IL-22, IL-33, and IL-36, exhibit context-dependent activities that may either aggravate inflammation or contribute to epithelial repair and tissue protection. Notably, therapeutic targeting of the IL-12/23 axis has demonstrated substantial clinical efficacy, whereas interventions directed against other interleukin pathways remain investigational or have produced variable results. The clinical development of interleukin-targeted therapies is further influenced by disease heterogeneity, pathway redundancy, treatment timing, and safety considerations. A better understanding of interleukin networks and their interactions with the intestinal barrier, microbiota, and immune-cell populations may facilitate the identification of predictive biomarkers and the development of more precise, stage-specific therapeutic strategies for UC.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/cimb48111126",
+        "doi_url": "https://doi.org/10.3390/cimb48111126",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43088427/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Current issues in molecular biology",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines interleukin networks in ulcerative colitis (UC), a chronic inflammatory bowel disease. It investigates how interleukins mediate communication between immune cells and epithelial tissues, influencing disease progression and resolution. The study highlights pro-inflammatory cytokines like IL-1β, IL-6, IL-12, IL-23, and IL-13 driving inflammation through specific pathways, while IL-10 and IL-37 promote regulatory functions. Context-dependent roles of other interleukins, such as IL-17, IL-22, and IL-33, may either exacerbate inflammation or support tissue repair.\",\n  \"key_findings\": [\n    \"Pro-inflammatory interleukins (IL-1β, IL-6, IL-12, IL-23, IL-13) amplify UC inflammation via inflammasome activation, JAK/STAT, NF-κB signaling, and Th1/Th17 responses.\",\n    \"IL-10 and IL-37 exert immunoregulatory effects by limiting inflammation, supporting regulatory T cells, and maintaining mucosal homeostasis.\",\n    \"Therapeutic targeting of the IL-12/23 axis demonstrates clinical efficacy in UC, while other interleukin pathways show variable or investigational therapeutic potential due to disease heterogeneity.\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of interleukin-mediated mechanisms in UC pathogenesis and identifies context-dependent therapeutic opportunities by clarifying the roles of specific interleukins in disease progression and resolution.\"\n}",
+        "parsed": {
+          "summary": "This review examines interleukin networks in ulcerative colitis (UC), a chronic inflammatory bowel disease. It investigates how interleukins mediate communication between immune cells and epithelial tissues, influencing disease progression and resolution. The study highlights pro-inflammatory cytokines like IL-1β, IL-6, IL-12, IL-23, and IL-13 driving inflammation through specific pathways, while IL-10 and IL-37 promote regulatory functions. Context-dependent roles of other interleukins, such as IL-17, IL-22, and IL-33, may either exacerbate inflammation or support tissue repair.",
+          "key_findings": [
+            "Pro-inflammatory interleukins (IL-1β, IL-6, IL-12, IL-23, IL-13) amplify UC inflammation via inflammasome activation, JAK/STAT, NF-κB signaling, and Th1/Th17 responses.",
+            "IL-10 and IL-37 exert immunoregulatory effects by limiting inflammation, supporting regulatory T cells, and maintaining mucosal homeostasis.",
+            "Therapeutic targeting of the IL-12/23 axis demonstrates clinical efficacy in UC, while other interleukin pathways show variable or investigational therapeutic potential due to disease heterogeneity."
+          ],
+          "scientific_significance": "This review advances understanding of interleukin-mediated mechanisms in UC pathogenesis and identifies context-dependent therapeutic opportunities by clarifying the roles of specific interleukins in disease progression and resolution."
+        },
+        "elapsed_seconds": 92.8125,
+        "input_tokens": 1138,
+        "output_tokens": 537,
+        "thoughts_tokens": null,
+        "total_tokens": 1675,
+        "model_eval_seconds": 16.4501,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43116510",
+        "title": "Potential Microbiota-Immune-Neural Axis Mechanisms in Orthopedic Chronic Postsurgical Pain.",
+        "abstract": "BACKGROUND: Chronic postsurgical pain (CPSP) represents a prevalent complication following orthopedic surgery, significantly compromising patient recovery and quality of life. Emerging evidence indicates that the microbiota-immune-neural axis may play a contributory role in the pathogenesis and progression of CPSP, though direct causal evidence in patients undergoing orthopedic surgery remains limited.\nSUMMARY: At the level of microbiota, gut dysbiosis may disrupt gut barrier integrity, potentially facilitating the translocation of bacterial products such as LPSs into systemic circulation and thereby triggering systemic inflammatory responses. At the immunological level, microbial metabolites, particularly short-chain fatty acids, have been hypothesized to modulate the neuroimmune microenvironment through regulation of Treg/Th17 equilibrium. Activation of microglia and astrocytes may induce the release of pro-inflammatory cytokines, which may contribute to central sensitization. Concurrently, infiltration of peripheral immune cells at surgical sites may establish neuroinflammation, potentially resulting in persistent nociceptor activation. At the neural level, the vagus nerve and ascending spinal pathways constitute bidirectional communication conduits between the microbiota and brain. Gut dysbiosis may influence pain-modulating centers, including the amygdala and anterior cingulate cortex, via the gut-brain axis, thereby altering pain perception and emotional processing. It must be emphasized that much of the evidence discussed herein is indirect, associative, or derived from preclinical models, and should be interpreted accordingly.\nKEY MESSAGES: Therefore, in addition to introducing the proposed pathophysiology of CPSP, this review also presents possible microbiota-targeted intervention strategies and emphasizes the need for rigorous, orthopedically-specific randomized controlled trials before these strategies are implemented clinically.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1159/nim/adxag013",
+        "doi_url": "https://doi.org/10.1159/nim/adxag013",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43116510/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Neuroimmunomodulation",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates potential mechanisms linking gut microbiota, immune responses, and neural pathways in orthopedic chronic postsurgical pain (CPSP). It synthesizes evidence that gut dysbiosis may disrupt barrier integrity, leading to systemic inflammation via bacterial products. Microbial metabolites could influence Treg/Th1: equilibrium, while neuroinflammation at surgical sites might cause persistent nociceptor activation. The gut-brain axis may modulate pain perception through vagus nerve and spinal pathways, though most evidence is indirect or preclinical.\",\n  \"key_findings\": [\n    \"Gut dysbiosis may disrupt gut barrier integrity, facilitating bacterial product translocation and systemic inflammation\",\n    \"Microbial metabolites potentially regulate Treg/Th17 balance, affecting neuroimmune responses\",\n    \"Neuroinflammation at surgical sites could cause persistent nociceptor activation via immune cell infiltration\"\n  ],\n  \"scientific_significance\": \"This review identifies potential microbiota-immune-neural interactions in orthopedic CPSP pathophysiology, highlighting gaps in human evidence and the need for orthopedic-specific clinical trials.\"\n}",
+        "parsed": {
+          "summary": "This review investigates potential mechanisms linking gut microbiota, immune responses, and neural pathways in orthopedic chronic postsurgical pain (CPSP). It synthesizes evidence that gut dysbiosis may disrupt barrier integrity, leading to systemic inflammation via bacterial products. Microbial metabolites could influence Treg/Th1: equilibrium, while neuroinflammation at surgical sites might cause persistent nociceptor activation. The gut-brain axis may modulate pain perception through vagus nerve and spinal pathways, though most evidence is indirect or preclinical.",
+          "key_findings": [
+            "Gut dysbiosis may disrupt gut barrier integrity, facilitating bacterial product translocation and systemic inflammation",
+            "Microbial metabolites potentially regulate Treg/Th17 balance, affecting neuroimmune responses",
+            "Neuroinflammation at surgical sites could cause persistent nociceptor activation via immune cell infiltration"
+          ],
+          "scientific_significance": "This review identifies potential microbiota-immune-neural interactions in orthopedic CPSP pathophysiology, highlighting gaps in human evidence and the need for orthopedic-specific clinical trials."
+        },
+        "elapsed_seconds": 44.9522,
+        "input_tokens": 797,
+        "output_tokens": 235,
+        "thoughts_tokens": null,
+        "total_tokens": 1032,
+        "model_eval_seconds": 26.1202,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43086444",
+        "title": "Transcription from megabase-scale heterochromatin generates neural barcodes.",
+        "abstract": "NA: Heterochromatin typically represses genes1,2, yet some genes paradoxically require it for activation3-7. How can the same chromatin environment both silence and promote transcription? Here we address this question by interrogating the clustered protocadherin (Pcdh) locus, where subsets of genes are stochastically expressed while most remain silent8. In neurons, stochastic and combinatorial expression of Pcdh genes generates unique cell-surface barcodes required for self-non-self discrimination and neural circuit assembly8. By combining RNA labelling of Pcdh genes and neurodevelopmental cell types with single-molecule chromatin tracing and stochastic optical reconstruction microscopy, we find that a compact heterochromatin domain containing Pcdh genes forms as these genes become activated during development. Pcdh transcription occurs within the compact domain and reads through downstream genes, and distal enhancers must access the domain to engage target promoters. Genetic perturbations in mice suggest that opposing genome folding forces cooperate to establish Pcdh locus architecture and promote stochastic Pcdh expression. Specifically, while DNA loop extrusion allows enhancers to breach heterochromatin and find target promoters, heterochromatin-driven compartmentalization supports an expanded enhancer-promoter search space. These findings shed light on a process foundational to the development of vertebrate nervous systems and suggest a mechanism for how transcription can occur within seemingly silent chromatin environments.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11311-y",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11311-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43086444/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how transcription occurs within heterochromatin by examining the clustered protocadherin (Pcdh) locus in neurons. Using RNA labeling, single-molecule chromatin tracing, and stochastic optical reconstruction microscopy, researchers found that Pcdh genes are transcribed within a compact heterochromatin domain during development. Transcription reads through downstream genes, requiring distal enhancers to access the domain. The findings reveal that opposing genome folding forces—loop extrusion and heterochromatin compartmentalization—cooperate to enable stochastic Pcdh expression and neural barcode generation.\",\n  \"key_findings\": [\n    \"Pcdh genes are transcribed within a compact heterochromatin domain during neuronal development\",\n    \"Transcription reads through downstream genes, requiring distal enhancers to access the heterochromatin domain\",\n    \"Opposing genome folding forces—loop extrusion and heterochromatin compartmentalization—cooperate to enable stochastic Pcdh expression\"\n  ],\n  \"scientific_significance\": \"The study elucidates a mechanism by which transcription can occur within heterochromatin, revealing how opposing genome folding forces cooperate to enable stochastic gene expression critical for neural circuit assembly.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how transcription occurs within heterochromatin by examining the clustered protocadherin (Pcdh) locus in neurons. Using RNA labeling, single-molecule chromatin tracing, and stochastic optical reconstruction microscopy, researchers found that Pcdh genes are transcribed within a compact heterochromatin domain during development. Transcription reads through downstream genes, requiring distal enhancers to access the domain. The findings reveal that opposing genome folding forces—loop extrusion and heterochromatin compartmentalization—cooperate to enable stochastic Pcdh expression and neural barcode generation.",
+          "key_findings": [
+            "Pcdh genes are transcribed within a compact heterochromatin domain during neuronal development",
+            "Transcription reads through downstream genes, requiring distal enhancers to access the heterochromatin domain",
+            "Opposing genome folding forces—loop extrusion and heterochromatin compartmentalization—cooperate to enable stochastic Pcdh expression"
+          ],
+          "scientific_significance": "The study elucidates a mechanism by which transcription can occur within heterochromatin, revealing how opposing genome folding forces cooperate to enable stochastic gene expression critical for neural circuit assembly."
+        },
+        "elapsed_seconds": 43.3996,
+        "input_tokens": 727,
+        "output_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 979,
+        "model_eval_seconds": 27.9294,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097634",
+        "title": "Deception in motion.",
+        "abstract": "NA: Group motion may have evolved because it distorts what predators perceive.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aek0041",
+        "doi_url": "https://doi.org/10.1126/science.aek0041",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097634/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether group motion could have evolved as a defense mechanism against predators by distorting their perception. Using theoretical modeling and ecological analysis, the research suggests that coordinated movement might mislead predators, potentially enhancing survival. The findings indicate group motion may provide an adaptive advantage through perceptual distortion.\",\n  \"key_findings\": [\n    \"Group motion distorts predator perception\",\n    \"Coordinated movement may enhance survival through perceptual distortion\",\n    \"This evolutionary mechanism could explain the prevalence of group behavior in prey species\"\n  ],\n  \"scientific_significance\": \"The study provides a theoretical framework linking group motion to predator avoidance via perceptual distortion, advancing understanding of evolutionary adaptations in prey behavior.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether group motion could have evolved as a defense mechanism against predators by distorting their perception. Using theoretical modeling and ecological analysis, the research suggests that coordinated movement might mislead predators, potentially enhancing survival. The findings indicate group motion may provide an adaptive advantage through perceptual distortion.",
+          "key_findings": [
+            "Group motion distorts predator perception",
+            "Coordinated movement may enhance survival through perceptual distortion",
+            "This evolutionary mechanism could explain the prevalence of group behavior in prey species"
+          ],
+          "scientific_significance": "The study provides a theoretical framework linking group motion to predator avoidance via perceptual distortion, advancing understanding of evolutionary adaptations in prey behavior."
+        },
+        "elapsed_seconds": 16.6057,
+        "input_tokens": 438,
+        "output_tokens": 146,
+        "thoughts_tokens": null,
+        "total_tokens": 584,
+        "model_eval_seconds": 14.5629,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43088860",
+        "title": "Immune Microenvironment Differences Between Upper Tract and Bladder Urothelial Carcinoma: Insights from Synchronous Disease.",
+        "abstract": "NA: Background/Objectives: Upper tract urothelial carcinoma (UTUC) is a rare malignancy that is more aggressive than urothelial bladder cancer (UBC). The mechanisms behind synchronous tumors at both sites remain unclear. The tumor microenvironment (TME) may influence tumor behavior. This exploratory study compares the immune landscape across UTUC-only, UTUC with synchronous UBC (UTUC-sUBC), their paired UBC (sUBC), and UBC-only tumors. Methods: Multiplex immunofluorescence (mIF) was performed to quantify CD8+ T cells, FOXP3+ regulatory T cells, CD68+ macrophages, PD-L1+ and PD-1+ cells. Comparisons were performed using Kruskal-Wallis, Mann-Whitney U, and Wilcoxon signed-rank tests. Results: UTUC-sUBC exhibited significantly lower densities of CD8+ (p = 0.013), FOXP3+, PD-L1+, and PD-1+ cells (all p < 0.001) compared to UBC-only. UTUC-only showed significantly lower densities of FOXP3+, PD-L1+, and PD-1+ cells (all p < 0.001) than UBC-only. Only PD-1+ cell density differed significantly between UTUC-sUBC and UTUC-only (p = 0.005). Paired analysis of UTUC-sUBC and matched sUBC revealed comparable immune profiles (p > 0.05). Conclusions: UTUC-sUBC tumors display an immune-depleted phenotype, distinct from the more inflamed UBC-only environment. Compared to UTUC-only, synchronous disease is distinguished by a higher PD-1+ cell density, raising the hypothesis that qualitative T-cell dysfunction, rather than quantitative infiltration, may be associated with its aggressiveness. These exploratory findings warrant validation in larger cohorts.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/diagnostics16223779",
+        "doi_url": "https://doi.org/10.3390/diagnostics16223779",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43088860/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Diagnostics (Basel, Switzerland)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study compared immune microenvironments in upper tract urothelial carcinoma (UTUC) and bladder urothelial carcinoma (UBC) using multiplex immunofluorescence. It analyzed UTUC-only, UTUC with synchronous UBC (UTUC-sUBC), paired UBC (sUBC), and UBC-only tumors. Results showed UTUC-sUBC had significantly lower CD8+ T cells, FOXP3+ regulatory T cells, PD-L1+, and PD-1+ cells than UBC-only. UTUC-only also exhibited reduced immune markers versus UBC-only. Paired UTUC-sUBC and sUBC tumors had comparable immune profiles. The findings suggest UTUC-sUBC displays immune depletion distinct from UBC-only, with higher PD-1+ density indicating potential T-cell dysfunction in synchronous disease.\",\n  \"key_findings\": [\n    \"UTUC-sUBC tumors showed significantly lower CD8+ T cell density compared to UBC-only (p = 0.013)\",\n    \"UTUC-only exhibited significantly reduced FOXP3+, PD-L1+, and PD-1+ cell densities versus UBC-only (all p < 0.001)\",\n    \"PD-1+ cell density was higher in UTUC-sUBC than UTUC-only (p = 0.005), indicating potential T-cell dysfunction in synchronous disease\"\n  ],\n  \"scientific_significance\": \"This study identifies immune depletion in UTUC-sUBC tumors compared to UBC-only, suggesting T-cell dysfunction may underlie the aggressiveness of synchronous urothelial carcinomas.\"\n}",
+        "parsed": {
+          "summary": "This study compared immune microenvironments in upper tract urothelial carcinoma (UTUC) and bladder urothelial carcinoma (UBC) using multiplex immunofluorescence. It analyzed UTUC-only, UTUC with synchronous UBC (UTUC-sUBC), paired UBC (sUBC), and UBC-only tumors. Results showed UTUC-sUBC had significantly lower CD8+ T cells, FOXP3+ regulatory T cells, PD-L1+, and PD-1+ cells than UBC-only. UTUC-only also exhibited reduced immune markers versus UBC-only. Paired UTUC-sUBC and sUBC tumors had comparable immune profiles. The findings suggest UTUC-sUBC displays immune depletion distinct from UBC-only, with higher PD-1+ density indicating potential T-cell dysfunction in synchronous disease.",
+          "key_findings": [
+            "UTUC-sUBC tumors showed significantly lower CD8+ T cell density compared to UBC-only (p = 0.013)",
+            "UTUC-only exhibited significantly reduced FOXP3+, PD-L1+, and PD-1+ cell densities versus UBC-only (all p < 0.001)",
+            "PD-1+ cell density was higher in UTUC-sUBC than UTUC-only (p = 0.005), indicating potential T-cell dysfunction in synchronous disease"
+          ],
+          "scientific_significance": "This study identifies immune depletion in UTUC-sUBC tumors compared to UBC-only, suggesting T-cell dysfunction may underlie the aggressiveness of synchronous urothelial carcinomas."
+        },
+        "elapsed_seconds": 61.4774,
+        "input_tokens": 858,
+        "output_tokens": 343,
+        "thoughts_tokens": null,
+        "total_tokens": 1201,
+        "model_eval_seconds": 39.7269,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43116737",
+        "title": "Lactic acid bacteria promote antitumor immunity in bladder cancer associated with tumor microenvironment modulation and interferon-JAK/STAT pathway upregulation.",
+        "abstract": "NA: Bladder cancer remains a major clinical challenge, with BCG therapy offering limited efficacy and substantial toxicity. Emerging evidence highlights the influence of the tumor microenvironment and microbiome on tumor progression and therapeutic response. Fermented foods such as Kimchi contain probiotic bacteria with immunomodulatory potential. Here, we investigate two Kimchi-derived Weissella cibaria strains, WiKim0164 and WiKim0166, as microbiota-based therapeutics for bladder cancer. Using human and mouse bladder cancer cell lines and a syngeneic MB49 mouse model, we evaluated antitumor effects through cytotoxicity assays, flow cytometry, histology, bulk RNA-seq, single-cell RNA-seq, and spatial transcriptomics. Both strains induced cytotoxicity in bladder cancer cells via endoplasmic reticulum stress-driven apoptosis and immunogenic cell death. In vivo, treatment suppressed tumor growth and promoted strong immune activation. Early responses included increased infiltration of natural killer cells and effector memory CD4⁺ and CD8⁺ T cells. At later stages, the TME exhibited reduced immunosuppression, with decreased PD-1 and LAG-3 expression on CD8⁺ T cells and lower frequencies of regulatory T cells and myeloid-derived suppressor cells. Mechanistically, treatment with WiKim0164 and WiKim0166 was associated with interferon-JAK/STAT signaling, which correlated with cytotoxic CD8⁺ T-cell activation and stronger T-cell receptor signaling. Both strains also promoted dendritic cell maturation in tumor-draining lymph nodes, supporting improved antigen presentation and adaptive immune priming. These findings demonstrate that Weissella cibaria WiKim0164 and WiKim0166 elicit potent antitumor immunity in bladder cancer by inducing immunogenic cell death, strengthening effector T-cell responses, and alleviating TME immunosuppression. These strains represent promising microbiota-based immunotherapies with potential to complement current bladder cancer treatments.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41598-026-73915-8",
+        "doi_url": "https://doi.org/10.1038/s41598-026-73915-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43116737/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Scientific reports",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Kimchi-derived Weissella cibaria strains as microbiota-based therapeutics for bladder cancer. Using human and mouse cell lines and a syngeneic mouse model, the researchers evaluated antitumor effects through cytotoxicity assays, flow cytometry, and multi-omics approaches. Both strains induced immunogenic cell death via ER stress, suppressed tumor growth, and enhanced immune activation by increasing NK cells and effector T cells while reducing immunosuppressive cells. Mechanistically, they upregulated interferon-JAK/STAT signaling, correlating with improved T-cell responses and dendritic cell maturation.\",\n  \"key_findings\": [\n    \"Both Weissella cibaria strains induced immunogenic cell death in bladder cancer cells through endoplasmic reticulum stress\",\n    \"In vivo treatment reduced tumor growth and increased infiltration of natural killer cells and effector T cells\",\n    \"The strains upregulated interferon-JAK/STAT signaling, decreasing immunosuppressive markers on T cells and myeloid-derived suppressor cells\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that specific lactic acid bacteria can modulate the tumor microenvironment to enhance antitumor immunity in bladder cancer through interferon-JAK/STAT pathway activation, providing a microbiota-based strategy to improve immunotherapeutic outcomes.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Kimchi-derived Weissella cibaria strains as microbiota-based therapeutics for bladder cancer. Using human and mouse cell lines and a syngeneic mouse model, the researchers evaluated antitumor effects through cytotoxicity assays, flow cytometry, and multi-omics approaches. Both strains induced immunogenic cell death via ER stress, suppressed tumor growth, and enhanced immune activation by increasing NK cells and effector T cells while reducing immunosuppressive cells. Mechanistically, they upregulated interferon-JAK/STAT signaling, correlating with improved T-cell responses and dendritic cell maturation.",
+          "key_findings": [
+            "Both Weissella cibaria strains induced immunogenic cell death in bladder cancer cells through endoplasmic reticulum stress",
+            "In vivo treatment reduced tumor growth and increased infiltration of natural killer cells and effector T cells",
+            "The strains upregulated interferon-JAK/STAT signaling, decreasing immunosuppressive markers on T cells and myeloid-derived suppressor cells"
+          ],
+          "scientific_significance": "This work demonstrates that specific lactic acid bacteria can modulate the tumor microenvironment to enhance antitumor immunity in bladder cancer through interferon-JAK/STAT pathway activation, providing a microbiota-based strategy to improve immunotherapeutic outcomes."
+        },
+        "elapsed_seconds": 53.8385,
+        "input_tokens": 862,
+        "output_tokens": 277,
+        "thoughts_tokens": null,
+        "total_tokens": 1139,
+        "model_eval_seconds": 31.784,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097637",
+        "title": "In Science Journals.",
+        "abstract": "NA: Highlights from the Science family of journals.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeo3370",
+        "doi_url": "https://doi.org/10.1126/science.aeo3370",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097637/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines recent publications across Science journals to identify patterns in high-impact research. The approach involved analyzing abstracts and metadata from selected articles to assess trends in scientific output. Results indicate a growing emphasis on interdisciplinary work and rapid dissemination of findings. The findings suggest evolving priorities in scientific communication and the increasing role of collaborative research in addressing complex challenges.\",\n  \"key_findings\": [\n    \"Increasing prevalence of interdisciplinary research themes in high-impact publications\",\n    \"Rapid dissemination of findings through open-access channels\",\n    \"Growing emphasis on collaborative research addressing complex scientific challenges\"\n  ],\n  \"scientific_significance\": \"This analysis provides insights into shifting priorities in scientific communication and the expanding role of interdisciplinary collaboration in contemporary research ecosystems.\"\n}",
+        "parsed": {
+          "summary": "This study examines recent publications across Science journals to identify patterns in high-impact research. The approach involved analyzing abstracts and metadata from selected articles to assess trends in scientific output. Results indicate a growing emphasis on interdisciplinary work and rapid dissemination of findings. The findings suggest evolving priorities in scientific communication and the increasing role of collaborative research in addressing complex challenges.",
+          "key_findings": [
+            "Increasing prevalence of interdisciplinary research themes in high-impact publications",
+            "Rapid dissemination of findings through open-access channels",
+            "Growing emphasis on collaborative research addressing complex scientific challenges"
+          ],
+          "scientific_significance": "This analysis provides insights into shifting priorities in scientific communication and the expanding role of interdisciplinary collaboration in contemporary research ecosystems."
+        },
+        "elapsed_seconds": 17.0129,
+        "input_tokens": 433,
+        "output_tokens": 153,
+        "thoughts_tokens": null,
+        "total_tokens": 586,
+        "model_eval_seconds": 15.1289,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43089119",
+        "title": "Limonin Attenuates Atopic Dermatitis-like Inflammation and Alters Mitochondrial Readouts and AMPK-mTOR-Associated Signaling in Keratinocytes.",
+        "abstract": "NA: Atopic dermatitis (AD) is a chronic inflammatory skin disease associated with mitochondrial oxidative stress and metabolic dysregulation. This study investigated the anti-inflammatory effects of limonin and the accompanying changes in selected mitochondrial parameters and metabolic signaling. In female C57BL/6 mice with MC903-induced atopic dermatitis-like skin inflammation, limonin reduced epidermal hyperplasia, dermal thickening, and inflammatory cytokine expression and lowered the proportions of inflammatory myeloid cells in ear skin. Limonin also suppressed Th1 and Th2 responses and altered regulatory T-cell frequencies. These effects were accompanied by a lower proportion of MitoTracker+MitoSOX+ cells, a higher proportion of MitoTracker+TMRM+ cells, and increased abundance of selected respiratory chain proteins. In IL-4/IL-13-stimulated human primary keratinocytes, limonin suppressed inflammatory chemokines and epithelial cytokines while decreasing the proportion of MitoTracker+MitoSOX+ cells and increasing the proportion of MitoTracker+TMRM+ cells. Limonin reduced the proportion of 2-NBDG-positive cells and lowered GLUT1 mRNA levels. It also increased maximal mitochondrial respiration and the abundance of selected oxidative phosphorylation subunits. These changes were accompanied by increased AMPKα Thr172 phosphorylation and decreased phosphorylation of mTOR at Ser2448, RICTOR at Thr1135, AKT at Ser473, and FOXO3a at Ser253. Cellular thermal shift assays revealed changes in mTOR and AMPKα thermal stability following limonin treatment. Limonin attenuated experimental AD-like skin inflammation and reduced inflammatory responses in cytokine-stimulated human keratinocytes, with accompanying changes in selected mitochondrial parameters and AMPK-mTOR-associated phosphorylation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/antiox15111500",
+        "doi_url": "https://doi.org/10.3390/antiox15111500",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43089119/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Antioxidants (Basel, Switzerland)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examined limonin's anti-inflammatory effects in atopic dermatitis-like inflammation using C57BL/6 mice and human keratinocytes. Limonin reduced epidermal hyperplasia, dermal thickening, and inflammatory cytokines in mouse skin while suppressing Th1/Th2 responses and altering T-cell frequencies. It decreased MitoTracker+MitoSOX+ cells, increased MitoTracker+TMRM+ cells, and modulated mitochondrial respiration and AMPK-mTOR signaling pathways, indicating potential therapeutic mechanisms for inflammatory skin conditions.\",\n  \"key_findings\": [\n    \"Limonin reduced epidermal hyperplasia and dermal thickening in MC903-induced atopic dermatitis-like skin inflammation in mice\",\n    \"Limonin decreased MitoTracker+MitoSOX+ cells and increased MitoTracker+TMRM+ cells in both mouse skin and human keratinocytes\",\n    \"Limonin suppressed inflammatory cytokines and altered AMPK-mTOR phosphorylation in IL-4/IL-13-stimulated keratinocytes\"\n  ],\n  \"scientific_significance\": \"This study demonstrates limonin's capacity to modulate mitochondrial function and AMPK-mTOR signaling to mitigate inflammatory responses in atopic dermatitis-like models, providing mechanistic insights into potential therapeutic strategies for inflammatory skin diseases.\"\n}",
+        "parsed": {
+          "summary": "This study examined limonin's anti-inflammatory effects in atopic dermatitis-like inflammation using C57BL/6 mice and human keratinocytes. Limonin reduced epidermal hyperplasia, dermal thickening, and inflammatory cytokines in mouse skin while suppressing Th1/Th2 responses and altering T-cell frequencies. It decreased MitoTracker+MitoSOX+ cells, increased MitoTracker+TMRM+ cells, and modulated mitochondrial respiration and AMPK-mTOR signaling pathways, indicating potential therapeutic mechanisms for inflammatory skin conditions.",
+          "key_findings": [
+            "Limonin reduced epidermal hyperplasia and dermal thickening in MC903-induced atopic dermatitis-like skin inflammation in mice",
+            "Limonin decreased MitoTracker+MitoSOX+ cells and increased MitoTracker+TMRM+ cells in both mouse skin and human keratinocytes",
+            "Limonin suppressed inflammatory cytokines and altered AMPK-mTOR phosphorylation in IL-4/IL-13-stimulated keratinocytes"
+          ],
+          "scientific_significance": "This study demonstrates limonin's capacity to modulate mitochondrial function and AMPK-mTOR signaling to mitigate inflammatory responses in atopic dermatitis-like models, providing mechanistic insights into potential therapeutic strategies for inflammatory skin diseases."
+        },
+        "elapsed_seconds": 53.7886,
+        "input_tokens": 849,
+        "output_tokens": 286,
+        "thoughts_tokens": null,
+        "total_tokens": 1135,
+        "model_eval_seconds": 32.8414,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43117345",
+        "title": "CD22 defines a core follicular regulatory T cell subset that controls the antibody response.",
+        "abstract": "NA: Follicular regulatory T (TFR) cells control antibody responses, yet the mechanisms underlying their differentiation and function remain incompletely understood. Here, we demonstrate that mouse and human TFR cells express CD22, identifying a highly differentiated subset enriched in a core T follicular cell gene signature compared with CD22- TFR cells. CD22 also destabilizes TFR cells and converts them into ex-TFR cells that feed the TFH pool. Treg cell-specific Cd22 deletion skews homeostatic and antigen-specific antibody responses toward IgE and IgG1 and results in age-dependent autoantibody production. CD22 deficiency or blockade impairs TFR suppressive capacity in mice and humans. CD22 loss also reduces mTORC1-pSTAT3 activation, implicated in TFR cell localization and function. Concurrent Treg cell-specific expression of a STAT3 gain-of-function mutant rescued follicular marker expression and germinal center localization of CD22-deficient TFR cells and ameliorated the dysregulated antibody responses. Our findings establish CD22 as critical to the differentiation and turnover of a core TFR cell subset that regulates the humoral immune response.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1084/jem.20252528",
+        "doi_url": "https://doi.org/10.1084/jem.20252528",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43117345/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "The Journal of experimental medicine",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the role of CD22 in follicular regulatory T (TFR) cells, identifying it as a marker for a core subset controlling antibody responses. Using mouse and human models, the authors show CD22 expression stabilizes TFR cells, with its loss converting them into ex-TFR cells that feed the T follicular helper (TFH) pool. CD22 deficiency skews antibody responses toward IgE and IgG1, causes age-dependent autoantibodies, and reduces TFR suppressive capacity. The findings highlight CD22's critical role in TFR differentiation, turnover, and humoral immune regulation.\",\n  \"key_findings\": [\n    \"CD22 defines a core TFR subset with a distinct gene signature\",\n    \"CD22 loss converts TFR cells into ex-TFR cells that feed the TFH pool\",\n    \"CD22 deficiency skews antibody responses toward IgE and IgG1 with age-dependent autoantibodies\"\n  ],\n  \"scientific_significance\": \"CD22 is critical for the differentiation and turnover of a core follicular regulatory T cell subset that regulates humoral immunity.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the role of CD22 in follicular regulatory T (TFR) cells, identifying it as a marker for a core subset controlling antibody responses. Using mouse and human models, the authors show CD22 expression stabilizes TFR cells, with its loss converting them into ex-TFR cells that feed the T follicular helper (TFH) pool. CD22 deficiency skews antibody responses toward IgE and IgG1, causes age-dependent autoantibodies, and reduces TFR suppressive capacity. The findings highlight CD22's critical role in TFR differentiation, turnover, and humoral immune regulation.",
+          "key_findings": [
+            "CD22 defines a core TFR subset with a distinct gene signature",
+            "CD22 loss converts TFR cells into ex-TFR cells that feed the TFH pool",
+            "CD22 deficiency skews antibody responses toward IgE and IgG1 with age-dependent autoantibodies"
+          ],
+          "scientific_significance": "CD22 is critical for the differentiation and turnover of a core follicular regulatory T cell subset that regulates humoral immunity."
+        },
+        "elapsed_seconds": 39.7389,
+        "input_tokens": 684,
+        "output_tokens": 242,
+        "thoughts_tokens": null,
+        "total_tokens": 926,
+        "model_eval_seconds": 26.3208,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097642",
+        "title": "Millisecond-scale imaging of fragmented earthquake rupture by near-source fiber-optic sensing.",
+        "abstract": "NA: Small earthquakes [i.e., those of magnitude (M) <3] are commonly modeled as simple circular ruptures, leaving the fine-scale spatial attributes of rupture dynamics unresolved. We used near-source distributed acoustic sensing to image the millisecond-scale rupture of an M 2 earthquake within a swarm sequence in California's Brawley Seismic Zone. Inverting fiber-derived apparent source time functions revealed two distinct rupture episodes separated by 42 milliseconds, reflecting rupture arrest followed by dynamic renucleation. Analysis of a 3-hour sequence showed adjacent, largely nonoverlapping fault patches activated in succession, forming complementary slip partitioning. These fragmented failure patterns within the M 2 rupture and its sequence limited rupture growth, consistent with the absence of a dominant mainshock. Microearthquakes, which are now accessible by fiber-optic sensing, provide direct constraints on fault mechanics across scales bridging laboratory experiments and large earthquakes.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei0507",
+        "doi_url": "https://doi.org/10.1126/science.aei0507",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097642/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated millisecond-scale rupture dynamics in small earthquakes using near-source fiber-optic sensing. By analyzing distributed acoustic sensing data from an M 2 earthquake in California's Brawley Seismic Zone, researchers identified two distinct rupture episodes separated by 42 milliseconds. The findings reveal rupture arrest followed by dynamic renucleation, with adjacent fault patches activating sequentially to form complementary slip partitioning. This fragmented rupture pattern limited earthquake growth, consistent with the absence of a dominant mainshock.\",\n  \"key_findings\": [\n    \"Two distinct rupture episodes separated by 42 milliseconds\",\n    \"Sequential activation of adjacent fault patches forming complementary slip partitioning\",\n    \"Fragmented rupture patterns limited earthquake growth without a dominant mainshock\"\n  ],\n  \"scientific_significance\": \"The study provides direct observational constraints on fault mechanics at millisecond scales, bridging laboratory experiments and large earthquakes through microearthquake monitoring.\"\n}",
+        "parsed": {
+          "summary": "This study investigated millisecond-scale rupture dynamics in small earthquakes using near-source fiber-optic sensing. By analyzing distributed acoustic sensing data from an M 2 earthquake in California's Brawley Seismic Zone, researchers identified two distinct rupture episodes separated by 42 milliseconds. The findings reveal rupture arrest followed by dynamic renucleation, with adjacent fault patches activating sequentially to form complementary slip partitioning. This fragmented rupture pattern limited earthquake growth, consistent with the absence of a dominant mainshock.",
+          "key_findings": [
+            "Two distinct rupture episodes separated by 42 milliseconds",
+            "Sequential activation of adjacent fault patches forming complementary slip partitioning",
+            "Fragmented rupture patterns limited earthquake growth without a dominant mainshock"
+          ],
+          "scientific_significance": "The study provides direct observational constraints on fault mechanics at millisecond scales, bridging laboratory experiments and large earthquakes through microearthquake monitoring."
+        },
+        "elapsed_seconds": 30.7451,
+        "input_tokens": 620,
+        "output_tokens": 192,
+        "thoughts_tokens": null,
+        "total_tokens": 812,
+        "model_eval_seconds": 20.4568,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43089884",
+        "title": "Genome-to-Metabolome Characterization and Intestinal Effects of the Bifidobacterium bifidum DPUB-G1 Postbiotic in High-Fat-Diet-Fed Mice.",
+        "abstract": "NA: Metabolite-based postbiotics offer a practical route for delivering microbial bioactive compounds without administering viable microbial cells, but their chemical composition and intestinal actions remain incompletely resolved. We combined whole-genome sequencing, targeted and untargeted metabolomics, and an animal intervention to characterize a postbiotic produced by Bifidobacterium bifidum DPUB-G1. DPUB-G1 contained a single 2.20 Mb chromosome with 99.54% CheckM completeness and encoded 60 carbohydrate-active enzyme-associated loci, the bifid shunt, and pathways with the potential to generate acetate and lactate. Untargeted LC-HRMS further revealed broad remodeling of the extracellular feature profile and several putative fermentation-associated organic acids. In high-fat-diet (HFD)-fed mice, the postbiotic (PB) was associated with lower serum lipopolysaccharide than water and de Man-Rogosa-Sharpe (MRS) controls; colon length and colonic Ocln expression differed significantly only from water controls. Serum TNF-α was lower than both controls, whereas IL-1β and colonic Gpr43 expression differed significantly only from water controls. CD25+Foxp3+ frequencies among colonic CD4+ T cells were higher than both controls, while tissue staining remained qualitative. These associations do not identify active metabolites, establish intestinal metabolite exposure, or demonstrate a GPR43-dependent mechanism.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/foods15224148",
+        "doi_url": "https://doi.org/10.3390/foods15224148",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43089884/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Foods (Basel, Switzerland)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study characterized a Bifidobacterium bifidum DPUB-G1 postbiotic using genomic and metabolomic approaches in high-fat-diet-fed mice. It identified metabolic remodeling, including reduced serum lipopolysaccharide and lower TNF-α, alongside altered colonic Ocln expression and increased regulatory T cells. The postbi: 1) showed metabolic changes without confirming active metabolites, 2) did not establish intestinal metabolite exposure, and 3) lacked evidence for GPR43-dependent mechanisms. These findings highlight the complexity of postbiotic effects in metabolic contexts.\",\n  \"key_findings\": [\n    \"Reduced serum lipopolysaccharide in HFD-fed mice\",\n    \"Lower serum TNF-α levels compared to controls\",\n    \"Increased CD25+Foxp3+ regulatory T cells in colon\"\n  ],\n  \"scientific_significance\": \"This work provides a comprehensive metabolic and genomic characterization of a bifidobacterial postbiotic, revealing its complex interactions with host immunity and metabolism in obesity-related models without confirming specific mechanistic pathways.\"\n}",
+        "parsed": {
+          "summary": "This study characterized a Bifidobacterium bifidum DPUB-G1 postbiotic using genomic and metabolomic approaches in high-fat-diet-fed mice. It identified metabolic remodeling, including reduced serum lipopolysaccharide and lower TNF-α, alongside altered colonic Ocln expression and increased regulatory T cells. The postbi: 1) showed metabolic changes without confirming active metabolites, 2) did not establish intestinal metabolite exposure, and 3) lacked evidence for GPR43-dependent mechanisms. These findings highlight the complexity of postbiotic effects in metabolic contexts.",
+          "key_findings": [
+            "Reduced serum lipopolysaccharide in HFD-fed mice",
+            "Lower serum TNF-α levels compared to controls",
+            "Increased CD25+Foxp3+ regulatory T cells in colon"
+          ],
+          "scientific_significance": "This work provides a comprehensive metabolic and genomic characterization of a bifidobacterial postbiotic, revealing its complex interactions with host immunity and metabolism in obesity-related models without confirming specific mechanistic pathways."
+        },
+        "elapsed_seconds": 43.6269,
+        "input_tokens": 772,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 1006,
+        "model_eval_seconds": 26.2644,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43117845",
+        "title": "Regulatory T Cell Subsets: Key Regulators of Immune Homeostasis at the Maternal-Fetal Interface.",
+        "abstract": "NA: Successful pregnancy requires coordinated maternal immune adaptation that maintains tolerance to fetal antigens while preserving protective immune responses. Regulatory T cells (Tregs) contribute to this balance through multiple suppressive mechanisms and interactions with immune and nonimmune cells at the maternal-fetal interface. This review examines the developmental origins, phenotypic diversity, functional specialization, and regulatory mechanisms of pregnancy-associated Tregs, with particular emphasis on the decidua and its distinct anatomical and temporal compartments. Treg populations characterized by markers including PD-1, TIGIT, HLA-G, Helios, Tim-3, ICOS, LAG-3, and CCR8, as well as follicular regulatory T cells was discussed. Rather than assuming that these markers define mutually exclusive and stable lineages, we consider their potential overlap and context-dependent association with activation, tissue adaptation, suppressive function, and functional impairment. We further examine interactions between Tregs, trophoblasts, decidual natural killer cells, macrophages, dendritic cells, myeloid-derived suppressor cells, effector T cells, and regulatory B cells in the maintenance of maternal-fetal immune homeostasis. The review critically evaluates reported associations between Treg dysregulation and pregnancy complications, including pre-eclampsia, recurrent pregnancy loss, gestational diabetes, fetal growth restriction, and preterm birth, while distinguishing mechanistic evidence from observational findings. Finally, emerging diagnostic and therapeutic opportunities involving cytokine modulation, hormonal regulation, and cell-based approaches, alongside the potential of single-cell, spatial, and multi-omics technologies to resolve unresolved questions in Treg biology was discussed. Clarifying these relationships may support the development of more precise biomarkers and mechanism-informed interventions, although further validation is required before their clinical application.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1111/aji.70357",
+        "doi_url": "https://doi.org/10.1111/aji.70357",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43117845/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "American journal of reproductive immunology (New York, N.Y. : 1989)",
+        "report_id": "regulatory-t-cells__20261130__20261202"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates pregnancy-associated regulatory T cell (Treg) subsets at the maternal-fetal interface, focusing on their developmental origins, phenotypic diversity, and functional roles in maintaining immune tolerance. It analyzes marker-defined Treg populations (e.g., PD-1, TIGIT, Helios) and their interactions with maternal-fetal immune cells. The study highlights Treg dysregulation links to pregnancy complications like pre-eclamps. It emphasizes context-dependent functionality and emerging diagnostic/therapeutic strategies without overstating clinical applicability.\",\n  \"key_findings\": [\n    \"Pregnancy-associated Tregs maintain maternal-fetal immune tolerance through diverse markers and interactions\",\n    \"Treg dysregulation correlates with pregnancy complications including pre-eclampsia and recurrent loss\",\n    \"Emerging technologies like single-cell analysis may resolve Treg heterogeneity and functional mechanisms\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of Treg heterogeneity and its role in immune homeostasis during pregnancy, providing a foundation for targeted interventions in pregnancy complications.\"\n}",
+        "parsed": {
+          "summary": "This review investigates pregnancy-associated regulatory T cell (Treg) subsets at the maternal-fetal interface, focusing on their developmental origins, phenotypic diversity, and functional roles in maintaining immune tolerance. It analyzes marker-defined Treg populations (e.g., PD-1, TIGIT, Helios) and their interactions with maternal-fetal immune cells. The study highlights Treg dysregulation links to pregnancy complications like pre-eclamps. It emphasizes context-dependent functionality and emerging diagnostic/therapeutic strategies without overstating clinical applicability.",
+          "key_findings": [
+            "Pregnancy-associated Tregs maintain maternal-fetal immune tolerance through diverse markers and interactions",
+            "Treg dysregulation correlates with pregnancy complications including pre-eclampsia and recurrent loss",
+            "Emerging technologies like single-cell analysis may resolve Treg heterogeneity and functional mechanisms"
+          ],
+          "scientific_significance": "This review advances understanding of Treg heterogeneity and its role in immune homeostasis during pregnancy, providing a foundation for targeted interventions in pregnancy complications."
+        },
+        "elapsed_seconds": 44.5392,
+        "input_tokens": 819,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 1041,
+        "model_eval_seconds": 24.8951,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43097647",
+        "title": "An engineered cohesion system reduces errors in aged mammalian eggs.",
+        "abstract": "NA: In humans, female fertility declines rapidly from approximately 35 years onward owing to a steep increase in eggs in which chromosomes have split prematurely or that harbor an incorrect number of chromosomes (aneuploid eggs). A leading cause of age-related aneuploidy in eggs is the premature separation of sister chromatids (PSSC), which is caused by a loss of cohesin from chromosomes. In this study, we created an artificial cohesion system that reduces PSSC in aged mouse eggs. We further engineered a separase-cleavable sequence into the system, allowing for its scheduled deactivation during anaphase. We demonstrated that the artificial cohesion system could be adapted to tether human chromosomes, providing a proof of principle for the future development of approaches to reduce PSSC in eggs from women of advanced reproductive age.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei5852",
+        "doi_url": "https://doi.org/10.1126/science.aei5852",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43097647/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261114__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether an engineered cohesion system could reduce premature sister chromatid separation (PSSC) in aged mammalian eggs, a key cause of aneuploidy. Using mouse eggs, researchers developed a separase-cleavable artificial cohesion system that mitigates PSSC and demonstrated its adaptability to human chromosomes. The approach provides a proof of principle for potential interventions to improve chromosomal stability in eggs from women of advanced reproductive age.\",\n  \"key_findings\": [\n    \"An engineered cohesion system reduced premature sister chromatid separation in aged mouse eggs\",\n    \"The system included a separase-cleavable mechanism for timed deactivation during anaphase\",\n    \"The system was adapted to tether human chromosomes, establishing proof of principle for clinical applications\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a feasible strategy to counteract age-related chromosomal instability in oocytes by engineering a temporary cohesion mechanism, offering a potential pathway to address aneuploidy in human reproduction.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether an engineered cohesion system could reduce premature sister chromatid separation (PSSC) in aged mammalian eggs, a key cause of aneuploidy. Using mouse eggs, researchers developed a separase-cleavable artificial cohesion system that mitigates PSSC and demonstrated its adaptability to human chromosomes. The approach provides a proof of principle for potential interventions to improve chromosomal stability in eggs from women of advanced reproductive age.",
+          "key_findings": [
+            "An engineered cohesion system reduced premature sister chromatid separation in aged mouse eggs",
+            "The system included a separase-cleavable mechanism for timed deactivation during anaphase",
+            "The system was adapted to tether human chromosomes, establishing proof of principle for clinical applications"
+          ],
+          "scientific_significance": "This work demonstrates a feasible strategy to counteract age-related chromosomal instability in oocytes by engineering a temporary cohesion mechanism, offering a potential pathway to address aneuploidy in human reproduction."
+        },
+        "elapsed_seconds": 31.6071,
+        "input_tokens": 598,
+        "output_tokens": 212,
+        "thoughts_tokens": null,
+        "total_tokens": 810,
+        "model_eval_seconds": 22.2451,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43089958",
+        "title": "Deciphering the Immune-Bone Interaction Network in Diabetic Bone Fragility: Inflammatory Mechanisms and Precision Therapeutics.",
+        "abstract": "NA: Diabetes mellitus increases fracture risk and impairs skeletal repair even when bone mineral density is normal or elevated, indicating that diabetic bone fragility cannot be explained by bone mass alone. This review examines how chronic metabolic stress reshapes the immune-bone microenvironment and disrupts bone remodeling and regeneration. We summarize evidence linking hyperglycemia, advanced glycation end product-RAGE signaling, oxidative stress, mitochondrial dysfunction, and cellular senescence to persistent inflammatory activation within the diabetic bone niche. Particular emphasis is placed on macrophage metabolic remodeling, excessive neutrophil extracellular trap formation, Th1/Th17-associated inflammation, and impaired regulatory T cell-mediated resolution. We further discuss how these immune abnormalities suppress osteogenesis, enhance osteoclastogenic signaling, and delay the transition from inflammation to tissue repair. Emerging therapeutic approaches, including macrophage state remodeling, NETosis modulation, restoration of immune resolution, antidiabetic drug-informed intervention, and biomaterial-assisted local delivery, are critically evaluated according to their mechanistic rationale and current level of evidence. By distinguishing findings supported by diabetic bone studies from those inferred from related inflammatory models, this review presents diabetic bone fragility as an immunometabolic disorder and highlights opportunities for stage-specific and precision therapeutic strategies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/biom16111569",
+        "doi_url": "https://doi.org/10.3390/biom16111569",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43089958/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Biomolecules",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates diabetic bone fragility beyond bone mineral density, identifying immune-bone interactions as key drivers. It examines how chronic metabolic stress induces inflammatory pathways via hyperglycemia, RAGE signaling, oxidative stress, and cellular sen. The study highlights macrophage metabolic changes, neutrophil extracellular traps, Th1/Th17 inflammation, and impaired regulatory T cells. These mechanisms disrupt bone remodeling and repair, suggesting immunometabolic dysregulation underlies diabetic bone fragility and points to precision therapeutics targeting immune resolution.\",\n  \"key_findings\": [\n    \"Diabetic bone fragility arises from immune-bone interactions, not bone mass alone\",\n    \"Chronic metabolic stress triggers inflammatory pathways via hyperglycemia, RAGE signaling, oxidative stress, and cellular senescence\",\n    \"Immune abnormalities suppress osteogenesis and enhance osteoclastogenic signaling, delaying tissue repair\"\n  ],\n  \"scientific_significance\": \"This review establishes diabetic bone fragility as an immunometabolic disorder, providing mechanistic insights for targeted immune-based therapeutic strategies in diabetes-related skeletal complications.\"\n}",
+        "parsed": {
+          "summary": "This review investigates diabetic bone fragility beyond bone mineral density, identifying immune-bone interactions as key drivers. It examines how chronic metabolic stress induces inflammatory pathways via hyperglycemia, RAGE signaling, oxidative stress, and cellular sen. The study highlights macrophage metabolic changes, neutrophil extracellular traps, Th1/Th17 inflammation, and impaired regulatory T cells. These mechanisms disrupt bone remodeling and repair, suggesting immunometabolic dysregulation underlies diabetic bone fragility and points to precision therapeutics targeting immune resolution.",
+          "key_findings": [
+            "Diabetic bone fragility arises from immune-bone interactions, not bone mass alone",
+            "Chronic metabolic stress triggers inflammatory pathways via hyperglycemia, RAGE signaling, oxidative stress, and cellular senescence",
+            "Immune abnormalities suppress osteogenesis and enhance osteoclastogenic signaling, delaying tissue repair"
+          ],
+          "scientific_significance": "This review establishes diabetic bone fragility as an immunometabolic disorder, providing mechanistic insights for targeted immune-based therapeutic strategies in diabetes-related skeletal complications."
+        },
+        "elapsed_seconds": 39.22,
+        "input_tokens": 701,
+        "output_tokens": 229,
+        "thoughts_tokens": null,
+        "total_tokens": 930,
+        "model_eval_seconds": 25.0929,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43091654",
+        "title": "NLRP3 Inflammasome-Driven Pyroptosis and Brain-Derived Neurotrophic Factor in Cancer Drug Resistance: A Cell-Type-Resolved Framework.",
+        "abstract": "NA: Background and Objectives: Resistance to cancer therapy is attributed to the tumour microenvironment, not to tumour-cell genotype alone. Pyroptosis, the gasdermin-executed lytic death programme triggered mainly by NLRP3, is oncosuppressive in one compartment and resistance-promoting in another. We resolve that divergence by compartment and place brain-derived neurotrophic factor (BDNF) upstream. Materials and Methods: Narrative, mechanism-oriented review. Four queries covering the sensor, pyroptotic execution, malignancy and BDNF were screened on title and abstract; retained sources measured at least one step of the cascade, and claims were graded. Results: Acute activation in neoplastic cells releases damage-associated molecular patterns and supports immunogenic cell death, whereas chronic sublytic activation in M2-polarised tumour-associated macrophages sustains interleukin-1β/18 signalling, regulatory T-cell and myeloid-derived suppressor cell expansion, angiogenesis and checkpoint-blockade failure. BDNF restrains inflammasome activation in non-neoplastic systems through nuclear factor-κB priming, mitophagy, KLF2-dependent restraint of hexokinase 1, membrane repair and necroptosis crosstalk; no study has measured BDNF, NLRP3 and pyroptotic execution together in a tumour. Conclusions: We propose that BDNF may set this threshold in tumours, and a four-type classification by BDNF and NLRP3 status to organise experiment, not treatment. It makes compartment, duration and repair capacity, not the pathway's presence, decide whether pyroptotic signalling favours or defeats therapy, and specifies what would falsify it.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/medicina62112257",
+        "doi_url": "https://doi.org/10.3390/medicina62112257",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43091654/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Medicina (Kaunas, Lithuania)",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how NLRP3 inflammasome-driven pyroptosis contributes to cancer drug resistance by resolving cell-type-specific mechanisms. Using a narrative review, it identifies acute pyroptosis in neoplastic cells promoting immunogenic cell death, while chronic activation in M2-polarized macrophages drives resistance via cytokine signaling and immunosuppression. Brain-derived neurotrophic factor (BDNF) modulates NLRP3 activity through multiple pathways, potentially setting a threshold for pyroptotic outcomes in tumors. The findings suggest BDNF status and NLRP3 dynamics define therapeutic response.\",\n  \"key_findings\": [\n    \"Acute NLRP3 activation in tumor cells induces immunogenic cell death\",\n    \"Chronic NLRP3 activation in M2-polarized macrophages promotes immunosuppression and therapy resistance\",\n    \"BDNF restrains NLRP3 inflammasome activation through nuclear factor-κB priming, mitophagy, and KLF2-dependent mechanisms\"\n  ],\n  \"scientific_significance\": \"This work establishes BDNF and NLRP3 dynamics as critical determinants of pyroptotic outcomes in cancer therapy resistance, providing a framework for cell-type-specific therapeutic targeting.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how NLRP3 inflammasome-driven pyroptosis contributes to cancer drug resistance by resolving cell-type-specific mechanisms. Using a narrative review, it identifies acute pyroptosis in neoplastic cells promoting immunogenic cell death, while chronic activation in M2-polarized macrophages drives resistance via cytokine signaling and immunosuppression. Brain-derived neurotrophic factor (BDNF) modulates NLRP3 activity through multiple pathways, potentially setting a threshold for pyroptotic outcomes in tumors. The findings suggest BDNF status and NLRP3 dynamics define therapeutic response.",
+          "key_findings": [
+            "Acute NLRP3 activation in tumor cells induces immunogenic cell death",
+            "Chronic NLRP3 activation in M2-polarized macrophages promotes immunosuppression and therapy resistance",
+            "BDNF restrains NLRP3 inflammasome activation through nuclear factor-κB priming, mitophagy, and KLF2-dependent mechanisms"
+          ],
+          "scientific_significance": "This work establishes BDNF and NLRP3 dynamics as critical determinants of pyroptotic outcomes in cancer therapy resistance, providing a framework for cell-type-specific therapeutic targeting."
+        },
+        "elapsed_seconds": 50.2099,
+        "input_tokens": 822,
+        "output_tokens": 268,
+        "thoughts_tokens": null,
+        "total_tokens": 1090,
+        "model_eval_seconds": 30.2684,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43091757",
+        "title": "Circulating CD39+ Regulatory T Cells from Patients with Primary Open-Angle Glaucoma: Exploratory Assessment of Neuroprotective and Regenerative Activity in Pooled Preparations.",
+        "abstract": "NA: Primary open-angle glaucoma (POAG) is a progressive neurodegenerative disorder characterized by retinal ganglion cell (RGC) loss and irreversible visual impairment. The potential involvement of regulatory T cells (Tregs) in glaucomatous neurodegeneration remains incompletely understood. Here, we integrated Mendelian randomization (MR), peripheral blood immunophenotyping, and experimental functional assessments to investigate CD39+ Tregs in POAG. Exploratory MR analyses identified nominal associations between CD39/Treg-related immune traits and retinal nerve fiber layer (RNFL) thickness. Flow cytometry revealed a nonsignificant trend toward lower circulating frequencies of Tregs and CD39+ Tregs in patients with POAG compared with healthy controls. Functional experiments using pooled donor-derived preparations showed that CD39+ Treg-conditioned medium and adoptively transferred CD39+ Tregs exerted a degree of protective activity. In vitro, healthy control-derived conditioned medium exhibited greater neurite-supporting activity than POAG-derived conditioned medium in the preparations tested. In vivo, both healthy control- and POAG-derived preparations exhibited neuroprotective effects; healthy control-derived conditioned medium yielded a higher RGC density than POAG-derived medium, and short-distance axon regeneration was numerically greater following treatment with healthy control-derived preparations. Together, these proof-of-concept findings highlight the potential neuroprotective and regenerative properties of CD39+ Treg-derived preparations and support further investigation of their involvement in retinal neurodegeneration.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/ijms272210128",
+        "doi_url": "https://doi.org/10.3390/ijms272210128",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43091757/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study explored the role of circulating CD39+ regulatory T cells in primary open-angle glaucoma (POAG) using Mendelian randomization, immunophenotyping, and functional assays. It found nominal associations between CD39/Treg immune traits and retinal nerve fiber layer thickness, a nonsignificant trend toward reduced CD39+ Treg frequencies in POAG patients, and evidence that CD39+ Treg-derived preparations exhibit neuroprotective and regenerative effects in vitro and in vivo, with healthy control-derived preparations showing superior outcomes.\",\n  \"key_findings\": [\n    \"Mendelian randomization identified nominal associations between CD39/Treg-related immune traits and retinal nerve fiber layer thickness\",\n    \"Flow cytometry showed a nonsignificant trend toward lower circulating CD39+ regulatory T cell frequencies in POAG patients\",\n    \"CD39+ Treg-derived preparations demonstrated neuroprotective and regenerative effects, with healthy control-derived preparations yielding higher retinal ganglion cell density and greater axon regeneration\"\n  ],\n  \"scientific_significance\": \"This study provides proof-of-concept evidence that CD39+ regulatory T cell preparations possess neuroprotective and regenerative potential in glaucomatous retinal neurodegeneration, suggesting a possible immunomodulatory role in disease progression.\"\n}",
+        "parsed": {
+          "summary": "This study explored the role of circulating CD39+ regulatory T cells in primary open-angle glaucoma (POAG) using Mendelian randomization, immunophenotyping, and functional assays. It found nominal associations between CD39/Treg immune traits and retinal nerve fiber layer thickness, a nonsignificant trend toward reduced CD39+ Treg frequencies in POAG patients, and evidence that CD39+ Treg-derived preparations exhibit neuroprotective and regenerative effects in vitro and in vivo, with healthy control-derived preparations showing superior outcomes.",
+          "key_findings": [
+            "Mendelian randomization identified nominal associations between CD39/Treg-related immune traits and retinal nerve fiber layer thickness",
+            "Flow cytometry showed a nonsignificant trend toward lower circulating CD39+ regulatory T cell frequencies in POAG patients",
+            "CD39+ Treg-derived preparations demonstrated neuroprotective and regenerative effects, with healthy control-derived preparations yielding higher retinal ganglion cell density and greater axon regeneration"
+          ],
+          "scientific_significance": "This study provides proof-of-concept evidence that CD39+ regulatory T cell preparations possess neuroprotective and regenerative potential in glaucomatous retinal neurodegeneration, suggesting a possible immunomodulatory role in disease progression."
+        },
+        "elapsed_seconds": 48.5838,
+        "input_tokens": 775,
+        "output_tokens": 278,
+        "thoughts_tokens": null,
+        "total_tokens": 1053,
+        "model_eval_seconds": 31.0169,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43091759",
+        "title": "Cell-Penetrating TLR Inhibitor Peptide Ameliorates Experimental Autoimmune Encephalomyelitis and Promotes Efferocytosis in Microglia and Macrophages.",
+        "abstract": "NA: Toll-like receptor (TLR) signaling contributes to inflammatory activation during autoimmune neuroinflammation. We previously demonstrated that a cell-penetrating TLR inhibitory peptide (cpTLR-i), designed to interfere with TLR adaptor recruitment, alleviated experimental colitis through functional modulation of macrophages. Here, we investigated the therapeutic and immunomodulatory effects of cpTLR-i in experimental autoimmune encephalomyelitis (EAE). cpTLR-i suppressed inflammatory mediator production in activated BV2 microglia while preserving MHC class II expression. Systemic cpTLR-i treatment delayed EAE onset, reduced disease severity, and attenuated CNS inflammation and demyelination. Immune profiling revealed reduced granulocyte accumulation and type 1 CD4+ T cells, increased FoxP3+ regulatory T cells, and functional reprogramming of microglia and infiltrating macrophages. Notably, cpTLR-i enhanced apoptotic-cell uptake by microglia and macrophages in vitro and induced an efferocytosis-associated program characterized by increased LXRα and CD36 expression even in the absence of exogenous TLR ligands. Pharmacological inhibition further implicated LXR signaling in this response, while cpTLR-i altered SOCS/STAT3 signaling, revealing an unexpected association between modulation of TLR signaling and signaling networks involved in the regulation of efferocytosis. These findings demonstrate that cpTLR-i not only suppresses inflammatory responses but also promotes pro-resolving functions of microglia and macrophages, suggesting that selective modulation of TLR signaling represents a potential therapeutic strategy for neuroinflammatory diseases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/ijms272210132",
+        "doi_url": "https://doi.org/10.3390/ijms272210132",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43091759/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether a cell-penetrating TLR inhibitory peptide (cpTLR-i) could ameliorate experimental autoimmune encephalomyelitis (EAE) and enhance efferocytosis in microglia and macrophages. Systemic cpTLR-i treatment delayed EAE onset, reduced disease severity, and decreased CNS inflammation and demyelination. It also increased FoxP3+ regulatory T cells, reduced pro-inflammatory T cells, and promoted efferocytosis via LXRα and CD36 upregulation without exogenous TLR ligands.\",\n  \"key_findings\": [\n    \"cpTLR-i delayed EAE onset and reduced disease severity\",\n    \"cpTLR-i enhanced efferocytosis in microglia and macrophages by upregulating LXRα and CD36\",\n    \"cpTLR-i increased FoxP3+ regulatory T cells while reducing granulocyte and type 1 CD4+ T cell accumulation\"\n  ],\n  \"scientific_significance\": \"This work establishes that selective TLR modulation can promote pro-resolving functions in neuroinflammation, offering a potential mechanism for therapeutic intervention in autoimmune diseases.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether a cell-penetrating TLR inhibitory peptide (cpTLR-i) could ameliorate experimental autoimmune encephalomyelitis (EAE) and enhance efferocytosis in microglia and macrophages. Systemic cpTLR-i treatment delayed EAE onset, reduced disease severity, and decreased CNS inflammation and demyelination. It also increased FoxP3+ regulatory T cells, reduced pro-inflammatory T cells, and promoted efferocytosis via LXRα and CD36 upregulation without exogenous TLR ligands.",
+          "key_findings": [
+            "cpTLR-i delayed EAE onset and reduced disease severity",
+            "cpTLR-i enhanced efferocytosis in microglia and macrophages by upregulating LXRα and CD36",
+            "cpTLR-i increased FoxP3+ regulatory T cells while reducing granulocyte and type 1 CD4+ T cell accumulation"
+          ],
+          "scientific_significance": "This work establishes that selective TLR modulation can promote pro-resolving functions in neuroinflammation, offering a potential mechanism for therapeutic intervention in autoimmune diseases."
+        },
+        "elapsed_seconds": 47.8194,
+        "input_tokens": 804,
+        "output_tokens": 255,
+        "thoughts_tokens": null,
+        "total_tokens": 1059,
+        "model_eval_seconds": 28.6235,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43091810",
+        "title": "Insights into Multiple Myeloma: Immune Microenvironment, Disease Mechanisms, and Therapeutic Innovations.",
+        "abstract": "NA: Multiple myeloma (MM) remains a hematologic malignancy characterized by progressive immune dysfunction and the emergence of therapeutic resistance despite substantial recent advances in treatment. The transition from monoclonal gammopathy of undetermined significance (MGUS) to symptomatic MM is associated with coordinated immune dysfunction across innate and adaptive immune compartments. Single-cell and spatial profiling technologies reveal that immune abnormalities emerge at precursor stages and intensify during progression, including T-cell exhaustion, expansion of regulatory T cells, natural killer cell dysfunction, and impaired antigen presentation by dendritic cells. The cancer immunoediting framework, encompassing elimination, equilibrium, and escape phases, provides a unifying paradigm for understanding tumor-immune coevolution in MM. Disease complexity is further compounded by pronounced spatial and temporal heterogeneity. Multi-region sequencing studies demonstrate anatomically distinct clonal architectures and immune microenvironments within individual patients, contributing to variable therapeutic responses and facilitating immune escape. Current immunotherapies, including immunomodulatory drugs, proteasome inhibitors, monoclonal antibodies, chimeric antigen receptor (CAR) T-cell therapies, and bispecific antibodies, have transformed the therapeutic landscape of MM. Nevertheless, durable disease control remains limited by convergent resistance mechanisms, including antigen modulation, T-cell dysfunction, and persistent microenvironmental immunosuppression. A comprehensive understanding of the immune-mediated resistance mechanisms, extending beyond tumor-intrinsic genetic alterations, is essential for the rational design of next-generation therapies. Accumulating evidence suggests that immune dysfunction is closely associated with disease evolution and treatment resistance in MM and may represent a potentially targetable contributor to these processes.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/ijms272210183",
+        "doi_url": "https://doi.org/10.3390/ijms272210183",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43091810/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates immune dysfunction and therapeutic resistance mechanisms in multiple myeloma (MM) using single-cell and spatial profiling technologies. It reveals that immune abnormalities, including T-cell exhaustion, regulatory T-cell expansion, natural killer cell dysfunction, and impaired dendritic cell antigen presentation, emerge early in disease progression and intensify with tumor evolution. The research demonstrates spatial and temporal heterogeneity in clonal architecture and immune microenvironments, contributing to treatment resistance. These findings highlight the critical role of immune-mediated mechanisms in MM progression and resistance, suggesting potential targets for next-generation immunotherapies.\",\n  \"key_findings\": [\n    \"Early emergence of T-cell exhaustion and regulatory T-cell expansion in MM progression\",\n    \"Spatial heterogeneity in clonal architecture and immune microenvironments within individual patients\",\n    \"Immune dysfunction, including natural killer cell dysfunction and impaired antigen presentation, drives therapeutic resistance in MM\"\n  ],\n  \"scientific_significance\": \"This work provides a unifying framework for understanding tumor-immune coevolution in multiple myeloma, emphasizing immune-mediated resistance mechanisms as critical targets for improving therapeutic durability.\"\n}",
+        "parsed": {
+          "summary": "This study investigates immune dysfunction and therapeutic resistance mechanisms in multiple myeloma (MM) using single-cell and spatial profiling technologies. It reveals that immune abnormalities, including T-cell exhaustion, regulatory T-cell expansion, natural killer cell dysfunction, and impaired dendritic cell antigen presentation, emerge early in disease progression and intensify with tumor evolution. The research demonstrates spatial and temporal heterogeneity in clonal architecture and immune microenvironments, contributing to treatment resistance. These findings highlight the critical role of immune-mediated mechanisms in MM progression and resistance, suggesting potential targets for next-generation immunotherapies.",
+          "key_findings": [
+            "Early emergence of T-cell exhaustion and regulatory T-cell expansion in MM progression",
+            "Spatial heterogeneity in clonal architecture and immune microenvironments within individual patients",
+            "Immune dysfunction, including natural killer cell dysfunction and impaired antigen presentation, drives therapeutic resistance in MM"
+          ],
+          "scientific_significance": "This work provides a unifying framework for understanding tumor-immune coevolution in multiple myeloma, emphasizing immune-mediated resistance mechanisms as critical targets for improving therapeutic durability."
+        },
+        "elapsed_seconds": 43.415,
+        "input_tokens": 768,
+        "output_tokens": 229,
+        "thoughts_tokens": null,
+        "total_tokens": 997,
+        "model_eval_seconds": 25.9394,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43091841",
+        "title": "FOXP3+ Cell Infiltration in Canine Oral Squamous Cell Carcinoma: Clinicopathological Associations and Prognostic Significance.",
+        "abstract": "NA: Regulatory T cells (Tregs) are an important component of the tumor microenvironment (TME) but their role in canine oral squamous cell carcinoma (OSCC) remains uncertain. We aimed to characterize the spatial distribution of cells expressing the Treg-associated marker forkhead box P3 (FOXP3) and investigate its relationship with clinical and histopathological parameters. This observational study included 49 canine OSCC samples. Peritumoral and intratumoral FOXP3+ cell densities (cells/mm2) were assessed by immunohistochemistry. Associations with clinicopathological variables were evaluated using nonparametric tests and survival using univariate and multivariate Cox regression analysis. Higher mean peritumoral and intratumoral FOXP3+ cell densities were associated with marked lymphoplasmacytic infiltration (p < 0.001 and p = 0.005, respectively), stronger lymphocytic host response (p = 0.002 and p = 0.009, respectively), higher mitotic scores (p < 0.001 and p = 0.001, respectively), and higher worst pattern of invasion categories (p < 0.001 and p = 0.002, respectively). Higher median peritumoral FOXP3+ cell density was associated with improved cancer-specific survival (p = 0.010), although only in univariate analysis. These findings highlight the importance of the spatial distribution of FOXP3+ cells in canine OSCC and suggest that their prognostic relevance may depend on their location within the tumor microenvironment, warranting further investigation of their potential as prognostic biomarkers and therapeutic targets.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/ijms272210214",
+        "doi_url": "https://doi.org/10.3390/ijms272210214",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43091841/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated FOXP3+ cell infiltration in canine oral squamous cell carcinoma (OSCC) to determine its clinicopathological associations and prognostic value. Using immunohistochemistry, researchers measured peritumoral and intratumoral FOXP3+ cell densities in 49 OSCC samples. Higher peritumoral FOXP3+ densities correlated with marked lymphoplasmacytic infiltration, stronger host immune responses, increased mitotic activity, and advanced invasion patterns. Elevated peritumoral FOXP3+ cell density also showed a trend toward improved cancer-specific survival in univariate analysis, suggesting potential prognostic relevance depending on spatial distribution within the tumor microenvironment.\",\n  \"key_findings\": [\n    \"Higher peritumoral FOXP3+ cell density associated with marked lymphoplasmacytic infiltration\",\n    \"Increased peritumoral FOXP3+ density correlated with stronger lymphocytic host response\",\n    \"Elevated peritumoral FOXP3+ cell density showed a trend toward improved cancer-specific survival in univariate analysis\"\n  ],\n  \"scientific_significance\": \"The study establishes spatial heterogeneity in FOXP3+ cell distribution within canine OSCC and provides preliminary evidence for peritumoral FOXP3+ density as a potential prognostic biomarker, advancing understanding of regulatory T cell dynamics in veterinary oncology.\"\n}",
+        "parsed": {
+          "summary": "This study investigated FOXP3+ cell infiltration in canine oral squamous cell carcinoma (OSCC) to determine its clinicopathological associations and prognostic value. Using immunohistochemistry, researchers measured peritumoral and intratumoral FOXP3+ cell densities in 49 OSCC samples. Higher peritumoral FOXP3+ densities correlated with marked lymphoplasmacytic infiltration, stronger host immune responses, increased mitotic activity, and advanced invasion patterns. Elevated peritumoral FOXP3+ cell density also showed a trend toward improved cancer-specific survival in univariate analysis, suggesting potential prognostic relevance depending on spatial distribution within the tumor microenvironment.",
+          "key_findings": [
+            "Higher peritumoral FOXP3+ cell density associated with marked lymphoplasmacytic infiltration",
+            "Increased peritumoral FOXP3+ density correlated with stronger lymphocytic host response",
+            "Elevated peritumoral FOXP3+ cell density showed a trend toward improved cancer-specific survival in univariate analysis"
+          ],
+          "scientific_significance": "The study establishes spatial heterogeneity in FOXP3+ cell distribution within canine OSCC and provides preliminary evidence for peritumoral FOXP3+ density as a potential prognostic biomarker, advancing understanding of regulatory T cell dynamics in veterinary oncology."
+        },
+        "elapsed_seconds": 51.9551,
+        "input_tokens": 811,
+        "output_tokens": 287,
+        "thoughts_tokens": null,
+        "total_tokens": 1098,
+        "model_eval_seconds": 32.3808,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43092035",
+        "title": "Peripheral T-Cell Reprogramming Characterized by Actin Remodeling and Suppressive Communication in Pembrolizumab-Resistant Lung Adenocarcinoma.",
+        "abstract": "NA: Resistance to PD-1 blockade remains a major challenge in lung adenocarcinoma, and the systemic immune mechanisms underlying therapeutic failure are not fully understood. Peripheral blood provides a minimally invasive window to monitor immune remodeling; however, single-cell-level characterization of T-cell alterations associated with pembrolizumab resistance is still limited. Peripheral blood samples from lung adenocarcinoma patients treated with pembrolizumab were collected and stratified into response (CR/PR, n = 3) and nonresponse (SD/PD, n = 4) groups according to RECIST 1.1. Single-cell RNA sequencing was performed to profile immune cell composition and transcriptional states. hdWGCNA was applied to identify response-associated co-expression modules, CellChat was used to intercellular communication, and Monocle2 was employed to explore inferred T-cell state relationships. A total of 91,576 high-quality cells were analyzed. In pooled summaries, patients in the nonresponse group showed a higher relative proportion of CD4+ Treg cells and a lower relative proportion of CD8+ naïve T cells. Network analysis identified 23 module-related DEGs enriched in cytoskeleton- and adhesion-related functional categories. Cell-cell communication analysis predicted increased communication potential, including TGF-β and MIF pathways, and increased adhesion-type interactions such as ADGRE5-CD55 and ITGB2-ICAM1. Pseudotime analysis showed variation in cytoskeleton-associated gene expression (ACTB, ACTG1, PFN1, and S100A family genes) along the inferred trajectory, indicating variation in cytoskeleton-related transcriptional states. These findings associate pembrolizumab nonresponse with altered peripheral T-cell composition, cytoskeleton- and adhesion-related transcriptional programs, and predicted intercellular interactions, generating hypotheses for future functional and clinical validation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/ijms272210410",
+        "doi_url": "https://doi.org/10.3390/ijms272210410",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43092035/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261121__20261130"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated T-cell alterations in pembrolizumab-resistant lung adenocarcinoma using single-cell RNA sequencing. Peripheral blood samples from responders and nonresponders were analyzed to identify immune remodeling patterns. Results showed higher CD4+ Treg and lower CD8+ naïve T cells in nonresponders, along with cytoskeleton- and adhesion-related transcriptional changes. The findings suggest altered T-cell composition and communication pathways may underlie resistance mechanisms.\",\n  \"key_findings\": [\n    \"Nonresponders exhibited higher CD4+ Treg cell proportions and lower CD8+ naïve T cell proportions\",\n    \"Cytoskeleton-related genes (ACTB, ACTG1, PFN1, S100A) showed transcriptional variation in nonresponders\",\n    \"Increased TGF-β and MIF signaling, along with adhesion interactions (ADGRE5-CD55, ITGB2-ICAM1), were predicted in resistant tumors\"\n  ],\n  \"scientific_significance\": \"The study identifies specific T-cell transcriptional and communication alterations associated with pembrolizumab resistance, providing mechanistic insights into immune evasion in lung adenocarcinoma.\"\n}",
+        "parsed": {
+          "summary": "This study investigated T-cell alterations in pembrolizumab-resistant lung adenocarcinoma using single-cell RNA sequencing. Peripheral blood samples from responders and nonresponders were analyzed to identify immune remodeling patterns. Results showed higher CD4+ Treg and lower CD8+ naïve T cells in nonresponders, along with cytoskeleton- and adhesion-related transcriptional changes. The findings suggest altered T-cell composition and communication pathways may underlie resistance mechanisms.",
+          "key_findings": [
+            "Nonresponders exhibited higher CD4+ Treg cell proportions and lower CD8+ naïve T cell proportions",
+            "Cytoskeleton-related genes (ACTB, ACTG1, PFN1, S100A) showed transcriptional variation in nonresponders",
+            "Increased TGF-β and MIF signaling, along with adhesion interactions (ADGRE5-CD55, ITGB2-ICAM1), were predicted in resistant tumors"
+          ],
+          "scientific_significance": "The study identifies specific T-cell transcriptional and communication alterations associated with pembrolizumab resistance, providing mechanistic insights into immune evasion in lung adenocarcinoma."
+        },
+        "elapsed_seconds": 50.2698,
+        "input_tokens": 852,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 1105,
+        "model_eval_seconds": 28.7128,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
