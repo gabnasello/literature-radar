@@ -1,0 +1,981 @@
+{
+  "schema_version": 1,
+  "run_id": "20261207T163651Z",
+  "generated_at_utc": "2026-12-07 16:52:35 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 53,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43118929",
+        "title": "Retroelement-specific tissue-resident CD8+ T cells control skin repair and predisposition to inflammation.",
+        "abstract": "NA: T cells that reside in barrier tissues contribute to pathogen defense and shape tissue physiology. Here, we examined the nature of antigens recognized by skin-resident T cells. Exposure to exogenous stressors, including non-inflammatory detergents, promoted the accumulation of skin-resident CD8+ T cells bearing gene expression signatures associated with type 17 immunity. These cells were tightly controlled by local regulatory T cells and promoted both wound repair and psoriasiform inflammation in a context-dependent manner. CD8+ T cell responses to sterile stressors suggested self-reactivity, including reactivity toward endogenous retroelements (EREs). Langerhans cells were required for CD8+ T cell accumulation in the skin and uniquely exhibited high ERE expression that increased further upon exogenous stress. CD8+ T cells reactive to LINE-1 elements were detectable at baseline and became a substantial fraction of skin T cell responses induced by both subclinical and pathogenic stress. Thus, tissue-restricted retroelement-specific T cells actively contribute to the peripheral T cell repertoire, with implications for tissue immune contexture and inflammation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.11.004",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.11.004",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43118929/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunity",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how skin-resident CD8+ T cells recognize antigens and influence tissue repair and inflammation. Using exogenous stressors like detergents, researchers found that stressors promote accumulation of CD8+ T cells with type 17 immunity signatures, which are regulated by local regulatory T cells. These cells facilitate wound healing but can also drive psoriasiform inflammation. The study identified retroelement-specific CD8+ T cells, particularly those reactive to LINE-1 elements, which are detectable at baseline and expand during stress, suggesting a role in tissue immune contexture and inflammation regulation.\",\n  \"key_findings\": [\n    \"Skin-resident CD8+ T cells with type 17 immunity signatures accumulate in response to non-inflammatory stressors\",\n    \"These cells are regulated by local regulatory T cells and promote both wound repair and psoriasiform inflammation\",\n    \"Retroelement-specific CD8+ T cells, particularly LINE-1 reactive cells, expand during stress and are detectable at baseline\"\n  ],\n  \"scientific_significance\": \"The discovery of tissue-restricted retroelement-specific CD8+ T cells provides insight into how endogenous retroelements influence peripheral immune responses and tissue homeostasis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how skin-resident CD8+ T cells recognize antigens and influence tissue repair and inflammation. Using exogenous stressors like detergents, researchers found that stressors promote accumulation of CD8+ T cells with type 17 immunity signatures, which are regulated by local regulatory T cells. These cells facilitate wound healing but can also drive psoriasiform inflammation. The study identified retroelement-specific CD8+ T cells, particularly those reactive to LINE-1 elements, which are detectable at baseline and expand during stress, suggesting a role in tissue immune contexture and inflammation regulation.",
+          "key_findings": [
+            "Skin-resident CD8+ T cells with type 17 immunity signatures accumulate in response to non-inflammatory stressors",
+            "These cells are regulated by local regulatory T cells and promote both wound repair and psoriasiform inflammation",
+            "Retroelement-specific CD8+ T cells, particularly LINE-1 reactive cells, expand during stress and are detectable at baseline"
+          ],
+          "scientific_significance": "The discovery of tissue-restricted retroelement-specific CD8+ T cells provides insight into how endogenous retroelements influence peripheral immune responses and tissue homeostasis."
+        },
+        "elapsed_seconds": 44.5349,
+        "input_tokens": 663,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 916,
+        "model_eval_seconds": 25.4709,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43120043",
+        "title": "A validated digital prostate model for clinical decision support.",
+        "abstract": "NA: Digital organs are artificial intelligence frameworks that learn to forecast disease progression from large-scale clinical and molecular data, and represent a promising approach for predicting the long-term course of complex, multifactorial diseases in individual patients. Here we present a digital organ for the prostate, the digital prostate model (DPM). Our DPM was developed and evaluated using data from over 200,000 individuals from a large multi-centre consortium and externally validated on public datasets; it integrates clinical records, multi-omics, magnetic resonance imaging and digital pathology into a single model spanning the full spectrum of prostate health. The model was highly accurate in diagnosis, staging, prediction of future disease onset, patient-specific treatment efficacy and stratified long-term cancer prognosis, and further largely retained performance on external validation. More broadly, the DPM provides a generalizable blueprint for organ-specific digital models, pointing towards more personalized, data-driven clinical decision-making across medicine.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41551-026-01839-9",
+        "doi_url": "https://doi.org/10.1038/s41551-026-01839-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43120043/",
+        "journal_id": "nature-biomedical-engineering",
+        "journal_name": "Nature Biomedical Engineering",
+        "report_id": "nature-biomedical-engineering__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed and validated a digital prostate model (DPM) using multi-centre data from over 200,00:00 individuals. The model integrates clinical records, multi-omics, MRI, and digital pathology to predict prostate disease progression, diagnosis, staging, treatment efficacy, and cancer prognosis. It demonstrated high accuracy in these tasks and retained performance on external datasets, offering a blueprint for personalized clinical decision support across organ systems.\",\n  \"key_findings\": [\n    \"The DPM integrates clinical records, multi-omics, MRI, and digital pathology into a single model\",\n    \"The model achieved high accuracy in diagnosis, staging, treatment efficacy, and cancer prognosis prediction\",\n    \"External validation confirmed the model's robust performance across diverse datasets\"\n  ],\n  \"scientific_significance\": \"The digital prostate model provides a generalizable framework for organ-specific digital models, advancing personalized, data-driven clinical decision-making in complex disease management.\"\n}",
+        "parsed": {
+          "summary": "This study developed and validated a digital prostate model (DPM) using multi-centre data from over 200,00:00 individuals. The model integrates clinical records, multi-omics, MRI, and digital pathology to predict prostate disease progression, diagnosis, staging, treatment efficacy, and cancer prognosis. It demonstrated high accuracy in these tasks and retained performance on external datasets, offering a blueprint for personalized clinical decision support across organ systems.",
+          "key_findings": [
+            "The DPM integrates clinical records, multi-omics, MRI, and digital pathology into a single model",
+            "The model achieved high accuracy in diagnosis, staging, treatment efficacy, and cancer prognosis prediction",
+            "External validation confirmed the model's robust performance across diverse datasets"
+          ],
+          "scientific_significance": "The digital prostate model provides a generalizable framework for organ-specific digital models, advancing personalized, data-driven clinical decision-making in complex disease management."
+        },
+        "elapsed_seconds": 25.2187,
+        "input_tokens": 621,
+        "output_tokens": 199,
+        "thoughts_tokens": null,
+        "total_tokens": 820,
+        "model_eval_seconds": 19.3466,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43139927",
+        "title": "Acoustic tumour paint for real-time imaging, surgical guidance and recurrence monitoring of brain tumours with ultrasound.",
+        "abstract": "NA: The rapid growth, invasiveness and resistance to treatment of glioblastoma multiforme (GBM) underscore the urgent need for improved diagnostics and therapies. Current surgical practice is limited by challenges with intraoperative imaging, while recurrence monitoring requires highly sensitive and accurate but expensive magnetic resonance or nuclear imaging scans. Here we introduce 'acoustic tumour paint', an approach to labelling brain tumours for imaging using ultrasound, a widely accessible, real-time and cost-effective imaging modality. We show that gas vesicles (GVs)-natural air-filled protein nanostructures-preferentially accumulate in brain tumours following systemic administration in syngeneic and xenograft mouse models of GBM. This enables real-time tumour visualization during surgery and postoperative monitoring of recurrence. We characterize GV uptake and clearance within tumours and support clinical translatability by documenting non-toxic repeated administration. We also demonstrate the potential for postoperative monitoring in humans by imaging GVs through both an intact human skull segment and a skull prosthesis approved by the US Food and Drug Administration. Acoustic tumour paint has the potential to enhance diagnostic accuracy, improve surgical outcomes and expand access to postoperative monitoring, ultimately contributing to extended survival in patients with GBM.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41551-026-01851-z",
+        "doi_url": "https://doi.org/10.1038/s41551-026-01851-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139927/",
+        "journal_id": "nature-biomedical-engineering",
+        "journal_name": "Nature Biomedical Engineering",
+        "report_id": "nature-biomedical-engineering__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the limitations of current GBM diagnostics and surgery by introducing acoustic tumour paint, a system using ultrasound to label brain tumours with gas vesicles (GVs). GVs preferentially accumulate in GBM tumours in mouse models, enabling real-time surgical visualization and recurrence monitoring. The approach demonstrates non-toxic repeated administration and imaging through human skull segments, offering a cost-effective, accessible method for improved GBM management.\",\n  \"key_findings\": [\n    \"Gas vesicles accumulate preferentially in gliobusing multiforme tumours in preclinical models\",\n    \"Acoustic tumour paint enables real-time surgical visualization and postoperative recurrence monitoring\",\n    \"The system supports non-toxic repeated administration and imaging through human skull segments\"\n  ],\n  \"scientific_significance\": \"This approach provides a cost-effective, real-time imaging solution for brain tumour detection and monitoring, potentially improving surgical precision and recurrence assessment in glioblastoma multiforme.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the limitations of current GBM diagnostics and surgery by introducing acoustic tumour paint, a system using ultrasound to label brain tumours with gas vesicles (GVs). GVs preferentially accumulate in GBM tumours in mouse models, enabling real-time surgical visualization and recurrence monitoring. The approach demonstrates non-toxic repeated administration and imaging through human skull segments, offering a cost-effective, accessible method for improved GBM management.",
+          "key_findings": [
+            "Gas vesicles accumulate preferentially in gliobusing multiforme tumours in preclinical models",
+            "Acoustic tumour paint enables real-time surgical visualization and postoperative recurrence monitoring",
+            "The system supports non-toxic repeated administration and imaging through human skull segments"
+          ],
+          "scientific_significance": "This approach provides a cost-effective, real-time imaging solution for brain tumour detection and monitoring, potentially improving surgical precision and recurrence assessment in glioblastoma multiforme."
+        },
+        "elapsed_seconds": 28.4906,
+        "input_tokens": 696,
+        "output_tokens": 203,
+        "thoughts_tokens": null,
+        "total_tokens": 899,
+        "model_eval_seconds": 20.6121,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43118514",
+        "title": "CAR-engineered regulatory T cells for autoimmune hemolytic anemia: a novel strategy to restore immune tolerance.",
+        "abstract": "NA: Autoimmune hemolytic anemia (AIHA) involves immune-mediated red blood cell destruction driven by breakdown of central and peripheral tolerance. Current therapies-corticosteroids, rituximab, splenectomy, complement inhibitors (sutimlimab), and B-cell signaling agents-rely on nonspecific immunosuppression, with relapse in ~50% of first-line corticosteroid patients. A January 2026 NEJM phase 1 study demonstrated CD19-directed CAR T-cell therapy achieves complete remission in all 11 multirefractory AIHA patients (median drug-free remission: 11.5 months), establishing proof of concept. However, relapse mechanisms involve HLA-DRB5+ B-cell/CD4+ T-cell crosstalk and BCMA+ plasma cells, not addressed by B-cell depletion alone. Chimeric antigen receptor (CAR)-engineered regulatory T cells (Tregs) targeting RBC antigens (Rh-system, glycophorin A, I/i determinants) represent a hypothetical strategy to restore antigen-specific tolerance without systemic immunosuppression. Preclinical successes in SLE, EAE, type 1 diabetes, colitis, and vitiligo, plus clinical data from kidney transplantation (STEADFAST/TX200) and rheumatoid arthritis (REGULATE-RA/SBT-77-7101), support translational plausibility. This review synthesizes AIHA immunopathology (Treg/Th17 and Tfh/Tfr imbalances), evaluates current therapies, and proposes a hypothesis-generating framework for CAR-Treg investigation, encompassing target selection, construct design, manufacturing, and safety challenges. Statements are explicitly labeled as established (direct AIHA data), extrapolated (analogous diseases), or hypothetical (untested proposals). Preclinical experiments and decision criteria required for validation are specified.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.intimp.2026.117777",
+        "doi_url": "https://doi.org/10.1016/j.intimp.2026.117777",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43118514/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International immunopharmacology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines autoimmune hemolytic an.emia (AIHA) pathophysiology, evaluating current therapies and proposing CAR-engineered regulatory T cells (Tregs) targeting red blood cell antigens as a strategy to restore antigen-specific tolerance. It highlights preclinical successes in multiple autoimmune conditions and clinical data from kidney and rheumatoid arthritis trials, suggesting a hypothesis-generating framework for CAR-Treg development in AIHA without systemic immunosuppression.\",\n  \"key_findings\": [\n    \"CAR-engineered Tregs targeting RBC antigens could restore antigen-specific tolerance in AIHA\",\n    \"Preclinical successes in SLE, EAE, diabetes, colitis, and vitiligo support translational plausibility\",\n    \"Clinical data from kidney transplantation (STEADFAST/TX200) and rheumatoid arthritis (REGULATE-RA) indicate potential efficacy\"\n  ],\n  \"scientific_significance\": \"This study provides a hypothesis-generating framework for developing antigen-specific CAR-Treg therapies in AIHA, potentially overcoming limitations of current immunosuppressive approaches by restoring immune tolerance without systemic suppression.\"\n}",
+        "parsed": {
+          "summary": "This review examines autoimmune hemolytic an.emia (AIHA) pathophysiology, evaluating current therapies and proposing CAR-engineered regulatory T cells (Tregs) targeting red blood cell antigens as a strategy to restore antigen-specific tolerance. It highlights preclinical successes in multiple autoimmune conditions and clinical data from kidney and rheumatoid arthritis trials, suggesting a hypothesis-generating framework for CAR-Treg development in AIHA without systemic immunosuppression.",
+          "key_findings": [
+            "CAR-engineered Tregs targeting RBC antigens could restore antigen-specific tolerance in AIHA",
+            "Preclinical successes in SLE, EAE, diabetes, colitis, and vitiligo support translational plausibility",
+            "Clinical data from kidney transplantation (STEADFAST/TX200) and rheumatoid arthritis (REGULATE-RA) indicate potential efficacy"
+          ],
+          "scientific_significance": "This study provides a hypothesis-generating framework for developing antigen-specific CAR-Treg therapies in AIHA, potentially overcoming limitations of current immunosuppressive approaches by restoring immune tolerance without systemic suppression."
+        },
+        "elapsed_seconds": 36.3466,
+        "input_tokens": 841,
+        "output_tokens": 233,
+        "thoughts_tokens": null,
+        "total_tokens": 1074,
+        "model_eval_seconds": 24.7307,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43073348",
+        "title": "Biophysical brain twins map the phenotype-expotype architecture of ageing and dementia.",
+        "abstract": "NA: Biophysical whole-brain models may reveal causal links between neural dynamics and biological-environmental variation, yet no framework has explained how these factors become embedded in mechanistic dynamics. Here we develop individualized biophysical digital twins mechanistically linked to phenotypes and expotypes (that is, combinations of exposomal influences) leveraging resting-state functional magnetic resonance imaging data (n = 6,986, 16 countries) of healthy controls and participants with mild cognitive impairment, Alzheimer's disease and frontotemporal dementia. Personalized twins improved goodness-of-fit over group-level models. They reproduced structure-function coupling between regional excitability and brain volume, captured age, sex and neurodegeneration, and encoded 68 expotypes. Associations remained robust after controlling for demographics, data quality, model fit and scanner/site, with the strongest effects for social and physical (pollution) exposomes. We release an open resource (empirical data, code, >3 million simulations) for future research. These findings ground phenotypic-exposomic variation in individualized biophysical twins, enabling in silico testing of mechanisms and potential model-informed interventions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41551-026-01823-3",
+        "doi_url": "https://doi.org/10.1038/s41551-026-01823-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43073348/",
+        "journal_id": "nature-biomedical-engineering",
+        "journal_name": "Nature Biomedical Engineering",
+        "report_id": "nature-biomedical-engineering__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed individualized biophysical digital twins using resting-state functional MRI data from 6,986 participants across 16 countries. The twins mechanistically linked phenotypes and expotypes (exposomal influences) to neural dynamics, capturing age, sex, neurodegeneration, and 68 expotypes. They improved model fit over group-level approaches and robustly associated with social and physical exposomes after controlling for demographics and data quality.\",\n  \"key_findings\": [\n    \"Individualized biophysical digital twins mechanistically linked phen:otypes and expotypes using resting-state MRI data\",\n    \"Twins captured age, sex, neurodegeneration, and 68 expotypes while improving model fit over group-level approaches\",\n    \"Associations with social and physical exposomes remained robust after controlling for demographics and data quality\"\n  ],\n  \"scientific_significance\": \"This work establishes a framework for grounding phenotypic-exposomic variation in individualized biophysical models, enabling mechanistic testing of aging and dementia pathways through in silico simulations.\"\n}",
+        "parsed": {
+          "summary": "This study developed individualized biophysical digital twins using resting-state functional MRI data from 6,986 participants across 16 countries. The twins mechanistically linked phenotypes and expotypes (exposomal influences) to neural dynamics, capturing age, sex, neurodegeneration, and 68 expotypes. They improved model fit over group-level approaches and robustly associated with social and physical exposomes after controlling for demographics and data quality.",
+          "key_findings": [
+            "Individualized biophysical digital twins mechanistically linked phen:otypes and expotypes using resting-state MRI data",
+            "Twins captured age, sex, neurodegeneration, and 68 expotypes while improving model fit over group-level approaches",
+            "Associations with social and physical exposomes remained robust after controlling for demographics and data quality"
+          ],
+          "scientific_significance": "This work establishes a framework for grounding phenotypic-exposomic variation in individualized biophysical models, enabling mechanistic testing of aging and dementia pathways through in silico simulations."
+        },
+        "elapsed_seconds": 29.7926,
+        "input_tokens": 673,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 895,
+        "model_eval_seconds": 22.3719,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43073393",
+        "title": "A TNF-producing neutrophil subset drives age-dependent hepatotoxicity in mice.",
+        "abstract": "NA: The mechanisms by which aging contributes to the detrimental effect of cancer therapy are unclear. Here we show that while a synthetic double-stranded RNA (poly-inosinic:cytidylic acid (polyIC)) suppresses liver tumors in young mice, it induces lethal liver damage in aged mice. Single-cell and functional analyses show a CD14+ neutrophil subset that has robust TNF induction by polyIC in the aged liver. Impaired expression of nuclear receptors (including NR3C1) and elevated NF-κB and AP-1 signaling drive a skewing toward Tnf+ over Saa1+ neutrophils in the aged liver. TNF neutralization rescued polyIC-induced mortality, while enhancing its anti-tumor effect in aged mice. Expression of TNF+SAA1- neutrophil signature genes is associated with reduced survival in patients with liver cancer aged >60 years. This study identifies a detrimental mechanism in the aged liver, which is undetectable under basal conditions. We also provide a strategy to improve therapeutic outcomes in older patients by mitigating treatment-associated toxicity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41590-026-02715-z",
+        "doi_url": "https://doi.org/10.1038/s41590-026-02715-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43073393/",
+        "journal_id": "nature-immunology",
+        "journal_name": "Nature Immunology",
+        "report_id": "nature-immunology__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates age-dependent hepatotoxicity mechanisms in mice using polyIC-induced liver damage. It identifies a CD14+ neutrophil subset that produces TNF in aged mice, driven by impaired nuclear receptor expression and elevated NF-κB/AP-:1 signaling. TNF neutralization reduced mortality while enhancing anti-tumor effects. The findings correlate with reduced survival in elderly liver cancer patients, suggesting a targetable pathway for age-related therapy toxicity.\",\n  \"key_findings\": [\n    \"Aged mice exhibit lethal liver damage from polyIC due to TNF-producing CD14+ neutrophils\",\n    \"Impaired nuclear receptor expression and elevated NF-κB/AP-1 signaling skew neutrophils toward TNF production\",\n    \"TNF neutralization improves survival and anti-tumor efficacy in aged mice, correlating with poor patient outcomes in liver cancer\"\n  ],\n  \"scientific_significance\": \"This work reveals a specific age-dependent mechanism of hepatotoxicity driven by TNF-producing neutrophils, providing a targetable pathway to mitigate therapy-related liver damage in older patients.\"\n}",
+        "parsed": {
+          "summary": "This study investigates age-dependent hepatotoxicity mechanisms in mice using polyIC-induced liver damage. It identifies a CD14+ neutrophil subset that produces TNF in aged mice, driven by impaired nuclear receptor expression and elevated NF-κB/AP-:1 signaling. TNF neutralization reduced mortality while enhancing anti-tumor effects. The findings correlate with reduced survival in elderly liver cancer patients, suggesting a targetable pathway for age-related therapy toxicity.",
+          "key_findings": [
+            "Aged mice exhibit lethal liver damage from polyIC due to TNF-producing CD14+ neutrophils",
+            "Impaired nuclear receptor expression and elevated NF-κB/AP-1 signaling skew neutrophils toward TNF production",
+            "TNF neutralization improves survival and anti-tumor efficacy in aged mice, correlating with poor patient outcomes in liver cancer"
+          ],
+          "scientific_significance": "This work reveals a specific age-dependent mechanism of hepatotoxicity driven by TNF-producing neutrophils, providing a targetable pathway to mitigate therapy-related liver damage in older patients."
+        },
+        "elapsed_seconds": 30.1146,
+        "input_tokens": 663,
+        "output_tokens": 229,
+        "thoughts_tokens": null,
+        "total_tokens": 892,
+        "model_eval_seconds": 22.9636,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43120033",
+        "title": "Both CD8+ and CD4+ T regulatory cells are associated with poor survival in colorectal cancer.",
+        "abstract": "NA: Previous studies in colorectal cancer have linked high levels of FoxP3+ regulatory T-cells (Treg) (CRC) to a favourable prognosis. However, this contradicts the well-established immunosuppressive function of Treg. We resolved this conundrum using multiplex immunohistochemistry to characterise Foxp3+and IL-10+ Treg in 1000 consecutively recruited patients' tumours. Although Foxp3+ cells were associated with improved outcomes, this effect was confounded by high numbers of CD8+ effector T-cells (Teff). In contrast, a high percentage of CD8+ Treg to CD8+ Teff cells correlated with poor survival. Although the total CD4+ T-cell count was not prognostic, CD4+Teff were linked to improved outcomes, suggesting that the Treg fraction within the population may mask beneficial immune responses. Spatial proximity (<12 µm) between CD4+ Treg and CD8+ Teff cells associated with adverse prognosis, highlighting the under-recognised role of CD8+ Treg and importance of the spatial dynamics of Treg-Teff interactions in modulating the tumour microenvironment.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41698-026-01660-2",
+        "doi_url": "https://doi.org/10.1038/s41698-026-01660-2",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43120033/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "NPJ precision oncology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the prognostic impact of T regulatory cells in colorectal cancer using multiplex immunohistochemistry on 1000 patient tumours. It found that while Foxp3+ Tregs correlated with improved survival, high CD8+ Treg counts relative to CD8+ effector T-cells predicted poor outcomes. Spatial proximity of CD4+ Tregs to CD8+ effectors within 12 μm also indicated adverse prognosis, revealing CD8+ Tregs' significant role in immune suppression.\",\n  \"key_findings\": [\n    \"High CD8+ Treg to CD8+ effector T-cell ratios correlated with poor survival in colorectal cancer\",\n    \"Spatial proximity of CD: Tregs to CD8+ effectors within 12 μm predicted adverse prognosis\",\n    \"Foxp3+ Tregs showed improved outcomes but were confounded by high CD8+ effector T-cell counts\"\n  ],\n  \"scientific_significance\": \"This work clarifies the dual prognostic roles of T regulatory subsets in colorectal cancer, emphasizing the critical importance of CD8+ Tregs and spatial interactions in shaping immune responses within the tumour microenvironment.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the prognostic impact of T regulatory cells in colorectal cancer using multiplex immunohistochemistry on 1000 patient tumours. It found that while Foxp3+ Tregs correlated with improved survival, high CD8+ Treg counts relative to CD8+ effector T-cells predicted poor outcomes. Spatial proximity of CD4+ Tregs to CD8+ effectors within 12 μm also indicated adverse prognosis, revealing CD8+ Tregs' significant role in immune suppression.",
+          "key_findings": [
+            "High CD8+ Treg to CD8+ effector T-cell ratios correlated with poor survival in colorectal cancer",
+            "Spatial proximity of CD: Tregs to CD8+ effectors within 12 μm predicted adverse prognosis",
+            "Foxp3+ Tregs showed improved outcomes but were confounded by high CD8+ effector T-cell counts"
+          ],
+          "scientific_significance": "This work clarifies the dual prognostic roles of T regulatory subsets in colorectal cancer, emphasizing the critical importance of CD8+ Tregs and spatial interactions in shaping immune responses within the tumour microenvironment."
+        },
+        "elapsed_seconds": 33.2053,
+        "input_tokens": 696,
+        "output_tokens": 251,
+        "thoughts_tokens": null,
+        "total_tokens": 947,
+        "model_eval_seconds": 25.3666,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43073349",
+        "title": "Advances in molecular imaging of the tumour microenvironment.",
+        "abstract": "NA: The tumour microenvironment (TME) is a multidimensional dynamic and complex system of cells and non-cellular components that not only drives tumour progression but also substantially influences response to therapy. Understanding TME biology for basic research and identifying biomarkers in the TME to stratify patients for therapy is crucial for optimizing therapeutic outcomes. Current standards for investigating TME dynamics, if even considered beyond preclinical work, rely predominantly on samples for tissue staining and sequencing and require invasive procedures to obtain tissue via surgery or biopsies. This leads to limited assessment of spatial heterogeneity and minimal temporal information as this depends on the timing of tissue sampling, which results in undefined clinical utility. Molecular imaging provides promising solutions by enabling non-invasive, real-time multidimensional spatiotemporal probing of the TME that can complement current ex vivo practices. This Review highlights the relevance of molecular imaging agents and methods that can effectively capture spatiotemporal TME characteristics in situ, offering critical insights into tumour behaviour and treatment response. We provide an overview of current preclinical imaging strategies and their applications in identifying cellular and non-cellular components of the TME, along with monitoring progression-associated processes and treatment response. We showcase new developments and avenues being explored in preclinical imaging, as well as offer perspectives into existing and emerging clinical imaging of the TME to enhance patient care and highlight opportunities for improvement. Overall, integrating TME imaging into clinical practice holds the potential to bridge critical gaps in spatiotemporal resolution, ultimately enabling more precise diagnosis, patient stratification and personalized therapeutic interventions.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1038/s41551-026-01832-2",
+        "doi_url": "https://doi.org/10.1038/s41551-026-01832-2",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43073349/",
+        "journal_id": "nature-biomedical-engineering",
+        "journal_name": "Nature Biomedical Engineering",
+        "report_id": "nature-biomedical-engineering__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines molecular imaging techniques for non-invasively assessing the tumour microenvironment (TME) in real time. It addresses limitations of current methods, which rely on invasive biopsies and provide limited spatial and temporal resolution. The study highlights imaging approaches that capture dynamic TME characteristics, enabling better understanding of tumour progression and therapy response. It emphasizes the potential of integrating these techniques into clinical practice for improved patient stratification and personalized treatment.\",\n  \"key_findings\": [\n    \"Molecular imaging enables non-invasive, real-time spatiotemporal analysis of the tumour microenvironment\",\n    \"Current TME assessment methods lack spatial heterogeneity and temporal resolution due to invasive sampling\",\n    \"Integrating molecular imaging into clinical practice could improve patient stratification and personalized therapy\"\n  ],\n  \"scientific_significance\": \"This review establishes molecular imaging as a critical tool for advancing spatiotemporal understanding of the tumour microenvironment, bridging gaps between preclinical research and clinical applications for optimized therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review examines molecular imaging techniques for non-invasively assessing the tumour microenvironment (TME) in real time. It addresses limitations of current methods, which rely on invasive biopsies and provide limited spatial and temporal resolution. The study highlights imaging approaches that capture dynamic TME characteristics, enabling better understanding of tumour progression and therapy response. It emphasizes the potential of integrating these techniques into clinical practice for improved patient stratification and personalized treatment.",
+          "key_findings": [
+            "Molecular imaging enables non-invasive, real-time spatiotemporal analysis of the tumour microenvironment",
+            "Current TME assessment methods lack spatial heterogeneity and temporal resolution due to invasive sampling",
+            "Integrating molecular imaging into clinical practice could improve patient stratification and personalized therapy"
+          ],
+          "scientific_significance": "This review establishes molecular imaging as a critical tool for advancing spatiotemporal understanding of the tumour microenvironment, bridging gaps between preclinical research and clinical applications for optimized therapeutic strategies."
+        },
+        "elapsed_seconds": 31.7504,
+        "input_tokens": 752,
+        "output_tokens": 216,
+        "thoughts_tokens": null,
+        "total_tokens": 968,
+        "model_eval_seconds": 22.3937,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43073397",
+        "title": "Gut-bacteria-specific CD4+ T cells contribute to HIV persistence during ART.",
+        "abstract": "NA: Antigen specificities of most HIV reservoir cells remain poorly defined. We examined whether CD4+ T cells specific for gut bacterial antigens contribute to HIV replication and persistence. Gut-bacteria-specific CD4+ T cells were markedly reduced in viremic people living with HIV (PWH) and remained incompletely restored despite antiretroviral therapy (ART), with those expressing markers of HIV permissiveness being preferentially depleted. Circulating gut-bacteria-specific CD4+ T cells from PWH on ART displayed lower TCR β diversity and persistent functional disruption, characterized by attenuation of canonical effector programs and a higher proportion of cells with cytotoxic features. By contrast, rectum-localized bacteria-specific CD4+ T cells from the same individuals exhibited a tolerogenic profile, highlighting the compartment-specific function of these cells. Near-full-length proviral sequencing revealed clonal expansions of HIV genomes within circulating gut-bacteria-specific CD4+ T cells from ART-treated participants, with evidence of cross-reactivity across multiple bacterial species. Genetically intact proviruses were enriched in Salmonella Typhimurium-specific CD4+ T cells. These findings suggest that gut-bacteria-specific CD4+ T cells are preferentially targeted during untreated HIV infection and incompletely restored by ART, harboring genetically intact HIV genomes and constituting an antigen-driven reservoir in which chronic stimulation by gut microbial antigens promotes clonal proliferation and long-term HIV persistence during ART.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41590-026-02706-0",
+        "doi_url": "https://doi.org/10.1038/s41590-026-02706-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43073397/",
+        "journal_id": "nature-immunology",
+        "journal_name": "Nature Immunology",
+        "report_id": "nature-immunology__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether gut-bacteria-specific CD4+ T cells contribute to HIV persistence during antiretroviral therapy (ART). Researchers analyzed circulating and rectal CD4+ T cells from people living with HIV on ART, finding reduced gut-bacteria-specific populations with preferential depletion of HIV-permissive cells. These cells showed lower TCR diversity, attenuated effector functions, and cytotoxic features. Near-full-length proviral sequencing revealed clonal expansions of intact HIV genomes within these cells, indicating a compartment-specific reservoir maintained by chronic microbial antigen stimulation.\",\n  \"key_findings\": [\n    \"Gut-bacteria-specific CD4+ T cells are preferentially depleted during untreated HIV infection and incompletely restored by ART\",\n    \"Circulating gut-bacteria-specific CD4+ T cells exhibit reduced TCR diversity, attenuated effector functions, and increased cytotoxic features\",\n    \"Clonal expansions of genetically intact HIV genomes occur within gut-bacteria-specific CD4+ T cells, indicating a persistent reservoir\"\n  ],\n  \"scientific_significance\": \"The study identifies gut-bacteria-specific CD4+ T cells as a compartment-specific reservoir for HIV persistence during ART, driven by chronic microbial antigen stimulation and clonal proliferation.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether gut-bacteria-specific CD4+ T cells contribute to HIV persistence during antiretroviral therapy (ART). Researchers analyzed circulating and rectal CD4+ T cells from people living with HIV on ART, finding reduced gut-bacteria-specific populations with preferential depletion of HIV-permissive cells. These cells showed lower TCR diversity, attenuated effector functions, and cytotoxic features. Near-full-length proviral sequencing revealed clonal expansions of intact HIV genomes within these cells, indicating a compartment-specific reservoir maintained by chronic microbial antigen stimulation.",
+          "key_findings": [
+            "Gut-bacteria-specific CD4+ T cells are preferentially depleted during untreated HIV infection and incompletely restored by ART",
+            "Circulating gut-bacteria-specific CD4+ T cells exhibit reduced TCR diversity, attenuated effector functions, and increased cytotoxic features",
+            "Clonal expansions of genetically intact HIV genomes occur within gut-bacteria-specific CD4+ T cells, indicating a persistent reservoir"
+          ],
+          "scientific_significance": "The study identifies gut-bacteria-specific CD4+ T cells as a compartment-specific reservoir for HIV persistence during ART, driven by chronic microbial antigen stimulation and clonal proliferation."
+        },
+        "elapsed_seconds": 35.4835,
+        "input_tokens": 729,
+        "output_tokens": 256,
+        "thoughts_tokens": null,
+        "total_tokens": 985,
+        "model_eval_seconds": 26.6679,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43120510",
+        "title": "Advanced 3D patient-derived glioblastoma organoid-immune cell co-cultures reveal preserved MHC-I tumor cell surface expression and tumor cell-driven T-cell dysfunction.",
+        "abstract": "INTRODUCTION: Glioblastoma represents an aggressive, immunologically cold primary brain tumor largely unresponsive to conventional immunotherapies. Dissecting patient-specific immunosuppressive cues is limited by current preclinical models. Understanding the functional cross-talk between tumor and immune cells across distinct microenvironmental niches is crucial for advancing personalized immunotherapy.\nMETHODS: We assessed the immunogenic features of glioblastoma cells and cross-talk with T-cells using bulk and single-cell RNA-seq, multicolor flow cytometry, immunohistochemistry, and functional assays in patient tumors, patient-derived organoids (PDOs), orthotopic xenografts and cell cultures. We developed an advanced 3D co-culture system combining PDOs with human peripheral blood T-cells isolated from glioblastoma patients or healthy donor blood to functionally investigate T-cell behavior in a patient-specific context. T-cell subsets integrated and non-integrated into the PDOs were examined for T-cell activation, exhaustion, and T regulatory cell development in response to tumor-derived signals and hypoxia.\nRESULTS: Single-cell RNA-seq-based crosstalk predicted direct ligand-receptor and soluble axes between glioblastoma and T-cells. Glioblastoma cells in patient tumors and diverse patient-derived models showed cell surface MHC class I expression across diverse genetic backgrounds and microenvironmental niches, modulable by interferon gamma. Subsets of CD4+ and CD8+ T-cells integrated into 3D PDOs deprived of myeloid component. PDO-integrated T-cells were enriched for T regulatory cells (Treg), and exhibited a heterogeneous spectrum of activation and dysfunction states, with differential expression of PD-1, LAG-3, TIM-3, CD45RO, Granzyme B, TCF1, and TOX. T-cells subjected to soluble factors were largely unaffected and retained capacity to reintegrate PDOs at sequential co-cultures. Hypoxia influenced T-cell phenotype, but did not prevent activation or infiltration within the early stages of co-culture.\nCONCLUSION: Our work provides insights into tumor-intrinsic cues of immune evasion in glioblastoma and introduces a scalable patient-relevant ex vivo platform for functional studies. Surface MHC-I was detectable in all assessed glioblastoma models; and was retained in contact with T-cells, indicating that MHC-I loss is not their predominant immune-escape mechanism. Immunosuppression occurred in direct contact with glioblastoma cells, involving both TOX-dependent exhaustion and TOX-independent dysfunction. Advanced co-cultures of glioblastoma PDOs may serve as a powerful tool for functional studies ex vivo, predicting clinically-relevant responses to immunotherapeutic treatments in the future.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s12974-026-04048-y",
+        "doi_url": "https://doi.org/10.1186/s12974-026-04048-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43120510/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of neuroinflammation",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated glioblastoma's immunosuppressive mechanisms using advanced 3D patient-derived organoid co-cultures with T-cells. By integrating single-cell RNA-seq, flow cytometry, and functional assays, researchers demonstrated preserved MHC-I expression on tumor cells across diverse models and identified T-cell dysfunction markers like PD-1 and TOX. T-cells showed partial activation despite immunosuppressive cues, with hypoxia influencing phenotype but not early activation. The findings highlight MHC-I retention as a key immune evasion mechanism and suggest patient-specific co-cultures could predict immunotherapy responses.\",\n  \"key_findings\": [\n    \"Glioblastoma cells maintained surface MHC-I expression across patient tumors and organoid models, modulable by interferon gamma\",\n    \"T-cells integrated into 3D organoids exhibited T regulatory cell enrichment and heterogeneous dysfunction markers including PD-1, LAG-3, and TOX\",\n    \"Hypoxia altered T-cell phenotype but did not prevent early activation or infiltration in co-cultures\"\n  ],\n  \"scientific_significance\": \"The study establishes patient-specific 3D organoid co-cultures as a scalable platform to investigate glioblastoma immunosuppression and predict immunotherapy responses, revealing MHC-I retention as a critical factor in immune evasion.\"\n}",
+        "parsed": {
+          "summary": "This study investigated glioblastoma's immunosuppressive mechanisms using advanced 3D patient-derived organoid co-cultures with T-cells. By integrating single-cell RNA-seq, flow cytometry, and functional assays, researchers demonstrated preserved MHC-I expression on tumor cells across diverse models and identified T-cell dysfunction markers like PD-1 and TOX. T-cells showed partial activation despite immunosuppressive cues, with hypoxia influencing phenotype but not early activation. The findings highlight MHC-I retention as a key immune evasion mechanism and suggest patient-specific co-cultures could predict immunotherapy responses.",
+          "key_findings": [
+            "Glioblastoma cells maintained surface MHC-I expression across patient tumors and organoid models, modulable by interferon gamma",
+            "T-cells integrated into 3D organoids exhibited T regulatory cell enrichment and heterogeneous dysfunction markers including PD-1, LAG-3, and TOX",
+            "Hypoxia altered T-cell phenotype but did not prevent early activation or infiltration in co-cultures"
+          ],
+          "scientific_significance": "The study establishes patient-specific 3D organoid co-cultures as a scalable platform to investigate glioblastoma immunosuppression and predict immunotherapy responses, revealing MHC-I retention as a critical factor in immune evasion."
+        },
+        "elapsed_seconds": 49.6351,
+        "input_tokens": 1029,
+        "output_tokens": 285,
+        "thoughts_tokens": null,
+        "total_tokens": 1314,
+        "model_eval_seconds": 32.7179,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43078917",
+        "title": "Highly accurate non-invasive preimplantation genetic testing for monogenic and polygenic diseases from spent medium.",
+        "abstract": "NA: Traditional preimplantation genetic testing for in vitro fertilization (IVF) requires invasive trophectoderm biopsy, which may harm the embryo. Non-invasive preimplantation genetic testing (niPGT) utilizing cell-free DNA from spent embryo culture medium (SCM) has been attempted, but trace DNA content, maternal cell contamination and high allele drop-out rates are barriers. Here we report an niPGT methodology achieving high diagnostic accuracy among reportable samples across diverse embryo and disease contexts. Reengineered linear whole-genome amplification (scm-LIANTI) with an extremely low error rate is followed by application of a Bayesian algorithm designed to determine which parental haplotypes are inherited at disease-causing sites. Among 191 SCM samples from 29 families affected by rare monogenic disorders, our method amplified all samples and enabled diagnosis of 220 out of 277 pathogenic alleles. All diagnoses (220/220) were concordant with invasive biopsy control. For select embryos, personalized genome-wide genotyping enabled exploratory polygenic risk assessment for type 2 diabetes. Our methodology requires no modification to IVF workflows and represents a key technological advance towards scalable, accurate and safe niPGT for both monogenic and polygenic diseases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41551-026-01788-3",
+        "doi_url": "https://doi.org/10.1038/s41551-026-01788-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43078917/",
+        "journal_id": "nature-biomedical-engineering",
+        "journal_name": "Nature Biomedical Engineering",
+        "report_id": "nature-biomedical-engineering__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of non-invasive preimplantation genetic testing (niPGT) by developing a method using cell-free DNA from spent embryo culture medium (SCM). The approach combines reengineered linear whole-genome amplification (scm-LIANTI) with a Bayesian algorithm to identify parental haplotypes at disease loci. The method achieved 100% concordance with invasive biopsy for 220 pathogenic alleles across 191 SCM samples from 29 families with monogenic disorders and enabled polygenic risk assessment for type 2 diabetes in select embryos. The technique requires no workflow changes to IVF procedures.\",\n  \"key_findings\": [\n    \"scm-LIANTI amplification achieved 100% success across 191 SCM samples from 29 families with monogenic disorders\",\n    \"The method diagnosed 220 out of 277 pathogenic alleles with 100% concordance with invasive biopsy controls\",\n    \"Personalized genome-wide genotyping enabled polygenic risk assessment for type 2 diabetes in select embryos\"\n  ],\n  \"scientific_significance\": \"This work establishes a high-accuracy non-invasive method for diagnosing monogenic disorders and assessing polygenic risks without embryo biopsy, advancing safe and scalable preimplantation genetic testing.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of non-invasive preimplantation genetic testing (niPGT) by developing a method using cell-free DNA from spent embryo culture medium (SCM). The approach combines reengineered linear whole-genome amplification (scm-LIANTI) with a Bayesian algorithm to identify parental haplotypes at disease loci. The method achieved 100% concordance with invasive biopsy for 220 pathogenic alleles across 191 SCM samples from 29 families with monogenic disorders and enabled polygenic risk assessment for type 2 diabetes in select embryos. The technique requires no workflow changes to IVF procedures.",
+          "key_findings": [
+            "scm-LIANTI amplification achieved 100% success across 191 SCM samples from 29 families with monogenic disorders",
+            "The method diagnosed 220 out of 277 pathogenic alleles with 100% concordance with invasive biopsy controls",
+            "Personalized genome-wide genotyping enabled polygenic risk assessment for type 2 diabetes in select embryos"
+          ],
+          "scientific_significance": "This work establishes a high-accuracy non-invasive method for diagnosing monogenic disorders and assessing polygenic risks without embryo biopsy, advancing safe and scalable preimplantation genetic testing."
+        },
+        "elapsed_seconds": 37.5515,
+        "input_tokens": 710,
+        "output_tokens": 283,
+        "thoughts_tokens": null,
+        "total_tokens": 993,
+        "model_eval_seconds": 29.3866,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43073398",
+        "title": "Diverse lung challenges elicit a conserved monocyte-to-macrophage differentiation blueprint.",
+        "abstract": "NA: Alveolar macrophages (AMs) form a first line of defense to lung insults. These insults often lead to replacement of fetal-derived tissue-resident AMs (fAMs) by monocyte-derived AMs (mono-AMs) with different functionality, which impacts lung immunity during future lung challenges. However, whether these alterations are conserved or insult specific is not well understood. Here we show that respiratory syncytial virus (RSV) infection remodels the AM compartment long term. We perform comparative analyses of fAMs and mono-AMs after RSV infection, influenza A virus infection or clodronate liposome administration and identify a crucial tissue integration checkpoint of CD11b+ mono-AMs that involves acquisition of proliferative capacity and requires EGR2-mediated transcriptional rewiring. Mono-AMs elicited by RSV, influenza A virus or clodronate liposomes have a hardwired ontogeny-dependent stereotypical profile of transcription, proliferation, metabolism and enhanced immunoreactivity despite a substantially different inflammatory environment during differentiation; accordingly, mono-AMs elicited by sterile or infectious insult protect from subsequent Streptococcus pneumoniae infection. By contrast, fAMs display context-dependent transcriptional alterations. Our findings highlight that long-term changes in the AM compartment show origin-dependent phenotypic divergence and that mono-AM integration follows a hardwired trajectory fine-tuned by environmental factors.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41590-026-02718-w",
+        "doi_url": "https://doi.org/10.1038/s41590-026-02718-w",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43073398/",
+        "journal_id": "nature-immunology",
+        "journal_name": "Nature Immunology",
+        "report_id": "nature-immunology__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how respiratory insults reshape alveolar macrophage (AM) populations and whether these changes are conserved across different challenges. Using comparative analyses of fetal-derived AMs (fAMs) and monocyte-derived AMs (mono-AMs) after RSV, influenza A, or clodronate liposome administration, the research identifies a tissue integration checkpoint in CD11b+ mono-AMs involving proliferative capacity and EGR2-mediated transcriptional rewiring. Mono-using these insults, mono-AMs exhibit a hardwired ontogeny-dependent profile of transcription, proliferation, metabolism, and immunoreactivity, protecting against subsequent Streptococcus pneumoniae infection despite varying inflammatory environments. fAMs show context-dependent transcriptional changes.\",\n  \"key_findings\": [\n    \"Mono-AMs derived from RSV, influenza A, or clodronate liposomes share a conserved transcriptional, proliferative, metabolic, and immunoreactive profile despite differing inflammatory conditions during differentiation\",\n    \"CD11b+ mono-AMs require EGR2-mediated transcriptional rewiring for tissue integration and proliferative capacity\",\n    \"Mono-AMs protect against Streptococcus pneumoniae infection post-challenge, while fAMs display context-dependent transcriptional alterations\"\n  ],\n  \"scientific_significance\": \"The study reveals a conserved differentiation blueprint for monocyte-derived alveolar macrophages that enables robust, origin-specific immune responses across diverse lung insults, advancing understanding of tissue-resident immune cell plasticity.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how respiratory insults reshape alveolar macrophage (AM) populations and whether these changes are conserved across different challenges. Using comparative analyses of fetal-derived AMs (fAMs) and monocyte-derived AMs (mono-AMs) after RSV, influenza A, or clodronate liposome administration, the research identifies a tissue integration checkpoint in CD11b+ mono-AMs involving proliferative capacity and EGR2-mediated transcriptional rewiring. Mono-using these insults, mono-AMs exhibit a hardwired ontogeny-dependent profile of transcription, proliferation, metabolism, and immunoreactivity, protecting against subsequent Streptococcus pneumoniae infection despite varying inflammatory environments. fAMs show context-dependent transcriptional changes.",
+          "key_findings": [
+            "Mono-AMs derived from RSV, influenza A, or clodronate liposomes share a conserved transcriptional, proliferative, metabolic, and immunoreactive profile despite differing inflammatory conditions during differentiation",
+            "CD11b+ mono-AMs require EGR2-mediated transcriptional rewiring for tissue integration and proliferative capacity",
+            "Mono-AMs protect against Streptococcus pneumoniae infection post-challenge, while fAMs display context-dependent transcriptional alterations"
+          ],
+          "scientific_significance": "The study reveals a conserved differentiation blueprint for monocyte-derived alveolar macrophages that enables robust, origin-specific immune responses across diverse lung insults, advancing understanding of tissue-resident immune cell plasticity."
+        },
+        "elapsed_seconds": 43.0557,
+        "input_tokens": 734,
+        "output_tokens": 326,
+        "thoughts_tokens": null,
+        "total_tokens": 1060,
+        "model_eval_seconds": 34.0747,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43121594",
+        "title": "Intervertebral Disc Degeneration: A Comprehensive Review of Mechanisms and Treatment Strategies Based on Senescence- Inflammation- Immune Dysregulation Axis.",
+        "abstract": "NA: Intervertebral disc degeneration (IVDD) constitutes the primary pathological foundation of chronic back pain. However, current conservative treatments and surgical interventions predominantly address symptoms or terminal structural damage, failing to halt disease progression. This shortcoming is primarily due to the oversight of the core biological mechanism driving degeneration: a self-perpetuating vicious cycle involving aging, inflammation, and immunity. This article provides a comprehensive review of the molecular mechanisms underlying this axis. Senescent cells initiate local inflammation and recruit immune cells via the senescence-associated secretory phenotype (SASP). Inflammation exacerbates tissue damage signals through the activation of NLRP3 inflammasomes and cell pyroptosis. The reprogramming of the immune microenvironment, particularly the polarization of macrophages towards the pro-inflammatory M1 phenotype, establishes a self-reinforcing loop that perpetuates chronic inflammation. On this basis, treatment strategies are shifting from palliative symptomatic treatment to disease modification, including: clearing senescent cells (Senolytics, such as dasatinib+quercetin); Blocking inflammatory signaling (NLRP3 inhibitors, cytokine antagonists) and apoptosis; Inducing immune remodeling (M2 macrophage polarization, enhanced regulatory T cells) and tissue regeneration (stem cells, gene therapy, and biomaterial delivery). Although clinical translation faces challenges such as delivery efficiency and long-term safety, targeting this axis has shown clear potential for disease modification, indicating that it is becoming a feasible therapeutic paradigm based on \"senescence-inflammation-immune dysregulation\".",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.2147/JIR.S622501",
+        "doi_url": "https://doi.org/10.2147/JIR.S622501",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43121594/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of inflammation research",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates the role of the senescence-inflammation-immune dysregulation axis in intervertebral disc degeneration (IVDD). It identifies a self-perpetuating cycle where senescent cells drive inflammation via SASP, activating NLRP3 inflammasomes and promoting pyroptosis. Inflammation further recruits pro-inflammatory macrophages, exacerbating tissue damage. The study proposes disease-modifying strategies targeting senolytics, inflammatory pathways, immune remodeling, and tissue regeneration to halt IVDD progression, offering a promising therapeutic paradigm despite clinical translation challenges.\",\n  \"key_findings\": [\n    \"Senescent cells initiate local inflammation through SASP, activating NLRP3 inflammasomes and pyroptosis\",\n    \"Pro-inflammatory macrophage polarization establishes a self-reinforcing inflammatory loop\",\n    \"Targeting the senescence-inflammation-immune axis with senolytics, immunomodulators, and regenerative therapies shows potential for halting IVDD progression\"\n  ],\n  \"scientific_significance\": \"This work establishes the senescence-inflammation-immune axis as a critical mechanistic framework for understanding and targeting intervertebral disc degeneration, advancing disease-modifying approaches beyond symptomatic relief.\"\n}",
+        "parsed": {
+          "summary": "This review investigates the role of the senescence-inflammation-immune dysregulation axis in intervertebral disc degeneration (IVDD). It identifies a self-perpetuating cycle where senescent cells drive inflammation via SASP, activating NLRP3 inflammasomes and promoting pyroptosis. Inflammation further recruits pro-inflammatory macrophages, exacerbating tissue damage. The study proposes disease-modifying strategies targeting senolytics, inflammatory pathways, immune remodeling, and tissue regeneration to halt IVDD progression, offering a promising therapeutic paradigm despite clinical translation challenges.",
+          "key_findings": [
+            "Senescent cells initiate local inflammation through SASP, activating NLRP3 inflammasomes and pyroptosis",
+            "Pro-inflammatory macrophage polarization establishes a self-reinforcing inflammatory loop",
+            "Targeting the senescence-inflammation-immune axis with senolytics, immunomodulators, and regenerative therapies shows potential for halting IVDD progression"
+          ],
+          "scientific_significance": "This work establishes the senescence-inflammation-immune axis as a critical mechanistic framework for understanding and targeting intervertebral disc degeneration, advancing disease-modifying approaches beyond symptomatic relief."
+        },
+        "elapsed_seconds": 37.7904,
+        "input_tokens": 775,
+        "output_tokens": 264,
+        "thoughts_tokens": null,
+        "total_tokens": 1039,
+        "model_eval_seconds": 27.8376,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43120044",
+        "title": "Non-invasive AI biomarker for detecting antidepressant exposure and supporting remote adherence monitoring.",
+        "abstract": "NA: Antidepressant non-adherence is pervasive, driving relapse, hospitalization, suicide risk and billions in avoidable costs. Clinicians need tools that detect non-adherence, yet prior methods are either invasive (serum assays and neuroimaging) or proxy-based and inaccurate (pill counts and pharmacy refills). Here we present a non-invasive biomarker that detects antidepressant exposure from a single night of sleep. A transformer-based model analyses sleep data from a consumer wearable or contactless wireless sensor to infer antidepressant intake, enabling remote, effortless, daily assessment at home. Across six datasets comprising 62,606 nights from 20,013 participants (1,842 antidepressant users), the biomarker achieved high accuracy (AUROC of 0.84), generalized across drug classes, scaled with dose, and demonstrated robustness to potential confounders. Longitudinal monitoring captured real-world initiation, tapering and chronic lapses. This objective, scalable measure of antidepressant exposure provides an important step towards real-world adherence monitoring with the potential to improve depression care and outcomes.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41551-026-01830-4",
+        "doi_url": "https://doi.org/10.1038/s41551-026-01830-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43120044/",
+        "journal_id": "nature-biomedical-engineering",
+        "journal_name": "Nature Biomedical Engineering",
+        "report_id": "nature-biomedical-engineering__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed a non-invasive AI biomarker using sleep data from wearables to detect antidepressant exposure, addressing the need for objective adherence monitoring. The transformer-based model analyzed sleep patterns across 20,013 participants, identifying antidepressant use with high accuracy (AUROC 0.84) across multiple drug classes and doses. The biomarker enables remote, real-world tracking of adherence patterns, including initiation and lapses, offering a scalable solution for depression care.\",\n  \"key_findings\": [\n    \"The biomarker achieved AUROC of 0.84 in detecting antidepressant exposure across 62,606 nights from 20,013 participants\",\n    \"It generalized across antidepressant drug classes and scaled with medication dose\",\n    \"Longitudinal monitoring revealed real-world adherence patterns including initiation, tapering, and chronic lapses\"\n  ],\n  \"scientific_significance\": \"This approach provides an objective, scalable method for remote antidepressant adherence monitoring using non-invasive sleep data, advancing real-world depression care through continuous, automated assessment without clinical intervention.\"\n}",
+        "parsed": {
+          "summary": "This study developed a non-invasive AI biomarker using sleep data from wearables to detect antidepressant exposure, addressing the need for objective adherence monitoring. The transformer-based model analyzed sleep patterns across 20,013 participants, identifying antidepressant use with high accuracy (AUROC 0.84) across multiple drug classes and doses. The biomarker enables remote, real-world tracking of adherence patterns, including initiation and lapses, offering a scalable solution for depression care.",
+          "key_findings": [
+            "The biomarker achieved AUROC of 0.84 in detecting antidepressant exposure across 62,606 nights from 20,013 participants",
+            "It generalized across antidepressant drug classes and scaled with medication dose",
+            "Longitudinal monitoring revealed real-world adherence patterns including initiation, tapering, and chronic lapses"
+          ],
+          "scientific_significance": "This approach provides an objective, scalable method for remote antidepressant adherence monitoring using non-invasive sleep data, advancing real-world depression care through continuous, automated assessment without clinical intervention."
+        },
+        "elapsed_seconds": 30.82,
+        "input_tokens": 666,
+        "output_tokens": 231,
+        "thoughts_tokens": null,
+        "total_tokens": 897,
+        "model_eval_seconds": 23.6373,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43073400",
+        "title": "Chimeric antigen receptor-engineered ILC2s for targeted immune regulation.",
+        "abstract": "NA: Chimeric antigen receptor (CAR) engineering has transformed cellular immunotherapies, yet whether CAR signaling can direct innate lymphoid cell functions for therapeutic applications has not been established. IL-10-producing ILC2s (ILC210) suppress pathogenic T cell responses in preclinical transplant models, making them attractive candidates for engineered regulatory cell therapies. Here we show that CD28 and CD3z are endogenous signaling modules with distinct expression kinetics in ILC2 activation. We engineered human ILC210 with CARs incorporating these domains and demonstrate that CAR activation via CD3z, CD28 or both induces robust proliferation and cytokine production, with each domain inducing distinct transcriptional programs, and combined CD3z and CD28 signaling uniquely inducing cytotoxic programs. In a xenogeneic graft-versus-host disease model, CAR-ILC210 more effectively inhibited human T cell engraftment and activity, displayed enhanced persistence and trafficked to sites of T cell-mediated injury. These findings establish CAR-ILC2s as programmable cellular therapies, with CAR signaling architecture shaping distinct ILC2 effector programs.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41590-026-02705-1",
+        "doi_url": "https://doi.org/10.1038/s41590-026-02705-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43073400/",
+        "journal_id": "nature-immunology",
+        "journal_name": "Nature Immunology",
+        "report_id": "nature-immunology__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether chimeric antigen receptor (CAR) engineering can direct innate lymphoid cell (ILC) functions for immune regulation. Researchers engineered human IL-10-producing ILC2s with CARs incorporating CD28 and CD3z signaling domains. The engineered cells demonstrated robust proliferation, cytokine production, and distinct transcriptional responses depending on signaling domains. Combined CD3z and CD28 signaling uniquely induced cytotoxic activity. In a xenogeneic graft-versus-host disease model, CAR-ILC2s effectively suppressed human T cell engraftment and activity, showing enhanced persistence and targeted trafficking to injury sites.\",\n  \"key_findings\": [\n    \"CAR-ILC2s engineered with CD28 and CD3z signaling domains show robust proliferation and cytokine production\",\n    \"Each signaling domain induces distinct transcriptional programs, with combined CD3z and CD28 signaling uniquely driving cytotoxic activity\",\n    \"CAR-ILC2s effectively inhibited human T cell engraftment and activity in xenogeneic graft-versus-host disease models\"\n  ],\n  \"scientific_significance\": \"This work establishes CAR-ILC2s as programmable cellular therapies where CAR signaling architecture directly shapes distinct immune regulatory programs, advancing targeted immune modulation strategies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether chimeric antigen receptor (CAR) engineering can direct innate lymphoid cell (ILC) functions for immune regulation. Researchers engineered human IL-10-producing ILC2s with CARs incorporating CD28 and CD3z signaling domains. The engineered cells demonstrated robust proliferation, cytokine production, and distinct transcriptional responses depending on signaling domains. Combined CD3z and CD28 signaling uniquely induced cytotoxic activity. In a xenogeneic graft-versus-host disease model, CAR-ILC2s effectively suppressed human T cell engraftment and activity, showing enhanced persistence and targeted trafficking to injury sites.",
+          "key_findings": [
+            "CAR-ILC2s engineered with CD28 and CD3z signaling domains show robust proliferation and cytokine production",
+            "Each signaling domain induces distinct transcriptional programs, with combined CD3z and CD28 signaling uniquely driving cytotoxic activity",
+            "CAR-ILC2s effectively inhibited human T cell engraftment and activity in xenogeneic graft-versus-host disease models"
+          ],
+          "scientific_significance": "This work establishes CAR-ILC2s as programmable cellular therapies where CAR signaling architecture directly shapes distinct immune regulatory programs, advancing targeted immune modulation strategies."
+        },
+        "elapsed_seconds": 35.4271,
+        "input_tokens": 674,
+        "output_tokens": 269,
+        "thoughts_tokens": null,
+        "total_tokens": 943,
+        "model_eval_seconds": 27.8956,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43121783",
+        "title": "Transcriptomic and Single-Cell Profiling Define Glycosaminoglycan Metabolism-Related Signatures for Prognostic Evaluation, Immune Infiltration Characterization and Drug Sensitivity Inference in Lung Adenocarcinoma: A Bioinformatics Study.",
+        "abstract": "PURPOSE: Disturbed glycosaminoglycan metabolism reshapes extracellular-matrix architecture, immune organization, and malignant phenotypes in lung adenocarcinoma (LUAD). However, its usefulness for prognostic evaluation and therapy-oriented classification has not been fully clarified. This study therefore assessed whether glycosaminoglycan metabolism-related patterns could define survival-relevant LUAD signatures.\nPATIENTS AND METHODS: The Cancer Genome Atlas Lung Adenocarcinoma (TCGA-LUAD) cohort (480 tumor samples and 58 normal lung tissues) served as the discovery set, while GSE72094 (398 LUAD samples) was used for external prognostic validation, and GSE123902 (7 primary tumor and 4 normal tissue samples) was employed for single-cell RNA sequencing (scRNA-seq) analysis. A total of 127 glycosaminoglycan metabolism-related genes (GMRGs) were retrieved from the MSigDB REACTOME_GLYCOSAMINOGLYCAN_METABOLISM gene set. GMRGs were overlapped with bulk transcriptomic differential-expression results to define differentially expressed GMRGs (DE-GMRGs). Prognostic candidates were selected using univariate Cox analysis followed by least absolute shrinkage and selection operator (LASSO) regression, and the retained genes were assembled into a risk-score model. We further explored associations of the signature with immune infiltration, mutation profiles, and estimated drug sensitivity. Single-cell RNA sequencing (ScRNA-seq) was used to localize prognostic GMRGs across cell populations and to evaluate their changes along cellular trajectories. This study was conducted in accordance with the ethical principles of the Declaration of Helsinki.\nRESULTS: Intersecting 127 GMRGs with 667 bulk differentially expressed genes (DEGs) produced 41 DE-GMRGs. Functional annotation highlighted glycosaminoglycan/proteoglycan biosynthesis, metabolic processing, and sulfation-related pathways. The final prognostic signature contained six genes: B4GALT4, BCAN, HMMR, GLB1L2, GLB1L3, and HPSE2. Risk grouping was accompanied by immune-contexture shifts, especially changes in activated CD4⁺ memory T cells and resting mast cells. Risk groups differed in their estimated immune-cell composition and computational immunotherapy-related scores. The high-risk group had higher estimated proportions of several T-cell populations, whereas regulatory T cells were more abundant in the low-risk group; these findings do not establish immune escape or predict treatment response. The more somatic alterations in glycosaminoglycan- and LUAD-related genes, and predicted responsiveness to AZD6738, docetaxel, and MK-1775. At single-cell resolution, prognostic GMRGs varied during T-cell differentiation.\nCONCLUSION: A six-gene glycosaminoglycan metabolism signature comprising B4GALT4, BCAN, HMMR, GLB1L2, GLB1L3, and HPSE2 was established for LUAD prognosis. This model may facilitate survival-risk estimation and guide further individualized therapeutic investigation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.2147/JIR.S636505",
+        "doi_url": "https://doi.org/10.2147/JIR.S636505",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43121783/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of inflammation research",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated glycosaminoglycan metabolism-related gene signatures in lung adenocarcinoma (LUAD) using TCGA and public datasets. By integrating transcriptomic data with 127 glycosaminoglycan metabolism genes, it identified 41 differentially expressed genes. A six-gene prognostic risk model was developed, showing associations with immune infiltration shifts, somatic alterations, and predicted drug sensitivity to AZD6738, docetaxel, and MK-1775. Single-cell analysis revealed prognostic genes vary during T-cell differentiation.\",\n  \"key_findings\": [\n    \"Identification of 41 glycosaminoglycan metabolism-related genes differentially expressed in LUAD\",\n    \"Six-gene prognostic risk model linked to immune infiltration shifts, including changes in T-cell populations\",\n    \"Predicted sensitivity to AZD6738, docetaxel, and MK-1775 based on glycosaminoglycan-related alterations\"\n  ],\n  \"scientific_significance\": \"This work establishes a glycosaminoglycan metabolism-based signature for LUAD prognosis, providing a mechanistic link between extracellular matrix remodeling and clinical outcomes.\"\n}",
+        "parsed": {
+          "summary": "This study investigated glycosaminoglycan metabolism-related gene signatures in lung adenocarcinoma (LUAD) using TCGA and public datasets. By integrating transcriptomic data with 127 glycosaminoglycan metabolism genes, it identified 41 differentially expressed genes. A six-gene prognostic risk model was developed, showing associations with immune infiltration shifts, somatic alterations, and predicted drug sensitivity to AZD6738, docetaxel, and MK-1775. Single-cell analysis revealed prognostic genes vary during T-cell differentiation.",
+          "key_findings": [
+            "Identification of 41 glycosaminoglycan metabolism-related genes differentially expressed in LUAD",
+            "Six-gene prognostic risk model linked to immune infiltration shifts, including changes in T-cell populations",
+            "Predicted sensitivity to AZD6738, docetaxel, and MK-1775 based on glycosaminoglycan-related alterations"
+          ],
+          "scientific_significance": "This work establishes a glycosaminoglycan metabolism-based signature for LUAD prognosis, providing a mechanistic link between extracellular matrix remodeling and clinical outcomes."
+        },
+        "elapsed_seconds": 51.24,
+        "input_tokens": 1151,
+        "output_tokens": 261,
+        "thoughts_tokens": null,
+        "total_tokens": 1412,
+        "model_eval_seconds": 30.6791,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43126993",
+        "title": "A foundation model for proactive, personalized and counterfactual-guided intraoperative care.",
+        "abstract": "NA: Modern anaesthesiology draws on a wide range of interventions to support surgical safety, yet maintaining physiologic stability remains a persistent challenge. We developed ORacle, a physiologic foundation model trained on 29 million intraoperative minutes from 168,000+ procedures that integrates continuous physiologic and medication data. The model accurately reconstructed canonical drug-response curves and outperformed alternative benchmark models in physiologic forecasting (Pearson r = 0.70-0.83). ORacle generalized to external validation data from an independent hospital (r = 0.72-0.87). When compared head to head with practicing anaesthesiologists on identical prediction tasks, ORacle achieved lower error in forecasting mean arterial pressure (MAEmodel = 13.3 ± 8.0% versus MAEclinician = 18.3 ± 11.5%, P < 0.001). The model also detected impending hypotension before onset (AUROC = 0.90; AUPRC = 0.46). Learned embeddings improved acute kidney injury prediction (AUROC = 0.74; AUPRC = 0.37) and enabled retrospective counterfactual vasopressor simulations that shifted 20.1% of high-risk patients to lower acute kidney injury risk strata. ORacle provides a basis for proactive, patient-specific intraoperative decision support, pending validation in randomized trials.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41551-026-01847-9",
+        "doi_url": "https://doi.org/10.1038/s41551-026-01847-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43126993/",
+        "journal_id": "nature-biomedical-engineering",
+        "journal_name": "Nature Biomedical Engineering",
+        "report_id": "nature-biomedical-engineering__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed ORacle, a foundation model trained on 29 million intraoperative minutes from 168,000+ procedures to predict physiologic stability during surgery. The model reconstructed drug-response curves and outperformed benchmarks in forecasting (Pearson r = 0.70-0.83). It generalized to external data (r = 0.72-0.87) and reduced mean arterial pressure prediction error compared to clinicians (13.3 ± 8.0% vs. 18.3 ± 11.5%). ORacle also detected impending hypotension early and improved acute kidney injury risk prediction through counterfactual simulations.\",\n  \"key_findings\": [\n    \"ORacle accurately reconstructed drug-response curves and outperformed benchmarks in physiologic forecasting (Pearson r = 0.70-0.83)\",\n    \"The model generalized to external validation data with strong performance (r = 0.72-0.87) and reduced mean arterial pressure prediction error versus clinicians (13.3 ± 8.0% vs. 18.3 ± 11.5%)\",\n    \"ORacle detected impending hypotension before onset (AUROC = 0.90) and improved acute kidney injury risk prediction via counterfactual simulations\"\n  ],\n  \"scientific_significance\": \"This work establishes a foundation model for proactive intraoperative care that enhances physiologic forecasting and risk prediction, providing a scalable framework for personalized surgical safety interventions.\"\n}",
+        "parsed": {
+          "summary": "This study developed ORacle, a foundation model trained on 29 million intraoperative minutes from 168,000+ procedures to predict physiologic stability during surgery. The model reconstructed drug-response curves and outperformed benchmarks in forecasting (Pearson r = 0.70-0.83). It generalized to external data (r = 0.72-0.87) and reduced mean arterial pressure prediction error compared to clinicians (13.3 ± 8.0% vs. 18.3 ± 11.5%). ORacle also detected impending hypotension early and improved acute kidney injury risk prediction through counterfactual simulations.",
+          "key_findings": [
+            "ORacle accurately reconstructed drug-response curves and outperformed benchmarks in physiologic forecasting (Pearson r = 0.70-0.83)",
+            "The model generalized to external validation data with strong performance (r = 0.72-0.87) and reduced mean arterial pressure prediction error versus clinicians (13.3 ± 8.0% vs. 18.3 ± 11.5%)",
+            "ORacle detected impending hypotension before onset (AUROC = 0.90) and improved acute kidney injury risk prediction via counterfactual simulations"
+          ],
+          "scientific_significance": "This work establishes a foundation model for proactive intraoperative care that enhances physiologic forecasting and risk prediction, providing a scalable framework for personalized surgical safety interventions."
+        },
+        "elapsed_seconds": 44.3064,
+        "input_tokens": 748,
+        "output_tokens": 328,
+        "thoughts_tokens": null,
+        "total_tokens": 1076,
+        "model_eval_seconds": 35.0006,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43073401",
+        "title": "Expression of GPX4 and redox balance are critical for intestinal intraepithelial lymphocytes homeostasis.",
+        "abstract": "NA: Intestinal intraepithelial lymphocytes (IELs) provide frontline mucosal defense while functioning within a hypoxic epithelial niche characterized by sustained oxidative stress. Their distinctive mitochondrial and metabolic features may predispose them to oxidative damage; however, how IELs maintain viability under these conditions remains unclear. Here we showed that IELs engaged robust antioxidant transcriptional programs and identified glutathione peroxidase 4 (GPX4) as a cell-intrinsic factor selectively required for IEL maintenance. Conditional deletion of Gpx4 in CD8+ T cells or TCRαβ+ T cells caused profound loss of IELs, without affecting peripheral T cell compartments. Gpx4-deficient IELs accumulated reactive oxygen species, underwent lipid peroxidation and succumbed to ferroptotic cell death, a phenotype rescued by vitamin E supplementation. Functionally, loss of Gpx4 increased susceptibility to enteric infection in mice, while reduced GPX4 expression was associated with pathology of inflammatory bowel disease in humans, establishing GPX4-dependent control of ferroptosis as a central mechanism sustaining IEL survival and intestinal barrier immunity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41590-026-02707-z",
+        "doi_url": "https://doi.org/10.1038/s41590-026-02707-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43073401/",
+        "journal_id": "nature-immunology",
+        "journal_name": "Nature Immunology",
+        "report_id": "nature-immunology__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how intestinal intraepithelial lymphocytes (IELs) maintain viability in hypoxic, oxidative stress-rich environments. Using conditional knockout of Gpx4 in T cells, the research demonstrated that GPX4 is essential for IEL survival by preventing ferroptotic cell death. Gpx4-deficient I.ELs exhibited lipid peroxidation and ROS accumulation, leading to cell death. The findings link GPX4-dependent ferroptosis regulation to IEL homeostasis and intestinal barrier immunity, with implications for inflammatory bowel disease.\",\n  \"key_findings\": [\n    \"Conditional deletion of Gpx4 in T cells caused profound loss of IELs without affecting peripheral T cells\",\n    \"Gpx4-deficient IELs accumulated reactive oxygen species and underwent lipid peroxidation\",\n    \"Loss of GPX4 increased susceptibility to enteric infection and was associated with inflammatory bowel disease pathology in humans\"\n  ],\n  \"scientific_significance\": \"This work establishes GPX4 as a critical regulator of ferroptosis that maintains intestinal intraepithelial lymphocyte homeostasis under oxidative stress, providing a mechanistic basis for understanding mucosal immunity and inflammatory bowel disease pathogenesis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how intestinal intraepithelial lymphocytes (IELs) maintain viability in hypoxic, oxidative stress-rich environments. Using conditional knockout of Gpx4 in T cells, the research demonstrated that GPX4 is essential for IEL survival by preventing ferroptotic cell death. Gpx4-deficient I.ELs exhibited lipid peroxidation and ROS accumulation, leading to cell death. The findings link GPX4-dependent ferroptosis regulation to IEL homeostasis and intestinal barrier immunity, with implications for inflammatory bowel disease.",
+          "key_findings": [
+            "Conditional deletion of Gpx4 in T cells caused profound loss of IELs without affecting peripheral T cells",
+            "Gpx4-deficient IELs accumulated reactive oxygen species and underwent lipid peroxidation",
+            "Loss of GPX4 increased susceptibility to enteric infection and was associated with inflammatory bowel disease pathology in humans"
+          ],
+          "scientific_significance": "This work establishes GPX4 as a critical regulator of ferroptosis that maintains intestinal intraepithelial lymphocyte homeostasis under oxidative stress, providing a mechanistic basis for understanding mucosal immunity and inflammatory bowel disease pathogenesis."
+        },
+        "elapsed_seconds": 32.9292,
+        "input_tokens": 676,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 929,
+        "model_eval_seconds": 25.5703,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43122039",
+        "title": "Microbiota-Associated Metabolites in Tumor Immunity: Shared Regulatory Modules, Context-Dependent Outcomes, and Therapeutic Translation.",
+        "abstract": "NA: Microbiota-associated metabolites across selected cancer contexts are likely to derive from biosynthetically distinct groups, ranging from metabolites directly synthesized by microorganisms, host metabolites modified by microbial enzymes, and microbiota-dependent host co-metabolites to primarily host- or tumor-derived mediators whose abundance or signaling is indirectly influenced by the microbiota. Microbiota-associated metabolites include, but are not limited to, short-chain fatty acids (SCFAs), microbial tryptophan (Trp)-derived metabolites, secondary bile acids (BAs), and trimethylamine N-oxide (TMAO), whereas kynurenine (Kyn), lactate, and prostaglandin E2 (PGE2) are classified separately as mainly host- or tumor-derived mediators within microbiota-linked metabolic networks. These molecules converge at shared molecular interfaces, including farnesoid X receptor (FXR), aryl hydrocarbon receptor (AhR), histone deacetylases (HDACs), and mechanistic target of rapamycin (mTOR)/general control nonderepressible 2 (GCN2)-associated signaling. Nevertheless, the functional outcomes of these recurrent molecular nodes vary across tissue, cellular, dose, and treatment contexts. Whether a metabolite supports antitumor immunity, immune suppression, or tumor-cell adaptation depends on anatomical exposure, cellular access, transporter and receptor expression, ligand sensitivity, intracellular metabolic fate, local immune composition, and treatment context. Butyrate inhibits colorectal cancer (CRC) growth but is associated with regulatory T-cell (Treg) expansion in metabolic dysfunction-associated steatotic liver disease-associated hepatocellular carcinoma (MASLD-HCC), whereas deoxycholic acid (DCA) exerts distinct effects in CRC and gastric cancer. Herein, this review puts together an operational context-filter framework whereby each signal is resolved as a metabolite-access route-sensor-cell state-metabolic fate combination that addresses how recurrent molecular modules generate divergent immune or tumor-cell outcomes across anatomical, cellular, dose, and treatment contexts. It has the potential to guide the development of context-resolved biomarkers, metabolite-targeted interventions, and combinations with immune checkpoint inhibitors (ICIs). However, clinical translation remains limited by pharmacokinetic uncertainty, interpatient variability, insufficient causal validation, and inadequate tissue- and cell-specific delivery.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.7150/ijbs.137918",
+        "doi_url": "https://doi.org/10.7150/ijbs.137918",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43122039/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of biological sciences",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines microbiota-derived metabolites and their role in tumor immunity across cancer contexts. It identifies shared regulatory modules (FXR, AhR, HDACs, mTOR/GCN2) that influence immune outcomes. The study highlights context-dependent effects: butyrate suppresses colorectal cancer growth but expands regulatory T cells in MASLD-HCC, while deoxycholic acid shows divergent impacts in colorectal and gastric cancers. The framework proposed addresses how molecular interfaces generate varied immune responses based on anatomical, cellular, and treatment contexts, with potential for context-specific biomarkers and immunotherapies.\",\n  \"key_findings\": [\n    \"Microbiota-derived metabolites converge on shared molecular targets (FXR, AhR, HDACs, mTOR/GCN2) influencing tumor immunity\",\n    \"Butyrate inhibits colorectal cancer growth but promotes regulatory T-cell expansion in MASLD-HCC\",\n    \"Deoxycholic acid exhibits distinct effects in colorectal and gastric cancers, demonstrating context-dependent outcomes\"\n  ],\n  \"scientific_significance\": \"This work establishes a context-filter framework for understanding how microbiota metabolites generate divergent immune responses across anatomical, cellular, and treatment contexts, advancing mechanistic insights for targeted immunotherapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review examines microbiota-derived metabolites and their role in tumor immunity across cancer contexts. It identifies shared regulatory modules (FXR, AhR, HDACs, mTOR/GCN2) that influence immune outcomes. The study highlights context-dependent effects: butyrate suppresses colorectal cancer growth but expands regulatory T cells in MASLD-HCC, while deoxycholic acid shows divergent impacts in colorectal and gastric cancers. The framework proposed addresses how molecular interfaces generate varied immune responses based on anatomical, cellular, and treatment contexts, with potential for context-specific biomarkers and immunotherapies.",
+          "key_findings": [
+            "Microbiota-derived metabolites converge on shared molecular targets (FXR, AhR, HDACs, mTOR/GCN2) influencing tumor immunity",
+            "Butyrate inhibits colorectal cancer growth but promotes regulatory T-cell expansion in MASLD-HCC",
+            "Deoxycholic acid exhibits distinct effects in colorectal and gastric cancers, demonstrating context-dependent outcomes"
+          ],
+          "scientific_significance": "This work establishes a context-filter framework for understanding how microbiota metabolites generate divergent immune responses across anatomical, cellular, and treatment contexts, advancing mechanistic insights for targeted immunotherapeutic strategies."
+        },
+        "elapsed_seconds": 44.2338,
+        "input_tokens": 941,
+        "output_tokens": 267,
+        "thoughts_tokens": null,
+        "total_tokens": 1208,
+        "model_eval_seconds": 29.2914,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43126994",
+        "title": "A versatile foundation model for AI-enabled mammogram interpretation.",
+        "abstract": "NA: Breast cancer is the most commonly diagnosed cancer and the leading cause of cancer-related mortality among women worldwide. Mammography plays a crucial role in the early detection and diagnosis of breast lesions. Despite advances in foundation models for mammogram analysis, clinical translation is hindered by limitations such as insufficient diversity in training data and restricted model generalizability. To address these issues, we introduce VersaMammo, a versatile foundation model developed using the largest multi-institutional mammogram dataset so far, comprising 679,911 images. The proposed two-stage pretraining strategy enhances generalization through self-supervised learning and knowledge distillation. We established a comprehensive benchmark of 92 experiments across 5 clinical task types, where VersaMammo achieved state-of-the-art performance, ranking first in 50 of 68 internal and 20 of 24 external validation experiments. In addition, in a controlled reader study, VersaMammo demonstrated performance on par with senior radiologists, underscoring its potential for reliable breast cancer screening and diagnosis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41551-026-01799-0",
+        "doi_url": "https://doi.org/10.1038/s41551-026-01799-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43126994/",
+        "journal_id": "nature-biomedical-engineering",
+        "journal_name": "Nature Biomedical Engineering",
+        "report_id": "nature-biomedical-engineering__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed VersaMammo, a foundation model for mammogram analysis using a large multi-institutional dataset (679,911 images). The model employed a two-stage pretraining approach combining self-supervised learning and knowledge distillation to improve generalizability. It achieved state-of-the-art results in 50 internal and 20 external validation tasks across 92 experiments and matched senior radiologists in a controlled study, showing promise for clinical breast cancer screening.\",\n  \"key_findings\": [\n    \"VersaMammo achieved state-of-the-art performance in 50 internal and 20 external validation experiments\",\n    \"The model matched senior radiologists in a controlled reader study\",\n    \"Two-stage pretraining with self-supervised learning and knowledge distillation enhanced generalizability\"\n  ],\n  \"scientific_significance\": \"This work advances foundation models for mammogram analysis by demonstrating robust performance across diverse clinical tasks and real-world validation settings, providing a scalable framework for AI-assisted breast cancer detection.\"\n}",
+        "parsed": {
+          "summary": "This study developed VersaMammo, a foundation model for mammogram analysis using a large multi-institutional dataset (679,911 images). The model employed a two-stage pretraining approach combining self-supervised learning and knowledge distillation to improve generalizability. It achieved state-of-the-art results in 50 internal and 20 external validation tasks across 92 experiments and matched senior radiologists in a controlled study, showing promise for clinical breast cancer screening.",
+          "key_findings": [
+            "VersaMammo achieved state-of-the-art performance in 50 internal and 20 external validation experiments",
+            "The model matched senior radiologists in a controlled reader study",
+            "Two-stage pretraining with self-supervised learning and knowledge distillation enhanced generalizability"
+          ],
+          "scientific_significance": "This work advances foundation models for mammogram analysis by demonstrating robust performance across diverse clinical tasks and real-world validation settings, providing a scalable framework for AI-assisted breast cancer detection."
+        },
+        "elapsed_seconds": 28.2332,
+        "input_tokens": 650,
+        "output_tokens": 217,
+        "thoughts_tokens": null,
+        "total_tokens": 867,
+        "model_eval_seconds": 21.6533,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43122074",
+        "title": "Faecalibacterium: a promising gut commensal orchestrating metabolic, inflammatory, and barrier homeostasis in MAFLD.",
+        "abstract": "INTRODUCTION: Metabolic Dysfunction-Associated Fatty Liver Disease (MAFLD) is a leading cause of chronic liver disease globally. Its multifaceted pathogenesis is driven by insulin resistance, lipid toxicity, oxidative stress, and gut microbiota dysbiosis. Emerging evidence highlights that the depletion of beneficial gut commensals, particularly the Faecalibacterium genus, is a hallmark of MAFLD and correlates with disease severity. This review aims to systematically comprehensively evaluate the mechanistic interplay between Faecalibacterium and MAFLD progression, elucidating its metabolic, inflammatory, and barrier-protective roles, while exploring its translational potential as a next-generation probiotic (NGP).\nMETHODS: A comprehensive literature search was conducted using PubMed and Web of Science for articles published up to early 2026. The search strategy utilized combinations of keywords including (\"Faecalibacterium\") AND (\"MAFLD\" OR \"NAFLD\" OR \"MASH\" OR \"steatohepatitis\" OR \"gut-liver axis\"). Included studies encompassed in vitro mechanistic assays, animal models of fatty liver, and human clinical trials. To ensure the robustness of the synthesized evidence, the methodological quality and risk of bias of the included literature were strictly evaluated. Animal studies were assessed using the SYRCLE (Systematic Review Centre for Laboratory animal Experimentation) risk of bias tool, while observational clinical studies were evaluated utilizing the Newcastle-Ottawa Scale (NOS).\nRESULTS: Current evidence indicates that Faecalibacterium mitigates MAFLD through multi-targeted mechanisms mediated by its effectors, including short-chain fatty acids (SCFAs), microbial anti-inflammatory molecules (MAM), and extracellular vesicles (FEVs). These effectors ameliorate hepatocyte lipotoxicity, alleviate endoplasmic reticulum stress, and potently suppress the NF-κB inflammatory cascade, driving M2b macrophage polarization and restoring Th17/Treg balance. Furthermore, Faecalibacterium fortifies the intestinal dual-layer defense by upregulating tight junction proteins and mucin secretion, profoundly restricting portal lipopolysaccharide (LPS) translocation. Although translational challenges persist due to its strict anaerobic nature, interventions such as precision prebiotics and postbiotics show substantial promise.\nCONCLUSION: Faecalibacterium represents a pivotal keystone taxon and a promising therapeutic target for MAFLD. Future research should prioritize elucidating strain-level functional heterogeneity and optimizing strictly anaerobic cultivation and delivery technologies to facilitate its clinical translation as a precision microbiome-based therapy.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fcimb.2026.1910351",
+        "doi_url": "https://doi.org/10.3389/fcimb.2026.1910351",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43122074/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in cellular and infection microbiology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines Faecalibacterium's role in Metabolic Dysfunction-Associated Fatty Liver Disease (MAFLD). It synthesizes evidence from in vitro studies, animal models, and human trials to demonstrate how this gut commensal mitigates MAFLD through short-chain fatty acids, anti-inflammatory molecules, and extracellular vesicles. These mechanisms reduce hepatocyte lipotoxicity, endoplasmic reticulum stress, and inflammation while enhancing intestinal barrier function. The study highlights Faecalibacterium's potential as a next-generation probiotic but notes challenges in anaerobic cultivation for clinical translation.\",\n  \"key_findings\": [\n    \"Faecalibacterium reduces hepatocyte lipotoxicity and endoplasmic reticulum stress in MAFLD\",\n    \"Faecalibacterium suppresses NF-κB-mediated inflammation and promotes M2b macrophage polarization\",\n    \"Faecalibacterium enhances intestinal barrier integrity by upregulating tight junction proteins and mucin secretion\"\n  ],\n  \"scientific_significance\": \"This review establishes Faecalibacterium as a critical gut commensal that modulates multiple pathways in MAFLD pathogenesis, providing a mechanistic basis for its therapeutic potential in liver disease management.\"\n}",
+        "parsed": {
+          "summary": "This review examines Faecalibacterium's role in Metabolic Dysfunction-Associated Fatty Liver Disease (MAFLD). It synthesizes evidence from in vitro studies, animal models, and human trials to demonstrate how this gut commensal mitigates MAFLD through short-chain fatty acids, anti-inflammatory molecules, and extracellular vesicles. These mechanisms reduce hepatocyte lipotoxicity, endoplasmic reticulum stress, and inflammation while enhancing intestinal barrier function. The study highlights Faecalibacterium's potential as a next-generation probiotic but notes challenges in anaerobic cultivation for clinical translation.",
+          "key_findings": [
+            "Faecalibacterium reduces hepatocyte lipotoxicity and endoplasmic reticulum stress in MAFLD",
+            "Faecalibacterium suppresses NF-κB-mediated inflammation and promotes M2b macrophage polarization",
+            "Faecalibacterium enhances intestinal barrier integrity by upregulating tight junction proteins and mucin secretion"
+          ],
+          "scientific_significance": "This review establishes Faecalibacterium as a critical gut commensal that modulates multiple pathways in MAFLD pathogenesis, providing a mechanistic basis for its therapeutic potential in liver disease management."
+        },
+        "elapsed_seconds": 45.7007,
+        "input_tokens": 996,
+        "output_tokens": 263,
+        "thoughts_tokens": null,
+        "total_tokens": 1259,
+        "model_eval_seconds": 29.5744,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43139926",
+        "title": "Near infrared nerve-specific fluorophores enable intraoperative cranial nerve identification and visualization.",
+        "abstract": "NA: Iatrogenic cranial nerve injury remains a major limitation in skull base and head and neck surgeries owing to close association of cranial nerves with pathologies. Despite advances in surgical techniques and neuromonitoring, nerve damage persists, affecting patient quality of life. Here we show that near infrared oxazine fluorophores designed for peripheral nerve visualization can selectively label cranial nerves in vivo. Our lead oxazine, LGW14-63 (NerveTrace 700, NT-700), showed high nerve-specific contrast, maintained signal-to-background ratios >1.5 in both cranial and peripheral nerves for up to 24 h after administration, delineated nerves <100 µm in diameter, and showed myelin-associated localization and human nerve cross-reactivity. Pharmacokinetic, biodistribution and toxicology profiles supported LGW14-63 (NT-700) translational evaluation. At a no observed adverse effect level dose of 20 mg kg-1, blood chemistry, haematology and histopathology showed no abnormalities associated with administration in rodents. Direct comparison of nerve visualization using LGW14-63 (NT-700) and clinically relevant fluorophores demonstrated robust cranial nerve-highlighting performance of LGW14-63 (NT-700), including in fields containing blood and tumours. These findings identify LGW14-63 (NT-700) as a candidate for intraoperative cranial nerve visualization and support its further translational development.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41551-026-01828-y",
+        "doi_url": "https://doi.org/10.1038/s41551-026-01828-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139926/",
+        "journal_id": "nature-biomedical-engineering",
+        "journal_name": "Nature Biomedical Engineering",
+        "report_id": "nature-biomedical-engineering__20261121__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the use of near-infrared oxazine fluorophores for intraoperative cranial nerve identification during skull base surgery. The researchers designed and tested LGW14-63 (NT-700), which selectively labels cranial nerves in vivo with high contrast. Key results include sustained signal-to-background ratios >1.5 for up to 24 hours, visualization of nerves as small as 100 μm, and myelin-associated localization. The fluorophore showed no toxicity at clinically relevant doses and outperformed existing clinical fluorophores in complex surgical environments.\",\n  \"key_findings\": [\n    \"LGW14-63 (NT-700) provides high nerve-specific contrast with signal-to-background ratios >1.5 for up to 24 hours post-administration\",\n    \"It visualizes cranial nerves as small as 100 μm in diameter and shows myelin-associated localization\",\n    \"The fluorophore demonstrated no adverse effects at 20 mg kg-1 doses in rodents and outperformed clinical fluorophores in blood/tumor-rich fields\"\n  ],\n  \"scientific_significance\": \"This work establishes a near-infrared fluorophore capable of precise, safe, and effective cranial nerve visualization during surgery, advancing intraoperative neurosurgical techniques without compromising patient safety.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the use of near-infrared oxazine fluorophores for intraoperative cranial nerve identification during skull base surgery. The researchers designed and tested LGW14-63 (NT-700), which selectively labels cranial nerves in vivo with high contrast. Key results include sustained signal-to-background ratios >1.5 for up to 24 hours, visualization of nerves as small as 100 μm, and myelin-associated localization. The fluorophore showed no toxicity at clinically relevant doses and outperformed existing clinical fluorophores in complex surgical environments.",
+          "key_findings": [
+            "LGW14-63 (NT-700) provides high nerve-specific contrast with signal-to-background ratios >1.5 for up to 24 hours post-administration",
+            "It visualizes cranial nerves as small as 100 μm in diameter and shows myelin-associated localization",
+            "The fluorophore demonstrated no adverse effects at 20 mg kg-1 doses in rodents and outperformed clinical fluorophores in blood/tumor-rich fields"
+          ],
+          "scientific_significance": "This work establishes a near-infrared fluorophore capable of precise, safe, and effective cranial nerve visualization during surgery, advancing intraoperative neurosurgical techniques without compromising patient safety."
+        },
+        "elapsed_seconds": 39.9732,
+        "input_tokens": 768,
+        "output_tokens": 285,
+        "thoughts_tokens": null,
+        "total_tokens": 1053,
+        "model_eval_seconds": 30.0711,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43123196",
+        "title": "Targeting endothelial CYP3A5 in lung adenocarcinoma remodels the immunosuppressive microenvironment via VEGF inhibition: Mechanistic insights from Diosmetin.",
+        "abstract": "BACKGROUND: The tumor endothelium not only promotes angiogenesis but also actively fosters an immunosuppressive microenvironment in lung adenocarcinoma (LUAD). Cytochrome P450 enzymes, particularly CYP3A5, have emerged as potential regulators of endothelial function, yet their role in shaping tumor immunity remains unexplored. Diosmetin, a natural flavonoid, exhibits anti-tumor properties, but whether it acts by targeting endothelial CYP3A5 to reprogram the immune microenvironment is unknown.\nMETHODS: We integrated bioinformatic screening with single-cell and spatial transcriptomics to identify CYP3A5 as a key endothelial target in LUAD. Molecular docking, ChIP-qPCR, DNA pulldown, and luciferase assays validated transcriptional regulation by GATA6. Functional impacts on tumor-endothelial crosstalk and immune modulation were assessed using co-culture systems, ELISA, Western blot, enzyme activity assays, and immune profiling. In vivo efficacy was evaluated in a xenograft model.\nRESULTS: CYP3A5 was identified as a functional target associated with Diosmetin response, predominantly expressed in endothelial cells of minimally invasive LUAD under transcriptional control of GATA6. Single-cell and spatial analyses revealed enrichment of the VEGFA-FLT1 signaling axis between epithelial and endothelial compartments. Diosmetin inhibited CYP3A5 enzymatic activity without significantly altering its expression level, suggesting that CYP3A5 may represent a functional mediator of Diosmetin activity in LUAD. Further biochemical studies are required to confirm the direct physical interaction between Diosmetin and CYP3A5.Functionally, Diosmetin-treated endothelial cells impaired LUAD cell proliferation, migration, and invasion, and reduced secretion of immunosuppressive cytokines. In vivo, Diosmetin suppressed tumor growth and angiogenesis, and was associated with a shift in the immune microenvironment. Importantly, VEGF is known to inhibit T cell function and promote regulatory T cell infiltration; thus, by suppressing endothelial CYP3A5 activity and VEGF production, Diosmetin disrupts this immune-evasive circuit.These findings identify endothelial CYP3A5 as a potential functional vulnerability in LUAD and provide evidence that Diosmetin may suppress tumor progression through modulation of endothelial VEGF signaling. Further studies are required to validate immune-related effects in immune-competent models.\nCONCLUSION: Our study unveils a novel GATA6/CYP3A5/VEGF axis in LUAD-associated endothelium and demonstrates that targeting endothelial CYP3A5 enzymatic activity-exemplified by Diosmetin-modulates endothelial-mediated tumor microenvironment signaling. These findings provide a translational rationale for endothelial CYP3A5 as a dual-action target to inhibit angiogenesis and counteract VEGF-driven immune evasion in LUAD.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s00262-026-04538-1",
+        "doi_url": "https://doi.org/10.1007/s00262-026-04538-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43123196/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer immunology, immunotherapy : CII",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether targeting endothelial CYP3A5 with Diosmetin remodels the immunosuppressive microenvironment in lung adenocarcinoma (LUAD). Using bioinformatics, single-cell, and spatial transcriptomics, the researchers identified CYP3A5 as a GATA6-regulated endothelial target. Diosmetin inhibited CYP3A5 enzymatic activity, reducing VEGF production, which impaired LUAD cell proliferation and immunosuppressive cytokine secretion. In vivo, it suppressed tumor growth and angiogenesis while shifting the immune microenvironment toward reduced immune evasion.\",\n  \"key_findings\": [\n    \"CYP3A5 is a GATA6-regulated endothelial target in minimally invasive LUAD\",\n    \"Diosmetin inhibits CYP3A5 enzymatic activity without altering its expression, reducing VEGF production\",\n    \"Diosmetin suppresses LUAD tumor growth and angiogenesis by disrupting VEGF-mediated immunosuppression\"\n  ],\n  \"scientific_significance\": \"The study identifies a novel endothelial CYP3A5-VEGF axis that links endothelial function to immunosuppression in LUAD, offering a potential dual-target strategy for anti-angiogenic and immunomodulatory therapy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether targeting endothelial CYP3A5 with Diosmetin remodels the immunosuppressive microenvironment in lung adenocarcinoma (LUAD). Using bioinformatics, single-cell, and spatial transcriptomics, the researchers identified CYP3A5 as a GATA6-regulated endothelial target. Diosmetin inhibited CYP3A5 enzymatic activity, reducing VEGF production, which impaired LUAD cell proliferation and immunosuppressive cytokine secretion. In vivo, it suppressed tumor growth and angiogenesis while shifting the immune microenvironment toward reduced immune evasion.",
+          "key_findings": [
+            "CYP3A5 is a GATA6-regulated endothelial target in minimally invasive LUAD",
+            "Diosmetin inhibits CYP3A5 enzymatic activity without altering its expression, reducing VEGF production",
+            "Diosmetin suppresses LUAD tumor growth and angiogenesis by disrupting VEGF-mediated immunosuppression"
+          ],
+          "scientific_significance": "The study identifies a novel endothelial CYP3A5-VEGF axis that links endothelial function to immunosuppression in LUAD, offering a potential dual-target strategy for anti-angiogenic and immunomodulatory therapy."
+        },
+        "elapsed_seconds": 49.2951,
+        "input_tokens": 1069,
+        "output_tokens": 271,
+        "thoughts_tokens": null,
+        "total_tokens": 1340,
+        "model_eval_seconds": 31.0163,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43123679",
+        "title": "Tissue-resident uterine FOXP3+ T cells support uterine remodeling and placental development in mice.",
+        "abstract": "NA: Regulatory T cells (Tregs) are essential for maternal-fetal tolerance, yet their roles beyond immune regulation remain incompletely understood. Using phenotypic, transcriptional, and parabiosis approaches in mice, we identify a population of tissue-resident uterine Tregs (uTregs) present in the non-pregnant endometrium. These uTregs display a low or absent CD25 expression, a resident effector-memory phenotype, and a polyclonal T cell receptor repertoire. Transcriptomic profiling distinguishes uTregs from circulating and other tissue-resident Tregs and reveals enrichment in extracellular matrix remodeling and vasculogenesis programs. During pregnancy, uTregs expand while maintaining their resident phenotype and polyclonal repertoire, and upregulate hypoxia response and vascular-development pathways. uTregs promote uterine microvascular endothelial cell proliferation in vitro, while their selective depletion during early gestation causes marked intra-uterine growth retardation without impairing implantation. These findings identify tissue-resident uTregs as key regulators of uterine remodeling and placental development, revealing a trophic function beyond maternal-fetal immune tolerance, required for normal fetal growth.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.celrep.2026.118277",
+        "doi_url": "https://doi.org/10.1016/j.celrep.2026.118277",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43123679/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cell reports",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study identifies tissue-resident uterine FOXP3+ T cells as key regulators of maternal-fetal tolerance and placental development in mice. Using non-pregnant endometrium, researchers found uTregs with low CD25 and polyclonal TCRs. Transcriptomics showed enrichment in extracellular matrix remodeling and vasculogenesis. During pregnancy, uTregs expand, driving uterine microvascular endothelial proliferation. Their depletion causes intrauterine growth retardation without impairing implantation, underscoring uTregs' critical role in uterine remodeling and placental development.\",\n  \"key_findings\": [\n    \"uTregs are tissue-resident in non-pregnant endometrium with low CD25 expression and polyclonal TCR repertoire\",\n    \"Transcriptomic profiling shows uTregs enrich for extracellular matrix remodeling and vasculogenesis pathways\",\n    \"uTreg depletion during early gestation causes intrauterine growth retardation without impairing implantation\"\n  ],\n  \"scientific_significance\": \"This work identifies tissue-resident uterine Tregs as essential regulators of uterine remodeling and placental development, revealing a trophic function critical for normal fetal growth beyond immune tolerance.\"\n}",
+        "parsed": {
+          "summary": "This study identifies tissue-resident uterine FOXP3+ T cells as key regulators of maternal-fetal tolerance and placental development in mice. Using non-pregnant endometrium, researchers found uTregs with low CD25 and polyclonal TCRs. Transcriptomics showed enrichment in extracellular matrix remodeling and vasculogenesis. During pregnancy, uTregs expand, driving uterine microvascular endothelial proliferation. Their depletion causes intrauterine growth retardation without impairing implantation, underscoring uTregs' critical role in uterine remodeling and placental development.",
+          "key_findings": [
+            "uTregs are tissue-resident in non-pregnant endometrium with low CD25 expression and polyclonal TCR repertoire",
+            "Transcriptomic profiling shows uTregs enrich for extracellular matrix remodeling and vasculogenesis pathways",
+            "uTreg depletion during early gestation causes intrauterine growth retardation without impairing implantation"
+          ],
+          "scientific_significance": "This work identifies tissue-resident uterine Tregs as essential regulators of uterine remodeling and placental development, revealing a trophic function critical for normal fetal growth beyond immune tolerance."
+        },
+        "elapsed_seconds": 55.5415,
+        "input_tokens": 952,
+        "output_tokens": 418,
+        "thoughts_tokens": null,
+        "total_tokens": 1370,
+        "model_eval_seconds": 11.4977,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    }
+  ]
+}
