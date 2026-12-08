@@ -247,3 +247,62 @@ test_that("news-labelled and editorial records are not summarized and appear aft
   expect_match(rendered, "No AI summary for this item", fixed = TRUE)
   expect_false(grepl("generic", rendered, fixed = TRUE))
 })
+
+test_that("Top 5 excludes records that cannot receive an AI summary", {
+  make_article <- function(pmid, title, abstract, publication_types = list("Journal Article")) {
+    list(
+      pmid = pmid,
+      title = title,
+      abstract = abstract,
+      publication_types = publication_types,
+      journal = "Test Journal",
+      publication_date = "2026-12-07"
+    )
+  }
+
+  journal_a_articles <- list(
+    make_article("a-erratum", "Regulatory T cells drive bone regeneration with biomaterials", "",
+                 list("Published Erratum")),
+    make_article("a-1", "Immune regulation improves bone repair with hydrogel biomaterials",
+                 "A complete research abstract describing the experimental study and its findings."),
+    make_article("a-2", "A biomaterial scaffold supports tissue regeneration",
+                 "A complete research abstract describing the experimental study and its findings.")
+  )
+  journal_b_articles <- list(
+    make_article("b-erratum", "Regulatory T cells promote bone regeneration", "",
+                 list("Published Erratum")),
+    make_article("b-1", "Immunoregulatory mechanisms in tissue repair",
+                 "A complete research abstract describing the experimental study and its findings."),
+    make_article("b-2", "A new platform for regenerative medicine",
+                 "A complete research abstract describing the experimental study and its findings.")
+  )
+  flexible_article <- make_article(
+    "keyword-1",
+    "Regulatory T cells promote bone regeneration",
+    "A complete research abstract describing the experimental study and its findings."
+  )
+  flexible_article$journal <- "Other Journal"
+
+  report_a <- list(journal_id = "journal-a", journal_name = "Journal A",
+                   articles = journal_a_articles)
+  report_b <- list(journal_id = "journal-b", journal_name = "Journal B",
+                   articles = journal_b_articles)
+  site <- list(
+    reports = list(report_a, report_b),
+    journals = list(
+      list(id = "journal-a", name = "Journal A", enabled = TRUE, reports = list(report_a)),
+      list(id = "journal-b", name = "Journal B", enabled = TRUE, reports = list(report_b))
+    ),
+    keywords = list(list(reports = list(list(articles = list(flexible_article)))))
+  )
+
+  selected <- site_top_five(site)
+  expect_length(selected, 5L)
+  expect_true(all(vapply(selected, site_is_summarizable, logical(1))))
+  selected_ids <- vapply(selected, function(x) x$pmid, character(1))
+  expect_false(any(selected_ids %in% c("a-erratum", "b-erratum")))
+  sources <- vapply(selected, function(x) x$selection_source, character(1))
+  expect_equal(sum(sources == "Journal A"), 2L)
+  expect_equal(sum(sources == "Journal B"), 2L)
+  expect_equal(sum(sources == "Flexible selection"), 1L)
+})
