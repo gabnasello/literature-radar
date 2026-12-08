@@ -22,7 +22,7 @@ The registry currently contains 10 enabled journals. The weekly journal rotation
 
 ## Workflows
 
-- **Weekly PubMed retrieval:** scheduled for Monday at 05:00 UTC. It checks exactly two journals after the initial full scan, and runs the configured keyword search separately. It can also be started manually; leave journal IDs blank to use the automatic two-journal rotation.
+- **Weekly PubMed retrieval:** scheduled for Monday at 04:17 UTC (05:17 in Belgium in winter, 06:17 in summer). It checks exactly two journals after the initial full scan, and runs the configured keyword search separately. It can also be started manually; leave journal IDs blank to use the automatic two-journal rotation.
 - **Automatic paper summaries:** processes up to 24 papers per run, then continues every six hours.
 - **Ollama benchmark:** optional manual workflow for evaluating a reproducible sample separately from production summaries.
 - **Publish Quarto website:** renders and deploys the site to GitHub Pages.
@@ -31,7 +31,7 @@ The registry currently contains 10 enabled journals. The weekly journal rotation
 
 The homepage separates journal updates from keyword-search updates. Keyword searches cover all PubMed journals; preferred journals and configured publisher groups are shown first, while other matching papers remain included. Opening a journal shows its latest update immediately; older updates are available in a collapsed history. Each paper shows a short AI summary preview, with findings, study type, scientific significance, and the original abstract available in the expanded details.
 
-Telegram is a **Monday-only weekly digest**: one overview listing the two journals checked and their paper counts, plus the separate keyword search and its count; then individual Top 5 paper messages when their summaries are ready. The six-hour summarization schedule never sends a Telegram digest on other days. A Monday-only watchdog checks that the weekly retrieval succeeded and retries only if needed.
+Telegram is a **Monday-only weekly digest**: one overview listing the two journals checked and their paper counts, plus the separate keyword search and its count; then individual Top 5 paper messages when their summaries are ready. The six-hour summarization schedule never sends a Telegram digest on other days. A Monday-only watchdog checks at 07:17 UTC that the weekly retrieval succeeded and retries only if needed. Top 5 selection excludes records that cannot receive an AI summary, such as errata or papers without abstracts, before ranking.
 
 The site is published at <https://gabnasello.github.io/literature-radar/>.
 
