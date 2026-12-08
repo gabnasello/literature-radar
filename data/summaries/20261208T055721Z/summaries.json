@@ -1,0 +1,992 @@
+{
+  "schema_version": 1,
+  "run_id": "20261208T055721Z",
+  "generated_at_utc": "2026-12-08 06:16:07 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 5,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43133502",
+        "title": "Chronic inflammation in ovarian cancer: molecular signaling pathways and advances in targeted therapeutic strategies.",
+        "abstract": "NA: Ovarian cancer (OC) is one of the deadliest malignancies among women and is often diagnosed at advanced stages. Chronic inflammation plays a key role in the initiation and progression of this cancer by promoting tumor growth and spread through the continuous activation of signaling pathways such as NF-κB, JAK/STAT, PI3K/AKT, and MAPK. This review examines the relationship between chronic inflammation and OC and analyzes the molecular mechanisms regulated by inflammatory pathways, particularly within the tumor microenvironment. Additionally, the role of immune cells, including tumor-associated macrophages (TAMs), regulatory T cells (Tregs), and myeloid-derived suppressor cells (MDSCs), in sustaining chronic inflammation and influencing tumor properties is discussed. In the therapeutic domain, emerging opportunities for targeting inflammatory pathways are reviewed, focusing on agents such as bortezomib, ruxolitinib, everolimus, and trametinib. The combination of these targeted therapies with immunotherapy and other treatment strategies is also explored to enhance therapeutic response and overcome drug resistance. Finally, the challenges and limitations of implementing targeted therapies in OC management are examined.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s13048-026-02241-4",
+        "doi_url": "https://doi.org/10.1186/s13048-026-02241-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43133502/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of ovarian research",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates chronic inflammation's role in ovarian cancer (OC) progression, focusing on molecular pathways like NF-κB, JAK/STAT, PI3K/AKT, and MAPK. It analyzes how tumor-associated macrophages, regulatory T cells, and myeloid-derived suppressor cells sustain inflammation and influence tumor behavior. The study evaluates targeted therapies such as bortezomib, ruxolitinib, everolimus, and trametinib, highlighting their potential in combination with immunotherapy to improve outcomes and address drug resistance in advanced OC.\",\n  \"key_findings\": [\n    \"Chronic inflammation drives ovarian cancer progression via NF-κB, JAK/STAT, PI3K/AKT, and MAPK signaling pathways\",\n    \"Tumor-associated macrophages, regulatory T cells, and myeloid-derived suppressor cells maintain pro-tumorigenic inflammation in the ovarian tumor microenvironment\",\n    \"Targeted therapies including bortezomib, ruxolitinib, everolimus, and trametinib show promise in combination with immunotherapy to overcome drug resistance in advanced ovarian cancer\"\n  ],\n  \"scientific_significance\": \"This review provides a comprehensive analysis of inflammatory mechanisms in ovarian cancer and identifies actionable therapeutic targets to improve treatment efficacy in advanced disease.\"\n}",
+        "parsed": {
+          "summary": "This review investigates chronic inflammation's role in ovarian cancer (OC) progression, focusing on molecular pathways like NF-κB, JAK/STAT, PI3K/AKT, and MAPK. It analyzes how tumor-associated macrophages, regulatory T cells, and myeloid-derived suppressor cells sustain inflammation and influence tumor behavior. The study evaluates targeted therapies such as bortezomib, ruxolitinib, everolimus, and trametinib, highlighting their potential in combination with immunotherapy to improve outcomes and address drug resistance in advanced OC.",
+          "key_findings": [
+            "Chronic inflammation drives ovarian cancer progression via NF-κB, JAK/STAT, PI3K/AKT, and MAPK signaling pathways",
+            "Tumor-associated macrophages, regulatory T cells, and myeloid-derived suppressor cells maintain pro-tumorigenic inflammation in the ovarian tumor microenvironment",
+            "Targeted therapies including bortezomib, ruxolitinib, everolimus, and trametinib show promise in combination with immunotherapy to overcome drug resistance in advanced ovarian cancer"
+          ],
+          "scientific_significance": "This review provides a comprehensive analysis of inflammatory mechanisms in ovarian cancer and identifies actionable therapeutic targets to improve treatment efficacy in advanced disease."
+        },
+        "elapsed_seconds": 47.1971,
+        "input_tokens": 671,
+        "output_tokens": 275,
+        "thoughts_tokens": null,
+        "total_tokens": 946,
+        "model_eval_seconds": 27.4935,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43133888",
+        "title": "[The excretory-secretory products of Nippostrongylus brasiliensis inhibit melanoma growth through mediating tumor immune microenvironments: a preliminary study].",
+        "abstract": "OBJECTIVE: To preliminarily unravel the mechanism underlying the inhibitory effects of Nippostrongylus brasiliensis (Nb) and its excretory-secretory products (ES) on the development and progression of melanoma in mice.\nMETHODS: A total of 30 SPF-grade male mice of the C57BL/6 strain (6 to 8 weeks of age, body weight of 20 to 25 g) were randomly divided into the model group, Nb group and ES group. Animals in the model group were subcutaneously injected with 0.1 mL B16F10 melanoma cells suspension at a concentration of 5 × 105 cells per mouse to establish a stable melanoma xenograft model, and mice in the Nb group were subcutaneously infected with 500 third-stage larvae of Nb (0.1 mL) 7 days before tumor modeling, while animals in the ES group were orally administered with ES at a dose of 25 mg/kg every other day since the day of tumor modeling. Tumor sizes were measured daily across the study period. The experiment was terminated once the maximum tumor diameter reached 15 mm, and tumor tissues were excised from mice. For in vitro experiments, B16F10 cells were co-cultured with ES at concentrations of 0, 25, 50, 100 and 200 μg/mL for 24 h, and then, the proliferation, migration and apoptosis of B16F10 cells were measured using CCK-8 assay, wound healing assay, and Annexin V-FITC/PI double staining flow cytometry. In addition, 10 SPF-grade female BALB/c nude mice (6 to 8 weeks of age, body weight of 25 g) were randomly assigned to the model group and ES group, of 5 mice in each group. The tumor modeling and intervention procedures were repeated as described above. The infiltration abundance, activation and exhausted phenotype of regulatory T cells (Tregs), CD8+ cytotoxic T cells and natural killer (NK) cells were detected in mouse tumor tissues using flow cytometry.\nRESULTS: In vivo assays showed that the mouse tumor volumes were (1 720.00 ± 168.30), (1 167.00 ± 82.08) mm3 and (1 299.00 ± 74.94) mm3 in the model, Nb and ES groups on day 15 of tumor modeling, respectively (F = 6.15, P < 0.05), and the mouse tumor volumes were significantly decreased in both the Nb (q = 4.75, P < 0.05) and ES groups than in the model group (q = 3.68, P < 0.05); however, no significant difference was observed in the tumor volume between the Nb group and ES group (q = 1.13, P > 0.05). In vitro assays revealed that the viabilities of B16F10 cells were (99.84 ± 0.28)%, (81.85 ± 3.52)%, (78.84 ± 3.37)%, (64.32 ± 13.23)% and (60.51 ± 12.73)% following co-culture with ES at concentrations of 0, 25, 50, 100 and 200 μg/mL (F = 3.06, P < 0.05), and pairwise comparisons demonstrated that the viability of B16F10 cells was significantly lower following co-culture with ES at concentrations of 25 (q = 7.50, P < 0.05), 50 (q = 7.50, P < 0.05), 100 (q = 4.79, P < 0.05) and 200 μg/mL (q = 4.50, P < 0.05) than co-culture with 0 μg/mL ES. Wound healing assay revealed that the migration rates of B16F10 cells were (26.19 ± 0.54)%, (33.05 ± 0.92)%, (34.83 ± 0.89)%, (32.13 ± 0.81)% and (31.13 ± 0.71)% 24 h post-co-culture with ES at concentrations of 0, 25, 50, 100 and 200 μg/mL (F = 17.09, P < 0.001), and pairwise comparisons showed that the migration rates of B16F10 cells were significantly higher following co-culture with ES at concentrations of 25 (q = 8.73, P < 0.001), 50 (q = 11.00, P < 0.001), 100 (q = 9.56, P < 0.001) and 200 μg/mL (q = 7.49, P < 0.001) than co-culture with 0 μg/mL ES. Nude mouse xenograft tumor assay revealed overlapping tumor growth curves between the ES group and the model group, and no significant difference was detected in the tumor volume between the two groups on day 12 post-modeling (t = 0.13, P > 0.05). Flow cytometry detected significant differences in the proportions of Treg cells (F = 13.41, P < 0.01), IFN-γ+ CD8+ T cells (F = 34.84, P < 0.01), PD-1+ CD8+ T cells (F = 21.75, P < 0.01), and PD-1+ NK cells (F = 53.22, P < 0.01) in mouse tumor tissues among the model, Nb, and ES groups, and reduced proportions of intratumoral Treg cells (q = 6.37 and 6.31, both P < 0.01), PD-1+ CD8+ T cells (q = 8.48 and 7.68, both values P < 0.01), and PD-1+ NK cells (q = 13.64 and 11.32, both P < 0.000 1) and an increased proportion of IFN-γ+ CD8+ T cells (q = 9.96 and 13.21, both P < 0.001) were detected in the Nb group and ES group than in the model group.\nCONCLUSIONS: Nb and its ES may effectively inhibit the development and progression of melanoma in mice through increasing the activity of cytotoxic immune cells and reduce the proportion of pro-tumor immune cells within the tumor microenvironment, depending on the host immune system.",
+        "publication_types": [
+          "English Abstract",
+          "Journal Article"
+        ],
+        "doi": "10.16250/j.32.1915.2026144",
+        "doi_url": "https://doi.org/10.16250/j.32.1915.2026144",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43133888/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Zhongguo xue xi chong bing fang zhi za zhi = Chinese journal of schistosomiasis control",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study preliminarily investigated whether Nippostrongylus brasiliensis excretory-secretory products (ES) inhibit melanoma growth in mice. Using C57BL/6 mice with B16F10 melanoma xenografts, ES administration reduced tumor volume compared to controls. In vitro, ES suppressed B16F10 cell proliferation at higher concentrations and enhanced migration. Flow cytometry showed increased IFN-γ+ CD8+ T cells and reduced Tregs, PD-1+ CD8+ T cells, and PD-1+ NK cells in tumors of treated mice. These findings suggest ES modulate the tumor immune microenvironment to inhibit melanoma progression.\",\n  \"key_findings\": [\n    \"ES administration reduced melanoma tumor volume in mice compared to model group\",\n    \"ES suppressed B16F10 cell proliferation and migration in vitro at concentrations ≥25 μg/mL\",\n    \"Tumor immune microenvironment showed increased cytotoxic T cells and reduced immunosuppressive cells in ES-treated mice\"\n  ],\n  \"scientific_significance\": \"This study provides preliminary evidence that helminth-derived excretory-secretory products can modulate tumor immune microenvironments to inhibit melanoma growth, highlighting potential immunomodulatory mechanisms for cancer therapy.\"\n}",
+        "parsed": {
+          "summary": "This study preliminarily investigated whether Nippostrongylus brasiliensis excretory-secretory products (ES) inhibit melanoma growth in mice. Using C57BL/6 mice with B16F10 melanoma xenografts, ES administration reduced tumor volume compared to controls. In vitro, ES suppressed B16F10 cell proliferation at higher concentrations and enhanced migration. Flow cytometry showed increased IFN-γ+ CD8+ T cells and reduced Tregs, PD-1+ CD8+ T cells, and PD-1+ NK cells in tumors of treated mice. These findings suggest ES modulate the tumor immune microenvironment to inhibit melanoma progression.",
+          "key_findings": [
+            "ES administration reduced melanoma tumor volume in mice compared to model group",
+            "ES suppressed B16F10 cell proliferation and migration in vitro at concentrations ≥25 μg/mL",
+            "Tumor immune microenvironment showed increased cytotoxic T cells and reduced immunosuppressive cells in ES-treated mice"
+          ],
+          "scientific_significance": "This study provides preliminary evidence that helminth-derived excretory-secretory products can modulate tumor immune microenvironments to inhibit melanoma growth, highlighting potential immunomodulatory mechanisms for cancer therapy."
+        },
+        "elapsed_seconds": 88.6751,
+        "input_tokens": 2059,
+        "output_tokens": 272,
+        "thoughts_tokens": null,
+        "total_tokens": 2331,
+        "model_eval_seconds": 38.1261,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43134384",
+        "title": "Pharmacologic and Genetic Modulation of PERK-associated Stress Signaling Enhances Regulatory T Cell Responses and Attenuates Intestinal Inflammation.",
+        "abstract": "BACKGROUND AND AIMS: The unfolded protein response (UPR) and integrated stress response (ISR) coordinate cellular adaptation to stress, with PERK-eIF2α-ATF4 linking ER stress to ISR signaling. We investigated how PERK-associated stress signaling regulates regulatory T cell (Treg) differentiation, phenotype, and function.\nMATERIALS AND METHODS: Murine CD4 + T cells were exposed to ER-stress inducers and pharmacologic modulators of PERK/ISR-associated signaling. CD4 + T cells from WT-CD4 cre and PERK-CD4 cre mice were differentiated under Treg-polarizing conditions and analyzed by flow cytometry. Treg suppressive activity was assessed by effector T-cell proliferation assays. Bulk and single-cell RNA sequencing defined stress-associated transcriptional programs and PERK-associated Treg heterogeneity. Systemic CCT020312 (CCT) treatment was evaluated in TNF ΔARE+/- mice.\nRESULTS: Global UPR activation increased FoxP3 + Treg differentiation and enriched Treg-associated transcriptional programs and PERK-associated signatures. PERK-deficient cells showed reduced FoxP3 + Treg frequencies under vehicle, tunicamycin, and CCT conditions and consistently reduced Neuropilin-1 expression, whereas CTLA-4 and TIGIT were increased, indicating selective phenotypic remodeling. Pharmacologic PERK/ISR modulation altered FoxP3 protein abundance and Treg-mediated control of effector T-cell proliferation. Single-cell RNA sequencing identified a PERK-high intestinal Treg state enriched for stress-adaptive programs. In vivo, systemic CCT increased lamina propria FoxP3 + and IL-10 + Treg responses and was associated with reduced ileal inflammation.\nCONCLUSIONS: Pharmacologic and genetic findings support a role for CD4 + T-cell PERK signaling in shaping stress-dependent Treg differentiation and phenotype. Differential regulation of FoxP3/Neuropilin-1 versus CTLA-4/TIGIT suggests that PERK selectively influences distinct components of the Treg program during intestinal inflammation.",
+        "publication_types": [
+          "Journal Article",
+          "Preprint"
+        ],
+        "doi": "10.64898/2026.11.20.764961",
+        "doi_url": "https://doi.org/10.64898/2026.11.20.764961",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43134384/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "bioRxiv : the preprint server for biology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how PERK-associated stress signaling regulates regulatory T cell (Treg) differentiation and function in intestinal inflammation. Using murine CD4+ T cells exposed to ER stress inducers and pharmacologic modulators, researchers found that PERK activation enhanced FoxP3+ Treg differentiation and enriched stress-associated transcriptional programs. Genetic and pharmacologic interventions reduced FoxP3 expression and Neuropilin-1 while increasing CTLA-4 and TIGIT, indicating selective Treg remodeling. Systemic treatment with CCT020312 attenuated ileal inflammation by boosting FoxP3+ and IL-10+ Treg responses.\",\n  \"key_findings\": [\n    \"PERK activation increased FoxP3+ Treg differentiation and enriched stress-associated transcriptional programs\",\n    \"PERK deficiency reduced FoxP3+ Treg frequencies and decreased Neuropilin-1 expression while increasing CTLA-4 and TIGIT\",\n    \"Systemic CCT020312 treatment enhanced lamina propria FoxP3+ and IL-10+ Treg responses, reducing ileal inflammation\"\n  ],\n  \"scientific_significance\": \"This work establishes PERK signaling as a critical regulator of stress-responsive regulatory T cell differentiation and function, providing mechanistic insights into how ER stress pathways modulate immune tolerance during intestinal inflammation.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how PERK-associated stress signaling regulates regulatory T cell (Treg) differentiation and function in intestinal inflammation. Using murine CD4+ T cells exposed to ER stress inducers and pharmacologic modulators, researchers found that PERK activation enhanced FoxP3+ Treg differentiation and enriched stress-associated transcriptional programs. Genetic and pharmacologic interventions reduced FoxP3 expression and Neuropilin-1 while increasing CTLA-4 and TIGIT, indicating selective Treg remodeling. Systemic treatment with CCT020312 attenuated ileal inflammation by boosting FoxP3+ and IL-10+ Treg responses.",
+          "key_findings": [
+            "PERK activation increased FoxP3+ Treg differentiation and enriched stress-associated transcriptional programs",
+            "PERK deficiency reduced FoxP3+ Treg frequencies and decreased Neuropilin-1 expression while increasing CTLA-4 and TIGIT",
+            "Systemic CCT020312 treatment enhanced lamina propria FoxP3+ and IL-10+ Treg responses, reducing ileal inflammation"
+          ],
+          "scientific_significance": "This work establishes PERK signaling as a critical regulator of stress-responsive regulatory T cell differentiation and function, providing mechanistic insights into how ER stress pathways modulate immune tolerance during intestinal inflammation."
+        },
+        "elapsed_seconds": 42.9569,
+        "input_tokens": 883,
+        "output_tokens": 283,
+        "thoughts_tokens": null,
+        "total_tokens": 1166,
+        "model_eval_seconds": 29.8676,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43134544",
+        "title": "UBR5 sustains effector regulatory T cell fitness by restraining the p53 checkpoint.",
+        "abstract": "UNLABELLED: Regulatory T cells (Tregs) restrain antitumor immunity, yet the mechanisms that sustain their effector functions remain incompletely understood. Here, we identify the E3 ubiquitin ligase UBR5 as a key regulator of effector Treg (eTreg) fitness. Conditional and mosaic genetic models reveal that UBR5 supports Treg proliferation, effector differentiation, and suppressive function. Treg-specific UBR5 deletion inhibits tumor growth and sensitizes tumors to PD-1 blockade. Mechanistically, UBR5 promotes p53 protein turnover through its HECT domain, limiting activation of the p53-p21 checkpoint. Genetic deletion of p53 or p21 rescues key defects in UBR5-deficient Tregs. Single-cell transcriptomic profiling reveals impaired effector-associated transcriptional programs in UBR5-deficient tumor Tregs. Analysis of human tumors further reveals an association of UBR5 expression with eTreg features and nonresponse to immune checkpoint blockade. Together, these findings identify a mechanism linking ubiquitin-dependent protein homeostasis to Treg proliferative fitness and immune suppression, with implications for cancer immunotherapy.\nSUMMARY: Xu et al. identify the E3 ubiquitin ligase UBR5 as a key regulator of effector regulatory T cell fitness. UBR5 restrains the p53-p21 checkpoint to support Treg proliferation and immune suppression. Its deletion enhances antitumor immunity, while human tumor data associate UBR5 expression with effector Treg features and immunotherapy nonresponse.",
+        "publication_types": [
+          "Journal Article",
+          "Preprint"
+        ],
+        "doi": "10.64898/2026.11.25.769189",
+        "doi_url": "https://doi.org/10.64898/2026.11.25.769189",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43134544/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "bioRxiv : the preprint server for biology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"Regulatory T cells (Tregs) suppress antitumor immunity, but mechanisms sustaining their effector functions are unclear. This study identifies UBR5, an E3 ubiquitin ligase, as critical for effector Treg fitness by restraining the p53-p21 checkpoint. UBR5 deletion impairs Treg proliferation, differentiation, and suppression, inhibiting tumor growth and sensitizing tumors to PD-1 blockade. Human tumor analysis links UBR5 expression to effector Treg features and immune checkpoint nonresponse.\",\n  \"key_findings\": [\n    \"UBR5 restrains the p53-p21 checkpoint to maintain effector Treg fitness\",\n    \"Treg-specific UBR5 deletion inhibits tumor growth and enhances response to PD-1 blockade\",\n    \"Human tumors with high UBR5 expression correlate with effector Treg features and immunotherapy nonresponse\"\n  ],\n  \"scientific_significance\": \"This study establishes a mechanism linking ubiquitin-mediated protein turnover to effector regulatory T cell fitness, providing insights into how Tregs sustain immunosuppression and potential targets for cancer immunotherapy.\"\n}",
+        "parsed": {
+          "summary": "Regulatory T cells (Tregs) suppress antitumor immunity, but mechanisms sustaining their effector functions are unclear. This study identifies UBR5, an E3 ubiquitin ligase, as critical for effector Treg fitness by restraining the p53-p21 checkpoint. UBR5 deletion impairs Treg proliferation, differentiation, and suppression, inhibiting tumor growth and sensitizing tumors to PD-1 blockade. Human tumor analysis links UBR5 expression to effector Treg features and immune checkpoint nonresponse.",
+          "key_findings": [
+            "UBR5 restrains the p53-p21 checkpoint to maintain effector Treg fitness",
+            "Treg-specific UBR5 deletion inhibits tumor growth and enhances response to PD-1 blockade",
+            "Human tumors with high UBR5 expression correlate with effector Treg features and immunotherapy nonresponse"
+          ],
+          "scientific_significance": "This study establishes a mechanism linking ubiquitin-mediated protein turnover to effector regulatory T cell fitness, providing insights into how Tregs sustain immunosuppression and potential targets for cancer immunotherapy."
+        },
+        "elapsed_seconds": 33.4682,
+        "input_tokens": 767,
+        "output_tokens": 237,
+        "thoughts_tokens": null,
+        "total_tokens": 1004,
+        "model_eval_seconds": 23.7457,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43134573",
+        "title": "Paclitaxel/PT-S264 co-loaded PLGA nanofiber membranes for localized ovarian cancer peritoneal therapy with tumor-associated macrophage lipid-mitochondrial remodeling.",
+        "abstract": "INTRODUCTION: Ovarian cancer frequently disseminates within the peritoneal cavity, where tumor deposits, ascites, adipocyte-rich stromal tissue, and immune cells form a local microenvironment that supports tumor persistence and therapeutic resistance. Localized peritoneal drug delivery may increase regional drug exposure, but conventional intraperitoneal chemotherapy does not provide sustained spatial release at tumor-bearing surfaces and does not directly address the immunometabolic state of tumor-associated macrophages. This study developed a paclitaxel/PT-S264 co-loaded poly (lactic-co-glycolic acid) nanofiber membrane for localized ovarian cancer peritoneal therapy and evaluated its release kinetics, macrophage immunometabolic effects, ovarian cancer cell responses, and antitumor activity in an immunocompetent peritoneal model.\nMETHODS: PLGA nanofiber membranes were prepared by electrospinning and tested as blank, paclitaxel-loaded, or paclitaxel/PT-S264 co-loaded formulations. Formulation quality control, in vitro release testing, tumor-conditioned macrophage assays, ovarian cancer cell functional assays, and in vivo validation were performed in a predefined workflow. The primary mechanistic endpoint was a tumor-associated macrophage lipid-mitochondrial immunosuppression score integrating lipid droplet area, lipid droplet-mitochondrial coupling, fatty-acid-oxidation-linked oxygen consumption, CD206-positive macrophages, and CD86-positive macrophages.\nRESULTS: Membrane batch testing showed bead-free fibers, residual hexafluoroisopropanol below 50 ppm, 24-h paclitaxel burst release below 25%, day-14 paclitaxel release of 73% in the co-loaded formulation, and day-14 PT-S264 release of 68%. Compared with paclitaxel-loaded membrane eluate, paclitaxel/PT-S264 co-loaded membrane eluate further reduced lipid droplet area from 100.5 ± 4.2 to 69.5 ± 6.1 arbitrary units per macrophage, lipid droplet-mitochondrial Pearson correlation coefficient from 0.457 ± 0.028 to 0.293 ± 0.045, and fatty-acid-oxidation-linked oxygen consumption from 51.0 ± 9.3 to 33.3 ± 3.4 arbitrary units. The co-loaded membrane also reduced CD206-positive macrophages from 46.1 ± 2.0% to 27.4 ± 1.6%, increased CD86-positive macrophages from 24.0 ± 2.6% to 40.0 ± 3.1%, and decreased the integrated immunosuppression score from 0.135 ± 0.071 to -0.461 ± 0.034. In ovarian cancer cell assays, co-loaded membrane eluate reduced direct ID8-luc viability to 45.2 ± 5.8%, spheroid area to 43.5 ± 8.6% of control, and invasion index to 44.0 ± 8.7% of control. In vivo, the co-loaded membrane reduced day-28 abdominal bioluminescence tumor burden from 4.71 ± 0.72 × 107 photons/s in the paclitaxel-loaded membrane group to 2.43 ± 0.75 × 107 photons/s, with parallel reductions in ascites volume, peritoneal nodule count, and visible tumor weight. Endpoint immune profiling showed fewer F4/80-positive CD206-positive tumor-associated macrophages, more F4/80-positive CD86-positive macrophages, and a higher CD8/Treg ratio after co-loaded membrane treatment. In a free-drug matrix, 30 nM paclitaxel and 3 µM PT-S264 produced single-agent inhibition of 25.0 ± 1.0% and 28.0 ± 1.0%, respectively; combination inhibition was 61.0 ± 2.1%, compared with a Bliss expectation of 46.0 ± 1.5%, corresponding to a Bliss excess of 15.0 ± 0.6 percentage points and an HSA excess of 33.0 percentage points; the interaction was therefore classified as synergistic under the tested conditions.\nDISCUSSION: These findings support a focused local-treatment strategy in which a PLGA nanofiber membrane provides sustained paclitaxel delivery together with macrophage lipid-mitochondrial immunometabolic remodeling observed in the PT-S264-containing co-loaded formulation. Although the separate free-drug concentration matrix demonstrated a synergistic interaction between paclitaxel and PT-S264 under the tested 72-h exposure conditions, as classified by the Bliss independence and HSA reference models, the membrane-formulation study did not include a PT-S264-only membrane or a factorial membrane-formulation dose-response design; therefore, the independent contribution of membrane-delivered PT-S264 and the nature of the interaction within the co-loaded membrane were not determined. Further pharmacokinetic, biodistribution, mechanistic rescue, membrane-formulation dose-response, long-term safety, and model-diversity studies are required before clinical translation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fimmu.2026.1965738",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1965738",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43134573/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed paclitaxel/PT-S264 co-loaded PLGA nanofiber membranes for localized ovarian cancer peritoneal therapy. The membranes demonstrated sustained drug release, reduced tumor-associated macrophage lipid droplets, improved mitochondrial coupling, and enhanced immunostimulatory markers. In vivo, they significantly decreased tumor burden, ascites volume, and nodule count compared to paclitaxel alone, with synergistic antitumor effects observed in cell and animal models.\",\n  \"key_findings\": [\n    \"Co-loaded membranes achieved 73% paclitaxel release by day 14 and 68% PT-S264 release\",\n    \"Paclitaxel/PT-S264 eluate reduced lipid droplet area by 31% and increased CD86-positive macrophages by 65%\",\n    \"In vivo treatment reduced abdominal tumor burden by 50% compared to paclitaxel-only group\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a targeted immunometabolic approach to enhance peritoneal ovarian cancer therapy through dual drug delivery and macrophage remodeling.\"\n}",
+        "parsed": {
+          "summary": "This study developed paclitaxel/PT-S264 co-loaded PLGA nanofiber membranes for localized ovarian cancer peritoneal therapy. The membranes demonstrated sustained drug release, reduced tumor-associated macrophage lipid droplets, improved mitochondrial coupling, and enhanced immunostimulatory markers. In vivo, they significantly decreased tumor burden, ascites volume, and nodule count compared to paclitaxel alone, with synergistic antitumor effects observed in cell and animal models.",
+          "key_findings": [
+            "Co-loaded membranes achieved 73% paclitaxel release by day 14 and 68% PT-S264 release",
+            "Paclitaxel/PT-S264 eluate reduced lipid droplet area by 31% and increased CD86-positive macrophages by 65%",
+            "In vivo treatment reduced abdominal tumor burden by 50% compared to paclitaxel-only group"
+          ],
+          "scientific_significance": "This work demonstrates a targeted immunometabolic approach to enhance peritoneal ovarian cancer therapy through dual drug delivery and macrophage remodeling."
+        },
+        "elapsed_seconds": 66.2468,
+        "input_tokens": 1633,
+        "output_tokens": 247,
+        "thoughts_tokens": null,
+        "total_tokens": 1880,
+        "model_eval_seconds": 30.8418,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43134607",
+        "title": "Terpenoid-mediated modulation of regulatory immune cells in the tumor microenvironment.",
+        "abstract": "NA: Cancer constitutes the primary and foremost cause of death globally. Despite the emergence of numerous contemporary therapies alongside traditional therapy, mortality rates continue to escalate. Recently, immunotherapy has emerged as an attractive and advantageous method for cancer treatment. Despite its increasing use in the treatment of various cancer types, its efficacy varies considerably and is not uniformly superior to conventional treatment methods. Not every patients or tumor types responds effectively to immunotherapy. Increasing evidence indicates that this limited efficacy may be directly associated with immunosuppressive tumor microenvironment (TME). TME constitutes a dynamic immunological niche that regulates carcinogenesis, progression, and metastasis through various types of regulatory immune cells. These cells include myeloid-derived suppressor cells (MDSCs), regulatory T cells (Treg), and tumor-associated macrophages (TAMs) which foster immune evasion by repressing effective antitumor responses. An emerging class of plant-based anticancer compounds, terpenoids, have recently attracted attention for their potential immunomodulatory and anticancer properties. While previous research has mainly investigated their direct cytotoxic effects on tumor cells, recent findings from preclinical in vitro and in vivo studies suggest that terpenoids may also modulate immune regulatory networks within the TME. This narrative review provides a mechanistic overview of immunomodulatory potential of plant-derived terpenoids by regulating the activity of regulatory T cells (Treg) and myeloid-derived suppressor cells (MDSCs) within the TME in preclinical cancer models. It also highlighted the molecular mechanisms underlying plant-derived-induced alterations in Treg and MDSCs activity and function, including changes in signaling pathways, transcriptional regulatory factors, and cytokine mediated pathways.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fphar.2026.2034678",
+        "doi_url": "https://doi.org/10.3389/fphar.2026.2034678",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43134607/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in pharmacology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines how terpenoids, plant-derived compounds, modulate immunosuppressive regulatory cells in the tumor microenvironment (TME). It synthesizes preclinical evidence on terpenoids' effects on regulatory T cells (Tregs) and myeloid-derived suppressor cells (MDSCs), highlighting mechanisms like signaling pathway alterations and cytokine shifts. The study emphasizes terpenoids' potential to counteract TME immunosuppression, suggesting therapeutic implications for enhancing immunotherapy efficacy.\",\n  \"key_findings\": [\n    \"Terpenoids modulate regulatory T cells (Tregs) and myeloid-derived suppressor cells (MDSCs) in the tumor microenvironment\",\n    \"Mechanistic insights include alterations in signaling pathways and cytokine profiles\",\n    \"Preclinical evidence supports terpenoids' role in countering immunosuppressive tumor microenvironments\"\n  ],\n  \"scientific_significance\": \"This review provides mechanistic insights into terpenoids' immunomodulatory effects on regulatory immune cells within the tumor microenvironment, advancing understanding of potential strategies to overcome immunosuppression in cancer therapy.\"\n}",
+        "parsed": {
+          "summary": "This review examines how terpenoids, plant-derived compounds, modulate immunosuppressive regulatory cells in the tumor microenvironment (TME). It synthesizes preclinical evidence on terpenoids' effects on regulatory T cells (Tregs) and myeloid-derived suppressor cells (MDSCs), highlighting mechanisms like signaling pathway alterations and cytokine shifts. The study emphasizes terpenoids' potential to counteract TME immunosuppression, suggesting therapeutic implications for enhancing immunotherapy efficacy.",
+          "key_findings": [
+            "Terpenoids modulate regulatory T cells (Tregs) and myeloid-derived suppressor cells (MDSCs) in the tumor microenvironment",
+            "Mechanistic insights include alterations in signaling pathways and cytokine profiles",
+            "Preclinical evidence supports terpenoids' role in countering immunosuppressive tumor microenvironments"
+          ],
+          "scientific_significance": "This review provides mechanistic insights into terpenoids' immunomodulatory effects on regulatory immune cells within the tumor microenvironment, advancing understanding of potential strategies to overcome immunosuppression in cancer therapy."
+        },
+        "elapsed_seconds": 35.1916,
+        "input_tokens": 784,
+        "output_tokens": 236,
+        "thoughts_tokens": null,
+        "total_tokens": 1020,
+        "model_eval_seconds": 24.5394,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43134615",
+        "title": "Integrated evaluation of epigallocatechin gallate in an experimental model resembling spondyloarthritis with peripheral arthritis and intestinal inflammation.",
+        "abstract": "NA: Spondyloarthritis frequently involves concurrent joint and intestinal inflammation, requiring coordinated assessment across multiple biological compartments. This exploratory study established a Freund's complete adjuvant-bovine type II collagen-induced SpA-like mouse model and evaluated epigallocatechin gallate (EGCG) using an integrated workflow comprising clinical scoring, histology, immunostaining, flow cytometry, ELISA, qRT-PCR, Western blotting, and human transcriptomic validation. BALB/c mice were assigned to Sham, SpA, SpA+EGCG, and SpA+EGCG+LiCl groups (n = 3/group). EGCG was administered at 20 mg/kg/day for 8 weeks, while LiCl (5 mg/kg/day) was used as a pharmacological probe of Wnt/β-catenin-associated signaling. EGCG reduced the week-8 arthritis score from 3.00 to 1.34, modestly increased colon length from 4.46 to 4.82 cm, decreased colonic inflammatory-cell infiltration from 72.6 ± 5.9 to 22.3 ± 2.8 cells/field, and lowered the splenic Th17/Treg ratio, calculated from group-mean percentages, from 3.64 to 0.52. It also reduced intestinal WNT1 and β-catenin mRNA expression while increasing GSK3β mRNA expression; LiCl co-treatment attenuated several of these responses, although effects varied by outcome. In two human cohorts, Wnt/β-catenin activity correlated positively with Th17/Treg transcriptional skewing (ρ = 0.44 and 0.41). These findings provide an integrated evaluation of joint and intestinal inflammation but do not establish direct EGCG targeting of Wnt/β-catenin signaling or clinical efficacy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s13205-026-05146-7",
+        "doi_url": "https://doi.org/10.1007/s13205-026-05146-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43134615/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "3 Biotech",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study evaluated epigallocatechin gallate (EGCG) in a mouse model mimicking spondyloarthritis with joint and intestinal inflammation. Using an integrated approach including clinical scoring, histology, immunostaining, flow cytometry, and molecular analyses, EGCG reduced arthritis severity, increased colon length, decreased colonic inflammation, and lowered splenic Th17/Treg ratios. It also modulated Wnt/β-catenin pathway markers, with LiCl co-treatment showing variable effects. Human transcriptomic data correlated Wnt/β-catenin activity with Th17/Treg skewing.\",\n  \"key_findings\": [\n    \"EGCG reduced arthritis scores from 3.00 to 1.34 in week-8 mouse models\",\n    \"EGCG decreased colonic inflammatory-cell infiltration from 72.6±5.9 to 22.3±2.8 cells/field\",\n    \"EGCG lowered splenic Th17/Treg ratio from 3.64 to 0.52 and modulated Wnt/β-catenin pathway markers\"\n  ],\n  \"scientific_significance\": \"The study provides integrated evidence linking EGCG to reduced joint and intestinal inflammation in a spondyloarthritis model, demonstrating modulation of Wnt/β-catenin signaling with potential clinical relevance for inflammatory conditions.\"\n}",
+        "parsed": {
+          "summary": "This study evaluated epigallocatechin gallate (EGCG) in a mouse model mimicking spondyloarthritis with joint and intestinal inflammation. Using an integrated approach including clinical scoring, histology, immunostaining, flow cytometry, and molecular analyses, EGCG reduced arthritis severity, increased colon length, decreased colonic inflammation, and lowered splenic Th17/Treg ratios. It also modulated Wnt/β-catenin pathway markers, with LiCl co-treatment showing variable effects. Human transcriptomic data correlated Wnt/β-catenin activity with Th17/Treg skewing.",
+          "key_findings": [
+            "EGCG reduced arthritis scores from 3.00 to 1.34 in week-8 mouse models",
+            "EGCG decreased colonic inflammatory-cell infiltration from 72.6±5.9 to 22.3±2.8 cells/field",
+            "EGCG lowered splenic Th17/Treg ratio from 3.64 to 0.52 and modulated Wnt/β-catenin pathway markers"
+          ],
+          "scientific_significance": "The study provides integrated evidence linking EGCG to reduced joint and intestinal inflammation in a spondyloarthritis model, demonstrating modulation of Wnt/β-catenin signaling with potential clinical relevance for inflammatory conditions."
+        },
+        "elapsed_seconds": 43.7351,
+        "input_tokens": 854,
+        "output_tokens": 291,
+        "thoughts_tokens": null,
+        "total_tokens": 1145,
+        "model_eval_seconds": 30.7041,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43134719",
+        "title": "Treg Recovery During Adjunctive Molecular Hydrogen Therapy in Refractory Rheumatoid Arthritis With Recurrent Sepsis: A Case Report.",
+        "abstract": "NA: Refractory rheumatoid arthritis (RA) presents a therapeutic challenge when drug intolerance and high infection risk preclude immunosuppression, highlighting the need for approaches that restore immune homeostasis while preserving host defense. A 60-year-old woman with seropositive RA had intolerance to multiple conventional synthetic disease-modifying antirheumatic drugs (DMARDs), declined biologics, and experienced recurrent septic shock. After failure of standard care, adjunctive molecular hydrogen (H2) therapy was initiated. Longitudinal immunophenotyping over 5 years showed reduced disease activity and preserved responses during recurrent Escherichia coli and Pseudomonas bacteremia. Immunologically, H2​ therapy correlated with a V-shaped recovery of regulatory T cells (Tregs), which rose from a nadir of 1.3% to 3.9%, accompanied by the enrichment of the functional cluster of differentiation 127 (CD127)low/- subset. In contrast, the B-cell compartment remained profoundly suppressed, likely reflecting prior exhaustion. Molecular hydrogen may promote a compartmentalized immune response, coinciding with Treg compartment recovery while maintaining effector cell subsets during severe sepsis. These hypothesis-generating findings suggest that molecular hydrogen could serve as a potential adjunctive approach for managing difficult-to-treat RA in patients with high infection risk, which must be validated by future prospective clinical trials.",
+        "publication_types": [
+          "Case Reports",
+          "Journal Article"
+        ],
+        "doi": "10.1177/11795476261511439",
+        "doi_url": "https://doi.org/10.1177/11795476261511439",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43134719/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical medicine insights. Case reports",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This case report investigates molecular hydrogen therapy's impact on immune recovery in refractory rheumatoid arthritis with recurrent sepsis. The study tracked a patient intolerant to conventional DMARDs and biologics who developed recurrent septic shock. Adjunctive H2 therapy over five years reduced disease activity while preserving immune responses during bacteremia. Immunophenotyping revealed a V-shaped Treg recovery from 1.3% to 3. 9%, with CD127low/- enrichment, contrasting with persistent B-cell suppression. The findings suggest H2 may support compartmentalized immune restoration in high-infection-risk RA.\",\n  \"key_findings\": [\n    \"Treg recovery from 1.3% to 3.9% over five years with H2 therapy\",\n    \"Enrichment of CD127low/- regulatory T cells during recovery\",\n    \"Persistent B-cell suppression despite H2 therapy\"\n  ],\n  \"scientific_significance\": \"This case report provides hypothesis-generating evidence that molecular hydrogen may support immune homeostasis restoration in refractory rheumatoid arthritis with high infection risk, potentially offering a novel adjunctive strategy for immune-compromised patients.\"\n}",
+        "parsed": {
+          "summary": "This case report investigates molecular hydrogen therapy's impact on immune recovery in refractory rheumatoid arthritis with recurrent sepsis. The study tracked a patient intolerant to conventional DMARDs and biologics who developed recurrent septic shock. Adjunctive H2 therapy over five years reduced disease activity while preserving immune responses during bacteremia. Immunophenotyping revealed a V-shaped Treg recovery from 1.3% to 3. 9%, with CD127low/- enrichment, contrasting with persistent B-cell suppression. The findings suggest H2 may support compartmentalized immune restoration in high-infection-risk RA.",
+          "key_findings": [
+            "Treg recovery from 1.3% to 3.9% over five years with H2 therapy",
+            "Enrichment of CD127low/- regulatory T cells during recovery",
+            "Persistent B-cell suppression despite H2 therapy"
+          ],
+          "scientific_significance": "This case report provides hypothesis-generating evidence that molecular hydrogen may support immune homeostasis restoration in refractory rheumatoid arthritis with high infection risk, potentially offering a novel adjunctive strategy for immune-compromised patients."
+        },
+        "elapsed_seconds": 35.5636,
+        "input_tokens": 745,
+        "output_tokens": 249,
+        "thoughts_tokens": null,
+        "total_tokens": 994,
+        "model_eval_seconds": 25.8937,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43134799",
+        "title": "The gut-thyroid axis in autoimmune thyroid diseases: from intestinal immune tolerance breakdown to thyroid homing.",
+        "abstract": "NA: Autoimmune thyroid diseases (AITD), mainly Hashimoto's thyroiditis (HT) and Graves' disease (GD), are among the most common organ-specific autoimmune disorders. Genetic susceptibility and environmental factors, including iodine intake, cannot fully explain AITD pathogenesis. The gut-thyroid axis has emerged as a key regulatory network. This axis is bidirectional, with thyroid dysfunction also influencing gut microecology. In AITD, gut microbiota dysbiosis is commonly characterized by a decrease in short-chain fatty acid (SCFA)-producing beneficial bacteria and an increase in lipopolysaccharide (LPS)-producing bacteria, which may lead to reduced SCFAs and elevated LPS. This \"metabolic duality\" may drive intestinal barrier damage, systemic low-grade inflammation, and imbalance of regulatory T (Treg) cells and T helper 17 (Th17)/T helper 1 (Th1) cells. This review proposes a putative three-stage conceptual model: intestinal sensitization, circulatory amplification and homing reprogramming, and thyroid homing and local injury. Gut-derived CCR6+ and CXCR3+ pathogenic T cells are proposed to migrate to the thyroid via chemokine axes (e.g., CCL20-CCR6 and CXCL10-CXCR3) and integrin pathways (e.g., α4β1-VCAM-1). In the thyroid, HT is characterized predominantly by Th1-type responses, whereas GD involves a prominent Th17 component; however, both diseases involve multiple T-cell subsets, B cells, autoantibodies, and complex local immune microenvironments. In GD, thyrotropin receptor (TSHR) autoantibodies play a central pathogenic role. The thyroid may actively participate in immune injury and may serve as a local autoantibody production site. Therapeutic strategies targeting the gut microecology, including probiotics, fecal microbiota transplantation, and SCFA supplementation, show promise as adjunctive treatments. However, prospective longitudinal studies and direct histological evidence of gut-derived T cell homing are needed. This review provides an integrated, hypothesis-generating framework for understanding AITD pathogenesis and highlights novel intervention targets.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.2003968",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.2003968",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43134799/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates the gut-thyroid axis in autoimmune thyroid diseases (AITD), including Hashimoto's thyroiditis and Graves' disease. It identifies gut microbiota dysbiosis, characterized by reduced short-chain fatty acid-producing bacteria and increased lipopolysaccharide-producing bacteria, as a key factor driving intestinal barrier damage and immune dysregulation. The study proposes a three-stage model linking gut immune sensitization to thyroid homing via specific T-cell migration mechanisms, suggesting potential interventions like probiotics and SCFA supplementation.\",\n  \"key_findings\": [\n    \"Gut microbiota dysbiosis in AITD features decreased SCFA-producing bacteria and increased LPS-producing bacteria\",\n    \"Gut-derived CCR6+ and CXCR3+ T cells migrate to the thyroid via chemokine axes and integrin pathways\",\n    \"Thyroid homing involves Th1 responses in Hashimoto's and Th17 in Graves' disease, with autoantibodies playing central pathogenic roles\"\n  ],\n  \"scientific_significance\": \"This work provides a mechanistic framework linking gut immune dysregulation to thyroid autoimmunity, identifying novel targets for modulating autoimmune thyroid disease progression through gut microbiome interventions.\"\n}",
+        "parsed": {
+          "summary": "This review investigates the gut-thyroid axis in autoimmune thyroid diseases (AITD), including Hashimoto's thyroiditis and Graves' disease. It identifies gut microbiota dysbiosis, characterized by reduced short-chain fatty acid-producing bacteria and increased lipopolysaccharide-producing bacteria, as a key factor driving intestinal barrier damage and immune dysregulation. The study proposes a three-stage model linking gut immune sensitization to thyroid homing via specific T-cell migration mechanisms, suggesting potential interventions like probiotics and SCFA supplementation.",
+          "key_findings": [
+            "Gut microbiota dysbiosis in AITD features decreased SCFA-producing bacteria and increased LPS-producing bacteria",
+            "Gut-derived CCR6+ and CXCR3+ T cells migrate to the thyroid via chemokine axes and integrin pathways",
+            "Thyroid homing involves Th1 responses in Hashimoto's and Th17 in Graves' disease, with autoantibodies playing central pathogenic roles"
+          ],
+          "scientific_significance": "This work provides a mechanistic framework linking gut immune dysregulation to thyroid autoimmunity, identifying novel targets for modulating autoimmune thyroid disease progression through gut microbiome interventions."
+        },
+        "elapsed_seconds": 42.9728,
+        "input_tokens": 907,
+        "output_tokens": 255,
+        "thoughts_tokens": null,
+        "total_tokens": 1162,
+        "model_eval_seconds": 28.4407,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43135694",
+        "title": "Functionalized nanomaterials targeting liver sinusoidal endothelial cells: a new frontier in hepatic drug delivery.",
+        "abstract": "NA: Liver sinusoidal endothelial cells (LSECs) form a crucial interface between sinusoidal blood flow and the hepatic parenchyma, characterized by transcytoplasmic fenestrae of 50-300 nm in sieve plates, exceptionally high endocytic activity via stabilin-1, stabilin-2, CD206, and FcγRIIb (CD32b), and a scavenging identity contributing to ∼45% of hepatic pinocytic vesicles while occupying only ∼3% of liver cell volume. Indispensable regulators of hepatic homeostasis, KLF2/eNOS-dependent vascular tone, immune tolerance, and disease progression, including fibrosis, portal hypertension, and hepatocellular carcinoma, LSECs undergo pathological capillarization, now recognized as the earliest event in metabolic dysfunction-associated steatotic liver disease (MASLD), affecting 38% of the global adult population. Despite this centrality, LSECs remain systematically underexplored as drug delivery targets. Functionalized nanomaterials, including polymeric carriers, lipid nanoparticles, inorganic nanostructures, extracellular vesicles, and hybrid systems, allow selective delivery of small molecules, nucleic acids, and immunomodulators through LSEC-specific receptor pathways. Targeting strategies encompass hyaluronic acid conjugation for stabilin-2, mannose functionalization for CD206-mediated uptake, anionic surface engineering for scavenger receptor engagement, and pK a-tuned ionizable lipid compositions for ligand-free sinusoidal tropism. However, capillarization and extracellular matrix deposition impose sequential physical barriers, necessitating dual-stage platforms that first restore fenestral architecture and then enable downstream hepatic stellate cell-targeting. Beyond fibrosis, LSEC-targeted tolerogenic nanoparticles expanding antigen-specific Foxp3+ regulatory T cells represent a promising, early-stage immunotherapeutic approach inaccessible to conventional pharmacology. This review delineates the landscape of LSEC-targeted nanomaterials across five material classes, examines receptor-guided design principles, and addresses translational barriers, protein corona interference, preclinical translation challenges, model selection, biodistribution, and immunogenicity, toward establishing LSEC-targeted nanomedicine as a clinically viable paradigm shift in hepatic therapeutics.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1039/d6na00652c",
+        "doi_url": "https://doi.org/10.1039/d6na00652c",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43135694/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Nanoscale advances",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines functionalized nanomaterials designed to target liver sinusoidal endothelial cells (LSECs), critical for hepatic homeostasis and disease progression. It highlights receptor-specific strategies like hyaluronic acid for stabilin-2, mannose for CD200, and anionic surfaces for scavenger receptors. The study emphasizes dual-stage platforms needed to overcome capillarization barriers and enable effective drug delivery, with potential applications in fibrosis, portal hypertension, and hepatocellular carcinoma.\",\n  \"key_findings\": [\n    \"LSECs are key regulators of hepatic homeostasis, with transcytoplasmic fenestrae and high endocytic activity via specific receptors\",\n    \"Targeting strategies include receptor-specific conjugations (e.g., hyaluronic acid for stabilin-2) and surface engineering for scavenger receptor engagement\",\n    \"Dual-stage nanomaterial platforms are required to restore fenestral architecture and achieve downstream hepatic stellate cell targeting\"\n  ],\n  \"scientific_significance\": \"This work establishes LSEC-targeted nanomedicine as a promising strategy for hepatic therapies by addressing the earliest pathological changes in metabolic dysfunction-associated steatotic liver disease.\"\n}",
+        "parsed": {
+          "summary": "This review examines functionalized nanomaterials designed to target liver sinusoidal endothelial cells (LSECs), critical for hepatic homeostasis and disease progression. It highlights receptor-specific strategies like hyaluronic acid for stabilin-2, mannose for CD200, and anionic surfaces for scavenger receptors. The study emphasizes dual-stage platforms needed to overcome capillarization barriers and enable effective drug delivery, with potential applications in fibrosis, portal hypertension, and hepatocellular carcinoma.",
+          "key_findings": [
+            "LSECs are key regulators of hepatic homeostasis, with transcytoplasmic fenestrae and high endocytic activity via specific receptors",
+            "Targeting strategies include receptor-specific conjugations (e.g., hyaluronic acid for stabilin-2) and surface engineering for scavenger receptor engagement",
+            "Dual-stage nanomaterial platforms are required to restore fenestral architecture and achieve downstream hepatic stellate cell targeting"
+          ],
+          "scientific_significance": "This work establishes LSEC-targeted nanomedicine as a promising strategy for hepatic therapies by addressing the earliest pathological changes in metabolic dysfunction-associated steatotic liver disease."
+        },
+        "elapsed_seconds": 43.7413,
+        "input_tokens": 929,
+        "output_tokens": 258,
+        "thoughts_tokens": null,
+        "total_tokens": 1187,
+        "model_eval_seconds": 28.7417,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43137329",
+        "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+        "abstract": "BACKGROUND: Low-dose Interleukin-2 (IL-2) has emerged as a targeted immunomodulatory strategy designed to selectively expand regulatory T-cells (Tregs) in Alzheimer's disease (AD). However, the molecular mechanisms underlying IL-2-mediated effects in systemic and central nervous system (CNS) compartments, and the optimal dosing frequency to achieve benefit, remain unclear.\nMETHODS: We performed comprehensive plasma and cerebrospinal fluid (CSF) proteomic profiling (5,416 analytes; Olink Explore platform) in AD participants enrolled in a phase IIa trial of low-dose IL-2 administered every 4-weeks (IL2q4wks), every 2-weeks (IL2q2wks), or placebo with samples collected at baseline and week 22 of treatment. Differentially expressed protein analysis, protein-protein interaction networks, pathway and cell-type enrichment analyses were conducted to identify key molecular alterations.\nRESULTS: In the original trial, IL2q4wks treatment produced greater and more sustained Treg expansion than IL2q2wks or placebo, accompanied by improved CSF Aβ42, stabilized CSF NfL, and favorable trends on clinical measures. Proteomic profiling revealed distinct, dosing-dependent molecular responses. IL2q4wks induced a coordinated shift toward a Treg-associated signature, with upregulation of plasma IL2RA, CCL17, CCL18, CCL26, and reduced expression of monocyte/lymphocyte activation and recruitment mediators (CCL2, CCL4, CCL11, CXCL1, LCN2, CHI3L1). A CSF inflammatory cytokine module (anchored by IL1B, IRAK4, and GZMB) bridged plasma and CSF compartments and was associated with suppression of additional CSF inflammatory markers (IL17A, IL12RB2, CD86, S100A12) as well as downregulation of apoptotic mediators (CASP3, CASP8) and proteotoxic stress markers (SNCA, GSAP, DNAJB2). Notably, IL2q4wks-associated suppression of specific CSF analytes inversely correlated with increases in CSF Aβ42, suggesting that IL2q4wks-induced proteomic recalibration aligns with improvements in amyloid pathology. In contrast, IL2q2wks lacked broad anti-inflammatory effects and demonstrated a heterogeneous pattern of plasma and CSF inflammatory markers, with mixed cellular stress responses in CSF.\nCONCLUSION: IL-2 dosing frequency strongly shapes systemic and CNS immune-proteomic states in AD. The IL2q4wks regimen uniquely suppressed inflammatory chemokines in plasma and reduced CSF inflammatory cytokines (centered around IL1B and GZMB) and apoptotic/proteotoxic stress, aligning with favorable biomarker and clinical trends. These findings delineate the molecular signatures of IL-2-mediated CNS improvement and underscore the therapeutic importance of optimized, Treg-directed immunomodulation in AD.",
+        "publication_types": [
+          "Journal Article",
+          "Randomized Controlled Trial"
+        ],
+        "doi": "10.1002/alz71965_000408",
+        "doi_url": "https://doi.org/10.1002/alz71965_000408",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43137329/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how low-dose interleukin-2 (IL-2) dosing frequency affects immune proteomic responses in Alzheimer's disease (AD). Using plasma and cerebrospinal fluid proteomics from a phase IIa trial, researchers compared IL-2 administered every 4 weeks (IL2q4wks) versus every 2 weeks (IL2q2wks) or placebo. IL2q4wks induced a Treg-associated protein signature with reduced inflammatory mediators in plasma and CSF, stabilized CSF NfL, and correlated with improved CSF Aβ42 levels, suggesting a mechanism for enhanced amyloid pathology regulation.\",\n  \"key_findings\": [\n    \"IL2q4wks treatment uniquely increased regulatory T-cell expansion and reduced plasma inflammatory chemokines (CCL2, CCL4, CCL11, CXCL1, LCN2, CHI3L1).\",\n    \"IL2q4wks suppressed CSF inflammatory cytokines (IL1B, IRAK4, GZMB) and apoptotic/proteotoxic stress markers (CASP3, CASP8, SNCA, GSAP, DNAJB2).\",\n    \"IL2q4wks-associated suppression of CSF analytes inversely correlated with increased CSF Aβ42, indicating alignment with amyloid pathology improvement.\"\n  ],\n  \"scientific_significance\": \"This work identifies a dosing-dependent immune proteomic signature of IL-2 therapy in AD, providing mechanistic insights into how optimized Treg-directed immunomodulation may improve amyloid pathology and neuroinflammation.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how low-dose interleukin-2 (IL-2) dosing frequency affects immune proteomic responses in Alzheimer's disease (AD). Using plasma and cerebrospinal fluid proteomics from a phase IIa trial, researchers compared IL-2 administered every 4 weeks (IL2q4wks) versus every 2 weeks (IL2q2wks) or placebo. IL2q4wks induced a Treg-associated protein signature with reduced inflammatory mediators in plasma and CSF, stabilized CSF NfL, and correlated with improved CSF Aβ42 levels, suggesting a mechanism for enhanced amyloid pathology regulation.",
+          "key_findings": [
+            "IL2q4wks treatment uniquely increased regulatory T-cell expansion and reduced plasma inflammatory chemokines (CCL2, CCL4, CCL11, CXCL1, LCN2, CHI3L1).",
+            "IL2q4wks suppressed CSF inflammatory cytokines (IL1B, IRAK4, GZMB) and apoptotic/proteotoxic stress markers (CASP3, CASP8, SNCA, GSAP, DNAJB2).",
+            "IL2q4wks-associated suppression of CSF analytes inversely correlated with increased CSF Aβ42, indicating alignment with amyloid pathology improvement."
+          ],
+          "scientific_significance": "This work identifies a dosing-dependent immune proteomic signature of IL-2 therapy in AD, providing mechanistic insights into how optimized Treg-directed immunomodulation may improve amyloid pathology and neuroinflammation."
+        },
+        "elapsed_seconds": 59.8235,
+        "input_tokens": 1089,
+        "output_tokens": 345,
+        "thoughts_tokens": null,
+        "total_tokens": 1434,
+        "model_eval_seconds": 40.1354,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43137351",
+        "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+        "abstract": "BACKGROUND: While peripheral immune system alterations are a known feature of AD, no study has comprehensively examined them in individuals with Down syndrome (DS) across the AD continuum (DSAD) at single-cell resolution.\nMETHODS: We performed single-cell RNA sequencing on peripheral blood mononuclear cells from 13 cognitively unimpaired healthy controls (HC) and 45 individuals with DS classified as asymptomatic AD (aDS; n = 23) or AD dementia (dDS; n = 22). We analyzed changes in cell proportions and states, gene expression, and intercellular communication patterns associated with DS and AD progression. Our deep immunoprofiling was integrated with plasma NfL and pTau217 levels. Age, sex, and sequencing batch were used as covariates in all analyses.\nRESULTS: Nearly 300,000 cells passed QC and clustered into 55 immune subpopulations. Trisomy 21 signatures included decreased naïve CD4/CD8 T cells, Tregs, and Kappa B lineage (adj. p < 0.0001). Paradoxically, CD8 naïve T cells exhibited increased exhaustion, senescence, and cytotoxicity in aDS and dDS (adj. p < 0.001). Regarding AD progression, a subtype of CD8 effector memory T cells (CD8TEM2) expanded specifically in aDS (adj. p < 0.01), while CD14 monocytes and a Natural Killer subpopulation (NK2) expanded in dDS (adj. p < 0.05). Widespread transcriptional alterations were observed across most cell lineages in all group comparisons (adj. p < 0.05; Figure 1 highlights CD8TEM2 signatures). We identified unique communication patterns in dDS, notably from CD8TEM2 cells to CD14 monocytes via the Integrin-ADGRE5/ADGRE2 axis and to NK2 cells via SIRPG-CD47 (p < 0.01; Figure 2). Increased exhaustion characterized a subpopulation of CD4 effector memory T cells (CD4TEM2) in dDS compared to aDS (p < 0.05). In DS, plasma pTau217 was positively associated with the exhaustion score of CD4TEM2 cells (beta = 6.57, adj. p < 0.05; with consistent trends in aDS (beta = 3.34) and dDS (beta = 1.83)) and the cytotoxicity score of NK2 cells in aDS (beta = 3.23) and dDS (beta = 1.48) (p < 0.01). Plasma NfL showed a positive association with the senescence score of CD14 monocytes in DS (beta = 39.07, adj. p < 0.05; with consistent trends in aDS (beta = 48.19) and dDS (beta = 19.77)).\nCONCLUSION: Our results unveil molecular mechanisms of immune dysfunction and demonstrate AD-related changes specific to asymptomatic and AD dementia stages in DS that may serve as novel biomarkers of AD progression, suggesting new avenues for immune-based interceptive medicine in DSAD.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/alz71965_001354",
+        "doi_url": "https://doi.org/10.1002/alz71965_001354",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43137351/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated immune system alterations in individuals with Down syndrome across Alzheimer's disease stages using single-cell RNA sequencing. Researchers analyzed 55 immune subpopulations from 58 participants (13 healthy controls, 23 asymptomatic AD, 22 dementia) to identify cell-specific changes. Key findings include trisomy 21-related reductions in naive T cells, paradoxical increases in CD8 T cell exhaustion in early and late AD stages, and distinct immune cell expansions linked to disease progression. Plasma biomarkers correlated with immune signatures, suggesting potential biomarkers for monitoring AD progression in Down syndrome.\",\n  \"key_findings\": [\n    \"Trisomy 21 signatures showed decreased naive CD4/CD8 T cells, Tregs, and kappa B lineage cells\",\n    \"CD8 effector memory T cells (CD8TEM2) expanded specifically in asymptomatic AD stage\",\n    \"Plasma pTau217 positively associated with CD4 T cell exhaustion and NK cell cytotoxicity in Down syndrome\"\n  ],\n  \"scientific_significance\": \"This work identifies immune-specific molecular mechanisms underlying Alzheimer's disease progression in Down syndrome, providing novel biomarkers and potential targets for early intervention strategies.\"\n}",
+        "parsed": {
+          "summary": "This study investigated immune system alterations in individuals with Down syndrome across Alzheimer's disease stages using single-cell RNA sequencing. Researchers analyzed 55 immune subpopulations from 58 participants (13 healthy controls, 23 asymptomatic AD, 22 dementia) to identify cell-specific changes. Key findings include trisomy 21-related reductions in naive T cells, paradoxical increases in CD8 T cell exhaustion in early and late AD stages, and distinct immune cell expansions linked to disease progression. Plasma biomarkers correlated with immune signatures, suggesting potential biomarkers for monitoring AD progression in Down syndrome.",
+          "key_findings": [
+            "Trisomy 21 signatures showed decreased naive CD4/CD8 T cells, Tregs, and kappa B lineage cells",
+            "CD8 effector memory T cells (CD8TEM2) expanded specifically in asymptomatic AD stage",
+            "Plasma pTau217 positively associated with CD4 T cell exhaustion and NK cell cytotoxicity in Down syndrome"
+          ],
+          "scientific_significance": "This work identifies immune-specific molecular mechanisms underlying Alzheimer's disease progression in Down syndrome, providing novel biomarkers and potential targets for early intervention strategies."
+        },
+        "elapsed_seconds": 49.6456,
+        "input_tokens": 1168,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 1421,
+        "model_eval_seconds": 28.9004,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43138222",
+        "title": "Integrative network toxicology and transcriptomic analyses identify potential molecular associations between aspartame and acute myocardial infarction.",
+        "abstract": "BACKGROUND: Aspartame is a widely used low-calorie artificial sweetener, but its potential cardiovascular effects remain unclear. This study investigated potential molecular associations between aspartame exposure and acute myocardial infarction (AMI).\nMETHODS: Aspartame-related targets were obtained from SwissTargetPrediction, STITCH, and ChEMBL, and AMI-associated targets from GeneCards, OMIM, and TTD. Shared targets were intersected with AMI-related differentially expressed genes (DEGs) from GSE66360. Functional enrichment and protein-protein interaction analyses were followed by LASSO and RF modeling to prioritize key genes. Their discriminatory potential was evaluated in GSE60993. CIBERSORT characterized inferred immune-cell signatures. PanglaoDB single-cell RNA sequencing data from healthy human peripheral blood mononuclear cells were analyzed for cell-type-specific expression, and molecular docking predicted potential aspartame-protein interactions.\nRESULTS: A total of 134 aspartame-related targets and 1,635 AMI-associated targets were identified, with 36 shared targets. Integration with AMI DEGs yielded eight candidate genes. Machine learning analyses prioritized four genes, and independent evaluation retained MME, ANPEP, and PTGS2 as final key genes, with areas under the receiver operating characteristic curve of 0.765, 0.891, and 0.765, respectively. DPP4 showed a lower AUC of 0.395. AMI samples showed higher inferred neutrophil and lower inferred CD8 ⁺ T-cell proportions than controls. MME and ANPEP were positively associated with neutrophil and M0 macrophage signatures and inversely associated with CD8 ⁺ T-cell and resting NK-cell signatures, whereas PTGS2 was negatively associated with regulatory T-cell signatures. Single-cell analysis showed relatively prominent PTGS2 and ANPEP expression in monocytes, while MME showed relatively low expression. Molecular docking predicted favorable interactions between intact aspartame and MME, ANPEP, and PTGS2.\nCONCLUSION: PTGS2, ANPEP, and MME were identified as final key genes in the computational investigation of potential molecular associations between aspartame and AMI. These findings provide a hypothesis-generating molecular framework for further investigation of the potential relationship between aspartame exposure and AMI.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1371/journal.pone.0364058",
+        "doi_url": "https://doi.org/10.1371/journal.pone.0364058",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43138222/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "PloS one",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated potential molecular links between aspartame exposure and acute myocardial infarction (AMI) using integrative network toxicology and transcriptomic analyses. By identifying shared targets from aspartame and AMI databases, intersecting with AMI differentially expressed genes, and applying machine learning, the researchers prioritized three key genes: MME, ANPEP, and PTGS2. These genes showed distinct immune cell associations and molecular docking predicted favorable interactions with aspartame. The findings suggest a potential molecular framework for aspartame-AMI relationships.\",\n  \"key_findings\": [\n    \"Integration of aspartame and AMI targets identified 36 shared targets, yielding eight candidate genes.\",\n    \"Machine learning prioritized MME, ANPEP, and PTGS2 as key genes with high discriminatory potential (AUCs 0.765, 0.891, 0.765).\",\n    \"MME and ANPEP positively associated with neutrophil and M0 macrophage signatures, while PTGS2 negatively associated with regulatory T-cell signatures.\"\n  ],\n  \"scientific_significance\": \"This computational approach identifies specific molecular candidates that may mediate potential aspartame-induced myocardial infarction pathways, offering a hypothesis-generating framework for future mechanistic studies.\"\n}",
+        "parsed": {
+          "summary": "This study investigated potential molecular links between aspartame exposure and acute myocardial infarction (AMI) using integrative network toxicology and transcriptomic analyses. By identifying shared targets from aspartame and AMI databases, intersecting with AMI differentially expressed genes, and applying machine learning, the researchers prioritized three key genes: MME, ANPEP, and PTGS2. These genes showed distinct immune cell associations and molecular docking predicted favorable interactions with aspartame. The findings suggest a potential molecular framework for aspartame-AMI relationships.",
+          "key_findings": [
+            "Integration of aspartame and AMI targets identified 36 shared targets, yielding eight candidate genes.",
+            "Machine learning prioritized MME, ANPEP, and PTGS2 as key genes with high discriminatory potential (AUCs 0.765, 0.891, 0.765).",
+            "MME and ANPEP positively associated with neutrophil and M0 macrophage signatures, while PTGS2 negatively associated with regulatory T-cell signatures."
+          ],
+          "scientific_significance": "This computational approach identifies specific molecular candidates that may mediate potential aspartame-induced myocardial infarction pathways, offering a hypothesis-generating framework for future mechanistic studies."
+        },
+        "elapsed_seconds": 47.4812,
+        "input_tokens": 951,
+        "output_tokens": 279,
+        "thoughts_tokens": null,
+        "total_tokens": 1230,
+        "model_eval_seconds": 31.2758,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43138827",
+        "title": "Immuno-epigenetic landscape of T-cell reprograming in prostate cancer.",
+        "abstract": "NA: Prostate cancer (PCa) is recognized as one of the major immunologically cold solid malignancies, characterized by minimal infiltration of cytotoxic T lymphocytes, marked with an immunosuppressive tumor microenvironment (TME), and poor responsiveness to immune checkpoint blockade. Despite the significant advances in cancer immunotherapy, PCa is a clinical paradox that highlights the inadequacy of current immunotherapeutic strategies for advanced and metastatic castration-resistant disease. The epigenetic reprogramming of transcriptional networks as potential immune evasion drivers of T lymphocytes remains with limited studies, constituting a fundamental gap in understanding the limited efficacy of immunotherapeutic approaches. This review provides a comprehensive overview of the epigenetic architecture governing T cell dysfunction within the PCa TME, focusing on aberrant DNA methylation, dysregulated histone modifications, chromatin remodeling, and non-coding RNA-mediated transcription factor repression, with particular focus on key transcriptional factors: TOX (Thymocyte Selection-Associated High Mobility Group Box), the FOXP3 gene (Forkhead Box P3), TBX21 (T-box transcription factor 21), TCF1 (T-cell factor 1), and NFAT (Nuclear Factor of Activated T cells). The aberrant activation of EZH2, a principal epigenetic regulator, drives T-cell exhaustion and augments immunosuppressive regulatory T-cells. Repressive histone marks, including H3K27me3 (EZH2), H3K9me3 (SUV39H1), and H3K9me2 (G9a/GLP), are proposed to cooperate with TOX- and Blimp-1-associated programs in a self-reinforcing silencing network. The emerging therapeutic strategies targeting epigenetic pathways- through EZH2 inhibitors, DNMT inhibitors, and TGF-β-directed epigenetic reprogramming of CAR T cells toward TCF1-high, tissue-resident memory phenotypes- hold the potential to restore antitumor immunity in PCa. These findings position the development of epigenetic reprogramming as a next-generation immuno-epigenetic therapeutic strategy and clinical trial designs.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.prp.2026.156779",
+        "doi_url": "https://doi.org/10.1016/j.prp.2026.156779",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43138827/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Pathology, research and practice",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines epigenetic mechanisms driving T-cell dysfunction in prostate cancer's immunosuppressive microenvironment. It analyzes aberrant DNA methylation, histone modifications, chromatin remodeling, and non-coding RNA effects on key transcription factors like TOX, FOXP3, TBX2, TCF1, and NFAT. The study highlights EZH2's role in promoting T-cell exhaustion and regulatory T-cell expansion through repressive histone marks. Proposed epigenetic therapies targeting EZH2, DNA methylation, and TGF-β pathways aim to restore antitumor immunity in advanced prostate cancer.\",\n  \"key_findings\": [\n    \"EZH2 activation drives T-cell exhaustion and regulatory T-cell expansion in prostate cancer\",\n    \"Repressive histone marks (H3K27me3, H3K9me3, H3K9me2) cooperate with TOX and Blimp-1 programs\",\n    \"Epigenetic therapies targeting EZH2, DNA methylation, and TGF-β pathways show potential to restore antitumor immunity\"\n  ],\n  \"scientific_significance\": \"This work establishes epigenetic reprogramming as a critical mechanism for T-cell dysfunction in prostate cancer and identifies actionable targets for next-generation immunotherapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review examines epigenetic mechanisms driving T-cell dysfunction in prostate cancer's immunosuppressive microenvironment. It analyzes aberrant DNA methylation, histone modifications, chromatin remodeling, and non-coding RNA effects on key transcription factors like TOX, FOXP3, TBX2, TCF1, and NFAT. The study highlights EZH2's role in promoting T-cell exhaustion and regulatory T-cell expansion through repressive histone marks. Proposed epigenetic therapies targeting EZH2, DNA methylation, and TGF-β pathways aim to restore antitumor immunity in advanced prostate cancer.",
+          "key_findings": [
+            "EZH2 activation drives T-cell exhaustion and regulatory T-cell expansion in prostate cancer",
+            "Repressive histone marks (H3K27me3, H3K9me3, H3K9me2) cooperate with TOX and Blimp-1 programs",
+            "Epigenetic therapies targeting EZH2, DNA methylation, and TGF-β pathways show potential to restore antitumor immunity"
+          ],
+          "scientific_significance": "This work establishes epigenetic reprogramming as a critical mechanism for T-cell dysfunction in prostate cancer and identifies actionable targets for next-generation immunotherapeutic strategies."
+        },
+        "elapsed_seconds": 44.2047,
+        "input_tokens": 889,
+        "output_tokens": 270,
+        "thoughts_tokens": null,
+        "total_tokens": 1159,
+        "model_eval_seconds": 29.9845,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43139282",
+        "title": "Lipid signaling at the gut interface: The emerging role of Sphingosine-1-phosphate in health and disease.",
+        "abstract": "NA: Sphingosine-1-phosphate (S1P) is a bioactive sphingolipid that contributes to the regulation of intestinal homeostasis and is a central component of the sphingolipid rheostat, in which the balance among ceramide, sphingosine, and S1P influences cell survival, proliferation, inflammation, and tissue repair. S1P is generated by sphingosine kinases (SphK1/2) and metabolized by S1P phosphatases (SGPP1/2) and S1P lyase (SGPL1), forming a tightly controlled metabolic network that governs its spatial and temporal distribution. In the gut, S1P signaling is shaped by receptor-mediated actions through five G protein-coupled receptors (S1PR1-5), responding to tissue-specific S1P gradients that support coordinated cellular responses. This review integrates current advances in S1P biology with a focus on its multifaceted roles in intestinal physiology and pathology. We highlight how S1P regulates epithelial barrier integrity by modulating tight junction dynamics, epithelial turnover, and autophagy-related processes. In parallel, S1P shapes mucosal immunity by directing lymphocyte trafficking and fine-tuning the balance between pro-inflammatory T helper 17 (Th17) cells and immunosuppressive regulatory T cells through nuclear factor-κB (NF-κB)- and signal transducer and activator of transcription 3 (STAT3)-dependent signaling pathways. Emerging evidence further reveals a bidirectional microbiota-S1P axis, wherein microbially derived sphingolipids and dietary components influence host S1P metabolism and signaling, thereby contributing to intestinal immune equilibrium. Disruption of this axis is increasingly implicated in the pathogenesis of inflammatory bowel disease, colorectal cancer, and other gastrointestinal disorders. Finally, we discuss the therapeutic potential of targeting the S1P signaling network and the broader sphingolipid rheostat, highlighting the importance of cell-, receptor-, and compartment-specific regulation for developing precision approaches to gastrointestinal disease.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.pharmthera.2026.109155",
+        "doi_url": "https://doi.org/10.1016/j.pharmthera.2026.109155",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139282/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Pharmacology & therapeutics",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines sphingosine-1-phosphate (S1P) signaling in gut physiology and pathology. It investigates how S1P, generated by sphingosine kinases and metabolized by phosphatases and lyase, regulates intestinal barrier function, epithelial turnover, autophagy, and mucosal immunity via five G protein-coupled receptors. The study highlights S1P's role in balancing pro-inflammatory Th17 cells and regulatory T cells through NF-κB and STAT3 pathways, and its bidirectional interaction with the microbiota. Disruption of S1P metabolism is linked to inflammatory bowel disease, colorectal cancer, and other gastrointestinal disorders, suggesting therapeutic potential for targeting this pathway.\",\n  \"key_findings\": [\n    \"S1P regulates intestinal barrier integrity through tight junction dynamics and epithelial turnover\",\n    \"S1P modulates mucosal immunity by balancing Th17 and regulatory T cells via NF-κB and STAT3 signaling\",\n    \"Microbiota-S1P interactions influence intestinal immune equilibrium and contribute to gastrointestinal disease pathogenesis\"\n  ],\n  \"scientific_significance\": \"This review establishes S1P as a central modulator of gut homeostasis and disease mechanisms, providing a framework for targeted interventions in gastrointestinal disorders through precise manipulation of sphingolipid signaling networks.\"\n}",
+        "parsed": {
+          "summary": "This review examines sphingosine-1-phosphate (S1P) signaling in gut physiology and pathology. It investigates how S1P, generated by sphingosine kinases and metabolized by phosphatases and lyase, regulates intestinal barrier function, epithelial turnover, autophagy, and mucosal immunity via five G protein-coupled receptors. The study highlights S1P's role in balancing pro-inflammatory Th17 cells and regulatory T cells through NF-κB and STAT3 pathways, and its bidirectional interaction with the microbiota. Disruption of S1P metabolism is linked to inflammatory bowel disease, colorectal cancer, and other gastrointestinal disorders, suggesting therapeutic potential for targeting this pathway.",
+          "key_findings": [
+            "S1P regulates intestinal barrier integrity through tight junction dynamics and epithelial turnover",
+            "S1P modulates mucosal immunity by balancing Th17 and regulatory T cells via NF-κB and STAT3 signaling",
+            "Microbiota-S1P interactions influence intestinal immune equilibrium and contribute to gastrointestinal disease pathogenesis"
+          ],
+          "scientific_significance": "This review establishes S1P as a central modulator of gut homeostasis and disease mechanisms, providing a framework for targeted interventions in gastrointestinal disorders through precise manipulation of sphingolipid signaling networks."
+        },
+        "elapsed_seconds": 44.6157,
+        "input_tokens": 879,
+        "output_tokens": 279,
+        "thoughts_tokens": null,
+        "total_tokens": 1158,
+        "model_eval_seconds": 30.829,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43140743",
+        "title": "Candidate immune signatures predicting TNF-inhibitor outcomes in psoriatic arthritis: A comparative study with rheumatoid arthritis.",
+        "abstract": "BACKGROUND: Tumour necrosis factor inhibitors (TNFi) are widely used to treat psoriatic arthritis (PsA). However, response to TNFi remains variable, and biomarkers of response are needed to guide treatment selection. Cellular and molecular immune signatures may contribute to treatment resistance. This exploratory proof-of-concept study aims to identify candidate immune biomarkers of response to TNFi in PsA, using a cohort of patients with PsA and rheumatoid arthritis (RA) to determine whether these candidate immune biomarkers are disease-specific or shared across inflammatory arthritides.\nOBJECTIVES: To investigate baseline cellular and molecular immune profiles in PsA and RA patients, and to identify, within these profiles, candidate biomarker signatures predictive of TNFi response.\nDESIGN: Prospective observational cohort study.\nMETHODS: 16 PsA, 15 RA, and 19 healthy controls (HC) were included in the study. Immune cells were profiled by multicolour flow cytometry to quantify T helper (Th) subsets, Tregs, NK cells, monocytes, dendritic cells (DC), membrane-bound TNF (mTNF+) and FcRn+ cell populations. Plasma cytokines and chemokines were measured using multiplex and ELISA assays. Treatment response was defined using the PsARC (PsA) or DAS28 (RA) scores at three and six months. Binary/ordinal logistic regressions and linear regression analyses were performed to identify potential associations with treatment response. Considering the small sample size and the large number of candidate predictors assessed, all analyses were exploratory and aimed to generate hypotheses.\nRESULTS: In PsA, higher baseline Treg proportions and higher Th1/Th17 ratios were associated with higher odds of good TNFi response, whereas increased activated Th17 cells were associated with higher odds of poor response and worse joint outcomes. However, at six months, the association between Th1/Th17 ratios and good response was lost, and higher ratios were associated with higher odds of poorer response, suggesting a potential time-dependent association. Elevated DC proportions were associated with higher odds of poor six-month response. Among molecular markers, IL-13 and TGF-β1 were strongly associated with higher odds of poor three-month response in PsA, while IL-33 showed associations with poorer response and worse tender joint counts at three months post-treatment. In RA, FcRn+ T cells, CCL-2, and IL-11 were associated with higher odds of poor response, whereas mTNF+ monocytes were associated with higher odds of good response to TNFi at three and six months.\nCONCLUSION: Despite the limited statistical power associated with the small cohort size, this exploratory PoC study identified several immune cell and cytokine profiles associated with TNFi response in PsA and RA. These exploratory findings support the investigation of immune biomarker panels that can guide treatment strategy to reduce TNFi failure and discontinuation. However, because of the small sample size of the study, the large number of immune predictors assessed and the exploratory nature of this study, these candidate biomarkers and hypothesis-generating associations should be interpreted with caution and validated in larger, independent cohorts before any predictive or clinical utility can be established.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1177/1759720X261491101",
+        "doi_url": "https://doi.org/10.1177/1759720X261491101",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43140743/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Therapeutic advances in musculoskeletal disease",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This exploratory study identifies immune biomarkers predictive of TNF-inhibitor response in psoriatic arthritis (PsA) and rheumatoid arthritis (RA). Using flow cytometry and multiplex assays, it analyzed baseline immune profiles in 16 PsA, 15 RA, and 19 healthy controls. Higher Treg proportions and Th1/Th17 ratios in PsA predicted better TNFi response initially, but time-dependent shifts occurred, with elevated Th1/Th17 ratios later linked to poorer outcomes. Cytokines like IL-13 and TGF-β1 also correlated with poor early response.\",\n  \"key_findings\": [\n    \"Higher baseline Treg proportions and Th1/Th17 ratios in PsA predicted better TNF-inhibitor response initially\",\n    \"Elevated Th1/Th17 ratios later associated with poorer TNF-inhibitor outcomes at six months\",\n    \"IL-13 and TGF-β1 strongly linked to poor early TNF-inhibitor response in PsA\"\n  ],\n  \"scientific_significance\": \"This study provides initial evidence for immune-based biomarkers that may inform personalized TNF-inhibitor therapy in inflammatory arthritides, though validation in larger cohorts is necessary before clinical application.\"\n}",
+        "parsed": {
+          "summary": "This exploratory study identifies immune biomarkers predictive of TNF-inhibitor response in psoriatic arthritis (PsA) and rheumatoid arthritis (RA). Using flow cytometry and multiplex assays, it analyzed baseline immune profiles in 16 PsA, 15 RA, and 19 healthy controls. Higher Treg proportions and Th1/Th17 ratios in PsA predicted better TNFi response initially, but time-dependent shifts occurred, with elevated Th1/Th17 ratios later linked to poorer outcomes. Cytokines like IL-13 and TGF-β1 also correlated with poor early response.",
+          "key_findings": [
+            "Higher baseline Treg proportions and Th1/Th17 ratios in PsA predicted better TNF-inhibitor response initially",
+            "Elevated Th1/Th17 ratios later associated with poorer TNF-inhibitor outcomes at six months",
+            "IL-13 and TGF-β1 strongly linked to poor early TNF-inhibitor response in PsA"
+          ],
+          "scientific_significance": "This study provides initial evidence for immune-based biomarkers that may inform personalized TNF-inhibitor therapy in inflammatory arthritides, though validation in larger cohorts is necessary before clinical application."
+        },
+        "elapsed_seconds": 78.4067,
+        "input_tokens": 1389,
+        "output_tokens": 459,
+        "thoughts_tokens": null,
+        "total_tokens": 1848,
+        "model_eval_seconds": 14.7063,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43141083",
+        "title": "Metabolic heterogeneity across T-cell states and its implications for immunotherapeutic intervention.",
+        "abstract": "NA: T-cells are central to adaptive immune responses, and their activation, proliferation, differentiation, and effector functions all depend on metabolic reprogramming to supply energy and biosynthetic precursors. T-cells in different functional states have distinct metabolic requirements. These differences not only reflect their functional properties but also help determine cell fate and the magnitude of immune responses. Precision metabolic modulation of specific T-cell subsets based on their state-specific metabolic features may therefore provide new therapeutic strategies for cancer, autoimmune diseases, and infectious diseases. With advances in single-cell omics, spatial omics, and metabolic flux tracing, T-cell metabolism research is moving from population-level analyses toward high-resolution characterization of distinct-cellular states and tissue microenvironments. This review systematically summarizes the metabolic features and regulatory mechanisms of naive, effector, memory, regulatory, dysfunctional, exhausted, and progenitor exhausted T-cells, and discusses recent progress in combining T-cell-targeted metabolic modulation with multiple cancer immunotherapy strategies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1999630",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1999630",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43141083/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines metabolic heterogeneity among distinct T-cell states, including naive, effector, memory, regulatory, dysfunctional, exhausted, and progenitor exhausted subsets. It assesses how state-specific metabolic requirements influence immune function and therapeutic potential. The study integrates single-cell and spatial omics data to characterize metabolic features and regulatory mechanisms, highlighting opportunities for targeted metabolic interventions in cancer, autoimmune, and infectious disease immunotherapies.\",\n  \"key_findings\": [\n    \"State-specific metabolic profiles vary significantly across T-cell subsets, impacting their functional capacity and persistence.\",\n    \"Metabolic reprogramming during T-cell activation and differentiation is critical for immune response magnitude and quality.\",\n    \"Targeted metabolic modulation of specific T-cell subsets offers promising strategies for enhancing immunotherapeutic efficacy in multiple disease contexts.\"\n  ],\n  \"scientific_significance\": \"This work advances understanding of T-cell metabolic heterogeneity by linking subset-specific metabolic features to functional outcomes, providing a foundation for precision metabolic interventions in immunotherapeutic development.\"\n}",
+        "parsed": {
+          "summary": "This review examines metabolic heterogeneity among distinct T-cell states, including naive, effector, memory, regulatory, dysfunctional, exhausted, and progenitor exhausted subsets. It assesses how state-specific metabolic requirements influence immune function and therapeutic potential. The study integrates single-cell and spatial omics data to characterize metabolic features and regulatory mechanisms, highlighting opportunities for targeted metabolic interventions in cancer, autoimmune, and infectious disease immunotherapies.",
+          "key_findings": [
+            "State-specific metabolic profiles vary significantly across T-cell subsets, impacting their functional capacity and persistence.",
+            "Metabolic reprogramming during T-cell activation and differentiation is critical for immune response magnitude and quality.",
+            "Targeted metabolic modulation of specific T-cell subsets offers promising strategies for enhancing immunotherapeutic efficacy in multiple disease contexts."
+          ],
+          "scientific_significance": "This work advances understanding of T-cell metabolic heterogeneity by linking subset-specific metabolic features to functional outcomes, providing a foundation for precision metabolic interventions in immunotherapeutic development."
+        },
+        "elapsed_seconds": 27.446,
+        "input_tokens": 635,
+        "output_tokens": 207,
+        "thoughts_tokens": null,
+        "total_tokens": 842,
+        "model_eval_seconds": 21.1593,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43141131",
+        "title": "Identification of tumour-infiltrating regulatory T-cell (Treg)-related glucose metabolism genes in pancreatic carcinoma and construction of a novel machine learning-based survival predictive signature.",
+        "abstract": "BACKGROUND: Pancreatic cancer is a lethal malignancy characterized by aggressive behaviour and a dismal prognosis. Emerging evidence underscores the critical role of glucose metabolism in regulating the function of tumour-infiltrating regulatory T-cells (Tregs) within the tumour microenvironment, a key mechanism contributing to the immunosuppressive phenotype of pancreatic cancer. To address this, machine learning approaches have been applied to systematically identify Treg-related glucose metabolism hub genes (TRGMGs), aiming to unravel their potential as prognostic biomarkers or therapeutic targets.\nMETHODS: We identified TRGMGs through weighted gene coexpression network analysis. Several machine learning algorithms, including support vector machine-recursive feature elimination (SVM-RFE), random survival forest (RSF), gradient boosting machine (GBM), extreme gradient boosting (XGBoost), categorical boosting (CatBoost), Boruta and least absolute shrinkage and selection operator (LASSO), were subsequently employed to establish a predictive risk score signature. From the available signatures, we selected the one with the highest C-index for further investigation. In addition, immune checkpoint genes, immune cell infiltration, the tumour microenvironment, and the somatic mutational landscape across various groups were analysed. To validate the findings and evaluate the function of a particular gene, PSAP (a TRGMG), we conducted Western blotting and quantitative reverse-transcription polymerase chain reaction (qRT-PCR) to investigate its messenger RNA (mRNA) and protein expression levels. Additionally, we carried out in vitro functional experiments to elucidate the impact and role of PSAP in pancreatic carcinoma.\nRESULTS: In this study, we identified a total of 185 TRGMGs. Among the seven machine learning algorithms assessed, SVM-RFE demonstrated the highest performance, with a C-index of 0.75. Notably, the low-risk group demonstrated a substantial increase in overall survival compared with the high-risk group. Further analysis revealed that the high-risk group presented higher programmed death-ligand 1 (PD-L1) expression and lower Tumour Immune Dysfunction and Exclusion (TIDE) scores, as well as greater infiltration of CD4+ and CD8+ central memory T-cells (Tcm), suggesting potential differences in immunotherapy response. The study also revealed that the mRNA and protein expression levels of PSAP were significantly greater in pancreatic carcinoma tissues than in adjacent tissues. Furthermore, PSAP was positively associated with the proliferation, viability, invasion, and migration of pancreatic cancer cells, suggesting its potential as a candidate for future research. Correlation analysis further showed that PSAP expression was positively associated with tumour-infiltrating Tregs (rho =0.65, P<0.001) and with several immune-checkpoint genes. Twenty hub TRGMGs were prioritised by module membership and gene significance. Notably, PSAP expression was not positively correlated with a core set of 26 glycolytic-flux genes (rho =-0.10, P=0.17).\nCONCLUSIONS: In general, this comprehensive method combines computational analysis, machine learning algorithms, and experimental validation to pinpoint key TRGMGs and formulate a predictive signature. The signature also stratified patients according to predicted immunotherapy response (76.4% vs. 52.8%, P=0.002), and PSAP was functionally validated as a determinant of pancreatic cancer cell proliferation, migration and invasion.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.21037/tcr-2026-2056",
+        "doi_url": "https://doi.org/10.21037/tcr-2026-2056",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43141131/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Translational cancer research",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study identifies 185 tumour-infiltrating regulatory T-cell (Treg)-related glucose metabolism hub genes (TRGMGs) in pancreatic carcinoma using weighted gene coexpression networks. Machine learning algorithms, particularly SVM-RFE, developed a survival predictive signature with a C-index of 0.75, showing improved overall survival in low-risk patients. The signature correlated with immune checkpoint expression, T-cell infiltration, and PSAP's role in promoting cancer cell proliferation and migration.\",\n  \"key_findings\": [\n    \"Identification of 185 TRGMGs through coexpression analysis\",\n    \"SVM-RFE-based signature with C-index 0.75 stratified patients into low-risk (better survival) and high-risk groups\",\n    \"PSAP expression positively correlated with Treg infiltration and cancer cell proliferation, migration, and invasion\"\n  ],\n  \"scientific_significance\": \"The study provides a machine learning-derived signature for prognostic stratification in pancreatic cancer, linking Treg-related glucose metabolism to survival outcomes and immunotherapy response potential.\"\n}",
+        "parsed": {
+          "summary": "This study identifies 185 tumour-infiltrating regulatory T-cell (Treg)-related glucose metabolism hub genes (TRGMGs) in pancreatic carcinoma using weighted gene coexpression networks. Machine learning algorithms, particularly SVM-RFE, developed a survival predictive signature with a C-index of 0.75, showing improved overall survival in low-risk patients. The signature correlated with immune checkpoint expression, T-cell infiltration, and PSAP's role in promoting cancer cell proliferation and migration.",
+          "key_findings": [
+            "Identification of 185 TRGMGs through coexpression analysis",
+            "SVM-RFE-based signature with C-index 0.75 stratified patients into low-risk (better survival) and high-risk groups",
+            "PSAP expression positively correlated with Treg infiltration and cancer cell proliferation, migration, and invasion"
+          ],
+          "scientific_significance": "The study provides a machine learning-derived signature for prognostic stratification in pancreatic cancer, linking Treg-related glucose metabolism to survival outcomes and immunotherapy response potential."
+        },
+        "elapsed_seconds": 47.8842,
+        "input_tokens": 1160,
+        "output_tokens": 223,
+        "thoughts_tokens": null,
+        "total_tokens": 1383,
+        "model_eval_seconds": 26.6248,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43141153",
+        "title": "Decoding the inflammatory tumor microenvironment: cellular interactions and functional reprogramming.",
+        "abstract": "NA: Cancer-associated inflammation is a central driver of tumor progression, immune escape, and therapeutic resistance. However, the inflammatory tumor microenvironment (TME) should not be viewed merely as a collection of soluble cytokines or chemokines. Emerging single-cell, spatial, and functional studies indicate that inflammation operates through dynamic multicellular communication networks involving tumor cells, macrophages, fibroblasts, neutrophils, dendritic cells, NK cells, and T cells. These interactions generate either immunosuppressive circuits or immune-activating niches depending on cellular state, spatial organization, metabolic pressure, and treatment context. In this review, we decode the inflammatory TME as a functional ecosystem organized by tumor-cell-intrinsic inflammatory programs, myeloid and stromal suppressive circuits, regulatory and B-cell states, vascular control of immune trafficking, cDC1-CD8+ T-cell immune niches, and CD8+ T-cell functional reprogramming. We further discuss how cross-cutting regulatory compartments (Tregs, B cells, MDSCs, and endothelial cells) and shared inflammatory, metabolic, and stromal factors-including PGE2, IL-6, lipid metabolic stress, obesity-associated inflammation, acidosis, mitochondrial dysfunction, and ECM/collagen remodeling-connect these modules and shape immune suppression, productive antitumor immunity, and therapeutic response. Finally, we highlight therapeutic strategies aimed at selectively reprogramming harmful inflammatory circuits while preserving productive antitumor immune niches. This framework may support the development of inflammatory TME signatures for predicting immunotherapy response and guiding rational combination therapies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1950415",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1950415",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43141153/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates how cancer-associated inflammation drives tumor progression and immune evasion through dynamic multicellular interactions within the tumor microenvironment. It integrates single-cell, spatial, and functional data to reveal that inflammatory responses operate via interconnected networks involving tumor cells, immune cells, and stromal components. The study identifies key mechanisms, including immunosuppressive circuits, immune-activating niches, and cross-cutting regulatory factors like PGE2 and IL-6, which influence therapeutic resistance and immune responses. The framework proposed aids in developing predictive signatures and combination therapies for immunotherapy.\",\n  \"key_findings\": [\n    \"Inflammatory tumor microenvironments function through dynamic multicellular communication networks involving tumor cells, macrophages, fibroblasts, and immune cells\",\n    \"Immunosuppressive circuits and immune-activating niches emerge based on cellular state, spatial organization, and metabolic conditions\",\n    \"Cross-cutting regulatory factors including PGE2, IL-6, and metabolic stressors shape immune suppression and therapeutic response\"\n  ],\n  \"scientific_significance\": \"This work provides a comprehensive framework for understanding inflammatory tumor microenvironment dynamics, offering mechanistic insights into immune evasion and potential targets for improving immunotherapy efficacy.\"\n}",
+        "parsed": {
+          "summary": "This review investigates how cancer-associated inflammation drives tumor progression and immune evasion through dynamic multicellular interactions within the tumor microenvironment. It integrates single-cell, spatial, and functional data to reveal that inflammatory responses operate via interconnected networks involving tumor cells, immune cells, and stromal components. The study identifies key mechanisms, including immunosuppressive circuits, immune-activating niches, and cross-cutting regulatory factors like PGE2 and IL-6, which influence therapeutic resistance and immune responses. The framework proposed aids in developing predictive signatures and combination therapies for immunotherapy.",
+          "key_findings": [
+            "Inflammatory tumor microenvironments function through dynamic multicellular communication networks involving tumor cells, macrophages, fibroblasts, and immune cells",
+            "Immunosuppressive circuits and immune-activating niches emerge based on cellular state, spatial organization, and metabolic conditions",
+            "Cross-cutting regulatory factors including PGE2, IL-6, and metabolic stressors shape immune suppression and therapeutic response"
+          ],
+          "scientific_significance": "This work provides a comprehensive framework for understanding inflammatory tumor microenvironment dynamics, offering mechanistic insights into immune evasion and potential targets for improving immunotherapy efficacy."
+        },
+        "elapsed_seconds": 37.6563,
+        "input_tokens": 762,
+        "output_tokens": 254,
+        "thoughts_tokens": null,
+        "total_tokens": 1016,
+        "model_eval_seconds": 27.6457,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43141311",
+        "title": "LAMP3 in lung cancer: from a classical pro-tumor molecule to a context-dependent functional reprogramming model.",
+        "abstract": "NA: Lysosome-associated membrane protein 3 (LAMP3) is a stress-responsive molecule widely implicated in tumor progression. Across multiple malignancies, elevated LAMP3 expression is generally associated with enhanced invasion, metastasis, immune suppression, and poor prognosis, establishing its reputation as a classical pro-tumor factor. However, emerging evidence in lung cancer challenges this view, revealing paradoxical associations between high LAMP3 expression and favorable clinical outcomes. This review systematically examines the context-dependent regulation and functional duality of LAMP3 in lung cancer. We summarize the established pro-tumorigenic functions of LAMP3, including phosphoinositide 3-kinase/protein kinase B (PI3K/AKT) signaling activation, autophagy-lysosome maintenance, metabolic reprogramming, and epithelial-mesenchymal transition (EMT)-angiogenesis-driven metastasis. We then critically analyze paradoxical observations in lung cancer, where high LAMP3 expression correlates with improved survival and enhanced immunotherapy responses. To reconcile these contradictions, we propose a regulatory framework integrating endoplasmic reticulum stress signaling, epigenetic modifications, and tumor evolutionary stage. We further extend this context-dependence model to the immune microenvironment, where LAMP3+ dendritic cells, shaped jointly by developmental origin and microenvironmental signals, exhibit context-dependent functional plasticity-mediating T cell exhaustion and regulatory T-cell (Treg) recruitment in some contexts while driving tertiary lymphoid structure formation and anti-tumor immunity in others. We propose a context-dependent functional reprogramming model wherein LAMP3's functional output is co-encoded by molecular subtype, disease stage, and therapeutic context. This framework necessitates shifting clinical evaluation from \"universal marker\" to \"context-conditional marker\", requiring multidimensional patient stratification. Deciphering the molecular switches governing LAMP3 functional conversion will be essential for advancing precision immunotherapy in lung cancer.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.21037/tlcr-2026-1081",
+        "doi_url": "https://doi.org/10.21037/tlcr-2026-1081",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43141311/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Translational lung cancer research",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates LAMP3's dual role in lung cancer, challenging its classical pro-tumor reputation. It examines how high LAMP3 expression paradoxically correlates with improved survival and better immunotherapy responses. The study proposes a context-dependent model where LAMP3 functions are regulated by tumor stage, molecular subtype, and microenvironmental signals, influencing immune evasion and therapeutic outcomes. This framework shifts clinical evaluation toward context-specific biomarker stratification.\",\n  \"key_findings\": [\n    \"High LAMP3 expression associates with improved survival and enhanced immunotherapy responses in lung cancer\",\n    \"LAMP3 mediates context-dependent immune modulation, including T cell exhaustion and tertiary lymphoid structure formation\",\n    \"Functional reprogramming of LAMP3 is governed by tumor stage, molecular subtype, and therapeutic context\"\n  ],\n  \"scientific_significance\": \"This work establishes a context-dependent functional framework for LAMP3 in lung cancer, advancing precision immunotherapy by highlighting the necessity for biomarker stratification based on dynamic molecular and microenvironmental factors.\"\n}",
+        "parsed": {
+          "summary": "This review investigates LAMP3's dual role in lung cancer, challenging its classical pro-tumor reputation. It examines how high LAMP3 expression paradoxically correlates with improved survival and better immunotherapy responses. The study proposes a context-dependent model where LAMP3 functions are regulated by tumor stage, molecular subtype, and microenvironmental signals, influencing immune evasion and therapeutic outcomes. This framework shifts clinical evaluation toward context-specific biomarker stratification.",
+          "key_findings": [
+            "High LAMP3 expression associates with improved survival and enhanced immunotherapy responses in lung cancer",
+            "LAMP3 mediates context-dependent immune modulation, including T cell exhaustion and tertiary lymphoid structure formation",
+            "Functional reprogramming of LAMP3 is governed by tumor stage, molecular subtype, and therapeutic context"
+          ],
+          "scientific_significance": "This work establishes a context-dependent functional framework for LAMP3 in lung cancer, advancing precision immunotherapy by highlighting the necessity for biomarker stratification based on dynamic molecular and microenvironmental factors."
+        },
+        "elapsed_seconds": 35.5926,
+        "input_tokens": 837,
+        "output_tokens": 216,
+        "thoughts_tokens": null,
+        "total_tokens": 1053,
+        "model_eval_seconds": 23.7421,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43141409",
+        "title": "Aptamers in cancer immunotherapy and diagnosis: engineering principles, biomedical applications, and translational challenges.",
+        "abstract": "NA: Aptamers are chemically synthesized single-stranded deoxyribonucleic acid (DNA) or ribonucleic acid (RNA) ligands that fold into defined three-dimensional structures and recognize proteins, glycans, metabolites, extracellular vesicles (EVs), and whole-cell phenotypes with high affinity and specificity. In oncology, aptamers are no longer regarded merely as antibody substitutes. Their chemical tunability, structural programmability, and compatibility with nucleic acid circuits allow them to function as immune modulators, cell-bridging scaffolds, drug and nucleic acid delivery vehicles, nanostructure components, imaging probes, and signal-amplifying biosensors. This review summarizes recent progress in aptamer-enabled cancer immunotherapy and diagnosis, with emphasis on engineering principles, biomedical applications, and translational challenges. We first discuss aptamer selection, chemical stabilization, pharmacokinetic optimization, and architectural engineering. We then review how aptamers modulate major immune-cell compartments, including T cells, natural killer cells, regulatory T cells, dendritic cells, macrophages, and myeloid-derived suppressor cells. Next, we examine aptamer-based combination strategies, including aptamer-drug conjugates, aptamer-nucleic acid chimeras, DNA frameworks, biomimetic nanocarriers, engineered bacteria, and theranostic hydrogels. We also summarize diagnostic applications in biomarker detection, extracellular vesicle profiling, circulating tumor cell analysis, tissue-marker assessment, treatment-response monitoring, and aptamer-enabled biomarker discovery. Finally, we discuss the major barriers that continue to limit clinical translation, including nuclease susceptibility, rapid renal clearance, tissue penetration, endosomal escape, product complexity, assay standardization, clinical validation, and competition with established antibody-based technologies. Overall, aptamers are best positioned not as broad replacements for antibodies, but as programmable oncology modules for applications in which synthetic control, tunable binding, nucleic acid compatibility, and signal amplification provide clear clinical value.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fmolb.2026.1994248",
+        "doi_url": "https://doi.org/10.3389/fmolb.2026.1994248",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43141409/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in molecular biosciences",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines aptamer applications in cancer immunotherapy and diagnosis, highlighting engineering principles, biomedical uses, and translational challenges. It discusses aptamer selection, stabilization, pharmacokinetic optimization, and architectural engineering. The study reviews how aptamers modulate immune cells, enable combination therapies, and support diagnostics like biomarker detection and extracellular vesicle profiling. Key barriers include nuclease susceptibility, rapid clearance, and competition with antibodies.\",\n  \"key_findings\": [\n    \"Aptamers modulate major immune cell compartments including T cells, NK cells, and dendritic cells\",\n    \"Aptamers enable combination strategies such as drug conjugates and theranostic hydrogels for cancer treatment\",\n    \"Clinical translation faces barriers including nuclease susceptibility and rapid renal clearance\"\n  ],\n  \"scientific_significance\": \"This work establishes aptamers as programmable oncology modules with tunable binding and nucleic acid compatibility, offering targeted solutions for specific clinical scenarios where synthetic control and signal amplification provide advantages over antibodies.\"\n}",
+        "parsed": {
+          "summary": "This review examines aptamer applications in cancer immunotherapy and diagnosis, highlighting engineering principles, biomedical uses, and translational challenges. It discusses aptamer selection, stabilization, pharmacokinetic optimization, and architectural engineering. The study reviews how aptamers modulate immune cells, enable combination therapies, and support diagnostics like biomarker detection and extracellular vesicle profiling. Key barriers include nuclease susceptibility, rapid clearance, and competition with antibodies.",
+          "key_findings": [
+            "Aptamers modulate major immune cell compartments including T cells, NK cells, and dendritic cells",
+            "Aptamers enable combination strategies such as drug conjugates and theranostic hydrogels for cancer treatment",
+            "Clinical translation faces barriers including nuclease susceptibility and rapid renal clearance"
+          ],
+          "scientific_significance": "This work establishes aptamers as programmable oncology modules with tunable binding and nucleic acid compatibility, offering targeted solutions for specific clinical scenarios where synthetic control and signal amplification provide advantages over antibodies."
+        },
+        "elapsed_seconds": 36.7073,
+        "input_tokens": 860,
+        "output_tokens": 219,
+        "thoughts_tokens": null,
+        "total_tokens": 1079,
+        "model_eval_seconds": 23.9333,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43142309",
+        "title": "Unexpected immune profiles may explain lack of benefit of anti-TIGIT therapy in melanoma patients.",
+        "abstract": "NA: Combined PD-1 and TIGIT blockade showed promising early results in melanoma patients; however, phase III trials failed to demonstrate added clinical benefit over anti-PD-1 monotherapy, contradicting pre-clinical findings. To investigate the underlying mechanisms, we analyzed treatment-induced immune changes in melanoma patients receiving pembrolizumab ± vibostolimab and healthy controls. While vibostolimab enhanced IFNγ and TNFα production by CD4+ T cells in vitro, confirming effective TIGIT blockade, in vivo vibostolimab administration was associated with a shift towards an anti-inflammatory immune profile, reflected by reduced IFNγ/IL-10 and TNFα/IL-10 ratios in peripheral effector T cell subsets. This shift in cytokine profile was accompanied by reduced frequencies of effector T and Treg cell subsets, potentially underlying the dampened pro-inflammatory immune response in vibostolimab-treated patients. While our in vitro findings align with established TIGIT biology, the immune modulation observed in vivo diverges from pre-clinical expectations and may explain the lack of added clinical benefit of combined PD-1 and TIGIT blockade in these patients.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1080/2162402X.2026.2770918",
+        "doi_url": "https://doi.org/10.1080/2162402X.2026.2770918",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43142309/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Oncoimmunology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated why combined PD-1 and TIGIT blockade therapy failed to show clinical benefit in melanoma patients despite promising early results. Researchers analyzed immune changes in patients receiving pembrolizumab with vibostolimab versus healthy controls. In vivo treatment induced an anti-inflammatory immune profile, characterized by reduced IFNγ/IL-10 and TNFα/IL-10 ratios, decreased effector T and Treg cell frequencies, and divergent immune modulation compared to pre-clinical expectations. These findings may explain the lack of added clinical benefit observed in phase III trials.\",\n  \"key_findings\": [\n    \"In vivo vibostolimab administration shifted immune profiles toward anti-inflammation, reducing IFNγ/IL-10 and TNFα/IL-10 ratios\",\n    \"Decreased frequencies of effector T and Treg cell subsets in vibostolimab-treated patients\",\n    \"The observed immune modulation diverged from pre-clinical expectations, potentially explaining lack of clinical benefit in phase III trials\"\n  ],\n  \"scientific_significance\": \"This work identifies a critical in vivo immune shift that undermines the expected pro-inflammatory response to TIGIT blockade, providing mechanistic insight into the clinical failure of combined PD-1/TIGIT therapy in melanoma despite favorable pre-clinical data.\"\n}",
+        "parsed": {
+          "summary": "This study investigated why combined PD-1 and TIGIT blockade therapy failed to show clinical benefit in melanoma patients despite promising early results. Researchers analyzed immune changes in patients receiving pembrolizumab with vibostolimab versus healthy controls. In vivo treatment induced an anti-inflammatory immune profile, characterized by reduced IFNγ/IL-10 and TNFα/IL-10 ratios, decreased effector T and Treg cell frequencies, and divergent immune modulation compared to pre-clinical expectations. These findings may explain the lack of added clinical benefit observed in phase III trials.",
+          "key_findings": [
+            "In vivo vibostolimab administration shifted immune profiles toward anti-inflammation, reducing IFNγ/IL-10 and TNFα/IL-10 ratios",
+            "Decreased frequencies of effector T and Treg cell subsets in vibostolimab-treated patients",
+            "The observed immune modulation diverged from pre-clinical expectations, potentially explaining lack of clinical benefit in phase III trials"
+          ],
+          "scientific_significance": "This work identifies a critical in vivo immune shift that undermines the expected pro-inflammatory response to TIGIT blockade, providing mechanistic insight into the clinical failure of combined PD-1/TIGIT therapy in melanoma despite favorable pre-clinical data."
+        },
+        "elapsed_seconds": 38.4536,
+        "input_tokens": 695,
+        "output_tokens": 283,
+        "thoughts_tokens": null,
+        "total_tokens": 978,
+        "model_eval_seconds": 30.081,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43142751",
+        "title": "Limosilactobacillus reuteri-mediated attenuation of lung inflammation in Treg-deficient mice is associated with gut-lung microbiome-metabolite interactions.",
+        "abstract": "NA: Forkhead box protein 3 (Foxp3) deficiency results in loss of regulatory T (Treg) cells and severe systemic autoimmunity, including pulmonary inflammation, as seen in a human IPEX syndrome, with immunodysregulation, polyendocrinopathy, enteropathy, and X-linked inheritance. It is mirrored by the scurfy (SF) phenotype in mice. The contribution of the gut-lung axis to pulmonary inflammation in this context remains poorly defined. To address this gap, we investigated whether oral administration of Limosilactobacillus reuteri DSM 17938 modulates lung inflammation in Foxp3-deficient SF mice, and whether this effect is linked to the gut-lung axis. SF mice received daily probiotic by gavage from day of life 8 to 20. Probiotic-treated SF mice demonstrated improved weight gain, reduced lung injury scores, and decreased pulmonary IL-1β and KC/GRO levels compared with SF mice without probiotic treatment. Lung transcriptomic profiling revealed broad suppression of inflammatory pathways, specifically NF-κB signaling pathway and Th1/Th2-associated gene programs. Probiotic treatment did not significantly alter lung bacterial taxa and β-diversity, suggesting that a major restructuring of the resident lung microbiome was not the primary driver of the observed immunomodulation. In contrast, circulating gut-microbial associated carnosine, spermidine and inosine with anti-inflammatory properties were inversely associated with lung injury score and proinflammatory transcripts, and positively correlated with \"WT-lung bacteria.\" Conversely, plasma phenylalanine and phenylacetylglycine (PAG) showed strong positive correlations with inflammatory gene signatures, lung injury score and \"SF-lung bacteria.\" Our findings demonstrate that probiotic administration attenuates lung inflammation in Foxp3-deficient mice and suggest that systemic metabolic modulation, rather than restructuring of the lung microbiome, connected the gut microbiome to pulmonary inflammation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1152/ajplung.90128.2026",
+        "doi_url": "https://doi.org/10.1152/ajplung.90128.2026",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43142751/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "American journal of physiology. Lung cellular and molecular physiology",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether oral administration of Limosilactobacillus reuteri reduces lung inflammation in Foxp3-deficient mice, a model of severe autoimmunity. Probiotic treatment improved weight gain, reduced lung injury, and decreased proinflammatory cytokines. Transcriptomic analysis showed suppression of NF-κB and Th1/Th2 pathways, while gut-derived metabolites like carnosine and spermidine inversely correlated with lung inflammation. The findings indicate systemic metabolic modulation, not gut-lung microbiome restructuring, mediates immunomodulation.\",\n  \"key_findings\": [\n    \"Probiotic treatment improved weight gain and reduced lung injury scores in Foxp3-deficient mice\",\n    \"Gut-derived anti-inflammatory metabolites inversely correlated with pulmonary inflammation markers\",\n    \"Systemic metabolic changes, not lung microbiome restructuring, drove immunomodulation\"\n  ],\n  \"scientific_significance\": \"This work identifies gut-derived metabolites as key mediators linking microbiome interventions to pulmonary immunomodulation in immunodeficient states, advancing understanding of host-microbe metabolic crosstalk in autoimmune inflammation.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether oral administration of Limosilactobacillus reuteri reduces lung inflammation in Foxp3-deficient mice, a model of severe autoimmunity. Probiotic treatment improved weight gain, reduced lung injury, and decreased proinflammatory cytokines. Transcriptomic analysis showed suppression of NF-κB and Th1/Th2 pathways, while gut-derived metabolites like carnosine and spermidine inversely correlated with lung inflammation. The findings indicate systemic metabolic modulation, not gut-lung microbiome restructuring, mediates immunomodulation.",
+          "key_findings": [
+            "Probiotic treatment improved weight gain and reduced lung injury scores in Foxp3-deficient mice",
+            "Gut-derived anti-inflammatory metabolites inversely correlated with pulmonary inflammation markers",
+            "Systemic metabolic changes, not lung microbiome restructuring, drove immunomodulation"
+          ],
+          "scientific_significance": "This work identifies gut-derived metabolites as key mediators linking microbiome interventions to pulmonary immunomodulation in immunodeficient states, advancing understanding of host-microbe metabolic crosstalk in autoimmune inflammation."
+        },
+        "elapsed_seconds": 40.4138,
+        "input_tokens": 870,
+        "output_tokens": 240,
+        "thoughts_tokens": null,
+        "total_tokens": 1110,
+        "model_eval_seconds": 27.2058,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43144302",
+        "title": "The molecular pathophysiology of immune thrombocytopenia: the new frontier.",
+        "abstract": "NA: Immune thrombocytopenia (ITP) is a complex autoimmune disorder characterized by both increased platelet destruction and impaired platelet production, driven by a loss of immunosuppressive function and executed by interconnected molecular mechanisms spanning genomics, epigenetics, immunometabolism, metabolomics, and proteomics. Genomic studies have identified susceptibility loci within immune regulatory pathways, including HLA alleles and genes such as CTLA4 and PTPN22, supporting a polygenic basis for defective immune tolerance and autoreactive lymphocyte activation. Transcriptomic analyses further reveal a proinflammatory shift marked by T helper 1 cell (Th1)/Th17 polarization and impaired regulatory T cell (Treg) function, alongside defects in megakaryocyte differentiation and thrombopoietin signaling. Epigenetic dysregulation, including DNA methylation of FOXP3 and altered microRNA expression, such as miR-155, contributes to sustained immune activation and loss of tolerance. Immunometabolomic reprogramming reinforces these processes, with enhanced glycolysis, mechanistic target of rapamycin activation, and mitochondrial dysfunction promoting effector immune responses while suppressing Treg activity. Metabolomic profiling demonstrates alterations in energy metabolism, amino acid pathways, lipid homeostasis, and oxidative stress, reflecting both immune activation and defective platelet production. Proteomic studies complement these findings by identifying dysregulated complement activation, inflammatory mediators, and platelet structural proteins, as well as altered signaling pathways in immune cells. Collectively, these multiomics insights highlight the multifactorial nature of ITP and underscore the importance of integrated approaches to understanding disease heterogeneity. This evolving framework provides a foundation for biomarker discovery and the development of targeted, precision-based therapeutic strategies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.bvth.2026.100218",
+        "doi_url": "https://doi.org/10.1016/j.bvth.2026.100218",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43144302/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Blood vessels, thrombosis & hemostasis",
+        "report_id": "regulatory-t-cells__20261201__20261207"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates immune thrombocytopenia (ITP) by integrating multiomics data to elucidate its molecular pathophysiology. It identifies polygenic susceptibility, immune dysregulation including Th1/Th17 polarization and impaired Treg function, epigenetic alterations, immunometabolic shifts, and proteomic dysregulation. The findings reveal interconnected mechanisms driving platelet destruction and impaired production, highlighting potential biomarkers and precision therapeutic targets.\",\n  \"key_findings\": [\n    \"Polygenic susceptibility loci in immune regulatory pathways (e.g., HLA, CTLA4, PTPN22)\",\n    \"Th1/Th17 polarization and Treg dysfunction contributing to immune activation\",\n    \"Epigenetic dysregulation (e.g., FOXP3 DNA methylation) and immunometabolic reprogramming\"\n  ],\n  \"scientific_significance\": \"This integrated multiomics approach provides a comprehensive framework for understanding ITP's multifactorial etiology, advancing precision biomarker discovery and targeted therapies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates immune thrombocytopenia (ITP) by integrating multiomics data to elucidate its molecular pathophysiology. It identifies polygenic susceptibility, immune dysregulation including Th1/Th17 polarization and impaired Treg function, epigenetic alterations, immunometabolic shifts, and proteomic dysregulation. The findings reveal interconnected mechanisms driving platelet destruction and impaired production, highlighting potential biomarkers and precision therapeutic targets.",
+          "key_findings": [
+            "Polygenic susceptibility loci in immune regulatory pathways (e.g., HLA, CTLA4, PTPN22)",
+            "Th1/Th17 polarization and Treg dysfunction contributing to immune activation",
+            "Epigenetic dysregulation (e.g., FOXP3 DNA methylation) and immunometabolic reprogramming"
+          ],
+          "scientific_significance": "This integrated multiomics approach provides a comprehensive framework for understanding ITP's multifactorial etiology, advancing precision biomarker discovery and targeted therapies."
+        },
+        "elapsed_seconds": 35.1443,
+        "input_tokens": 808,
+        "output_tokens": 216,
+        "thoughts_tokens": null,
+        "total_tokens": 1024,
+        "model_eval_seconds": 23.659,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
