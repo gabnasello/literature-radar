@@ -745,7 +745,10 @@ site_top_five <- function(site) {
   selected <- list()
   selected_pmids <- character()
   for (report in recent) {
-    articles <- report$articles
+    # Top 5 slots are reserved for records that can enter the AI summary
+    # pipeline. Exclude errata, editorials, and records without abstracts
+    # before ranking so they cannot displace eligible research papers.
+    articles <- Filter(site_is_summarizable, report$articles)
     if (length(articles)) {
       ranked <- articles[order(-vapply(articles, site_relevance_score, numeric(1)),
                                -vapply(articles, function(x) site_timestamp_order(site_text(x$publication_date)), numeric(1)))]
@@ -767,6 +770,8 @@ site_top_five <- function(site) {
     if (length(journal$reports)) pool <- c(pool, journal$reports[[1]]$articles)
   }
   if (length(pool)) {
+    # Apply the same eligibility rule to the flexible slot.
+    pool <- Filter(site_is_summarizable, pool)
     ids <- vapply(pool, function(x) site_text(x$pmid), character(1))
     pool <- pool[!duplicated(ids) & !ids %in% selected_pmids]
     if (length(pool)) {
@@ -783,7 +788,6 @@ site_top_five <- function(site) {
   }
   head(selected, 5L)
 }
-
 site_render_top_five <- function(site) {
   papers <- site_top_five(site)
   if (!length(papers)) return('<p class="empty-journal-list">The weekly selection will appear after the next journal retrieval.</p>')
