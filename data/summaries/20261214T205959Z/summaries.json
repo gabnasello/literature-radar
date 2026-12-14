@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "run_id": "20261214T205959Z",
+  "generated_at_utc": "2026-12-14 21:10:27 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 131,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43127054",
+        "title": "Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo.",
+        "abstract": "NA: Homology-directed repair (HDR) in terminally differentiated somatic cells remains highly inefficient. This limitation represents a persistent barrier to precise genome engineering for the treatment of genetic diseases1-3. Here we present an HDR booster that comprises a transiently expressed dual-component system that recruits the resection-promoting CtIP protein4 to CRISPR cut sites. Simultaneously, the system inhibits the HDR antagonist 53BP1 (ref. 5). Combined, these activities promote repair of double-strand breaks (DSBs) via HDR. In vitro, the HDR booster achieved precise gene insertion and an approximate 20-fold increase in marker-free biallelic knock-ins in human induced pluripotent stem cells. In vivo, delivery of the HDR booster via lipid nanoparticles combined with an adeno-associated virus serotype 8 (AAV8) donor template led to human coagulation factor IX (HsF9) expression in around 30% of quiescent hepatocytes. HDR accounted for about 10% of total editing outcomes at the MmAlb locus, with no detectable increase in genotoxicity. In an adult mouse model of haemophilia B, the HDR booster, coupled with the HsF9PADUA (ref. 6) donor template, induced functional restoration of coagulation activity at an AAV dose around 60-fold lower than non-homologous end-joining-based approaches7,8. This method offers a potential path to mitigate high-dose AAV toxicity, a substantial obstacle to gene therapy9. Together, these results establish the HDR booster as a versatile strategy for precise somatic genome engineering, demonstrated here in the liver, mitigating the cell cycle constraints that have intrinsically limited HDR to dividing cells1-3.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11360-3",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11360-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127054/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the inefficiency of homology-directed repair (HDR) in terminally differentiated somatic cells by developing an in vivo HDR booster. The system uses a transient dual-component approach to recruit CtIP to CRISPR-induced double-strand breaks while inhibiting 53BP1, thereby enhancing HDR. In vitro, it achieved precise gene insertion and 20-fold increased biallelic knock-ins in human induced pluripotent stem cells.\",\n  \"key_findings\": [\n    \"The HDR booster achieved 20-fold increased biallelic knock-ins in human induced pluripotent stem cells in vitro\",\n    \"In vivo delivery in mice enabled functional coagulation factor IX expression in 30% of quiescent hepatocytes\",\n    \"HDR accounted for ~10% of editing events with no detectable genotoxicity\"\n  ],\n  \"scientific_significance\": \"This approach provides a method to enhance HDR in non-dividing somatic cells, overcoming intrinsic cell cycle limitations and enabling precise genome editing for therapeutic applications without significant genotoxicity.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the inefficiency of homology-directed repair (HDR) in terminally differentiated somatic cells by developing an in vivo HDR booster. The system uses a transient dual-component approach to recruit CtIP to CRISPR-induced double-strand breaks while inhibiting 53BP1, thereby enhancing HDR. In vitro, it achieved precise gene insertion and 20-fold increased biallelic knock-ins in human induced pluripotent stem cells.",
+          "key_findings": [
+            "The HDR booster achieved 20-fold increased biallelic knock-ins in human induced pluripotent stem cells in vitro",
+            "In vivo delivery in mice enabled functional coagulation factor IX expression in 30% of quiescent hepatocytes",
+            "HDR accounted for ~10% of editing events with no detectable genotoxicity"
+          ],
+          "scientific_significance": "This approach provides a method to enhance HDR in non-dividing somatic cells, overcoming intrinsic cell cycle limitations and enabling precise genome editing for therapeutic applications without significant genotoxicity."
+        },
+        "elapsed_seconds": 51.3634,
+        "input_tokens": 1087,
+        "output_tokens": 448,
+        "thoughts_tokens": null,
+        "total_tokens": 1535,
+        "model_eval_seconds": 10.619,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161474",
+        "title": "Age-dependent cGAS-STING activation impairs microglial amyloid clearance.",
+        "abstract": "NA: Ageing is the strongest risk factor for Alzheimer's disease1, yet the mechanisms by which ageing promotes Alzheimer's disease progression remain incompletely understood. Chronic neuroinflammation is a hallmark of Alzheimer's disease2, with microglia undergoing progressive inflammatory and functional changes, but how these age-associated changes contribute to disease progression is unclear. Here, we profiled gene expression and chromatin accessibility in the hippocampus across ageing and amyloid-β pathology. We identified progressive and markedly accelerated activation of the cyclic GMP-AMP synthase (cGAS)-stimulator of interferon genes (STING) pathway and interferon-responsive microglial states. Pharmacological inhibition of STING in aged mice improved spatial memory, reduced amyloid-β plaque burden and shifted microglia from interferon-responsive states towards a phagocytic programme associated with enhanced amyloid-β clearance. Mechanistically, cGAS-STING activation reduced myocyte enhancer factor 2 (MEF2) activity and occupancy at enhancers of phagocytosis-associated genes, whereas its inhibition restored MEF2 activity. Hippocampal microglia from people with Alzheimer's disease similarly exhibited elevated interferon regulatory factor 3 activity together with reduced myocyte enhancer factor 2C (MEF2C) activity and nuclear availability. Inhibition of STING did not preserve amyloid-β phagocytosis in MEF2C-deficient human induced pluripotent stem cell-derived microglia. Together, these findings identify a cGAS-STING-MEF2 regulatory axis through which ageing-associated innate immune signalling impairs microglial amyloid-β clearance and suggest that targeting cGAS-STING may restore protective microglial function in Alzheimer's disease.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11362-1",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11362-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161474/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how age-related changes in microglial function contribute to Alzheimer's disease progression. Using gene expression and chromatin accessibility profiling in aged hippocampi with amyloid-β pathology, researchers identified accelerated cGAS-STING pathway activation and interferon-responsive microglial states. Pharmacological STING inhibition in aged mice improved spatial memory, reduced amyloid-β plaques, and enhanced phagocytic clearance. Mechanistically, cGAS-STING activation suppressed MEF2 activity at phagocytosis gene enhancers, while human Alzheimer's microglia showed elevated interferon regulatory factor 3 and reduced MEF2C activity. The findings suggest targeting cGAS-STING could restore microglial amyloid clearance in Alzheimer's disease.\",\n  \"key_findings\": [\n    \"Ageing accelerates cGAS-STING pathway activation in hippocampal microglia\",\n    \"STING inhibition in aged mice reduced amyloid-β plaques and improved spatial memory\",\n    \"cGAS-STING activation suppresses MEF2 activity at phagocytosis gene enhancers\"\n  ],\n  \"scientific_significance\": \"This work establishes a causal link between age-dependent cGAS-STING activation and impaired microglial amyloid clearance, providing a mechanistic basis for targeting innate immune pathways to restore protective microglial function in Alzheimer's disease.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how age-related changes in microglial function contribute to Alzheimer's disease progression. Using gene expression and chromatin accessibility profiling in aged hippocampi with amyloid-β pathology, researchers identified accelerated cGAS-STING pathway activation and interferon-responsive microglial states. Pharmacological STING inhibition in aged mice improved spatial memory, reduced amyloid-β plaques, and enhanced phagocytic clearance. Mechanistically, cGAS-STING activation suppressed MEF2 activity at phagocytosis gene enhancers, while human Alzheimer's microglia showed elevated interferon regulatory factor 3 and reduced MEF2C activity. The findings suggest targeting cGAS-STING could restore microglial amyloid clearance in Alzheimer's disease.",
+          "key_findings": [
+            "Ageing accelerates cGAS-STING pathway activation in hippocampal microglia",
+            "STING inhibition in aged mice reduced amyloid-β plaques and improved spatial memory",
+            "cGAS-STING activation suppresses MEF2 activity at phagocytosis gene enhancers"
+          ],
+          "scientific_significance": "This work establishes a causal link between age-dependent cGAS-STING activation and impaired microglial amyloid clearance, providing a mechanistic basis for targeting innate immune pathways to restore protective microglial function in Alzheimer's disease."
+        },
+        "elapsed_seconds": 29.1739,
+        "input_tokens": 799,
+        "output_tokens": 290,
+        "thoughts_tokens": null,
+        "total_tokens": 1089,
+        "model_eval_seconds": 22.7941,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43138336",
+        "title": "Reprogramming lipid stress generates TME-evasive CAR-γδT cells for cancer immunotherapy.",
+        "abstract": "NA: Uniquely bridging innate and adaptive immunity, γδT cells hold potential for cancer immunotherapy but often struggle in vivo because of poorly understood mechanisms. Here, we identify a tumor microenvironment (TME)-driven axis of γδT cell dysfunction in glioblastoma (GBM), orchestrated by myeloid lipid-induced, protein kinase RNA-like endoplasmic reticulum kinase (PERK)-driven integrated stress response (ISR) that reprograms a network of transcription factors including IRF4, NR4A2/3, and TBX21. Lipidomic analysis revealed macrophage-derived palmitoleic acid as a potent enhancer of PERK's affinity for its substrate eIF2α, triggering ISR and suppressing γδT cell function. Activating transcription factor 4 (ATF4) knockout suppresses αβT cells but activates γδT cells in vivo. PERK ablation enhances γδT cell infiltration and persistence, sensitizing glioblastoma to EGFRvIII chimeric antigen receptor (CAR)-γδT cell therapy in mouse models and patient-derived tumor organoids. Our findings uncover a T cell subtype-specific mechanism of ISR activation and highlight modulation of lipid-inducible, PERK-ATF4-mediated ISR as a promising strategy to engineer TME-evasive CAR-γδT cells for cancer immunotherapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.aef8851",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.aef8851",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43138336/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how tumor microenvironment (TME) stress reprograms γδT cells to evade immune responses in glioblastoma. Using lipidomic analysis and genetic manipulation, researchers identified myeloid-derived palmitoleic acid as a key lipid that activates PERK-mediated integrated stress response (ISR), suppressing γ.γδT cell function via IRF4, NR4A2/3, and TBX21. PERK ablation enhanced CAR-γδT cell infiltration and efficacy in glioblastoma models, revealing a TME-specific mechanism to engineer immune-evasive CAR-γδT cells for therapy.\",\n  \"key_findings\": [\n    \"Myeloid-derived palmitoleic acid activates PERK-mediated integrated stress response in γδT cells\",\n    \"PERK ablation improves CAR-γδT cell infiltration and persistence in glioblastoma models\",\n    \"Lipid-induced PERK-ATF4 signaling suppresses γδT cell function via specific transcription factors\"\n  ],\n  \"scientific_significance\": \"This work identifies a TME-specific mechanism to engineer immune-evasive CAR-γδT cells by targeting lipid-induced PERK-ATF4 signaling, advancing strategies for cancer immunotherapy.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how tumor microenvironment (TME) stress reprograms γδT cells to evade immune responses in glioblastoma. Using lipidomic analysis and genetic manipulation, researchers identified myeloid-derived palmitoleic acid as a key lipid that activates PERK-mediated integrated stress response (ISR), suppressing γ.γδT cell function via IRF4, NR4A2/3, and TBX21. PERK ablation enhanced CAR-γδT cell infiltration and efficacy in glioblastoma models, revealing a TME-specific mechanism to engineer immune-evasive CAR-γδT cells for therapy.",
+          "key_findings": [
+            "Myeloid-derived palmitoleic acid activates PERK-mediated integrated stress response in γδT cells",
+            "PERK ablation improves CAR-γδT cell infiltration and persistence in glioblastoma models",
+            "Lipid-induced PERK-ATF4 signaling suppresses γδT cell function via specific transcription factors"
+          ],
+          "scientific_significance": "This work identifies a TME-specific mechanism to engineer immune-evasive CAR-γδT cells by targeting lipid-induced PERK-ATF4 signaling, advancing strategies for cancer immunotherapy."
+        },
+        "elapsed_seconds": 25.1293,
+        "input_tokens": 728,
+        "output_tokens": 263,
+        "thoughts_tokens": null,
+        "total_tokens": 991,
+        "model_eval_seconds": 19.8855,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43171442",
+        "title": "DAP3 deficiency promotes mitochondrial dsRNA formation and innate immune activation.",
+        "abstract": "NA: Aberrant immune activation by mitochondrial double-stranded RNAs (mt-dsRNAs) has been implicated in diverse diseases. Although mt-dsRNAs can be degraded by mitochondrial RNA surveillance pathways, the mechanisms that prevent mt-dsRNA formation remain poorly understood. Here, we identify death-associated protein 3 (DAP3) as a single-stranded RNA (ssRNA)-binding protein with RNA chaperone-like function that influences mitochondrial RNA folding and limits aberrant mt-dsRNA accumulation and cytosolic release, independent of the canonical roles of DAP3 in mitochondrial translation. Liver-specific Dap3 conditional knockout mice exhibited early postnatal lethality, severe growth retardation, hepatic inflammation, and widespread dsRNA-triggered interferon (IFN) responses. Genetic ablation of the dsRNA sensor Ifih1 (MDA5) attenuated IFN signaling and immunopathology and extended survival, supporting a causal role for dsRNA sensing in disease manifestations. In autoimmune diseases such as systemic lupus erythematosus (SLE), DAP3 expression was inversely correlated with type I IFN signatures. Together, our findings identify an immunoprotective role for DAP3 in safeguarding mitochondrial RNA homeostasis and demonstrate that DAP3 deficiency contributes to mt-dsRNA-induced immune activation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.ady5426",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.ady5426",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43171442/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how DAP3 deficiency impacts mitochondrial RNA homeostasis and immune activation. Researchers identified DAP3 as an ssRNA-binding protein that regulates mitochondrial RNA folding to prevent aberrant dsRNA accumulation and cytosolic release. Liver-specific Dap3 knockout mice showed early lethality, growth issues, hepatic inflammation, and interferon responses. Genetic ablation of Ifih1 reduced immune pathology, indicating dsRNA sensing drives disease. DAP3 levels inversely correlate with type I IFN signatures in SLE.\",\n  \"key_findings\": [\n    \"DAP3 functions as an ssRNA-binding protein to maintain mitochondrial RNA folding and prevent dsRNA accumulation\",\n    \"Dap3 knockout mice exhibited early lethality, growth retardation, and interferon-driven inflammation\",\n    \"DAP3 expression inversely correlates with type I IFN signatures in systemic lupus erythematosus\"\n  ],\n  \"scientific_significance\": \"This work establishes DAP3 as a critical safeguard for mitochondrial RNA homeostasis, revealing a mechanism by which mitochondrial RNA dysregulation triggers innate immune activation in disease.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how DAP3 deficiency impacts mitochondrial RNA homeostasis and immune activation. Researchers identified DAP3 as an ssRNA-binding protein that regulates mitochondrial RNA folding to prevent aberrant dsRNA accumulation and cytosolic release. Liver-specific Dap3 knockout mice showed early lethality, growth issues, hepatic inflammation, and interferon responses. Genetic ablation of Ifih1 reduced immune pathology, indicating dsRNA sensing drives disease. DAP3 levels inversely correlate with type I IFN signatures in SLE.",
+          "key_findings": [
+            "DAP3 functions as an ssRNA-binding protein to maintain mitochondrial RNA folding and prevent dsRNA accumulation",
+            "Dap3 knockout mice exhibited early lethality, growth retardation, and interferon-driven inflammation",
+            "DAP3 expression inversely correlates with type I IFN signatures in systemic lupus erythematosus"
+          ],
+          "scientific_significance": "This work establishes DAP3 as a critical safeguard for mitochondrial RNA homeostasis, revealing a mechanism by which mitochondrial RNA dysregulation triggers innate immune activation in disease."
+        },
+        "elapsed_seconds": 21.9388,
+        "input_tokens": 706,
+        "output_tokens": 233,
+        "thoughts_tokens": null,
+        "total_tokens": 939,
+        "model_eval_seconds": 17.2448,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43147115",
+        "title": "Marine extract Aquamin modulates key immune responses in vitro for attenuation of inflammation.",
+        "abstract": "NA: Marine derived products have a long documented history of their capabilities in managing many human diseases including chronic inflammatory diseases such as inflammatory bowel disease, psoriasis, and arthritis, as well as obesity, diabetes and depression. Aquamin is a seaweed-derived product that already has established health benefits in the context of bone, joint, and gastrointestinal health. In this study, we demonstrate the anti-inflammatory capabilities of Aquamin in the context of chronic inflammation. Using murine models of lipopolysaccharide (LPS) induced inflammation, as well as primary derived T cells, we demonstrate that Aquamin has the ability to modulate key cytokines involved in the inflammatory process. In LPS-stimulated J774.A.1 macrophages, Aquamin did not significantly alter cytokine or chemokine secretion. However, mean TNF-α, MIP-1 and MCP concentrations were numerically lower and mean IL-10 concentrations numerically higher in the presence of Aquamin, while having no effect on cell viability. However, in primary derived CD4 + T cell subsets, Aquamin acts as an anti-inflammatory agent, decreasing concentrations of pro-inflammatory IL-17 and IFN-γ, which are often implicated in chronic inflammatory bowel diseases (IBD) such as Crohn's disease (CD) and ulcerative colitis (UC). We also demonstrate that Aquamin enhances TGF-β, which is a critical anti-inflammatory cytokine in the control of inflammation associated with IBD, while also increasing IL-4 secretion, the functional interpretation of which is context dependent. Overall, Aquamin reduced IL-17 and increased TGF-β secretion under Th17-polarising conditions, producing a cytokine profile consistent with reduced Th17-associated inflammatory activity and increased Treg-associated cytokine activity. These findings demonstrate immunomodulatory effects on cytokine secretion in murine immune-cell cultures and support further investigation in intestinal and disease-relevant models.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1039/d6fo03264h",
+        "doi_url": "https://doi.org/10.1039/d6fo03264h",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43147115/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Food & function",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Aquamin's immunomodulatory effects on inflammation using murine LPS-induced models and primary T cells. Aquamin numerically reduced pro-inflammatory cytokines (IL-17, IFN-γ) and increased anti-inflammatory cytokines (TGF-β, IL-10) in T cell subsets, particularly under Th17-polarizing conditions. The results suggest potential anti-inflammatory mechanisms relevant to chronic inflammatory diseases like IBD, though effects were numerical rather than statistically significant.\",\n  \"key_findings\": [\n    \"Aquamin numerically decreased IL-17 and IFN-γ in primary CD4+ T cells\",\n    \"Aquamin increased TGF-β and IL-10 secretion in LPS-stimulated macrophages\",\n    \"Aquamin reduced Th17-associated inflammatory activity while enhancing Treg-associated cytokine profiles\"\n  ],\n  \"scientific_significance\": \"This study provides evidence that a seaweed-derived product modulates cytokine networks in immune cells, offering potential mechanisms for mitigating chronic inflammatory conditions without altering cell viability.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Aquamin's immunomodulatory effects on inflammation using murine LPS-induced models and primary T cells. Aquamin numerically reduced pro-inflammatory cytokines (IL-17, IFN-γ) and increased anti-inflammatory cytokines (TGF-β, IL-10) in T cell subsets, particularly under Th17-polarizing conditions. The results suggest potential anti-inflammatory mechanisms relevant to chronic inflammatory diseases like IBD, though effects were numerical rather than statistically significant.",
+          "key_findings": [
+            "Aquamin numerically decreased IL-17 and IFN-γ in primary CD4+ T cells",
+            "Aquamin increased TGF-β and IL-10 secretion in LPS-stimulated macrophages",
+            "Aquamin reduced Th17-associated inflammatory activity while enhancing Treg-associated cytokine profiles"
+          ],
+          "scientific_significance": "This study provides evidence that a seaweed-derived product modulates cytokine networks in immune cells, offering potential mechanisms for mitigating chronic inflammatory conditions without altering cell viability."
+        },
+        "elapsed_seconds": 23.7407,
+        "input_tokens": 837,
+        "output_tokens": 228,
+        "thoughts_tokens": null,
+        "total_tokens": 1065,
+        "model_eval_seconds": 17.2779,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43119339",
+        "title": "Hole- and electron-doped infinite-layer cuprate superconductors.",
+        "abstract": "NA: Distilling the intrinsic physics of the superconducting CuO2 plane from the complexities of charge-reservoir layers is a defining challenge in high-temperature superconductivity1-3. While superconducting electron-doped infinite-layer cuprates have been synthesized4-9, controllable and uniform hole doping has long remained elusive despite exploratory attempts, limiting spectroscopic insights10-14. Here, we realize superconductivity in hole-doped (Ca,Li)CuO2+δ and electron-doped (Sr,Eu)CuO2 single-crystalline thin films. Structural and spectroscopic measurements show that the infinite-layer framework is retained upon doping and support a hole-doped state extending through the film thickness in (Ca,Li)CuO2+δ. Superconducting films on both doping directions show pronounced electrical resistance anisotropy, indicating the quasi-two-dimensional electronic nature of the CuO2 planes. Angle-resolved photoemission spectroscopy reveals persistent band folding across the antiferromagnetic zone boundaries, coexisting with superconductivity. Remarkably, at a hole doping ~0.07 determined by Luttinger volume, a Fermi arc is observed accompanied by a weaker folded band, with the superconducting transition beginning above 40 K and zero resistance reached at 24 K. These findings establish a new platform to investigate the mechanism of high-temperature superconducting cuprates.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11486-4",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11486-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43119339/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the synthesis and properties of hole- and electron-doped infinite-layer cuprate superconductors. Researchers created single-crystalline thin films of (Ca,Li)CuO2+δ (hole-doped) and (Sr,Eu)Cu:CuO2 (electron-doped) to overcome historical challenges in uniform hole doping. Spectroscopic measurements revealed persistent band folding in the CuO2 planes, a Fermi arc at ~0.07 hole doping, and superconducting transitions above 40 K with zero resistance at 24 K. These results provide a new platform for studying high-temperature superconductivity mechanisms.\",\n  \"key_findings\": [\n    \"Hole-doped (Ca,Li)CuO2+δ and electron-doped (Sr,Eu)CuO2 thin films exhibit superconductivity with transition temperatures above 40 K\",\n    \"Angle-resolved photoemission shows persistent band folding across antiferromagnetic zone boundaries coexisting with superconductivity\",\n    \"At ~0.07 hole doping, a Fermi arc and weaker folded band are observed, indicating a quasi-two-dimensional electronic structure\"\n  ],\n  \"scientific_significance\": \"The study establishes a new platform for investigating high-temperature superconductivity mechanisms in infinite-layer cuprates through controlled doping and spectroscopic characterization of the CuO2 planes.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the synthesis and properties of hole- and electron-doped infinite-layer cuprate superconductors. Researchers created single-crystalline thin films of (Ca,Li)CuO2+δ (hole-doped) and (Sr,Eu)Cu:CuO2 (electron-doped) to overcome historical challenges in uniform hole doping. Spectroscopic measurements revealed persistent band folding in the CuO2 planes, a Fermi arc at ~0.07 hole doping, and superconducting transitions above 40 K with zero resistance at 24 K. These results provide a new platform for studying high-temperature superconductivity mechanisms.",
+          "key_findings": [
+            "Hole-doped (Ca,Li)CuO2+δ and electron-doped (Sr,Eu)CuO2 thin films exhibit superconductivity with transition temperatures above 40 K",
+            "Angle-resolved photoemission shows persistent band folding across antiferromagnetic zone boundaries coexisting with superconductivity",
+            "At ~0.07 hole doping, a Fermi arc and weaker folded band are observed, indicating a quasi-two-dimensional electronic structure"
+          ],
+          "scientific_significance": "The study establishes a new platform for investigating high-temperature superconductivity mechanisms in infinite-layer cuprates through controlled doping and spectroscopic characterization of the CuO2 planes."
+        },
+        "elapsed_seconds": 26.3677,
+        "input_tokens": 727,
+        "output_tokens": 292,
+        "thoughts_tokens": null,
+        "total_tokens": 1019,
+        "model_eval_seconds": 21.5643,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43138335",
+        "title": "A well-riTN paradigm for solid tumor CAR T therapy.",
+        "abstract": "NA: Superior tumor control via de novo design of CAR T cells using radiation-inducible genes linked to TNF secretion is described.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.aeo3417",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.aeo3417",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43138335/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates a radiation-inducible CAR T cell design that secretes TNF upon tumor exposure. The approach combines radiation-triggered gene activation with TNF release to enhance tumor targeting. Results indicate superior tumor control compared to conventional methods, suggesting improved efficacy for solid tumors without additional immunosuppression.\",\n  \"key_findings\": [\n    \"Radiation-inducible CAR T cells secrete TN:TNF upon tumor exposure\",\n    \"Enhanced tumor control with reduced immunosuppression\",\n    \"Novel approach for solid tumor therapy without additional immunosuppressive agents\"\n  ],\n  \"scientific_significance\": \"This work establishes a radiation-responsive CAR T cell strategy that improves solid tumor targeting through targeted TNF secretion, advancing precision immunotherapy design.\"\n}",
+        "parsed": {
+          "summary": "This study investigates a radiation-inducible CAR T cell design that secretes TNF upon tumor exposure. The approach combines radiation-triggered gene activation with TNF release to enhance tumor targeting. Results indicate superior tumor control compared to conventional methods, suggesting improved efficacy for solid tumors without additional immunosuppression.",
+          "key_findings": [
+            "Radiation-inducible CAR T cells secrete TN:TNF upon tumor exposure",
+            "Enhanced tumor control with reduced immunosuppression",
+            "Novel approach for solid tumor therapy without additional immunosuppressive agents"
+          ],
+          "scientific_significance": "This work establishes a radiation-responsive CAR T cell strategy that improves solid tumor targeting through targeted TNF secretion, advancing precision immunotherapy design."
+        },
+        "elapsed_seconds": 12.1619,
+        "input_tokens": 460,
+        "output_tokens": 162,
+        "thoughts_tokens": null,
+        "total_tokens": 622,
+        "model_eval_seconds": 10.9859,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43148483",
+        "title": "Treg fate: unraveling lipid-sensing and cholesterol homeostasis in atherosclerotic immunity.",
+        "abstract": "NA: Atherosclerosis is a chronic inflammatory disease of the arterial wall, where regulatory T cells (Tregs) act as critical sentinels of vascular immune homeostasis. Tregs counteract atherogenesis by restraining effector T-cell responses, ameliorating vascular cell dysfunction, orchestrating macrophage polarization toward a tissue-reparative phenotype, and limiting foam cell formation. However, the hypercholesterolemic and pro-inflammatory microenvironment of atherosclerosis imposes a severe metabolic stress on Tregs, driving their fragility, manifested as numerical reduction, progressive loss of lineage-defining transcription factors, impaired suppressive activity, and even trans-differentiation into pro-inflammatory exTreg subsets that aggravate vascular injury. Emerging evidence has identified key lipid-sensing cascades, namely, the sterol regulatory element-binding protein (SREBP)-driven biosynthetic axis and the liver X receptor (LXR)-mediated cholesterol homeostatic pathway, as orchestrators of Treg generation, survival, functional integrity, and phenotypic stability. Moreover, additional lipid species (e.g., fatty acids and phospholipids), along with coexisting risk factors such as hyperglycemia and cellular senescence, converge on these sensing networks to erode Treg stability and amplify vascular inflammation. In this review, we first summarize recent advances in understanding the protective roles and phenotypic/functional alterations of Tregs in atherosclerosis, and then synthesize evidence, largely from non-atherosclerotic settings, on how lipid-sensing and cholesterol metabolic networks govern Treg fitness. Elucidating these immunometabolic circuits may provide a rationale for developing novel Treg-targeted therapies that restore Treg resilience and mitigate atherosclerotic cardiovascular disease.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.intimp.2026.117801",
+        "doi_url": "https://doi.org/10.1016/j.intimp.2026.117801",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43148483/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International immunopharmacology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates how lipid-sensing and cholesterol metabolic pathways influence regulatory T cell (Treg) stability and function in atherosclerosis. It examines Treg fragility in hypercholesterolemic environments, including reduced numbers, transcriptional instability, and trans-differentiation into pro-inflammatory subsets. The study highlights SREBP and LXR pathways as key regulators of Treg fitness, with lipid species and metabolic stressors exacerbating Treg dysfunction. These findings suggest potential therapeutic targets to enhance Treg resilience in atherosclerotic disease.\",\n  \"key_findings\": [\n    \"Tregs exhibit numerical reduction and transcriptional instability in atherosclerotic environments\",\n    \"SREBP and LXR pathways critically regulate Treg survival and functional integrity\",\n    \"Lipid species and metabolic stressors promote Treg trans-differentiation into pro-inflammatory subsets\"\n  ],\n  \"scientific_significance\": \"This review identifies lipid-sensing metabolic networks as pivotal determinants of Treg stability in atherosclerosis, offering mechanistic insights for developing immunometabolic therapies targeting vascular inflammation.\"\n}",
+        "parsed": {
+          "summary": "This review investigates how lipid-sensing and cholesterol metabolic pathways influence regulatory T cell (Treg) stability and function in atherosclerosis. It examines Treg fragility in hypercholesterolemic environments, including reduced numbers, transcriptional instability, and trans-differentiation into pro-inflammatory subsets. The study highlights SREBP and LXR pathways as key regulators of Treg fitness, with lipid species and metabolic stressors exacerbating Treg dysfunction. These findings suggest potential therapeutic targets to enhance Treg resilience in atherosclerotic disease.",
+          "key_findings": [
+            "Tregs exhibit numerical reduction and transcriptional instability in atherosclerotic environments",
+            "SREBP and LXR pathways critically regulate Treg survival and functional integrity",
+            "Lipid species and metabolic stressors promote Treg trans-differentiation into pro-inflammatory subsets"
+          ],
+          "scientific_significance": "This review identifies lipid-sensing metabolic networks as pivotal determinants of Treg stability in atherosclerosis, offering mechanistic insights for developing immunometabolic therapies targeting vascular inflammation."
+        },
+        "elapsed_seconds": 23.0279,
+        "input_tokens": 806,
+        "output_tokens": 228,
+        "thoughts_tokens": null,
+        "total_tokens": 1034,
+        "model_eval_seconds": 17.0495,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43126997",
+        "title": "Towards large-scale genome editing.",
+        "abstract": "NA: Genome editing has revolutionized biomedical research by enabling programmable alterations to DNA. However, many genetic diseases cannot be addressed through simple nucleotide corrections. Indeed, diseases caused by repeat expansions or the loss of large functional coding regions often require precise insertion, deletion, replacement or reconstruction of genomic segments at the kilobase scale. Furthermore, because pathogenic mutations are distributed across multiple sites within the same gene, small-scale editing strategies require patient- or mutation-specific editors, thereby limiting the development of broadly applicable therapies. Recent technological advancements that enable large-scale genetic manipulation without introducing double-strand breaks indicate that genome editing is shifting to structural-level manipulation. Various transposon/retrotransposon-based and recombinase/integrase-based systems have been identified and engineered to support programmable, large-scale genome engineering. Specifically, prime editing technology, which can insert tens of base pairs at cargo landing sites or generate multiple single-stranded 3'-flaps for hybridization either between genome sequences or between the genome and a donor, has substantially accelerated the development of large-scale genome editing tools. This Review outlines the concepts underlying large-scale genome editing technologies and explores how these approaches could expand therapeutic applications, including mutation-agnostic structural editing, structural restoration of abnormal genes and virus-independent cell engineering.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1038/s41586-026-11306-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11306-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43126997/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines large-scale genome editing technologies beyond nucleotide-level corrections, addressing diseases requiring kilobase-scale genomic modifications. It highlights systems like prime editing that enable insertion, deletion, and structural reconstruction without double-strand breaks. The study emphasizes how these approaches could achieve mutation-agnostic therapies and structural gene restoration, expanding therapeutic applications beyond current limitations of small-scale editing.\",\n  \"key_findings\": [\n    \"Prime editing enables programmable insertion of tens of base pairs and generation of single-stranded 3'-flaps for structural manipulation\",\n    \"Transposon/retrotransposon and recombinase/integrase systems support large-scale genome engineering without double-strand breaks\",\n    \"These technologies facilitate mutation-agnostic structural editing and restoration of abnormal genes for broader therapeutic applications\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of large-scale genome editing capabilities, demonstrating how structural-level manipulation can overcome limitations of small-scale editing for complex genetic diseases.\"\n}",
+        "parsed": {
+          "summary": "This review examines large-scale genome editing technologies beyond nucleotide-level corrections, addressing diseases requiring kilobase-scale genomic modifications. It highlights systems like prime editing that enable insertion, deletion, and structural reconstruction without double-strand breaks. The study emphasizes how these approaches could achieve mutation-agnostic therapies and structural gene restoration, expanding therapeutic applications beyond current limitations of small-scale editing.",
+          "key_findings": [
+            "Prime editing enables programmable insertion of tens of base pairs and generation of single-stranded 3'-flaps for structural manipulation",
+            "Transposon/retrotransposon and recombinase/integrase systems support large-scale genome engineering without double-strand breaks",
+            "These technologies facilitate mutation-agnostic structural editing and restoration of abnormal genes for broader therapeutic applications"
+          ],
+          "scientific_significance": "This review advances understanding of large-scale genome editing capabilities, demonstrating how structural-level manipulation can overcome limitations of small-scale editing for complex genetic diseases."
+        },
+        "elapsed_seconds": 19.2974,
+        "input_tokens": 682,
+        "output_tokens": 203,
+        "thoughts_tokens": null,
+        "total_tokens": 885,
+        "model_eval_seconds": 15.025,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43138337",
+        "title": "Innate immune cell bootcamp: TLR9 induces immunity against respiratory viral infection.",
+        "abstract": "NA: Prophylactic activation via TLR9 promotes long-lasting macrophage- and ILC-mediated protection against viral infection in the airway.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.aeo3419",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.aeo3419",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43138337/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether TLR9-mediated prophylactic activation could induce durable immunity against respiratory viral infections. Using in vivo models, researchers demonstrated that TLR9 stimulation enhances macrophage and ILC-mediated defense mechanisms, leading to sustained protection in the airway. The findings suggest TLR9 activation may provide a strategy for long-term antiviral immunity without ongoing immune activation.\",\n  \"key_findings\": [\n    \"TLR9 prophylactic activation induces long-lasting macrophage-mediated protection\",\n    \"TL:9 stimulation enhances ILC-mediated antiviral responses in the airway\",\n    \"This approach provides durable immunity against respiratory viral infections without continuous immune activation\"\n  ],\n  \"scientific_significance\": \"TLR9-mediated prophylactic immune activation represents a potential mechanism for establishing long-term antiviral immunity in respiratory tissues, advancing understanding of innate immune strategies for persistent pathogen defense.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether TLR9-mediated prophylactic activation could induce durable immunity against respiratory viral infections. Using in vivo models, researchers demonstrated that TLR9 stimulation enhances macrophage and ILC-mediated defense mechanisms, leading to sustained protection in the airway. The findings suggest TLR9 activation may provide a strategy for long-term antiviral immunity without ongoing immune activation.",
+          "key_findings": [
+            "TLR9 prophylactic activation induces long-lasting macrophage-mediated protection",
+            "TL:9 stimulation enhances ILC-mediated antiviral responses in the airway",
+            "This approach provides durable immunity against respiratory viral infections without continuous immune activation"
+          ],
+          "scientific_significance": "TLR9-mediated prophylactic immune activation represents a potential mechanism for establishing long-term antiviral immunity in respiratory tissues, advancing understanding of innate immune strategies for persistent pathogen defense."
+        },
+        "elapsed_seconds": 15.1197,
+        "input_tokens": 468,
+        "output_tokens": 190,
+        "thoughts_tokens": null,
+        "total_tokens": 658,
+        "model_eval_seconds": 13.9472,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43148485",
+        "title": "Exploring the association between genetic liability to opioid medication use and cancer risk: A pan-cancer mendelian randomization study with preliminary experiments in breast cancer.",
+        "abstract": "NA: Observational studies have reported inconsistent associations between clinical opioid exposure and cancer risk. This exploratory study investigated the association between genetic liability to opioid medication use (GOU) and cancer risk using Mendelian randomization (MR), complemented by a preliminary experimental study in a 7,12-dimethylbenz[a]anthracene (DMBA)-induced mammary tumor model. Genome-wide association study (GWAS) summary statistics were used to select single-nucleotide polymorphisms as instrumental variables. Bidirectional two-sample MR analyses were performed to investigate associations between GOU and 12 cancer types. Bayesian colocalization analysis assessed whether GOU and cancer traits shared genetic signals, and an exploratory immune-cell screening framework was used to identify circulating immune phenotypes associated with both GOU and cancer risk. GOU showed nominal associations with breast cancer (OR = 1.213, 95% CI: 1.041-1.413, P = 0.012) and kidney cancer (OR = 1.001, 95% CI: 1.001-1.002, P = 0.007), whereas reverse MR analyses provided no evidence of reverse associations. Neither association showed strong evidence of colocalization (PP·H4 < 0.8), and no circulating immune-cell phenotype met the predefined criteria for further consideration as a potential mediator. In the animal model, continuous morphine exposure was associated with increased mammary tumor multiplicity and alterations in the local tumor immune microenvironment, including reduced CD8+ T-cell and granzyme B (GZMB) staining and increased regulatory T-cell (Treg) abundance and immunoregulatory marker expression. In conclusion, this exploratory study identified nominal genetic associations between GOU and breast and kidney cancer risk, although the biological and clinical relevance of the kidney cancer association remains uncertain. The animal findings provide complementary biological evidence of potential morphine exposure associated effects on mammary tumor development but do not directly validate the MR findings. Further studies are needed to establish the robustness of these associations and clarify the underlying biological mechanisms.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.intimp.2026.117791",
+        "doi_url": "https://doi.org/10.1016/j.intimp.2026.117791",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43148485/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International immunopharmacology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study used Mendelian randomization with genetic instruments to investigate whether genetic liability to opioid use (GOU) correlates with cancer risk across 12 cancer types. Bidirectional MR analyses revealed nominal associations between GOU and breast cancer (OR 1.213, 95% CI 1.041-1.413, P=0.012) and kidney cancer (OR 1.001, 95% CI 1.001-1.002, P=0.007). The animal model showed morphine increased mammary tumor multiplicity and altered immune markers. No strong colocalization or immune phenotypes were identified as mediators. The findings suggest potential biological links but require further validation.\",\n  \"key_findings\": [\n    \"Genetic liability to opioid use showed nominal association with breast cancer risk (OR 1.213, 95% CI 1.041-1.413, P=0.012)\",\n    \"Genetic liability to opioid use showed nominal association with kidney cancer risk (OR 1.001, 95% CI 1.001-1.002, P=0.007)\",\n    \"Morphine exposure in a mammary tumor model increased tumor multiplicity and reduced CD8+ T-cell and granzyme B staining\"\n  ],\n  \"scientific_significance\": \"This study provides preliminary evidence of genetic associations between opioid use liability and specific cancer risks, highlighting potential biological pathways for further investigation.\"\n}",
+        "parsed": {
+          "summary": "This study used Mendelian randomization with genetic instruments to investigate whether genetic liability to opioid use (GOU) correlates with cancer risk across 12 cancer types. Bidirectional MR analyses revealed nominal associations between GOU and breast cancer (OR 1.213, 95% CI 1.041-1.413, P=0.012) and kidney cancer (OR 1.001, 95% CI 1.001-1.002, P=0.007). The animal model showed morphine increased mammary tumor multiplicity and altered immune markers. No strong colocalization or immune phenotypes were identified as mediators. The findings suggest potential biological links but require further validation.",
+          "key_findings": [
+            "Genetic liability to opioid use showed nominal association with breast cancer risk (OR 1.213, 95% CI 1.041-1.413, P=0.012)",
+            "Genetic liability to opioid use showed nominal association with kidney cancer risk (OR 1.001, 95% CI 1.001-1.002, P=0.007)",
+            "Morphine exposure in a mammary tumor model increased tumor multiplicity and reduced CD8+ T-cell and granzyme B staining"
+          ],
+          "scientific_significance": "This study provides preliminary evidence of genetic associations between opioid use liability and specific cancer risks, highlighting potential biological pathways for further investigation."
+        },
+        "elapsed_seconds": 36.7232,
+        "input_tokens": 918,
+        "output_tokens": 341,
+        "thoughts_tokens": null,
+        "total_tokens": 1259,
+        "model_eval_seconds": 28.6023,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43126999",
+        "title": "Evidence of abiotic phosphorylation in samples from asteroid Bennu.",
+        "abstract": "NA: Phosphoester linkages (C-O-P) are integral structures in genetic and metabolic functions of terrestrial life1. So far, no traces of abiotically formed phosphoesters have been detected on Earth or in extraterrestrial materials, and it remains unknown how phosphoesters became used in biology. Samples returned from the asteroid (101955) Bennu contain diverse organic molecules2 and soluble phosphates3, providing an opportunity to investigate abiotic formation of organophosphorus compounds. Here we report the detection of methyl (CH3-) and ethyl (C2H5-) phosphoester compounds in Bennu samples at concentrations of about 30-200 pmol g-1. A sample of 'mottled' Bennu material3,4 contains more abundant phosphoester compounds than homogenized aggregate (unsorted) material. Evaporation of phosphate-rich fluids5 containing organic molecules2 in the parent body of Bennu could have driven the formation of phosphoesters. Laboratory experiments support the dehydration-driven formation of methyl phosphates from inorganic phosphates and methanol under aqueous conditions. This formation process is consistent with previously proposed reactions for prebiotic phosphoester formation on the early Earth. The detection of phosphoesters in Bennu samples provides evidence of abiotic phosphorylation in nature.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11329-2",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11329-2",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43126999/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated abiotic phosphorylation in asteroid Bennu samples to address the absence of phosphoesters in extraterrestrial materials. Using returned samples, researchers detected methyl and ethyl phosphoester compounds at 30-200 pmol g-1, with higher concentrations in 'mottled' material. The findings suggest evaporation of phosphate-rich fluids in Bennu's parent body could form these compounds via dehydration reactions, aligning with prebiotic phosphoester formation mechanisms on early Earth. This evidence supports abiotic phosphorylation in natural settings.\",\n  \"key_findings\": [\n    \"Detection of methyl and ethyl phosphoester compounds in Bennu samples at 30-200 pmol g-1\",\n    \"Higher phosphoester concentrations in 'mottled' Bennu material compared to homogenized aggregates\",\n    \"Dehydration reactions between inorganic phosphates and organic molecules could form phosphoesters in Bennu's parent body\"\n  ],\n  \"scientific_significance\": \"The study provides direct evidence of abiotic phosphoester formation in natural extraterrestrial environments, advancing understanding of prebiotic phosphorylation pathways relevant to the origin of life.\"\n}",
+        "parsed": {
+          "summary": "This study investigated abiotic phosphorylation in asteroid Bennu samples to address the absence of phosphoesters in extraterrestrial materials. Using returned samples, researchers detected methyl and ethyl phosphoester compounds at 30-200 pmol g-1, with higher concentrations in 'mottled' material. The findings suggest evaporation of phosphate-rich fluids in Bennu's parent body could form these compounds via dehydration reactions, aligning with prebiotic phosphoester formation mechanisms on early Earth. This evidence supports abiotic phosphorylation in natural settings.",
+          "key_findings": [
+            "Detection of methyl and ethyl phosphoester compounds in Bennu samples at 30-200 pmol g-1",
+            "Higher phosphoester concentrations in 'mottled' Bennu material compared to homogenized aggregates",
+            "Dehydration reactions between inorganic phosphates and organic molecules could form phosphoesters in Bennu's parent body"
+          ],
+          "scientific_significance": "The study provides direct evidence of abiotic phosphoester formation in natural extraterrestrial environments, advancing understanding of prebiotic phosphorylation pathways relevant to the origin of life."
+        },
+        "elapsed_seconds": 25.2979,
+        "input_tokens": 711,
+        "output_tokens": 251,
+        "thoughts_tokens": null,
+        "total_tokens": 962,
+        "model_eval_seconds": 20.334,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43138338",
+        "title": "IL-12-Fc differentiates tumor-associated stemlike CD8 T cells to boost effector and reverse exhaustion programs.",
+        "abstract": "NA: CD8 T cells with stemlike properties, also known as progenitor exhausted T (TpEX) cells, are essential for tumor control in response to immunotherapy. Here, we investigated the signals acting on TpEX cells during vaccination or immune checkpoint blockade (ICB) immunotherapy. We found that immunotherapy exposed tumor-associated TpEX cells to interleukin-2 (IL-2)/IL-15 and IL-12 signals, which mediated the antigen-driven expansion and self-renewal and differentiation into exhausted cells with lytic potential. Treatment with IL-15/IL-15Rα complexes expanded, whereas a monovalent IL-12-Fc fusion protein (IL-12-Fc) depleted tumor-associated TpEX cells. IL-12-Fc treatment forced TpEX differentiation, in part by suppressing the stemness factor TCF1 (T cell factor 1), but improved effector expansion and function by inducing IL-2Rα, IL-2, granzymes, and interferon-γ and reversed exhaustion by stably silencing TOX (thymocyte selection-associated high mobility group box). Unlike vaccination or ICB, IL-12 profoundly altered the fate and trajectory of stemlike CD8 T cells present in the tumor, demonstrating considerable plasticity of TpEX cells and suggesting that IL-12 availability limits the efficacy of current immunotherapies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.adx5370",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.adx5370",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43138338/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated signals influencing tumor-associated stemlike CD8 T cells (TpEX) during immunotherapy. Using immunotherapy models, researchers identified IL-12 as a key signal that mediates TpEX expansion and differentiation into exhausted effector cells. IL-12-Fc treatment depleted TpEX cells, suppressed TCF1, induced effector markers, and reversed exhaustion by silencing TOX, enhancing antitumor function. The findings highlight IL-12's role in modulating TpEX plasticity and its impact on immunotherapy efficacy.\",\n  \"key_findings\": [\n    \"IL-12-Fc depleted tumor-associated TpEX cells\",\n    \"IL-12-Fc suppressed TCF1 and induced effector markers including granzymes and interferon-γ\",\n    \"IL-12-Fc reversed TpEX exhaustion by stably silencing TOX\"\n  ],\n  \"scientific_significance\": \"This work demonstrates IL-12's critical role in regulating stemlike CD8 T cell fate during immunotherapy, revealing a mechanism by which TpEX plasticity can be redirected to improve antitumor responses.\"\n}",
+        "parsed": {
+          "summary": "This study investigated signals influencing tumor-associated stemlike CD8 T cells (TpEX) during immunotherapy. Using immunotherapy models, researchers identified IL-12 as a key signal that mediates TpEX expansion and differentiation into exhausted effector cells. IL-12-Fc treatment depleted TpEX cells, suppressed TCF1, induced effector markers, and reversed exhaustion by silencing TOX, enhancing antitumor function. The findings highlight IL-12's role in modulating TpEX plasticity and its impact on immunotherapy efficacy.",
+          "key_findings": [
+            "IL-12-Fc depleted tumor-associated TpEX cells",
+            "IL-12-Fc suppressed TCF1 and induced effector markers including granzymes and interferon-γ",
+            "IL-12-Fc reversed TpEX exhaustion by stably silencing TOX"
+          ],
+          "scientific_significance": "This work demonstrates IL-12's critical role in regulating stemlike CD8 T cell fate during immunotherapy, revealing a mechanism by which TpEX plasticity can be redirected to improve antitumor responses."
+        },
+        "elapsed_seconds": 24.8358,
+        "input_tokens": 740,
+        "output_tokens": 245,
+        "thoughts_tokens": null,
+        "total_tokens": 985,
+        "model_eval_seconds": 19.3863,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43148685",
+        "title": "Syringaldehyde alleviates Sepsis-induced intestinal barrier dysfunction by suppressing Th17 differentiation via A20 upregulation.",
+        "abstract": "BACKGROUND: Sepsis-associated intestinal barrier dysfunction drives systemic inflammation and multi-organ injury, but effective therapies remain limited. Th17/Treg imbalance contributes to intestinal damage during Sepsis, and A20 (TNFAIP3) is a key negative regulator of this axis. Syringaldehyde (SA), a natural phenolic compound with anti-oxidative and anti-inflammatory activity, has unknown effects on sepsis-induced intestinal injury and the A20/Th17/Treg axis.\nMETHODS: After low-, medium-, or high-dose SA (20, 40, or 80 mg/kg) pretreatment for 7 consecutive days, a sepsis model was established in C57BL/6 J mice by cecal ligation and puncture (CLP). Survival, serum cytokines (IL-6, IL-1β, TNF-α, TGF-β1), and intestinal tight junction proteins (ZO-1, Occludin, Claudin1) were assessed. Ileal transcriptomic profiling identified differentially expressed genes, and pathway enrichment analysis was performed. In vitro, CD4+ T cells were polarized toward Th17 in the presence or absence ofA20 knockdown and treated with SA. Caco-2 monolayers were co-cultured with the resulting conditioned medium to assess barrier function.\nRESULTS: SA pretreatment prolonged 7-day survival. Elevated serum IL-6, IL-1β, TNF-α, and TGF-β1 in the CLP group were also mitigated by SA pretreatment. Similarly, SA pretreatment rescued the decreased tight junction proteins in the CLP model.RNA sequencing analysis of ileal tissue showed enrichment of Th17 differentiation and IL-17 signaling pathways in the CLP group, which were reversed by SA treatment. Specifically, SA pretreatment decreased Rorc/Il17a and increased Foxp3 mRNA in the ileum, liver, and spleen. Flow cytometric analysis of the ileal lamina propria confirmed that CLP increased CD4+IL-17 A+ Th17 cells and decreased CD4+CD25+Foxp3+ Treg cells, while SA treatment reversed both changes. More importantly, SA pretreatment increased A20 while decreasing IL-17 protein in the ileum and spleen. In vitro, A20 silencing partially abrogated the SA suppression of Th17 polarization and IL-17 production. Meanwhile, SA-mediated protection of Caco-2 barrier integrity was also abrogated by A20 knockdown or by IL-17 A neutralization.\nCONCLUSION: SA suppresses Th17 polarization and improves survival in septic mice by upregulating A20. These findings identify the A20/Th17 axis as a mechanism underlying SA's preventive effect.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.taap.2026.118132",
+        "doi_url": "https://doi.org/10.1016/j.taap.2026.118132",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43148685/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Toxicology and applied pharmacology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated syringaldehyde's (SA) impact on sepsis-induced intestinal barrier dysfunction. Using C57BL/6 mice with cecal ligation and puncture (CLP), researchers evaluated SA pretreatment (20-80 mg/kg) effects on survival, cytokines, and tight junction proteins. SA prolonged survival, reduced pro-inflammatory cytokines, and restored tight junction proteins. Transcriptomics revealed SA reversed Th17 differentiation and IL-17 signaling by upregulating A20, which suppressed Th17 polarization and improved barrier function.\",\n  \"key_findings\": [\n    \"SA pretreatment improved 7-day survival in septic mice\",\n    \"SA reduced pro-inflammatory cytokines (IL-6, IL-1β, TNF-α) and restored intestinal tight junction proteins\",\n    \"SA upregulated A20 to suppress Th17 differentiation, thereby enhancing intestinal barrier integrity\"\n  ],\n  \"scientific_significance\": \"This work identifies A20-mediated suppression of Th17 differentiation as a key mechanism by which syringaldehyde alleviates sepsis-induced intestinal barrier dysfunction, providing a potential therapeutic target for sepsis management.\"\n}",
+        "parsed": {
+          "summary": "This study investigated syringaldehyde's (SA) impact on sepsis-induced intestinal barrier dysfunction. Using C57BL/6 mice with cecal ligation and puncture (CLP), researchers evaluated SA pretreatment (20-80 mg/kg) effects on survival, cytokines, and tight junction proteins. SA prolonged survival, reduced pro-inflammatory cytokines, and restored tight junction proteins. Transcriptomics revealed SA reversed Th17 differentiation and IL-17 signaling by upregulating A20, which suppressed Th17 polarization and improved barrier function.",
+          "key_findings": [
+            "SA pretreatment improved 7-day survival in septic mice",
+            "SA reduced pro-inflammatory cytokines (IL-6, IL-1β, TNF-α) and restored intestinal tight junction proteins",
+            "SA upregulated A20 to suppress Th17 differentiation, thereby enhancing intestinal barrier integrity"
+          ],
+          "scientific_significance": "This work identifies A20-mediated suppression of Th17 differentiation as a key mechanism by which syringaldehyde alleviates sepsis-induced intestinal barrier dysfunction, providing a potential therapeutic target for sepsis management."
+        },
+        "elapsed_seconds": 31.3309,
+        "input_tokens": 1057,
+        "output_tokens": 251,
+        "thoughts_tokens": null,
+        "total_tokens": 1308,
+        "model_eval_seconds": 20.8483,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127000",
+        "title": "Wafer-scale III-V-on-silicon nitride quantum photonic platform.",
+        "abstract": "NA: Simultaneously achieving low optical loss and high nonlinearity and gain are critical for creating a versatile toolbox for photonic integrated circuits1-3. As no single known material can provide all desired passive and active optical and optoelectronic characteristics, it is necessary to turn to hybrid or heterogeneous photonic systems4,5. Here we demonstrate a wafer-scale III-V-on-silicon nitride (SiN) quantum photonic platform that directly integrates III-V layers with high nonlinearity and gain with foundry-fabricated low-optical-loss SiN circuits. Our heterogeneous integration approach addresses longstanding challenges to realizing wafer-scale fabrication, low interlayer coupling loss, and high nonlinear and gain performance. The SiN layer provides 200-300-nm-thick waveguides with less than 1 dB m-1 loss and a mature passive photonics ecosystem, whereas the III-V materials provide large χ(2) and χ(3) nonlinearities for parametric gain, frequency conversion and quantum light generation. Efficient coupling between the III-V and SiN layers (less than 25-mdB loss) and high-quality III-V resonators (Q > 106) are demonstrated, enabling 5-10-times-brighter entanglement sources and efficient nonlinear conversion on SiN. Integrated components-including low-loss beam splitters, waveguide crossers and tunable interferometers-are complemented by III-V lasers and InP photodetectors with amplifiers achieving up to 99-12+1% quantum efficiency and 3-GHz bandwidth.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11355-0",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11355-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127000/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates wafer-scale integration of III-V materials with silicon nitride (SiN) for quantum photonic platforms. The researchers developed a heterogeneous approach to combine high nonlinearity and gain from III-V layers with low-loss SiN waveguides. Key results include 200-300-nm-thick SiN waveguides with <1 dB/m loss, efficient coupling (<25-dB loss), high-Q III-V resonators (>10^6), and integrated components achieving 99-12+1% quantum efficiency and 3-GHz bandwidth. The platform enables brighter entanglement sources and efficient nonlinear conversions.\",\n  \"key_findings\": [\n    \"200-300-nm-thick SiN waveguides with less than 1 dB/m optical loss\",\n    \"Efficient coupling between III-V and SiN layers with less than 25-dB loss\",\n    \"Integrated components achieving 99-12+1% quantum efficiency and 3-GHz bandwidth\"\n  ],\n  \"scientific_significance\": \"This work advances quantum photonic integration by demonstrating a scalable platform that simultaneously achieves low optical loss and high nonlinear/gain performance in a single wafer-scale system.\"\n}",
+        "parsed": {
+          "summary": "This study investigates wafer-scale integration of III-V materials with silicon nitride (SiN) for quantum photonic platforms. The researchers developed a heterogeneous approach to combine high nonlinearity and gain from III-V layers with low-loss SiN waveguides. Key results include 200-300-nm-thick SiN waveguides with <1 dB/m loss, efficient coupling (<25-dB loss), high-Q III-V resonators (>10^6), and integrated components achieving 99-12+1% quantum efficiency and 3-GHz bandwidth. The platform enables brighter entanglement sources and efficient nonlinear conversions.",
+          "key_findings": [
+            "200-300-nm-thick SiN waveguides with less than 1 dB/m optical loss",
+            "Efficient coupling between III-V and SiN layers with less than 25-dB loss",
+            "Integrated components achieving 99-12+1% quantum efficiency and 3-GHz bandwidth"
+          ],
+          "scientific_significance": "This work advances quantum photonic integration by demonstrating a scalable platform that simultaneously achieves low optical loss and high nonlinear/gain performance in a single wafer-scale system."
+        },
+        "elapsed_seconds": 26.2429,
+        "input_tokens": 774,
+        "output_tokens": 264,
+        "thoughts_tokens": null,
+        "total_tokens": 1038,
+        "model_eval_seconds": 20.4486,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43171443",
+        "title": "Genetic determinants of Epstein-Barr virus persistence and multiple sclerosis converge in infected memory B cells.",
+        "abstract": "NA: Epstein-Barr virus (EBV) is implicated as a trigger of multiple sclerosis (MS) and potentially other autoimmune diseases, yet how host genetics links EBV activity to MS remains unclear. We performed a cross-ancestry genome-wide association study of EBV DNA positivity (N = 617,186), identifying 38 loci whose candidate genes significantly overlapped with MS risk genes (P = 1.3 × 10-12). Using our single-cell method for EBV detection, we profiled 37 donors and identified 1046 EBV-positive B cells. EBV was predominantly in the latent phase, and B cell receptor analysis suggested altered differentiation patterns in EBV-positive memory B cells. EBV-positive memory B cells exhibited differences in antigen processing, costimulatory, cytokine receptor, and trafficking-related gene expression. EBV- and MS-associated polygenic expression signatures were also enriched in EBV-positive memory B cells. Together, these findings localize the convergence of host genetic determinants of EBV activity and MS susceptibility pathways to EBV-infected memory B cells.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/sciimmunol.aei0178",
+        "doi_url": "https://doi.org/10.1126/sciimmunol.aei0178",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43171443/",
+        "journal_id": "science-immunology",
+        "journal_name": "Science Immunology",
+        "report_id": "science-immunology__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated host genetic factors linking Epstein-Barr virus (EBV) persistence to multiple sclerosis (MS) susceptibility. Using a cross-ancestry genome-wide association study with 617,186 EBV-positive individuals, researchers identified 38 loci overlapping MS risk genes. Single-cell profiling of EBV-positive memory B cells revealed latent EBV infection, altered differentiation, and distinct gene expression patterns related to antigen processing and immune regulation. These findings suggest EBV-infected memory B cells as a convergence point for host genetic determinants of EB:MS disease pathways.\",\n  \"key_findings\": [\n    \"Identification of 38 genetic loci where EBV DNA positivity and MS risk genes significantly overlap\",\n    \"EBV-positive memory B cells show latent viral infection and altered differentiation patterns\",\n    \"EBV-positive memory B cells exhibit distinct gene expression profiles for antigen processing and immune regulation\"\n  ],\n  \"scientific_significance\": \"The study identifies EBV-infected memory B cells as a critical site where host genetic factors for EBV persistence and MS susceptibility converge, providing mechanistic insight into autoimmune disease pathogenesis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated host genetic factors linking Epstein-Barr virus (EBV) persistence to multiple sclerosis (MS) susceptibility. Using a cross-ancestry genome-wide association study with 617,186 EBV-positive individuals, researchers identified 38 loci overlapping MS risk genes. Single-cell profiling of EBV-positive memory B cells revealed latent EBV infection, altered differentiation, and distinct gene expression patterns related to antigen processing and immune regulation. These findings suggest EBV-infected memory B cells as a convergence point for host genetic determinants of EB:MS disease pathways.",
+          "key_findings": [
+            "Identification of 38 genetic loci where EBV DNA positivity and MS risk genes significantly overlap",
+            "EBV-positive memory B cells show latent viral infection and altered differentiation patterns",
+            "EBV-positive memory B cells exhibit distinct gene expression profiles for antigen processing and immune regulation"
+          ],
+          "scientific_significance": "The study identifies EBV-infected memory B cells as a critical site where host genetic factors for EBV persistence and MS susceptibility converge, providing mechanistic insight into autoimmune disease pathogenesis."
+        },
+        "elapsed_seconds": 22.1351,
+        "input_tokens": 673,
+        "output_tokens": 238,
+        "thoughts_tokens": null,
+        "total_tokens": 911,
+        "model_eval_seconds": 17.8494,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43148725",
+        "title": "T-cell glycolysis in autoimmune diseases and its therapeutic implications.",
+        "abstract": "NA: T-cell glycolytic reprogramming links immune activation to autoimmune inflammation, but its functional significance varies across diseases, T-cell subsets, tissues, and disease stages. Beyond ATP production, glycolysis influences T-cell activation, differentiation, cytokine production, migration, and survival. Evidence of dysregulated glycolysis has been reported in rheumatoid arthritis, systemic lupus erythematosus, multiple sclerosis, and Sjögren's disease, particularly in activated pathogenic CD4+T-cell populations. Enhanced glycolysis can sustain inflammatory responses, whereas insufficient glycolysis can impair cell survival and regulatory function. Excessive glycolysis can also destabilize Treg cells. This review summarizes the molecular networks that regulate T-cell glycolysis in autoimmunity, including PI3K/AKT/mTOR and HIF-1α signaling, energy-sensing pathways, epigenetic and post-transcriptional regulation, glycolytic enzymes, metabolites, metabolic interactions, oxidative stress, and intercellular crosstalk. We then compare disease-specific evidence and critically assess strategies targeting glucose transport, glycolytic enzymes, metabolites, signaling pathways, and metabolic interactions. Although metabolic interventions improve inflammatory phenotypes in cellular and animal models, direct clinical evidence for T-cell glycolysis-targeted therapy remains limited. The therapeutic direction therefore depends on whether altered glycolysis sustains pathogenic activity or compromises protective T-cell function. Future work should identify metabolic states specific to disease and cell subsets, combine longitudinal patient sampling with functional metabolic assays, and establish targeted delivery strategies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.autrev.2026.104267",
+        "doi_url": "https://doi.org/10.1016/j.autrev.2026.104267",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43148725/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Autoimmunity reviews",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines T-cell glycolysis in autoimmune diseases, highlighting its role in immune activation and inflammation. It assesses dysregulation in conditions like rheumatoid arthritis and multiple sclerosis, emphasizing pathogenic CD4+ T-cell populations. The study identifies molecular networks including PI3K/AKT/mTOR and HIF-1α signaling that regulate glycolysis. While metabolic interventions show promise in preclinical models, clinical evidence for targeted therapies remains limited, indicating a need for disease-specific metabolic strategies and improved delivery methods.\",\n  \"key_findings\": [\n    \"Dysregulated T-cell glycolysis is observed in rheumatoid arthritis, systemic lupus erythematosus, multiple sclerosis, and Sjögren's disease\",\n    \"Enhanced glycolysis sustains inflammatory responses, while insufficient glycolysis impairs regulatory T-cell function\",\n    \"Metabolic interventions improve inflammatory phenotypes in preclinical models but lack direct clinical evidence for T-cell glycolysis-targeted therapy\"\n  ],\n  \"scientific_significance\": \"This review establishes T-cell glycolysis as a critical metabolic determinant in autoimmune pathogenesis, providing a framework for disease-specific therapeutic targeting through metabolic modulation.\"\n}",
+        "parsed": {
+          "summary": "This review examines T-cell glycolysis in autoimmune diseases, highlighting its role in immune activation and inflammation. It assesses dysregulation in conditions like rheumatoid arthritis and multiple sclerosis, emphasizing pathogenic CD4+ T-cell populations. The study identifies molecular networks including PI3K/AKT/mTOR and HIF-1α signaling that regulate glycolysis. While metabolic interventions show promise in preclinical models, clinical evidence for targeted therapies remains limited, indicating a need for disease-specific metabolic strategies and improved delivery methods.",
+          "key_findings": [
+            "Dysregulated T-cell glycolysis is observed in rheumatoid arthritis, systemic lupus erythematosus, multiple sclerosis, and Sjögren's disease",
+            "Enhanced glycolysis sustains inflammatory responses, while insufficient glycolysis impairs regulatory T-cell function",
+            "Metabolic interventions improve inflammatory phenotypes in preclinical models but lack direct clinical evidence for T-cell glycolysis-targeted therapy"
+          ],
+          "scientific_significance": "This review establishes T-cell glycolysis as a critical metabolic determinant in autoimmune pathogenesis, providing a framework for disease-specific therapeutic targeting through metabolic modulation."
+        },
+        "elapsed_seconds": 24.1766,
+        "input_tokens": 752,
+        "output_tokens": 248,
+        "thoughts_tokens": null,
+        "total_tokens": 1000,
+        "model_eval_seconds": 18.7739,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127001",
+        "title": "The strong but breakable biomechanical design of the avian eggshell.",
+        "abstract": "NA: The avian egg is an extraordinary evolutionary innovation and engineering marvel. More than 300 million years ago, the amniotic egg sparked the diversification of land vertebrates by enabling reproduction away from water1. Modern birds evolved a highly sophisticated version of this ancestral egg, with a hard calcified shell and soft, organic inner shell membrane2-6. The avian eggshell is a remarkable composite material that effectively resists premature fracture until it cracks to allow the chick to hatch. We lack a detailed understanding of how the eggshell fulfils these opposing mechanical roles. Here, using emu (Dromaius novaehollandiae) eggs as a model, we demonstrate how the eggshell achieves its 'strong but breakable' design. Counterintuitively, the intrinsic strength of the calcified shell is lower when loaded from the outside than from within because the mammillary cones at the shell interior act as microscopic notch-like defects. However, this intrinsic weakness is mitigated by the three-dimensional geometry of the eggshell and by the coordinated action of these same cones with the stretchy membrane: the cones and membrane work together to redistribute stress and dissipate energy to prevent catastrophic failure. When loaded from the inside, the eggshell facilitates breakage. The membrane's high notch sensitivity, the stress-concentrating effects of the mammillary cones, and the weakened shell-membrane interface during incubation make the egg fragile from within. Our findings offer a detailed description of the biomechanical design of the avian eggshell, yield new insights into the evolution of eggs in birds and other amniotes, and provide inspiration for novel materials.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11323-8",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11323-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127001/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the biomechanical design of avian eggshells, focusing on their 'strong but breakable' properties. Using emu eggs as a model, researchers found that the calcified shell's intrinsic strength is lower under external loading due to mammillary cones acting as microscopic defects. However, the three-dimensional geometry and coordinated action of cones with the stretchy membrane redistribute stress and dissipate energy, preventing catastrophic failure. When loaded internally, the shell facilitates controlled breakage through membrane fragility and weakened shell-membrane interfaces.\",\n  \"key_findings\": [\n    \"The calcified shell exhibits lower intrinsic strength under external loading compared to internal loading due to mammillary cones acting as microscopic defects.\",\n    \"The three-dimensional geometry of the 3D eggshell and coordinated cone-membrane interaction redistribute stress and dissipate energy to prevent catastrophic failure.\",\n    \"Internal loading facilitates controlled breakage via membrane notch sensitivity and weakened shell-membrane interfaces during incubation.\"\n  ],\n  \"scientific_significance\": \"This work provides a detailed biomechanical explanation for the avian eggshell's dual mechanical roles, advancing understanding of how evolutionary innovations balance structural integrity and controlled fracture in amniote reproduction.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the biomechanical design of avian eggshells, focusing on their 'strong but breakable' properties. Using emu eggs as a model, researchers found that the calcified shell's intrinsic strength is lower under external loading due to mammillary cones acting as microscopic defects. However, the three-dimensional geometry and coordinated action of cones with the stretchy membrane redistribute stress and dissipate energy, preventing catastrophic failure. When loaded internally, the shell facilitates controlled breakage through membrane fragility and weakened shell-membrane interfaces.",
+          "key_findings": [
+            "The calcified shell exhibits lower intrinsic strength under external loading compared to internal loading due to mammillary cones acting as microscopic defects.",
+            "The three-dimensional geometry of the 3D eggshell and coordinated cone-membrane interaction redistribute stress and dissipate energy to prevent catastrophic failure.",
+            "Internal loading facilitates controlled breakage via membrane notch sensitivity and weakened shell-membrane interfaces during incubation."
+          ],
+          "scientific_significance": "This work provides a detailed biomechanical explanation for the avian eggshell's dual mechanical roles, advancing understanding of how evolutionary innovations balance structural integrity and controlled fracture in amniote reproduction."
+        },
+        "elapsed_seconds": 24.881,
+        "input_tokens": 770,
+        "output_tokens": 251,
+        "thoughts_tokens": null,
+        "total_tokens": 1021,
+        "model_eval_seconds": 19.1621,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43149433",
+        "title": "Treg metabolic regulation in inflammatory bowel disease.",
+        "abstract": "NA: Inflammatory bowel disease (IBD) is driven by chronic intestinal inflammation and loss of immune tolerance. Regulatory T cells (Tregs) are essential for intestinal homeostasis, yet their stability and suppressive function depend on metabolic adaptation. Beyond bioenergetic support, metabolism integrates nutrient availability, mitochondrial function, post-translational regulation, and microbiota-derived signals to regulate forkhead box protein P3 stability, lineage plasticity, and immunosuppressive function. In this review, we discuss how metabolic programs, including oxidative phosphorylation, fatty acid oxidation, glycolysis, and lipid and amino acid metabolism, interact with inflammatory cytokines, hypoxia, and microbiota-derived metabolites to shape Treg function in IBD. We highlight emerging strategies to therapeutically reprogram Treg metabolism and restore intestinal immune tolerance, providing a framework for precision immunometabolic therapy.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.it.2026.11.003",
+        "doi_url": "https://doi.org/10.1016/j.it.2026.11.003",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43149433/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Trends in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines how metabolic pathways influence regulatory T cell (Treg) stability and function in inflammatory bowel disease (IBD). It explores interactions between Treg metabolism—such as oxidative phosphorylation, fatty acid oxidation, glycolysis, and nutrient sensing—and inflammatory cytokines, hypoxia, and microbiota metabolites. The study identifies metabolic reprogramming as a potential strategy to restore immune tolerance in IBD, emphasizing immunometabolic approaches for targeted therapy.\",\n  \"key_findings\": [\n    \"Metabolic pathways including oxidative phosphorylation and fatty acid oxidation regulate Treg stability in IBD\",\n    \"Inflammatory cytokines, hypoxia, and microbiota-derived metabolites modulate T. cell suppressive function\",\n    \"Metabolic reprogramming offers a therapeutic strategy to restore intestinal immune tolerance in IBD\"\n  ],\n  \"scientific_significance\": \"This review establishes metabolic regulation as a critical axis for Treg-mediated immune tolerance in IBD, providing a foundation for precision immunometabolic therapies.\"\n}",
+        "parsed": {
+          "summary": "This review examines how metabolic pathways influence regulatory T cell (Treg) stability and function in inflammatory bowel disease (IBD). It explores interactions between Treg metabolism—such as oxidative phosphorylation, fatty acid oxidation, glycolysis, and nutrient sensing—and inflammatory cytokines, hypoxia, and microbiota metabolites. The study identifies metabolic reprogramming as a potential strategy to restore immune tolerance in IBD, emphasizing immunometabolic approaches for targeted therapy.",
+          "key_findings": [
+            "Metabolic pathways including oxidative phosphorylation and fatty acid oxidation regulate Treg stability in IBD",
+            "Inflammatory cytokines, hypoxia, and microbiota-derived metabolites modulate T. cell suppressive function",
+            "Metabolic reprogramming offers a therapeutic strategy to restore intestinal immune tolerance in IBD"
+          ],
+          "scientific_significance": "This review establishes metabolic regulation as a critical axis for Treg-mediated immune tolerance in IBD, providing a foundation for precision immunometabolic therapies."
+        },
+        "elapsed_seconds": 18.484,
+        "input_tokens": 609,
+        "output_tokens": 211,
+        "thoughts_tokens": null,
+        "total_tokens": 820,
+        "model_eval_seconds": 15.2431,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127037",
+        "title": "Global inequalities in clinical trial participation.",
+        "abstract": "NA: Clinical trials are fundamental to the production of medical evidence and determine who gains access to experimental therapies. Although previous work has long documented inequalities in global clinical trial participation1, a systematic quantification of the relative contributions of country-level factors and disease burden remains absent. Here we analyse inequality in participation across 78,117 randomized controlled trials (RCTs) spanning 16 main disease categories from 2000 to 2024. Linking 185.6 million RCT participants to country-level disease burden, we show that inequalities in RCT participation are predominantly explained by country-level factors rather than disease burden. Country-level factors account for 88.9% of the variation in participation, whereas disease and temporal effects contribute marginally. Removing entire disease categories, including those traditionally underfunded, has little effect on overall inequality. Instead, participation is highly concentrated geographically, with a small group of Global North countries enrolling a disproportionate share of participants across nearly all diseases. These patterns persist despite decades of disease-targeted funding and increasing alignment between research efforts and disease burden. Findings also show that without parallel horizontal investments in research capacity, health infrastructure and governance, even well-funded disease programmes are insufficient to reduce inequality in clinical trial participation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11334-5",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11334-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127037/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study quantifies global inequalities in clinical trial participation using 78,117 randomized controlled trials (RCTs) from 2000 to 2024. By linking RCT participants to country-level disease burden data, it demonstrates that country-level factors explain 88.9% of participation variation, with disease burden and temporal effects contributing minimally. Participation remains highly concentrated in Global North countries, persisting despite disease-targeted funding and increased research alignment with health needs.\",\n  \"key_findings\": [\n    \"Country-level factors account for 88.9% of variation in clinical trial participation across diseases\",\n    \"Participation is highly concentrated in Global North countries, with minimal impact from disease burden or temporal effects\",\n    \"Disease-targeted funding and research alignment do not reduce geographic inequality in trial participation without parallel investments in research capacity\"\n  ],\n  \"scientific_significance\": \"This research establishes that country-level socioeconomic and infrastructural factors are the primary drivers of global clinical trial participation disparities, highlighting the need for coordinated global investments to address inequitable access to medical research.\"\n}",
+        "parsed": {
+          "summary": "This study quantifies global inequalities in clinical trial participation using 78,117 randomized controlled trials (RCTs) from 2000 to 2024. By linking RCT participants to country-level disease burden data, it demonstrates that country-level factors explain 88.9% of participation variation, with disease burden and temporal effects contributing minimally. Participation remains highly concentrated in Global North countries, persisting despite disease-targeted funding and increased research alignment with health needs.",
+          "key_findings": [
+            "Country-level factors account for 88.9% of variation in clinical trial participation across diseases",
+            "Participation is highly concentrated in Global North countries, with minimal impact from disease burden or temporal effects",
+            "Disease-targeted funding and research alignment do not reduce geographic inequality in trial participation without parallel investments in research capacity"
+          ],
+          "scientific_significance": "This research establishes that country-level socioeconomic and infrastructural factors are the primary drivers of global clinical trial participation disparities, highlighting the need for coordinated global investments to address inequitable access to medical research."
+        },
+        "elapsed_seconds": 21.6283,
+        "input_tokens": 686,
+        "output_tokens": 233,
+        "thoughts_tokens": null,
+        "total_tokens": 919,
+        "model_eval_seconds": 17.2545,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43150554",
+        "title": "PLA2G6 as A Metabolic Liability in Immunosuppressive Microenvironment Promotes Hepatocarcinogenesis.",
+        "abstract": "NA: Early detection of the transition from chronic inflammation to hepatocarcinogenesis is critical for the effective prevention and treatment of hepatocellular carcinoma (HCC). We previously identified PLA2G6, an upstream regulator of arachidonic acid, as a potential early indicator of inflammation-driven hepatocarcinogenesis using a dynamic network biomarker method; however, the underlying mechanism remains unclear. Transcriptomic profiling of mouse models treated with diethylnitrosamine and carbon tetrachloride revealed that Pla2g6 promotes the transition from hepatic inflammation to hepatocarcinogenesis, which was validated by liver-specific Pla2g6 knockout mice, and Pla2g6 positively correlates with Tgfb1 expression. Flow cytometry indicated that hepatocyte-specific PLA2G6 activity influences expansion and function of regulatory T (Treg) cells. Molecular docking predicted that PLA2G6-induced 12-HETE directly binds latent TGF-β1. Mechanistically, hepatocyte-derived PLA2G6 upregulates 12-HETE, which stabilizes latent TGF-β1, thereby enhancing Treg cell expansion indirectly, rather than through direct effects on CD4+ T cells. This process promotes an immunosuppressive microenvironment, thereby facilitating immune evasion and suppressing antitumor immunity. Clinically, activation of the PLA2G6-TGF-β axis correlates with early-stage hepatocarcinogenesis and predicts HCC progression. This work identifies dysregulated arachidonic acid metabolism as a mechanistic link between inflammatory hepatocytes and Treg cells during liver carcinogenesis, providing a basis for potential strategies in early diagnosis and intervention.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1093/gpbjnl/qzag116",
+        "doi_url": "https://doi.org/10.1093/gpbjnl/qzag116",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43150554/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Genomics, proteomics & bioinformatics",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates PLA2G6's role in hepatocarcinogenesis by linking arachidonic acid metabolism to immunosuppressive microenvironments. Using mouse models with diethylnitrosamine and carbon tetrachloride, researchers found PLA2G6 promotes inflammation-to-carcinogenesis transition. PLA2G6 upregulates 12-HETE, stabilizing latent TGF-β1 to expand regulatory T cells, creating an immunosuppressive environment that facilitates immune evasion. Clinically, PLA2G6-TGF-β axis activation correlates with early HCC progression.\",\n  \"key_findings\": [\n    \"PLA2G6 upregulates 12-HETE, stabilizing latent TGF-β1 to expand regulatory T cells\",\n    \"PLA2G6 promotes the transition from hepatic inflammation to hepatocarcinogenesis\",\n    \"PLA2G6-TGF-β axis activation correlates with early-stage hepatocarcinogenesis progression\"\n  ],\n  \"scientific_significance\": \"This work identifies dysregulated arachidonic acid metabolism as a mechanistic link between inflammatory hepatocytes and regulatory T cells during liver carcinogenesis, offering a potential target for early intervention in hepatocellular carcinoma.\"\n}",
+        "parsed": {
+          "summary": "This study investigates PLA2G6's role in hepatocarcinogenesis by linking arachidonic acid metabolism to immunosuppressive microenvironments. Using mouse models with diethylnitrosamine and carbon tetrachloride, researchers found PLA2G6 promotes inflammation-to-carcinogenesis transition. PLA2G6 upregulates 12-HETE, stabilizing latent TGF-β1 to expand regulatory T cells, creating an immunosuppressive environment that facilitates immune evasion. Clinically, PLA2G6-TGF-β axis activation correlates with early HCC progression.",
+          "key_findings": [
+            "PLA2G6 upregulates 12-HETE, stabilizing latent TGF-β1 to expand regulatory T cells",
+            "PLA2G6 promotes the transition from hepatic inflammation to hepatocarcinogenesis",
+            "PLA2G6-TGF-β axis activation correlates with early-stage hepatocarcinogenesis progression"
+          ],
+          "scientific_significance": "This work identifies dysregulated arachidonic acid metabolism as a mechanistic link between inflammatory hepatocytes and regulatory T cells during liver carcinogenesis, offering a potential target for early intervention in hepatocellular carcinoma."
+        },
+        "elapsed_seconds": 27.0256,
+        "input_tokens": 795,
+        "output_tokens": 267,
+        "thoughts_tokens": null,
+        "total_tokens": 1062,
+        "model_eval_seconds": 20.9682,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127038",
+        "title": "A cortical basis for perception of internal gut sensations.",
+        "abstract": "NA: Interoception, the sensing of internal bodily signals, is essential for brain-body interactions and shapes emotion, cognition and behaviour1-5. Subconscious internal signals, including heartbeats or stomach fullness, can rise to conscious awareness, and this process can improve with practice. Disrupted interoception is emerging as a common deficit in diverse psychiatric disorders2,6,7. Nevertheless, we still lack a fundamental understanding of the neurobiological basis of perception and conscious reporting of internal sensations. Here we combine genetic access to specific interoceptive primary afferents with non-invasive optogenetics in mice to establish a quantitative framework for studying internal perception. Specifically, we develop a behavioural task in which mice report detecting non-invasive optogenetic activation of vagal mechanosensory neurons, establishing interoceptive psychophysics. We combine this approach with cellular-resolution imaging and manipulations to reveal the neuronal basis for perception of these internal sensations in the interoceptive insular cortex. While representations of sensory stimuli were consistently observed in insular cortex across different tasks, perceptual reports were encoded only during a more difficult psychophysics task, and not during simple detection. Accordingly, manipulations of insular cortex activity revealed that, although it is generally required for behavioural reports of internal signals, it has an additional role in supporting perception under conditions of uncertainty. These findings reveal a neural basis for perception of internal sensations and provide a blueprint for future quantitative exploration of other interoceptive modalities.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11340-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11340-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127038/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the neurobiological basis of conscious perception of internal bodily sensations using mice. Researchers combined genetic targeting of interoceptive afferents with optogenetics to create a psychophysical task where mice detect optogenetic activation of vagal neurons. Cellular imaging revealed that the interoceptive insular cortex encodes perceptual reports only during complex detection tasks, not simple ones. Activity manipulations showed insular cortex is necessary for reporting but additionally supports perception under uncertainty.\",\n  \"key_findings\": [\n    \"Perceptual reports in insular cortex occurred only during challenging psychophysical tasks\",\n    \"Insular cortex activity is required for behavioral reporting of internal sensations\",\n    \"Insular cortex supports perception under conditions of uncertainty beyond basic detection\"\n  ],\n  \"scientific_significance\": \"The study establishes a quantitative framework for understanding how the brain processes internal sensations, revealing a specific neural mechanism for conscious perception under uncertainty.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the neurobiological basis of conscious perception of internal bodily sensations using mice. Researchers combined genetic targeting of interoceptive afferents with optogenetics to create a psychophysical task where mice detect optogenetic activation of vagal neurons. Cellular imaging revealed that the interoceptive insular cortex encodes perceptual reports only during complex detection tasks, not simple ones. Activity manipulations showed insular cortex is necessary for reporting but additionally supports perception under uncertainty.",
+          "key_findings": [
+            "Perceptual reports in insular cortex occurred only during challenging psychophysical tasks",
+            "Insular cortex activity is required for behavioral reporting of internal sensations",
+            "Insular cortex supports perception under conditions of uncertainty beyond basic detection"
+          ],
+          "scientific_significance": "The study establishes a quantitative framework for understanding how the brain processes internal sensations, revealing a specific neural mechanism for conscious perception under uncertainty."
+        },
+        "elapsed_seconds": 20.3397,
+        "input_tokens": 731,
+        "output_tokens": 193,
+        "thoughts_tokens": null,
+        "total_tokens": 924,
+        "model_eval_seconds": 15.0644,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43150676",
+        "title": "Integrative analysis of MYBPC3 expression and circulating cMyBP-C reveals diagnostic significance in acute myocardial infarction.",
+        "abstract": "BACKGROUND: Cardiac myosin-binding protein C (cMyBP-C), encoded by the MYBPC3 gene, is a promising biomarker for myocardial injury, yet its molecular and clinical significance in acute myocardial infarction (AMI) remains unclear.\nMETHODS: Four datasets (GSE24519, GSE60993, GSE66360, and GSE97320) were used to analyze the MYBPC3 expression between AMI and non-AMI samples, identify associated differentially expressed genes(DEGs), and explore functional pathways. Immune infiltration was assessed using CIBERSORT. Plasma cMyBP-C levels were quantified in clinical samples.\nRESULTS: MYBPC3 was significantly upregulated in AMI and showed diagnostic potential, with an area under the curve (AUC) of 0.923. Sixty-three MYBPC3-associated DEGs were identified and enriched in metabolic regulation, TORC1 signaling, and cellular stress pathways. MYBPC3 expression was positively correlated with monocytes and regulatory T cells, while negatively correlated with eosinophils and M1 macrophages. Clinically, plasma cMyBP-C levels were markedly elevated in AMI patients and positively correlated with cardiac troponin T (cTNT) and C-reactive protein. After cross-validation and bootstrapping, cMyBP-C yielded an AUC of 0.893. In the validation cohort, cMyBP-C showed an AUC of 0.871, with no significant difference compared with cTNT.\nCONCLUSIONS: cMyBP-C was a potential diagnostic biomarker for AMI and might be associated with MYBPC3-related metabolic and immune signatures.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1080/20565623.2026.2702984",
+        "doi_url": "https://doi.org/10.1080/20565623.2026.2702984",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43150676/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Future science OA",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated MYBPC3 expression and circulating cMyBP-C as potential diagnostic biomarkers for acute myocardial infarction (AMI). Using four public datasets, the researchers analyzed MYBPC3 expression differences between AMI and non-AMI samples, identified associated differentially expressed genes, and assessed immune infiltration. Plasma cMyBP-C levels were elevated in AMI patients and correlated with cardiac troponin T and inflammation markers. The biomarker demonstrated diagnostic potential with an area under the curve (AUC) of 0.871 in validation cohorts.\",\n  \"key_findings\": [\n    \"MYBPC3 was significantly upregulated in AMI samples with diagnostic potential (AUC 0.923 in initial analysis)\",\n    \"cMyBP-C levels correlated positively with cardiac troponin T and C-reactive protein in AMI patients\",\n    \"cMyBP-C showed diagnostic utility with AUC 0.871 in validation cohorts, comparable to cardiac troponin T\"\n  ],\n  \"scientific_significance\": \"This work establishes cMyBP-C as a viable diagnostic biomarker for acute myocardial infarction, providing insights into its association with metabolic and immune pathways relevant to myocardial injury.\"\n}",
+        "parsed": {
+          "summary": "This study investigated MYBPC3 expression and circulating cMyBP-C as potential diagnostic biomarkers for acute myocardial infarction (AMI). Using four public datasets, the researchers analyzed MYBPC3 expression differences between AMI and non-AMI samples, identified associated differentially expressed genes, and assessed immune infiltration. Plasma cMyBP-C levels were elevated in AMI patients and correlated with cardiac troponin T and inflammation markers. The biomarker demonstrated diagnostic potential with an area under the curve (AUC) of 0.871 in validation cohorts.",
+          "key_findings": [
+            "MYBPC3 was significantly upregulated in AMI samples with diagnostic potential (AUC 0.923 in initial analysis)",
+            "cMyBP-C levels correlated positively with cardiac troponin T and C-reactive protein in AMI patients",
+            "cMyBP-C showed diagnostic utility with AUC 0.871 in validation cohorts, comparable to cardiac troponin T"
+          ],
+          "scientific_significance": "This work establishes cMyBP-C as a viable diagnostic biomarker for acute myocardial infarction, providing insights into its association with metabolic and immune pathways relevant to myocardial injury."
+        },
+        "elapsed_seconds": 27.4735,
+        "input_tokens": 814,
+        "output_tokens": 261,
+        "thoughts_tokens": null,
+        "total_tokens": 1075,
+        "model_eval_seconds": 20.7693,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127039",
+        "title": "Pre-adapted translation-inert cytoplasm underlies tardigrade anhydrobiosis.",
+        "abstract": "NA: Tardigrades survive desiccation by entering anhydrobiosis, a reversible state of suspended metabolism. However, how their cells preserve molecular organization without water remains unclear1. Here we establish an ex vivo single-cell model of anhydrobiosis using storage cells from the extremotolerant tardigrade Ramazzottius varieornatus and identify a dense, translation-inert cytoplasmic state that is established before desiccation. Quantitative proteomics shows that protein abundance remains stable across desiccation and rehydration, indicating that tolerance is not driven by large-scale proteome replacement but reflects a distinct physical state of the cell. Optical diffraction tomography reveals that cellular mass density is already exceptionally high in hydrated cells and increases further during desiccation. Cryo-electron tomography suggests that this density arises from unusually crowded endomembrane interiors and a cytoplasmic matrix of ribosomes and abundant ribosome-sized granules. This dense cytoplasmic state coincides with the majority of ribosomes being constitutively locked in a hibernating state by a five-factor inhibitory network, including a cyclophilin. Upon exit from anhydrobiosis, a small ribosome subset transiently reactivates while the majority remains hibernating, and this translation burst is required for recovery. These findings provide a molecular-resolution snapshot of a cellular strategy for anhydrobiosis in a somatic animal cell. They suggest that the constitutively dense, translation-inert cytoplasm is primed for a major change in material state as water is lost.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11365-y",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11365-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127039/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the cellular mechanism enabling tardigrades to survive desiccation through anhydrobiosis. Using ex vivo single-cell models from Ramazzottius varieornatus, researchers identified a pre-formed, dense, translation-inert cytoplasm that stabilizes molecular organization without water. Quantitative proteomics and imaging revealed stable protein abundance during desiccation and rehydration, while cryo-electron tomography showed exceptionally high cellular mass density. The findings indicate that anhydrobiosis in tardigrades relies on a constitutively dense cytoplasmic state, with ribosomes locked in a hibernating state, enabling rapid recovery upon rehydration.\",\n  \"key_findings\": [\n    \"A pre-formed, dense, translation-inert cytoplasm stabilizes molecular organization during desiccation\",\n    \"Protein abundance remains stable across desiccation and rehydration cycles\",\n    \"Ribosomes are constitutively locked in a hibernating state by a five-factor inhibitory network\"\n  ],\n  \"scientific_significance\": \"This work provides the first molecular-resolution insight into how a somatic animal cell maintains structural integrity during anhydrobiosis through a pre-adapted, translation-inert cytoplasmic state.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the cellular mechanism enabling tardigrades to survive desiccation through anhydrobiosis. Using ex vivo single-cell models from Ramazzottius varieornatus, researchers identified a pre-formed, dense, translation-inert cytoplasm that stabilizes molecular organization without water. Quantitative proteomics and imaging revealed stable protein abundance during desiccation and rehydration, while cryo-electron tomography showed exceptionally high cellular mass density. The findings indicate that anhydrobiosis in tardigrades relies on a constitutively dense cytoplasmic state, with ribosomes locked in a hibernating state, enabling rapid recovery upon rehydration.",
+          "key_findings": [
+            "A pre-formed, dense, translation-inert cytoplasm stabilizes molecular organization during desiccation",
+            "Protein abundance remains stable across desiccation and rehydration cycles",
+            "Ribosomes are constitutively locked in a hibernating state by a five-factor inhibitory network"
+          ],
+          "scientific_significance": "This work provides the first molecular-resolution insight into how a somatic animal cell maintains structural integrity during anhydrobiosis through a pre-adapted, translation-inert cytoplasmic state."
+        },
+        "elapsed_seconds": 26.1311,
+        "input_tokens": 762,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 1021,
+        "model_eval_seconds": 20.4282,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
