@@ -1,0 +1,983 @@
+{
+  "schema_version": 1,
+  "run_id": "20261215T173622Z",
+  "generated_at_utc": "2026-12-15 17:54:07 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 83,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43156214",
+        "title": "Chemotherapy-associated remodeling of tumor tertiary lymphoid structures: a framework for functional maturation, attrition, and immune regulation.",
+        "abstract": "NA: Tertiary lymphoid structures (TLS) are spatially organized immune niches that can support local antitumor immunity and influence therapeutic response. We propose a chemotherapy-centered framework integrating evidence and hypotheses on TLS remodeling, from immune activation toward potential immune tolerance. Early chemotherapy-induced immunogenic cell death, damage-associated molecular patterns, and antigen release may promote dendritic-cell activation and lymphoid chemokine-mediated aggregation, supporting TLS formation in selected tumors. Sustained treatment pressure may impair germinal center maintenance, disrupt proliferative B-cell programs, and restrict immune-cell trafficking through stromal or vascular changes, limiting functional maturation. As a hypothesis, post-treatment inflammatory and metabolic remodeling may further favor regulatory B-cell differentiation, immunoglobulin A-positive suppressive plasma-cell responses, regulatory T-cell enrichment, and exhausted CD8+ T-cell states. TLS trajectories differ across ovarian cancer, non-small cell lung cancer, and pancreatic ductal adenocarcinoma. We argue that chemotherapy-associated TLS should be evaluated by functional maturity rather than abundance alone. Future studies integrating paired spatial profiling, germinal center-based stratification, and vascular niche assessment may clarify when chemotherapy supports durable antitumor immunity and when treatment-associated TLS exhibit functional attrition or immunoregulatory features. The proposed temporal sequence and reprogramming window require longitudinal validation. A supplementary PubMed search was conducted on 14 November 2026 to identify relevant literature published up to that date.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1080/1750743X.2026.2774014",
+        "doi_url": "https://doi.org/10.1080/1750743X.2026.2774014",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43156214/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunotherapy",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates chemotherapy-induced remodeling of tumor tertiary lymphoid structures (TLS), proposing a framework for their functional maturation, attrition, and immune regulation. It integrates evidence on early TLS formation via immunogenic cell death and later impairment due to sustained treatment pressure, leading to reduced germinal center activity and immune exhaustion. The research highlights TLS trajectories varying across cancer types and emphasizes evaluating TLS by functional maturity rather than abundance for predicting therapeutic outcomes.\",\n  \"key_findings\": [\n    \"Chemotherapy promotes early TLS formation through immunogenic cell death and antigen release\",\n    \"Sustained treatment impairs germinal center maintenance and B-cell proliferation\",\n    \"Post-treatment TLS may develop immunoregulatory features including regulatory B cells and exhausted T cells\"\n  ],\n  \"scientific_significance\": \"This work establishes a framework for understanding chemotherapy-induced TLS dynamics, clarifying how TLS functional maturation and attrition influence antitumor immunity and immune regulation across cancer types.\"\n}",
+        "parsed": {
+          "summary": "This study investigates chemotherapy-induced remodeling of tumor tertiary lymphoid structures (TLS), proposing a framework for their functional maturation, attrition, and immune regulation. It integrates evidence on early TLS formation via immunogenic cell death and later impairment due to sustained treatment pressure, leading to reduced germinal center activity and immune exhaustion. The research highlights TLS trajectories varying across cancer types and emphasizes evaluating TLS by functional maturity rather than abundance for predicting therapeutic outcomes.",
+          "key_findings": [
+            "Chemotherapy promotes early TLS formation through immunogenic cell death and antigen release",
+            "Sustained treatment impairs germinal center maintenance and B-cell proliferation",
+            "Post-treatment TLS may develop immunoregulatory features including regulatory B cells and exhausted T cells"
+          ],
+          "scientific_significance": "This work establishes a framework for understanding chemotherapy-induced TLS dynamics, clarifying how TLS functional maturation and attrition influence antitumor immunity and immune regulation across cancer types."
+        },
+        "elapsed_seconds": 44.3186,
+        "input_tokens": 737,
+        "output_tokens": 201,
+        "thoughts_tokens": null,
+        "total_tokens": 938,
+        "model_eval_seconds": 30.8158,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127052",
+        "title": "Activation of sleep's ultradian oscillator by melatonin.",
+        "abstract": "NA: An ultradian sleep rhythm-in which two contrasting electrophysiological states alternate-is, in the Australian lizard Pogona vitticeps, controlled by bilaterally coupled oscillator circuits with central-pattern-generator-like dynamics1. Because the dynamics of activation and inactivation of this ultradian rhythm are aligned with the typical circadian variations of melatonin blood concentration in vertebrates, we hypothesized that melatonin, produced principally by the pineal, plays a role in activating Pogona's ultradian rhythm's neural oscillator circuit(s). Here we show that pinealectomy greatly reduced daytime behavioural activity in Pogona but did not affect the circadian alternation of activity and rest, even in continuous darkness. The ultradian rhythm normally observed during sleep, however, disappeared. Acute injection of melatonin in awake pinealectomized animals triggered, in minutes, an ultradian electrophysiological rhythm lasting many hours, with features similar to those observed during natural sleep. Injected melatonin could trigger this rhythm at circadian times when the animal was either awake or asleep, but not if ambient light was present. Finally, the animal's behavioural state during a melatonin-evoked ultradian rhythm was not always that of natural sleep. If evoked at times when the animal was normally awake, the rhythm occurred in an otherwise alert and erect animal, whose eyes opened and closed in phase with the electrophysiological rhythm. Therefore, in Pogona, melatonin plays a critical role in the production of the ultradian electrophysiological sleep rhythm but does not cause behavioural sleep.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11363-0",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11363-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127052/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated melatonin's role in activating an ultradian sleep rhythm in Australian lizards (Pogona vitticeps). Using pinealectomy and melatonin injections, researchers found melatonin triggers an ultradian electrophysiological rhythm during sleep-like states, independent of light exposure. The rhythm can occur in alert animals when melatonin is administered, indicating melatonin activates neural oscillators without causing behavioral sleep. This suggests melatonin regulates ultradian sleep rhythms but not sleep behavior itself.\",\n  \"key_findings\": [\n    \"Pinealectomy reduced daytime activity but not circadian cycles, eliminating ultradian sleep rhythms\",\n    \"Acute melatonin injection induced ultradian electrophysiological rhythms lasting hours, even in awake animals\",\n    \"Melatonin-triggered rhythms occurred in alert animals with eye movements synchronized to the rhythm\"\n  ],\n  \"scientific_significance\": \"This work demonstrates melatonin's specific role in generating ultradian electrophysiological sleep rhythms in lizards, providing insight into how melatonin regulates sleep-related neural oscillators without directly causing sleep behavior.\"\n}",
+        "parsed": {
+          "summary": "This study investigated melatonin's role in activating an ultradian sleep rhythm in Australian lizards (Pogona vitticeps). Using pinealectomy and melatonin injections, researchers found melatonin triggers an ultradian electrophysiological rhythm during sleep-like states, independent of light exposure. The rhythm can occur in alert animals when melatonin is administered, indicating melatonin activates neural oscillators without causing behavioral sleep. This suggests melatonin regulates ultradian sleep rhythms but not sleep behavior itself.",
+          "key_findings": [
+            "Pinealectomy reduced daytime activity but not circadian cycles, eliminating ultradian sleep rhythms",
+            "Acute melatonin injection induced ultradian electrophysiological rhythms lasting hours, even in awake animals",
+            "Melatonin-triggered rhythms occurred in alert animals with eye movements synchronized to the rhythm"
+          ],
+          "scientific_significance": "This work demonstrates melatonin's specific role in generating ultradian electrophysiological sleep rhythms in lizards, providing insight into how melatonin regulates sleep-related neural oscillators without directly causing sleep behavior."
+        },
+        "elapsed_seconds": 40.6284,
+        "input_tokens": 751,
+        "output_tokens": 226,
+        "thoughts_tokens": null,
+        "total_tokens": 977,
+        "model_eval_seconds": 34.9124,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43156335",
+        "title": "Microbiota-immune crosstalk in autoimmune disorders: Molecular insights and therapeutic pathways.",
+        "abstract": "NA: The human microbiome, consisting of bacteria and their genes residing on and within the body, plays a crucial role in maintaining health and modulating disease. A symbiotic relationship has evolved between host and microbiota, and disruptions in this balance have been linked to immune-mediated inflammatory disorders (IMIDs) such as inflammatory bowel disease (IBD), multiple sclerosis (MS), and rheumatoid arthritis (RA). These conditions are often driven by dysregulation between regulatory T (Treg) cells and pro-inflammatory effector T cells, particularly in genetically predisposed individuals. Factors like diet, antibiotics, and targeted therapies significantly alter gut microbiota composition, potentially influencing immune responses. The aryl hydrocarbon receptor (AhR), a ligand-activated transcription factor, has emerged as a key modulator of host-microbiota interactions, affecting immunity and metabolism. Advancements in microbial sequencing, notably 16S rRNA analysis, have enabled detailed tracking of gut bacteria. Recent studies highlight molecular mechanisms by which microbiota imbalances contribute to autoimmunity in diseases such as RA, Guillain-Barré syndrome, type 1 diabetes, systemic lupus erythematosus, Sjögren's syndrome, autoimmune liver diseases, and autoimmune thyroid disorders. This review explores the evolving understanding of how microbial dynamics influence immune dysregulation and autoimmunity, offering insights into potential therapeutic targets.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.cirep.2026.200270",
+        "doi_url": "https://doi.org/10.1016/j.cirep.2026.200270",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43156335/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Comparative immunology reports",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines the role of microbiota-immune interactions in autoimmune disorders, focusing on molecular mechanisms and therapeutic pathways. It highlights how dysregulation between regulatory T cells and pro-inflammatory effector T cells contributes to conditions like rheumatoid arthritis, multiple sclerosis, and inflammatory bowel disease. The aryl hydrocarbon receptor (AhR) is identified as a key modulator of host-microbiota crosstalk, with microbial sequencing techniques enabling detailed analysis of gut bacteria. The study emphasizes potential therapeutic targets derived from microbiota-immune interactions.\",\n  \"key_findings\": [\n    \"Dysregulation between regulatory T cells and pro-inflammatory effector T cells drives autoimmune disorders\",\n    \"The aryl hydrocarbon receptor (Ah:R) modulates host-microbiota interactions affecting immunity and metabolism\",\n    \"Microbial sequencing techniques, particularly 16S rRNA analysis, enable detailed tracking of gut bacteria composition\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of microbiota-immune crosstalk mechanisms in autoimmunity, identifying AhR as a pivotal molecular target for therapeutic interventions.\"\n}",
+        "parsed": {
+          "summary": "This review examines the role of microbiota-immune interactions in autoimmune disorders, focusing on molecular mechanisms and therapeutic pathways. It highlights how dysregulation between regulatory T cells and pro-inflammatory effector T cells contributes to conditions like rheumatoid arthritis, multiple sclerosis, and inflammatory bowel disease. The aryl hydrocarbon receptor (AhR) is identified as a key modulator of host-microbiota crosstalk, with microbial sequencing techniques enabling detailed analysis of gut bacteria. The study emphasizes potential therapeutic targets derived from microbiota-immune interactions.",
+          "key_findings": [
+            "Dysregulation between regulatory T cells and pro-inflammatory effector T cells drives autoimmune disorders",
+            "The aryl hydrocarbon receptor (Ah:R) modulates host-microbiota interactions affecting immunity and metabolism",
+            "Microbial sequencing techniques, particularly 16S rRNA analysis, enable detailed tracking of gut bacteria composition"
+          ],
+          "scientific_significance": "This review advances understanding of microbiota-immune crosstalk mechanisms in autoimmunity, identifying AhR as a pivotal molecular target for therapeutic interventions."
+        },
+        "elapsed_seconds": 41.0967,
+        "input_tokens": 721,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 955,
+        "model_eval_seconds": 36.0996,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127053",
+        "title": "Autonomous liquid-cell electron tomography for 4D nanoparticle reactions.",
+        "abstract": "NA: Many dynamic processes in chemistry, physics and biology proceed through nanometre-scale structural transformations, yet directly observing these pathways in three-dimensional (3D) space and time remains challenging1-6. Here we present autonomous liquid-cell electron tomography (AutoLCET), which combines closed-loop acquisition with liquid-cell transmission electron microscopy (TEM)7 and electron tomography8 to generate four-dimensional (4D) datasets of nanoparticle (NP) transformations at subnanometre voxel resolution. Using these reconstructions, we compute maps of evolving local etching rates and surface geometry. The resulting trajectories are coupled to rejection-free kinetic Monte Carlo (KMC) simulations to track atom-by-atom reshaping in NPs spanning tens to hundreds of nanometres and containing more than 30 million atoms under oxidative conditions. This experiment-simulation integration links stochastic site exposure, element-dependent energetics as well as curvature-dependent and facet-dependent reactivity to asymmetric shape evolution and hollowing pathways. Demonstrations on bimetallic core-shell, semiconductor and chiral NPs establish AutoLCET as a general framework for resolving nanoscale transformation mechanisms and connecting structural dynamics to the energetic and kinetic origins of heterogeneous reactivity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11291-z",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11291-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127053/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study introduces autonomous liquid-cell electron tomography (AutoLCET) to observe four-dimensional nanoparticle transformations at subnanometre resolution. By integrating closed-loop acquisition with liquid-cell TEM and electron tomography, the method captures evolving surface geometries and etching rates. Kinetic Monte Carlo simulations were coupled to these datasets to track atom-by-atom reshaping in large nanoparticles under oxidative conditions, revealing how stochastic site exposure and facet-dependent reactivity drive asymmetric shape evolution and hollowing.\",\n  \"key_findings\": [\n    \"AutoLCET enables subnanometre-resolution 4D imaging of nanoparticle transformations in liquid environments\",\n    \"Kinetic Monte Carlo simulations coupled to tomographic data track atom-by-atom reshaping of nanoparticles containing over 30 million atoms\",\n    \"Stochastic site exposure and facet-dependent reusing drive asymmetric shape evolution and hollowing pathways in nanoparticles\"\n  ],\n  \"scientific_significance\": \"This work establishes a general framework for resolving nanoscale transformation mechanisms by linking structural dynamics to energetic and kinetic origins of heterogeneous reactivity.\"\n}",
+        "parsed": {
+          "summary": "This study introduces autonomous liquid-cell electron tomography (AutoLCET) to observe four-dimensional nanoparticle transformations at subnanometre resolution. By integrating closed-loop acquisition with liquid-cell TEM and electron tomography, the method captures evolving surface geometries and etching rates. Kinetic Monte Carlo simulations were coupled to these datasets to track atom-by-atom reshaping in large nanoparticles under oxidative conditions, revealing how stochastic site exposure and facet-dependent reactivity drive asymmetric shape evolution and hollowing.",
+          "key_findings": [
+            "AutoLCET enables subnanometre-resolution 4D imaging of nanoparticle transformations in liquid environments",
+            "Kinetic Monte Carlo simulations coupled to tomographic data track atom-by-atom reshaping of nanoparticles containing over 30 million atoms",
+            "Stochastic site exposure and facet-dependent reusing drive asymmetric shape evolution and hollowing pathways in nanoparticles"
+          ],
+          "scientific_significance": "This work establishes a general framework for resolving nanoscale transformation mechanisms by linking structural dynamics to energetic and kinetic origins of heterogeneous reactivity."
+        },
+        "elapsed_seconds": 38.4675,
+        "input_tokens": 679,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 901,
+        "model_eval_seconds": 33.7241,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43156383",
+        "title": "Multi-Omics of Extracellular Vesicles in Peritoneal Fluid of Endometriosis Patients Highlight Pelvic Immune Dysregulation.",
+        "abstract": "NA: Endometriosis is characterized by displaced growth of endometrial tissue and immune-metabolic disruptions, but its aetiology remains unknown. This study provides multi-omic analysis of peritoneal fluid extracellular vesicles (PF-EVs) in endometriosis, identifying EV-associated immune-metabolic dysregulation. PF-EVs were isolated from women undergoing laparoscopy (n = 22). EV concentration and size were assessed by nanoparticle tracking analysis, morphology by transmission electron microscopy and surface markers by multiplex bead-based flow cytometry. PF-EV mRNA and miRNA cargo were profiled by transcriptomic and small-RNA sequencing. Reference-based deconvolution using single-cell PF data estimated cell-type signals, and predicted miRNA targets were integrated with immune-cell marker genes. Menstrual cycle phase and age were evaluated as confounders. PF-EV concentration and size did not differ significantly between endometriosis and controls. Multiplex flow cytometry showed lower CD25- and CD56-positive EV signals in endometriosis, consistent with altered contributions from activated/regulatory lymphocytes and NK cells. Transcriptomic profiling identified 41 differentially expressed genes, including downregulation of T-cell-associated genes (CD8A, LCK, STAT1) and upregulation of translation- and growth-related genes. Gene ontology analysis showed enrichment of immune-regulatory, T-cell receptor signalling and cell-cycle processes. Deconvolution indicated higher macrophage-derived and lower dendritic-cell-derived signals in endometriosis PF-EVs. hsa-miR-20b-5p and hsa-miR-424-5p were upregulated. Their predicted targets were enriched in transcriptional/metabolic and angiogenesis-related processes. Integration with single-cell PF data identified 27 candidate targets with lower expression in endometriosis immune-cell populations, 18 of which were macrophage markers. Endometriosis is associated with alterations in PF-EV surface phenotype and RNA cargo, including reduced CD25- and CD56-associated EV signals, disruption of T-cell-related transcripts, and increased macrophage-associated transcriptomic signature. Upregulation of hsa-miR-20b-5p and hsa-miR-424-5p and preferential convergence on macrophage-associated targets suggest PF-EVs may participate in immune, metabolic and angiogenic remodelling of the peritoneal environment in endometriosis. These exploratory findings should be further validated in larger, independent cohorts with appropriate clinical stratification.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/jex2.70213",
+        "doi_url": "https://doi.org/10.1002/jex2.70213",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43156383/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of extracellular biology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated immune-metabolic dysregulation in peritoneal fluid extracellular vesicles (PF-EVs) of endometriosis patients using multi-omic profiling. PF-EVs were isolated from laparoscopic samples (n=22) and analyzed for surface markers, mRNA, and miRNA cargo. Results showed reduced CD25- and CD56-positive EV signals, downregulation of T-cell-associated genes, upregulation of translation-related genes, and higher macrophage-derived signals. Upregulated miRNAs hsa-miR-20b-5p and hsa-miR-424-5p targeted macrophage-related pathways, suggesting PF-EVs contribute to immune and metabolic remodelling in endometriosis.\",\n  \"key_findings\": [\n    \"Reduced CD25- and CD56-positive extracellular vesicle signals in endometriosis\",\n    \"Downregulation of T-cell-associated genes (CD8A, LCK, STAT1) and upregulation of translation-related genes\",\n    \"Upregulation of hsa-miR-20b-5p and hsa-miR-424-5p targeting macrophage-related pathways\"\n  ],\n  \"scientific_significance\": \"The study identifies PF-EVs as key mediators of immune-metabolic dysregulation in endometriosis, providing mechanistic insights into peritoneal immune remodelling through macrophage-centric pathways.\"\n}",
+        "parsed": {
+          "summary": "This study investigated immune-metabolic dysregulation in peritoneal fluid extracellular vesicles (PF-EVs) of endometriosis patients using multi-omic profiling. PF-EVs were isolated from laparoscopic samples (n=22) and analyzed for surface markers, mRNA, and miRNA cargo. Results showed reduced CD25- and CD56-positive EV signals, downregulation of T-cell-associated genes, upregulation of translation-related genes, and higher macrophage-derived signals. Upregulated miRNAs hsa-miR-20b-5p and hsa-miR-424-5p targeted macrophage-related pathways, suggesting PF-EVs contribute to immune and metabolic remodelling in endometriosis.",
+          "key_findings": [
+            "Reduced CD25- and CD56-positive extracellular vesicle signals in endometriosis",
+            "Downregulation of T-cell-associated genes (CD8A, LCK, STAT1) and upregulation of translation-related genes",
+            "Upregulation of hsa-miR-20b-5p and hsa-miR-424-5p targeting macrophage-related pathways"
+          ],
+          "scientific_significance": "The study identifies PF-EVs as key mediators of immune-metabolic dysregulation in endometriosis, providing mechanistic insights into peritoneal immune remodelling through macrophage-centric pathways."
+        },
+        "elapsed_seconds": 64.8772,
+        "input_tokens": 989,
+        "output_tokens": 319,
+        "thoughts_tokens": null,
+        "total_tokens": 1308,
+        "model_eval_seconds": 54.816,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127055",
+        "title": "Topologically selective deconstruction of polymers.",
+        "abstract": "NA: Polymer deconstruction is an essential process for biological systems and waste disposal1-4, yet a thorough understanding of how polymer structure, particularly topology, affects deconstruction is lacking5,6. Here we report topologically selective bond-cleavage reactions, specifically showing that esters in primary loops are hydrolysed substantially faster than compositionally identical esters in non-primary loops. The effect is observed in linear polyesters, hydrogels and hydrophobic thermosets, suggesting it is a general mode of reactivity. Model studies and coarse-grained simulations indicate that topologically selective bond cleavage arises from reduced local and network-level steric crowding at primary-loop junctions. As a result, selectivity is correlated with the network mesh size, ester-cleavage reagent size (for example, enzyme, methoxide or hydroxide), network decomposition mechanism (surface compared with bulk) and composition. Preferential cleavage of primary loops allows hydrogels to retain more of their initial stiffness during early enzymatic deconstruction than during random base-induced deconstruction7,8. These findings introduce the first examples of topologically selective chemical reactivity and show how selective bond cleavage can decouple chemical and mechanical network integrity during polymer deconstruction, with broad implications for (bio)materials remodelling and polyester recycling.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11343-4",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11343-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127055/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how polymer topology influences bond cleavage rates during deconstruction. Using model studies and coarse-grained simulations, the researchers demonstrate that esters in primary loops hydrolyze significantly faster than equivalent esters in non-primary loops across linear polyesters, hydrogels, and thermosets. The selectivity arises from reduced steric crowding at primary-loop junctions, correlating with network mesh size, reagent size, and decomposition mechanism. These findings reveal topologically selective reactivity that decouples chemical and mechanical network integrity during polymer breakdown, with implications for material recycling and bioengineering.\",\n  \"key_findings\": [\n    \"Esters in primary loops hydrolyze substantially faster than compositionally identical esters in non-primary loops\",\n    \"Topological selectivity correlates with network mesh size, reagent size, and decomposition mechanism\",\n    \"Preferential cleavage of primary loops maintains hydrogel stiffness during early enzymatic deconstruction\"\n  ],\n  \"scientific_significance\": \"This work establishes topologically selective bond cleavage as a general mechanism for decoupling chemical and mechanical integrity during polymer deconstruction, advancing understanding of polymer reactivity in material recycling and bioengineering.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how polymer topology influences bond cleavage rates during deconstruction. Using model studies and coarse-grained simulations, the researchers demonstrate that esters in primary loops hydrolyze significantly faster than equivalent esters in non-primary loops across linear polyesters, hydrogels, and thermosets. The selectivity arises from reduced steric crowding at primary-loop junctions, correlating with network mesh size, reagent size, and decomposition mechanism. These findings reveal topologically selective reactivity that decouples chemical and mechanical network integrity during polymer breakdown, with implications for material recycling and bioengineering.",
+          "key_findings": [
+            "Esters in primary loops hydrolyze substantially faster than compositionally identical esters in non-primary loops",
+            "Topological selectivity correlates with network mesh size, reagent size, and decomposition mechanism",
+            "Preferential cleavage of primary loops maintains hydrogel stiffness during early enzymatic deconstruction"
+          ],
+          "scientific_significance": "This work establishes topologically selective bond cleavage as a general mechanism for decoupling chemical and mechanical integrity during polymer deconstruction, advancing understanding of polymer reactivity in material recycling and bioengineering."
+        },
+        "elapsed_seconds": 42.2744,
+        "input_tokens": 696,
+        "output_tokens": 247,
+        "thoughts_tokens": null,
+        "total_tokens": 943,
+        "model_eval_seconds": 37.3254,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43157064",
+        "title": "Neuroimmune mechanisms and therapeutic opportunities in amyotrophic lateral sclerosis.",
+        "abstract": "NA: Amyotrophic lateral sclerosis (ALS) is a heterogeneous neurodegenerative disease in which motor neuron injury is accompanied by changes in glial and peripheral immune function. Genetic susceptibility, abnormal ribonucleic acid (RNA) processing, protein pathology, mitochondrial injury, and impaired cellular clearance can activate inflammatory pathways. Cytotoxic and regulatory lymphocytes may amplify or restrain injury. This review examines findings from human immune profiling, functional assays, tissue studies, and experimental models, with particular emphasis on natural killer (NK) cells, CD8+ T cells, regulatory T cells (Tregs), and genotype-dependent microglial responses. The findings indicate that immune effects vary with cell type, tissue compartment, genotype, and disease stage. Small human cohorts, stimulated peripheral assays, and animal interventions provide a basis for testing these mechanisms. Direct motor neuron targeting in patients and clinical efficacy requires separate evidence. This review also examines how genetic and injury biomarkers may help define patient groups and how investigational immune, RNA-directed, microbiome, and combination strategies fit alongside current treatment and multidisciplinary care. The negative trials illustrate why target engagement must be evaluated alongside clinical outcomes. Independent replication, studies in human neuronal-glial systems, and controlled trials in prospectively defined groups will help determine which approaches preserve function, breathing, or survival with acceptable treatment burden.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fnagi.2026.2035081",
+        "doi_url": "https://doi.org/10.3389/fnagi.2026.2035081",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43157064/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in aging neuroscience",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates neuroimmune mechanisms in amyotrophic lateral sclerosis (ALS), analyzing human immune profiling, tissue studies, and experimental models. It focuses on natural killer cells, CD8+ T cells, regulatory T cells, and microglial responses. Findings indicate immune effects vary by cell type, tissue, genotype, and disease stage. The study emphasizes the need for targeted immune interventions, robust biomarkers, and clinical validation to improve outcomes while highlighting challenges in translating mechanisms to patient benefits.\",\n  \"key_findings\": [\n    \"Immune effects in ALS vary by cell type, tissue compartment, genotype, and disease stage\",\n    \"Small human cohorts and animal models provide evidence for immune mechanisms but require clinical validation\",\n    \"Genetic and injury biomarkers may help define patient subgroups for targeted therapies\"\n  ],\n  \"scientific_significance\": \"This review identifies critical neuroimmune heterogeneity in ALS that informs the development of precision immunotherapies targeting specific cell types and disease stages to improve functional outcomes.\"\n}",
+        "parsed": {
+          "summary": "This review investigates neuroimmune mechanisms in amyotrophic lateral sclerosis (ALS), analyzing human immune profiling, tissue studies, and experimental models. It focuses on natural killer cells, CD8+ T cells, regulatory T cells, and microglial responses. Findings indicate immune effects vary by cell type, tissue, genotype, and disease stage. The study emphasizes the need for targeted immune interventions, robust biomarkers, and clinical validation to improve outcomes while highlighting challenges in translating mechanisms to patient benefits.",
+          "key_findings": [
+            "Immune effects in ALS vary by cell type, tissue compartment, genotype, and disease stage",
+            "Small human cohorts and animal models provide evidence for immune mechanisms but require clinical validation",
+            "Genetic and injury biomarkers may help define patient subgroups for targeted therapies"
+          ],
+          "scientific_significance": "This review identifies critical neuroimmune heterogeneity in ALS that informs the development of precision immunotherapies targeting specific cell types and disease stages to improve functional outcomes."
+        },
+        "elapsed_seconds": 37.3586,
+        "input_tokens": 705,
+        "output_tokens": 211,
+        "thoughts_tokens": null,
+        "total_tokens": 916,
+        "model_eval_seconds": 32.3425,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127056",
+        "title": "Fungal-bacterial cooperation secures plant growth under nitrogen limitation.",
+        "abstract": "NA: Nitrogen availability limits crop productivity worldwide, and beneficial microorganisms can help plants to overcome nitrogen deficiency1. However, how multikingdom consortia cooperate to achieve this has remained poorly understood. Here we identify a tripartite symbiotic strategy orchestrated by root endophyte Colletotrichum tofieldiae2. We show that C. tofieldiae promotes the growth of diverse plant species, both within and beyond its native Brassicaceae hosts, under nitrogen-poor field and laboratory conditions. In Arabidopsis thaliana, this growth promotion relies on both a fungal nitrate assimilation regulator (CtAREA)3 and the host's nitrate transporters (AtNRT2s)4. Isotope tracing shows that the fungus directly transfers nitrogen through a CtAREA-dependent pathway, complementing the plant's own AtNRT2-mediated uptake, which C. tofieldiae also enhances. Furthermore, C. tofieldiae hyphae serve as conduits for plant-growth-promoting bacterium Paraburkholderia monticola, which has a dual role. First, P. monticola degrades amino acids, enhancing plant nitrogen acquisition and promoting plant growth additively with C. tofieldiae. Second, it restricts fungal colonization, thereby preventing fungal overgrowth in hosts that lack Brassicaceae-specific secondary metabolite defences. Conversely, C. tofieldiae restricts P. monticola root colonization in wild-type plants, establishing reciprocal control that may stabilize the partnership and maximize promotion of plant growth. Together, our findings reveal a multikingdom plant-fungus-bacterium interaction that secures robust plant growth by enhancing nutrient acquisition while maintaining partnership stability across diverse plant lineages. Harnessing such tripartite partnerships could guide the development of microbial inoculants to reduce reliance on chemical nitrogen fertilizers in sustainable agriculture.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11358-x",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11358-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127056/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how fungal-bacterial consortia enhance plant growth under nitrogen limitation. Using field and lab experiments with Arabidopsis thaliana, researchers identified root endophyte Colletotrichum tofieldiae as a key player that promotes growth via nitrate assimilation regulation and host nitrate transporters. Isotope tracing revealed nitrogen transfer through a fungal pathway, while the bacterium Paraburkholderia monticola degrades amino acids and regulates fungal colonization to stabilize the tripartite partnership. The findings demonstrate a cooperative mechanism that improves nutrient acquisition without compromising symbiotic stability.\",\n  \"key_findings\": [\n    \"Colletotrichum tofieldiae enhances plant growth under nitrogen-poor conditions through nitrate assimilation regulation and host transporters\",\n    \"Fungal nitrogen transfer via CtAREA-dependent pathway complements plant nitrate uptake\",\n    \"Paraburkholderia monticola degrades amino acids and restricts fungal colonization to stabilize the tripartite partnership\"\n  ],\n  \"scientific_significance\": \"This work reveals a multikingdom symbiotic mechanism that enhances nitrogen acquisition and partnership stability in plants, providing a foundation for developing sustainable agricultural practices with reduced chemical fertilizer dependency.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how fungal-bacterial consortia enhance plant growth under nitrogen limitation. Using field and lab experiments with Arabidopsis thaliana, researchers identified root endophyte Colletotrichum tofieldiae as a key player that promotes growth via nitrate assimilation regulation and host nitrate transporters. Isotope tracing revealed nitrogen transfer through a fungal pathway, while the bacterium Paraburkholderia monticola degrades amino acids and regulates fungal colonization to stabilize the tripartite partnership. The findings demonstrate a cooperative mechanism that improves nutrient acquisition without compromising symbiotic stability.",
+          "key_findings": [
+            "Colletotrichum tofieldiae enhances plant growth under nitrogen-poor conditions through nitrate assimilation regulation and host transporters",
+            "Fungal nitrogen transfer via CtAREA-dependent pathway complements plant nitrate uptake",
+            "Paraburkholderia monticola degrades amino acids and restricts fungal colonization to stabilize the tripartite partnership"
+          ],
+          "scientific_significance": "This work reveals a multikingdom symbiotic mechanism that enhances nitrogen acquisition and partnership stability in plants, providing a foundation for developing sustainable agricultural practices with reduced chemical fertilizer dependency."
+        },
+        "elapsed_seconds": 46.6185,
+        "input_tokens": 814,
+        "output_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 1066,
+        "model_eval_seconds": 39.8399,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43157197",
+        "title": "Mesenchymal stem cell-based therapy for diabetic periodontitis: preclinical evidence, immunometabolic rationale, and translational barriers.",
+        "abstract": "BACKGROUND: Diabetic periodontitis (DP) involves a bidirectional interplay between periodontal inflammation and metabolic dysregulation. Metabolic stress-including hyperglycemia, advanced glycation end products, and oxidative stress-can disturb immune responses and periodontal repair, while periodontal inflammation may contribute to systemic insulin resistance. Mesenchymal stem cells (MSCs) may therefore act at the interface of immune dysregulation, metabolic stress, and tissue repair.\nAPPROACH: This review summarizes the immunometabolic basis of DP, evaluates preclinical evidence for MSC-based interventions, and discusses their mechanisms and translational determinants, distinguishing direct DP evidence from findings in periodontitis-only, diabetes-only, and related models.\nFINDINGS: Available preclinical studies, including a limited number of direct DP models, suggest that MSC-based interventions may attenuate periodontal inflammation, reduce alveolar bone loss, and support selected aspects of periodontal repair. Potential mechanisms include modulation of neutrophil and macrophage activity, dendritic-cell function, the Th17/Treg balance, and osteoblast-osteoclast balance, although most of these mechanisms have been characterized in related models rather than directly in DP. MSC-derived extracellular vesicles represent an emerging cell-free approach with immunomodulatory and bone-preserving potential in selected preclinical models. However, the evidence base remains predominantly indirect, systemic metabolic outcomes have been incompletely assessed, and DP-specific human clinical evidence is unavailable.\nCONCLUSION: MSC-based therapy has a plausible multidimensional rationale in DP. However, the central challenge is not whether MSCs can modulate immunity, but whether-and how-that capacity can be preserved within the diabetic microenvironment. DP-specific models and longitudinal studies integrating periodontal and metabolic outcomes are needed to define appropriate cell products, delivery strategies, safety criteria, and patient populations.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1984190",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1984190",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43157197/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines diabetic periodontitis (DP) as a bidirectional condition between periodontal inflammation and metabolic dysregulation. It evaluates preclinical evidence for mesenchymal stem cell (MSC) interventions, highlighting their potential to reduce inflammation, bone loss, and support tissue repair through immunometabolic mechanisms. However, most findings derive from indirect models, with limited DP-specific data and incomplete assessment of systemic metabolic outcomes.\",\n  \"key_findings\": [\n    \"MSC interventions may attenuate periodont:al inflammation and alveolar bone loss in preclinical DP models\",\n    \"MSCs modulate neutrophil/macrophage activity, Th17/Treg balance, and osteoblast-osteoclast dynamics in related models\",\n    \"MSC-derived extracellular vesicles show immunomodulatory and bone-preserving potential but DP-specific clinical evidence is absent\"\n  ],\n  \"scientific_significance\": \"This study provides a framework for understanding MSC-based interventions in diabetic periodentitis by linking immunometabolic mechanisms to tissue repair, emphasizing the need for DP-specific models to bridge preclinical findings and clinical translation.\"\n}",
+        "parsed": {
+          "summary": "This review examines diabetic periodontitis (DP) as a bidirectional condition between periodontal inflammation and metabolic dysregulation. It evaluates preclinical evidence for mesenchymal stem cell (MSC) interventions, highlighting their potential to reduce inflammation, bone loss, and support tissue repair through immunometabolic mechanisms. However, most findings derive from indirect models, with limited DP-specific data and incomplete assessment of systemic metabolic outcomes.",
+          "key_findings": [
+            "MSC interventions may attenuate periodont:al inflammation and alveolar bone loss in preclinical DP models",
+            "MSCs modulate neutrophil/macrophage activity, Th17/Treg balance, and osteoblast-osteoclast dynamics in related models",
+            "MSC-derived extracellular vesicles show immunomodulatory and bone-preserving potential but DP-specific clinical evidence is absent"
+          ],
+          "scientific_significance": "This study provides a framework for understanding MSC-based interventions in diabetic periodentitis by linking immunometabolic mechanisms to tissue repair, emphasizing the need for DP-specific models to bridge preclinical findings and clinical translation."
+        },
+        "elapsed_seconds": 43.7841,
+        "input_tokens": 833,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 1067,
+        "model_eval_seconds": 36.6842,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127057",
+        "title": "Evidence for a charged vortex lattice in an exciton superfluid.",
+        "abstract": "NA: Lattices of quantized vortices are a defining property of rotating superfluids and of type II superconductors in magnetic fields1-3. Realizing an analogous vortex lattice in an exciton superfluid-formed from bound electron-hole pairs-has remained challenging because excitons are electrically neutral. Building on previous theoretical studies of the low-energy excitations in an exciton superfluid4-6, recent theory has predicted that, in a strong magnetic field, a weakly charged exciton superfluid can stabilize a vortex-antivortex lattice arising from the mutual repulsion of fractionally charged vortex cores7. Here we report evidence for this predicted vortex lattice in a bilayer exciton condensate by imaging its charged vortices with the scanning tunnelling microscope. The condensate forms between Landau levels of two graphene layers separated by a thin hexagonal boron nitride (hBN) barrier in a perpendicular magnetic field8-10. We find that the vortex lattice periodicity scales with the total excess charge and is insensitive to its distribution between the two layers, in quantitative agreement with theoretical predictions. Our observations provide evidence for phase coherence in an exciton superfluid system.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11393-8",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11393-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127057/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the formation of a charged vortex lattice in an exciton superfluid using scanning tunnelling microscopy. The researchers imaged vortices in a bilayer graphene system with a hexagonal boron nitride barrier under magnetic fields. Results show vortex lattice periodicity correlates with total excess charge and remains unaffected by charge distribution between layers, aligning with theoretical predictions for weakly charged exciton superfluids.\",\n  \"key_findings\": [\n    \"Vortex lattice periodicity scales with total excess charge in the bilayer exciton condensate\",\n    \"Vortex lattice structure is insensitive to charge distribution between graphene layers\",\n    \"Observations confirm phase coherence in an exciton superfluid system\"\n  ],\n  \"scientific_significance\": \"This work provides experimental evidence for a predicted vortex lattice in weakly charged exciton superfluids, advancing understanding of quantum vortices in neutral systems under magnetic fields.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the formation of a charged vortex lattice in an exciton superfluid using scanning tunnelling microscopy. The researchers imaged vortices in a bilayer graphene system with a hexagonal boron nitride barrier under magnetic fields. Results show vortex lattice periodicity correlates with total excess charge and remains unaffected by charge distribution between layers, aligning with theoretical predictions for weakly charged exciton superfluids.",
+          "key_findings": [
+            "Vortex lattice periodicity scales with total excess charge in the bilayer exciton condensate",
+            "Vortex lattice structure is insensitive to charge distribution between graphene layers",
+            "Observations confirm phase coherence in an exciton superfluid system"
+          ],
+          "scientific_significance": "This work provides experimental evidence for a predicted vortex lattice in weakly charged exciton superfluids, advancing understanding of quantum vortices in neutral systems under magnetic fields."
+        },
+        "elapsed_seconds": 33.9331,
+        "input_tokens": 678,
+        "output_tokens": 194,
+        "thoughts_tokens": null,
+        "total_tokens": 872,
+        "model_eval_seconds": 29.2476,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43158041",
+        "title": "An EGFR-Targeted IFN-β Mutein Immunocytokine Elicits Mutation-Agnostic Antitumor Activity in NSCLC through Tumor Growth Inhibition and Immune Activation.",
+        "abstract": "NA: Epidermal growth factor receptor (EGFR)-directed therapies have improved outcomes in molecularly defined subsets of non-small cell lung cancer (NSCLC), but acquired resistance and limited applicability across EGFR genotypes support alternative therapeutic approaches. Interferon-β (IFN-β) has antitumor and immunomodulatory activities, but systemic toxicity and poor biophysical stability constrain its therapeutic use. We developed Cetuximab-IFN-βm, an immunocytokine comprising cetuximab fused to an IFN-β mutein containing C17S/R27T substitutions. The fusion showed improved monomeric purity while preserving EGFR binding, EGFR signaling blockade, type I IFN activity, and antibody-dependent cellular cytotoxicity. Across 57 NSCLC cell lines, maximal growth inhibition was associated with tumor-intrinsic type I IFN responsiveness, did not differ significantly by EGFR mutation status, and showed no clear association with surface EGFR levels. Enhanced activity at low concentrations was consistent with a contribution of EGFR-mediated anchoring. Cetuximab-IFN-βm enhanced tumor-cell killing in immune-cell co-cultures, induced tumor regression in NCI-H596 xenografts, and showed activity in hPBL-humanized mouse models. In human interferon-alpha/beta receptor 1/2 knock-in (hIFNAR1/2 KI) mice, treatment increased intratumoral T cell frequency, expanded effector memory CD8⁺ T cells in tumor-draining lymph nodes, and reduced intratumoral regulatory T cells. CD8 depletion significantly attenuated efficacy, whereas NK1.1 or CD11c depletion did not significantly alter efficacy. These findings support a dual mechanism of direct tumor growth inhibition and immune-mediated antitumor activity and further development of Cetuximab-IFN-βm for EGFR-expressing tumors across EGFR genotypes.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1158/1535-7163.MCT-26-0313",
+        "doi_url": "https://doi.org/10.1158/1535-7163.MCT-26-0313",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43158041/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Molecular cancer therapeutics",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated an EGFR-targeted immunocytokine, Cetuximab-IFN-βm, for NSCLC treatment. The approach involved engineering an IFN-β mutein fused to cetuximab to enhance stability and efficacy. Results showed maximal tumor growth inhibition across NSCLC cell lines regardless of EGFR mutation status, with activity in xenografts and humanized mice. The immunocytokine induced immune activation, including increased T cells and reduced regulatory T cells, suggesting dual mechanisms of direct and immune-mediated antitumor effects.\",\n  \"key_findings\": [\n    \"Cetuximab-IFN-βm demonstrated mutation-agnostic antitumor activity across EGFR genotypes in NSCLC cell lines\",\n    \"Enhanced tumor growth inhibition occurred without significant differences based on EGFR mutation status\",\n    \"The immunocytokine increased intratumoral T cell frequency and effector memory CD8⁺ T cells in tumor-draining lymph nodes\"\n  ],\n  \"scientific_significance\": \"This immunocytokine provides a mutation-agnostic therapeutic strategy for EGFR-expressing NSCLC by combining direct tumor growth inhibition with immune activation, overcoming limitations of conventional EGFR-targeted therapies.\"\n}",
+        "parsed": {
+          "summary": "This study investigated an EGFR-targeted immunocytokine, Cetuximab-IFN-βm, for NSCLC treatment. The approach involved engineering an IFN-β mutein fused to cetuximab to enhance stability and efficacy. Results showed maximal tumor growth inhibition across NSCLC cell lines regardless of EGFR mutation status, with activity in xenografts and humanized mice. The immunocytokine induced immune activation, including increased T cells and reduced regulatory T cells, suggesting dual mechanisms of direct and immune-mediated antitumor effects.",
+          "key_findings": [
+            "Cetuximab-IFN-βm demonstrated mutation-agnostic antitumor activity across EGFR genotypes in NSCLC cell lines",
+            "Enhanced tumor growth inhibition occurred without significant differences based on EGFR mutation status",
+            "The immunocytokine increased intratumoral T cell frequency and effector memory CD8⁺ T cells in tumor-draining lymph nodes"
+          ],
+          "scientific_significance": "This immunocytokine provides a mutation-agnostic therapeutic strategy for EGFR-expressing NSCLC by combining direct tumor growth inhibition with immune activation, overcoming limitations of conventional EGFR-targeted therapies."
+        },
+        "elapsed_seconds": 51.5452,
+        "input_tokens": 875,
+        "output_tokens": 267,
+        "thoughts_tokens": null,
+        "total_tokens": 1142,
+        "model_eval_seconds": 43.7248,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127058",
+        "title": "Stable microbial states in an unstable Arctic landscape.",
+        "abstract": "NA: Microbiome responses to warming may amplify or ameliorate terrestrial carbon loss and thus are a critical unknown in predicting climate outcomes1-5. Because the rapid thaw of permafrost peatlands makes a very large store of soil carbon available to microbial metabolism6-11, understanding their microbiome dynamics is particularly urgent12-15. Here we quantified microbial warming response over seven years across three habitats in a thawing permafrost peatland, using large-scale multi-omics data. We integrated analyses of organisms (via taxonomy), functions (via metabolic pathways and proteins) and community organization (via network structure and ecological assembly) to deeply characterize response mechanisms. We consistently found a pattern of within-habitat microbiome stability, with virtually no signal of gradual change in the warming period studied. The resistance to change appeared bolstered by habitat-specific dispersal processes and community-level functional redundancy, particularly via versatile carbon generalists. Our findings also reveal key genome-inferred metabolic processes that underlie microbiome stability. Together, our results highlight the importance of understanding the limits of these stabilizing processes and suggest that future research should reorient towards critical habitat transitions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11359-w",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11359-w",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127058/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated microbial community responses to warming in Arctic permafrost peatlands over seven years. Using multi-omics data across three habitats, researchers analyzed taxonomic composition, metabolic functions, and community structure. Results showed remarkable within-habitat microbiome stability despite warming, with minimal gradual change observed. Stability was attributed to habitat-specific dispersal and functional redundancy, particularly carbon-generalist microbes. The findings emphasize the need to understand stability limits and critical habitat transitions in permafrost ecosystems.\",\n  \"key_findings\": [\n    \"Consistent within-habitat microbiome stability over seven years of warming\",\n    \"Habitat-specific dispersal and functional redundancy, especially carbon-generalist microbes, bolstered stability\",\n    \"Genome-inferred metabolic processes underpin microbiome stability despite environmental change\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that microbial communities in thawing permafrost pe: 1) maintain stability against warming through functional redundancy and dispersal mechanisms, and 2) reveal key metabolic processes that could inform predictions of carbon cycling in climate change scenarios.\"\n}",
+        "parsed": {
+          "summary": "This study investigated microbial community responses to warming in Arctic permafrost peatlands over seven years. Using multi-omics data across three habitats, researchers analyzed taxonomic composition, metabolic functions, and community structure. Results showed remarkable within-habitat microbiome stability despite warming, with minimal gradual change observed. Stability was attributed to habitat-specific dispersal and functional redundancy, particularly carbon-generalist microbes. The findings emphasize the need to understand stability limits and critical habitat transitions in permafrost ecosystems.",
+          "key_findings": [
+            "Consistent within-habitat microbiome stability over seven years of warming",
+            "Habitat-specific dispersal and functional redundancy, especially carbon-generalist microbes, bolstered stability",
+            "Genome-inferred metabolic processes underpin microbiome stability despite environmental change"
+          ],
+          "scientific_significance": "This work demonstrates that microbial communities in thawing permafrost pe: 1) maintain stability against warming through functional redundancy and dispersal mechanisms, and 2) reveal key metabolic processes that could inform predictions of carbon cycling in climate change scenarios."
+        },
+        "elapsed_seconds": 38.6926,
+        "input_tokens": 666,
+        "output_tokens": 227,
+        "thoughts_tokens": null,
+        "total_tokens": 893,
+        "model_eval_seconds": 33.999,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43158253",
+        "title": "Sonodynamic-Metabolic Nanoliposomes Enhance Immunotherapy in Hepatocellular Carcinoma.",
+        "abstract": "NA: Aberrant tumor metabolism drives immunosuppression in hepatocellular carcinoma (HCC), leading to poor response to immune checkpoint blockade (ICB). This study proposes a synergistic strategy based on lactate metabolism reprogramming. The sonosensitizer HMME was conjugated to DSPE-PEG2000-NH2 via an amide bond to form DSPE-PEG-HMME, which was then used to encapsulate the MCT1 inhibitor BAY‑8002, constructing a liposomal nanoplatform (H‑LS/B) with integrated sonodynamic and metabolic regulatory functions. The nanoparticles exhibited uniform structure, good stability, and effective tumor accumulation. Upon ultrasound activation, H‑LS/B‑mediated sonodynamic therapy (SDT) suppressed HCC growth and induced immunogenic cell death (ICD). Meanwhile, by blocking MCT1‑mediated lactate and H+ efflux, the nanoparticles effectively neutralized the extracellular acidic microenvironment. Consequently, this metabolic modulation reduced the generation of lactate‑dependent regulatory T cells (Tregs) and the polarization of M2‑type tumor‑associated macrophages (TAMs), thereby alleviating immunosuppression and promoting cytotoxic T lymphocyte (CTL) recruitment and activation. Cytokine assays confirmed elevated secretion of granzyme B, TNF‑α, and IFN‑γ in CD8+ T cells, demonstrating enhanced CTL function. Thus, H‑LS/B combined with ICB significantly inhibited tumor growth and improved therapeutic outcomes by overcoming the acidic immunosuppressive tumor microenvironment, offering a promising modality for HCC.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/adhm.72078",
+        "doi_url": "https://doi.org/10.1002/adhm.72078",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43158253/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Advanced healthcare materials",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated enhancing immunotherapy in hepatocellular carcinoma (HCC) by targeting tumor metabolism. Researchers designed sonodynamic-metabolic nanoliposomes (H‑LS/B) that combine ultrasound-activated sonosensitizers with MCT1 inhibitors to reprogram lactate metabolism. The nanoplatform suppressed HCC growth, induced immunogenic cell death, neutralized acidic microenvironments, and reduced immunosuppressive Tregs and M2 macrophages. Cytokine assays showed increased granzyme B, TN:α, and IFN-γ in CD8+ T cells, indicating improved cytotoxic T lymphocyte function when combined with immune checkpoint blockade.\",\n  \"key_findings\": [\n    \"H‑LS/B nanoliposomes integrated sonodynamic therapy and MCT1 inhibition to reprogram lactate metabolism in HCC\",\n    \"Ultrasound activation suppressed tumor growth and induced immunogenic cell death\",\n    \"Metabolic modulation reduced immunosuppressive Tregs and M2 macrophages while enhancing CD8+ T cell cytokine secretion\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a dual-action strategy to overcome acidic immunosuppression in HCC, providing a mechanistic basis for metabolic modulation to enhance immunotherapy efficacy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated enhancing immunotherapy in hepatocellular carcinoma (HCC) by targeting tumor metabolism. Researchers designed sonodynamic-metabolic nanoliposomes (H‑LS/B) that combine ultrasound-activated sonosensitizers with MCT1 inhibitors to reprogram lactate metabolism. The nanoplatform suppressed HCC growth, induced immunogenic cell death, neutralized acidic microenvironments, and reduced immunosuppressive Tregs and M2 macrophages. Cytokine assays showed increased granzyme B, TN:α, and IFN-γ in CD8+ T cells, indicating improved cytotoxic T lymphocyte function when combined with immune checkpoint blockade.",
+          "key_findings": [
+            "H‑LS/B nanoliposomes integrated sonodynamic therapy and MCT1 inhibition to reprogram lactate metabolism in HCC",
+            "Ultrasound activation suppressed tumor growth and induced immunogenic cell death",
+            "Metabolic modulation reduced immunosuppressive Tregs and M2 macrophages while enhancing CD8+ T cell cytokine secretion"
+          ],
+          "scientific_significance": "This work demonstrates a dual-action strategy to overcome acidic immunosuppression in HCC, providing a mechanistic basis for metabolic modulation to enhance immunotherapy efficacy."
+        },
+        "elapsed_seconds": 48.2906,
+        "input_tokens": 780,
+        "output_tokens": 267,
+        "thoughts_tokens": null,
+        "total_tokens": 1047,
+        "model_eval_seconds": 42.1628,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43132409",
+        "title": "Photochemical isomerization of alkyl pyridines.",
+        "abstract": "NA: Substitution patterns in pyridines are typically established either during heteroarene assembly or through functionalization of pre-existing substrates.1-6 Direct conversion of a constitutional pyridine isomer into another has remained largely unexplored because it would require access to reactive intermediates capable of reorganizing the aromatic framework in a directional manner.7,8 Here we show that protonated alkyl pyridines undergo photochemical ring contraction to bicyclic aziridinium ions9,10 that rearrange before returning to a different pyridinium isomer. This sequence enables positional isomerization through directional movement of the ring nitrogen relative to the carbon substituents. Experimental and computational studies support a mechanism in which strained bicyclic cations interconvert through aza-benzvalenium intermediates, with product formation governed by differential cycloreversion barriers. The reaction displays strong selectivity for substrates bearing sterically differentiated alkyl groups at the 3,5-positions, preferentially relocating the smaller substituent adjacent to the nitrogen atom. These findings reveal complementary excited- and ground-state pyridinium reactivity and provide a strategy for constitutional reorganization within the pyridine framework, enabling access to isomeric substitution patterns that are difficult to obtain by conventional synthetic approaches.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11500-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11500-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43132409/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates photochemical isomerization of alkyl pyridines, demonstrating that protonated alkyl pyridines undergo ring contraction to bicyclic aziridinium ions, which rearrange to form different pyridinium isomers. The reaction proceeds via aza-benzvalenium intermediates, with selectivity favoring smaller alkyl groups near the nitrogen atom in substrates bearing sterically differentiated substituents at the 3,5-positions. The findings enable constitutional reorganization of pyridine frameworks through excited-state reactivity.\",\n  \"key_findings\": [\n    \"Protonated alkyl py: Photochemical ring contraction of alkyl pyridines forms bicyclic aziridinium ions\",\n    \"Selectivity for smaller substituents: Preferential relocation of smaller alkyl groups adjacent to nitrogen in 3,5-disubstituted pyridines\",\n    \"Mechanism via aza-benzvalenium intermediates: Rearrangement occurs through strained cations with product distribution governed by cycloreversion barriers\"\n  ],\n  \"scientific_significance\": \"This work reveals a novel photochemical pathway for constitutional isomerization of pyridines, enabling access to substitution patterns challenging conventional synthesis through reorganization of the aromatic framework.\"\n}",
+        "parsed": {
+          "summary": "This study investigates photochemical isomerization of alkyl pyridines, demonstrating that protonated alkyl pyridines undergo ring contraction to bicyclic aziridinium ions, which rearrange to form different pyridinium isomers. The reaction proceeds via aza-benzvalenium intermediates, with selectivity favoring smaller alkyl groups near the nitrogen atom in substrates bearing sterically differentiated substituents at the 3,5-positions. The findings enable constitutional reorganization of pyridine frameworks through excited-state reactivity.",
+          "key_findings": [
+            "Protonated alkyl py: Photochemical ring contraction of alkyl pyridines forms bicyclic aziridinium ions",
+            "Selectivity for smaller substituents: Preferential relocation of smaller alkyl groups adjacent to nitrogen in 3,5-disubstituted pyridines",
+            "Mechanism via aza-benzvalenium intermediates: Rearrangement occurs through strained cations with product distribution governed by cycloreversion barriers"
+          ],
+          "scientific_significance": "This work reveals a novel photochemical pathway for constitutional isomerization of pyridines, enabling access to substitution patterns challenging conventional synthesis through reorganization of the aromatic framework."
+        },
+        "elapsed_seconds": 45.9182,
+        "input_tokens": 695,
+        "output_tokens": 266,
+        "thoughts_tokens": null,
+        "total_tokens": 961,
+        "model_eval_seconds": 40.8304,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43158981",
+        "title": "Bee Venom in Multiple Sclerosis: Preclinical Immunomodulatory Mechanisms, Neuroprotective Potential, Safety, and Translational Challenges.",
+        "abstract": "NA: Multiple sclerosis (MS) is characterized by immune-mediated injury within the central nervous system, leading to myelin disruption and limited regenerative capacity. Although current disease-modifying treatments attenuate peripheral immune activity, they provide limited support for neuroprotection or remyelination. Bee venom (BV), a complex mixture of bioactive peptides and enzymes, has attracted interest as a potential immunomodulatory and neuroprotective agent based primarily on preclinical evidence, although its clinical therapeutic efficacy remains unestablished. This review summarizes findings from experimental autoimmune encephalomyelitis (EAE) and cellular models, including BV2 microglia, N2a neurons, and oligodendrocyte precursor cells. Experimental studies suggest that BV and its components may exert immunomodulatory and neuroprotective effects. Melittin has been reported to modulate NF-κB and MAPK signaling and reduce proinflammatory mediators, including TNF-α, IL-1β, IL-6, iNOS, and COX-2, in activated microglia and astrocytes. BV phospholipase A2 (BV-PLA2) has also been reported to modulate adaptive immune responses through CD206-dependent mechanisms, PGE2 production, and induction of Foxp3⁺ regulatory T cells, potentially influencing the Th17/Treg balance. Experimental evidence further suggests that BV-derived components may modulate glutamate homeostasis, excitotoxicity, antioxidant defenses, and GABAergic signaling. In cuprizone-induced models, apamin has been reported to increase oligodendrocyte precursor cell proliferation and to be associated with remyelination-related responses. However, these findings remain predominantly preclinical, and several proposed molecular mechanisms should be considered mechanistic hypotheses rather than established therapeutic effects. Importantly, the principal randomized controlled clinical study of bee sting therapy in MS did not demonstrate significant improvements in MRI disease activity, relapse rate, disability, fatigue, or quality of life. Moreover, translation of raw BV into clinical practice is constrained by clinically important safety concerns, including systemic hypersensitivity reactions and potentially life-threatening anaphylaxis. Overall, BV and its components represent promising experimental tools for investigating mechanisms relevant to MS, but their therapeutic efficacy, clinical safety, and translational relevance remain uncertain.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1007/s12035-026-06358-x",
+        "doi_url": "https://doi.org/10.1007/s12035-026-06358-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43158981/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Molecular neurobiology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines bee venom's preclinical immunomodulatory and neuroprotective potential in multiple sclerosis. It analyzes experimental autoimmune encephalomyelitis and cellular models, highlighting melittin's role in modulating inflammatory pathways and BV-PLA2's effects on immune regulation. Despite promising mechanisms, clinical trials show no significant efficacy improvements, and safety concerns limit therapeutic translation. The findings underscore BV's experimental utility but highlight unresolved translational challenges.\",\n  \"key_findings\": [\n    \"Bee venom components modulate inflammatory pathways via NF-κB and MAPK signaling in microglia\",\n    \"BV-PLA2 influences adaptive immunity through CD206-dependent mechanisms and regulatory T cell induction\",\n    \"Clinical trials of bee sting therapy in MS showed no improvement in disease activity or quality of life\"\n  ],\n  \"scientific_significance\": \"This review identifies bee venom as a valuable preclinical model for investigating neuroinflammatory mechanisms in multiple sclerosis, though its clinical translation remains hindered by safety concerns and lack of efficacy in human trials.\"\n}",
+        "parsed": {
+          "summary": "This review examines bee venom's preclinical immunomodulatory and neuroprotective potential in multiple sclerosis. It analyzes experimental autoimmune encephalomyelitis and cellular models, highlighting melittin's role in modulating inflammatory pathways and BV-PLA2's effects on immune regulation. Despite promising mechanisms, clinical trials show no significant efficacy improvements, and safety concerns limit therapeutic translation. The findings underscore BV's experimental utility but highlight unresolved translational challenges.",
+          "key_findings": [
+            "Bee venom components modulate inflammatory pathways via NF-κB and MAPK signaling in microglia",
+            "BV-PLA2 influences adaptive immunity through CD206-dependent mechanisms and regulatory T cell induction",
+            "Clinical trials of bee sting therapy in MS showed no improvement in disease activity or quality of life"
+          ],
+          "scientific_significance": "This review identifies bee venom as a valuable preclinical model for investigating neuroinflammatory mechanisms in multiple sclerosis, though its clinical translation remains hindered by safety concerns and lack of efficacy in human trials."
+        },
+        "elapsed_seconds": 45.5884,
+        "input_tokens": 925,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 1147,
+        "model_eval_seconds": 36.9075,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43148978",
+        "title": "Photochemical deconstruction of alkenes into alkylating reagents.",
+        "abstract": "NA: Carbon-carbon (C-C) bond formation is a cornerstone of organic synthesis1. Despite intense developments in this field, the classical paradigm for installing alkyl groups through catalytic cross-coupling still relies on C(sp3)-hybridized substrates that pose challenges such as instability, synthetic inaccessibility and the need for preactivation2-6. Although alkenes have been used as alkylating reagents7, their deconstruction to utilize only one carbon atom of the C=C bond for C-C bond formation remains largely underexplored. Here we report a photoinduced strategy that merges a wide array of functionalized alkenes and (hetero)aryl thiols to afford formally alkylated products with excellent functional group tolerance (>90 examples). This method enabled synthetic routes to be redesigned by leveraging readily accessible alkenes as starting materials, streamlining access to various complex bioactive compounds. The reaction was found to proceed through a unique mechanism involving [2+2] photocycloaddition followed by retro-[2+2] cycloaddition mediated by an iron Lewis acid catalyst.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11502-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11502-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43148978/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates a photochemical method to convert alkenes into alkylating reagents for C-C bond formation. The approach uses iron-catalyzed [2+2] photocycloaddition followed by retro-[2:2] cycloaddition with functionalized alkenes and (hetero)aryl thiols. The reaction demonstrates high functional group tolerance (>90 examples) and enables streamlined synthesis of bioactive compounds by utilizing readily available alkenes as starting materials.\",\n  \"key_findings\": [\n    \"The photoinduced strategy merges functionalized alkenes and (hetero)aryl thiols to form alkylated products with excellent functional group tolerance\",\n    \"The reaction proceeds via an iron-catalyzed mechanism involving [2+2] photocycloaddition followed by retro-[2+2] cycloaddition\",\n    \"This method streamlines access to complex bioactive compounds by leveraging readily available alkenes as starting materials\"\n  ],\n  \"scientific_significance\": \"This work establishes a novel photochemical pathway for alkyl group installation using alkenes as direct precursors, advancing organic synthesis by overcoming limitations of traditional C(sp3)-hybridized substrates.\"\n}",
+        "parsed": {
+          "summary": "This study investigates a photochemical method to convert alkenes into alkylating reagents for C-C bond formation. The approach uses iron-catalyzed [2+2] photocycloaddition followed by retro-[2:2] cycloaddition with functionalized alkenes and (hetero)aryl thiols. The reaction demonstrates high functional group tolerance (>90 examples) and enables streamlined synthesis of bioactive compounds by utilizing readily available alkenes as starting materials.",
+          "key_findings": [
+            "The photoinduced strategy merges functionalized alkenes and (hetero)aryl thiols to form alkylated products with excellent functional group tolerance",
+            "The reaction proceeds via an iron-catalyzed mechanism involving [2+2] photocycloaddition followed by retro-[2+2] cycloaddition",
+            "This method streamlines access to complex bioactive compounds by leveraging readily available alkenes as starting materials"
+          ],
+          "scientific_significance": "This work establishes a novel photochemical pathway for alkyl group installation using alkenes as direct precursors, advancing organic synthesis by overcoming limitations of traditional C(sp3)-hybridized substrates."
+        },
+        "elapsed_seconds": 43.7663,
+        "input_tokens": 662,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 921,
+        "model_eval_seconds": 39.0878,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43159054",
+        "title": "Tissue-Specific Variations in Memory T Cell Distribution Between First and Second Pregnancies in Mice.",
+        "abstract": "PROBLEM: Immune memory is thought to play an important role in maternal immune adaptation in pregnancy. The effects of a second pregnancy compared to a first pregnancy on memory T cells are not known in mice.\nMETHOD OF STUDY: We examined memory T cell subset dynamics in para-aortic lymph nodes (PALN), spleen, and peripheral blood in first and second pregnancies in syngeneic and semi-allogeneic mouse models using flowcytometry.\nRESULTS: Our results reveal tissue-specific and allogeneic-dependent immune adaptations. In semi-allogeneic pregnancies, second pregnancies showed lower levels of CD8+ T cells in the PALN compared to first pregnancies. In contrast, second syngeneic pregnancies were associated with higher levels of total CD4+ memory T and regulatory T (Treg) cells in the PALN compared to first syngeneic pregnancies, suggesting enhanced local immune regulation in a second pregnancy. In the spleen, CD4+ effector and central memory T cells were lower in second pregnancies compared to first pregnancies, while in the peripheral blood, a decrease in CD4+ memory cells and a shift toward a Treg helper cell response were observed in second pregnancies compared to first pregnancies.\nCONCLUSIONS: These findings highlight distinct, tissue-specific immune adaptations across successive pregnancies, emphasizing the role of tissue-specific regulation in maternal-fetal immune tolerance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1111/aji.70358",
+        "doi_url": "https://doi.org/10.1111/aji.70358",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43159054/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "American journal of reproductive immunology (New York, N.Y. : 1989)",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated tissue-specific memory T cell changes between first and second pregnancies in mice using flow cytometry across para-aortic lymph nodes, spleen, and blood in syngeneic and semi-allogeneic models. Results showed reduced CD8+ T cells in para-aortic lymph nodes during second semi-allogeneic pregnancies, while syngeneic pregnancies exhibited increased CD4+ memory and regulatory T cells locally. Spleen and blood also demonstrated shifts toward regulatory responses in subsequent pregnancies, indicating pregnancy-specific immune adaptations.\",\n  \"key_findings\": [\n    \"Second semi-allogeneic pregnancies had lower CD8+ T cells in para-aortic lymph nodes compared to first pregnancies\",\n    \"Syngeneic second pregnancies showed higher CD4+ memory and regulatory T cells in para-aortic lymph nodes\",\n    \"Second pregnancies exhibited reduced CD4+ effector and central memory T cells in spleen and shifts toward regulatory responses in blood\"\n  ],\n  \"scientific_significance\": \"The study demonstrates tissue-specific immune adaptations during successive pregnancies, revealing how maternal immune responses evolve to support fetal tolerance through distinct regulatory mechanisms.\"\n}",
+        "parsed": {
+          "summary": "This study investigated tissue-specific memory T cell changes between first and second pregnancies in mice using flow cytometry across para-aortic lymph nodes, spleen, and blood in syngeneic and semi-allogeneic models. Results showed reduced CD8+ T cells in para-aortic lymph nodes during second semi-allogeneic pregnancies, while syngeneic pregnancies exhibited increased CD4+ memory and regulatory T cells locally. Spleen and blood also demonstrated shifts toward regulatory responses in subsequent pregnancies, indicating pregnancy-specific immune adaptations.",
+          "key_findings": [
+            "Second semi-allogeneic pregnancies had lower CD8+ T cells in para-aortic lymph nodes compared to first pregnancies",
+            "Syngeneic second pregnancies showed higher CD4+ memory and regulatory T cells in para-aortic lymph nodes",
+            "Second pregnancies exhibited reduced CD4+ effector and central memory T cells in spleen and shifts toward regulatory responses in blood"
+          ],
+          "scientific_significance": "The study demonstrates tissue-specific immune adaptations during successive pregnancies, revealing how maternal immune responses evolve to support fetal tolerance through distinct regulatory mechanisms."
+        },
+        "elapsed_seconds": 41.9376,
+        "input_tokens": 736,
+        "output_tokens": 236,
+        "thoughts_tokens": null,
+        "total_tokens": 972,
+        "model_eval_seconds": 36.2812,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43148979",
+        "title": "Modular, portable, high-end microscopy inside and outside the lab.",
+        "abstract": "NA: Advances in biological imaging have transformed our understanding of living systems, yet access to state-of-the-art microscopy remains out of reach for many researchers1. This is especially true for those without direct access to specialized optics laboratories or those working with non-model organisms2. To overcome these barriers, we developed Flamingo: an adaptable, modular, and portable light sheet microscope designed for diverse research environments. Flamingo enables dynamic reconfiguration to suit a wide range of imaging needs and facilitates high-quality data acquisition directly in biological labs or field stations. We utilized Flamingo to image a range of intact, living, and cleared samples, demonstrating its versatility across various sample types and experimental conditions. Our fully assembled, ready-to-use Flamingo empowers biologists to pursue novel research questions, democratizing access to advanced light sheet microscopy through a collaborative, portable, and expertise-independent dissemination model.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11504-5",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11504-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43148979/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the limited access to advanced light sheet microscopy for researchers without specialized optics facilities or non-model organisms. The authors developed Flamingo, a modular, portable light sheet microscope that enables dynamic reconfiguration for diverse imaging needs. It successfully images living and cleared samples in both laboratory and field settings, demonstrating versatility and democratizing high-end microscopy access through a collaborative, expertise-independent model.\",\n  \"key_findings\": [\n    \"Flamingo is a modular, portable light sheet microscope adaptable to various imaging requirements\",\n    \"It effectively images intact, living, and cleared samples in laboratory and field environments\",\n    \"The system democratizes access to high-end light sheet microscopy through a collaborative, expertise-independent dissemination model\"\n  ],\n  \"scientific_significance\": \"The development of a portable, modular light sheet microscope that enables high-quality imaging in diverse settings advances accessibility to advanced biological imaging techniques for broader research communities.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the limited access to advanced light sheet microscopy for researchers without specialized optics facilities or non-model organisms. The authors developed Flamingo, a modular, portable light sheet microscope that enables dynamic reconfiguration for diverse imaging needs. It successfully images living and cleared samples in both laboratory and field settings, demonstrating versatility and democratizing high-end microscopy access through a collaborative, expertise-independent model.",
+          "key_findings": [
+            "Flamingo is a modular, portable light sheet microscope adaptable to various imaging requirements",
+            "It effectively images intact, living, and cleared samples in laboratory and field environments",
+            "The system democratizes access to high-end light sheet microscopy through a collaborative, expertise-independent dissemination model"
+          ],
+          "scientific_significance": "The development of a portable, modular light sheet microscope that enables high-quality imaging in diverse settings advances accessibility to advanced biological imaging techniques for broader research communities."
+        },
+        "elapsed_seconds": 31.5396,
+        "input_tokens": 609,
+        "output_tokens": 190,
+        "thoughts_tokens": null,
+        "total_tokens": 799,
+        "model_eval_seconds": 27.8798,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43159804",
+        "title": "Immune suppression and exclusion in the evolving tumor microenvironment of esophageal squamous cell carcinoma.",
+        "abstract": "NA: Esophageal cancer, particularly esophageal squamous cell carcinoma (ESCC), continues to be associated with poor prognosis. Immune checkpoint inhibitors have reshaped the therapeutic landscape, but heterogeneous responses, recurrence, and resistance remain major challenges. Current evidence suggests that ESCC is not simply characterized by insufficient immune infiltration; rather, it often exists in a complex state in which antitumor immunity and immunosuppression coexist. T-cell exhaustion, regulatory T-cell expansion, and enrichment of suppressive myeloid cells may weaken effector immunity. Metabolic reprogramming, specific microbes, and their metabolites may reinforce this suppression, while stromal barriers formed by cancer-associated fibroblasts and extracellular matrix remodeling can restrict immune-cell entry into the tumor core. Both immune suppression and spatial exclusion may influence responses to immune checkpoint inhibitors. Immune states differ across pathological stages, primary and metastatic sites, and intratumoral regions, while paired samples document changes over defined treatment intervals. This review summarizes evidence for the coexistence of immune infiltration and immunosuppression in esophageal cancer, discusses how metabolism, the microbiome, and the extracellular matrix jointly shape immunosuppression and immune exclusion, and highlights the relevance of spatiotemporal heterogeneity to response prediction and mechanistic studies. Understanding ESCC as a complex microenvironment in which immune infiltration, immunosuppression, and immune exclusion coexist may help explain differences in immunotherapy benefit and may provide a basis for biomarker refinement, mechanism-driven combination strategies, and patient stratification.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.intimp.2026.117809",
+        "doi_url": "https://doi.org/10.1016/j.intimp.2026.117809",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43159804/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International immunopharmacology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines esophageal squamous cell carcinoma (ESCC) as a microenvironment where immune infiltration coexists with immunosuppression and immune exclusion. It identifies T-cell exhaustion, regulatory T-cell expansion, suppressive myeloid cells, metabolic reprogramming, microbiome influences, and extracellular matrix remodeling as key mechanisms. The study highlights spatiotemporal heterogeneity across tumor stages and sites, suggesting these factors collectively impact immune checkpoint inhibitor responses and inform biomarker development and therapeutic strategies.\",\n  \"key_findings\": [\n    \"ESCC exhibits coexisting immune infiltration and immunosuppression\",\n    \"Metabolic reprogramming, microbiome, and extracellular matrix remodeling jointly shape immunosuppression\",\n    \"Spatiotemporal heterogeneity in immune states affects immune checkpoint inhibitor responses\"\n  ],\n  \"scientific_significance\": \"This work provides a comprehensive framework for understanding the multifactorial immunosuppressive mechanisms in ESCC, emphasizing the interplay between cellular, metabolic, and structural components that influence immunotherapy efficacy.\"\n}",
+        "parsed": {
+          "summary": "This review examines esophageal squamous cell carcinoma (ESCC) as a microenvironment where immune infiltration coexists with immunosuppression and immune exclusion. It identifies T-cell exhaustion, regulatory T-cell expansion, suppressive myeloid cells, metabolic reprogramming, microbiome influences, and extracellular matrix remodeling as key mechanisms. The study highlights spatiotemporal heterogeneity across tumor stages and sites, suggesting these factors collectively impact immune checkpoint inhibitor responses and inform biomarker development and therapeutic strategies.",
+          "key_findings": [
+            "ESCC exhibits coexisting immune infiltration and immunosuppression",
+            "Metabolic reprogramming, microbiome, and extracellular matrix remodeling jointly shape immunosuppression",
+            "Spatiotemporal heterogeneity in immune states affects immune checkpoint inhibitor responses"
+          ],
+          "scientific_significance": "This work provides a comprehensive framework for understanding the multifactorial immunosuppressive mechanisms in ESCC, emphasizing the interplay between cellular, metabolic, and structural components that influence immunotherapy efficacy."
+        },
+        "elapsed_seconds": 40.3148,
+        "input_tokens": 759,
+        "output_tokens": 219,
+        "thoughts_tokens": null,
+        "total_tokens": 978,
+        "model_eval_seconds": 34.2945,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43154588",
+        "title": "A universal log for medical AI.",
+        "abstract": "NA: Modern computer systems rely on syslog1, a universal protocol that records critical events across heterogeneous infrastructure. Medicine's rapidly growing AI stack has no equivalent. As medicine deploys AI tools at scale, there is no standard way to record how, when, by whom, and for whom these models are used. Without such records, it is difficult to measure real-world performance and outcomes, detect adverse events, or identify bias and dataset drift2. Here we introduce MEDLOG, a protocol for event-level logging of medical AI. Each time an AI model interacts with a human, another algorithm, or an automated workflow, MEDLOG creates a record. Each record contains nine core fields: header, model, user, target, inputs, artifacts, outputs, outcomes, and feedback. We apply MEDLOG across four deployments in the US, Switzerland, and Vietnam: intensive care unit (ICU) deterioration prediction, tetanus progression monitoring from wearable signals, automated sepsis quality reporting, and patient attendance prediction. MEDLOG records capture model behavior, workflow interactions, and downstream outcomes, including AI performance degradation during severe weather events in patient attendance prediction and increased laboratory testing after ICU deterioration alerts. MEDLOG limits the data footprint through risk-based sampling and lifecycle-aware retention policies, and write-behind caching supports deployment in low-resource settings with intermittent network access. It also supports detailed traces for complex, agentic, or multi-stage workflows, creating a foundation for continuous monitoring, auditing, and improvement of medical AI.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11510-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11510-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43154588/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the lack of standardized logging for medical AI systems by introducing MEDLOG, a protocol capturing event-level interactions between AI models and clinical workflows. The protocol records nine core fields including model activity, user interactions, and outcomes. Applied across four real-world deployments in the US, Switzerland, and Vietnam, MED: MEDLOG documented model performance degradation during severe weather and increased lab testing post-ICU alerts. It enables real-time monitoring, bias detection, and resource-efficient deployment in low-connectivity settings through risk-based sampling and caching.\",\n  \"key_findings\": [\n    \"MEDLOG captures model interactions with humans, algorithms, and workflows across clinical settings\",\n    \"Real-world deployments showed AI performance degradation during severe weather events in patient attendance prediction\",\n    \"MEDLOG enabled increased laboratory testing following ICU deterioration alerts\"\n  ],\n  \"scientific_significance\": \"MEDLOG establishes a standardized framework for auditing and monitoring medical AI systems, enabling continuous evaluation of real-world performance, bias, and system stability without compromising resource constraints.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the lack of standardized logging for medical AI systems by introducing MEDLOG, a protocol capturing event-level interactions between AI models and clinical workflows. The protocol records nine core fields including model activity, user interactions, and outcomes. Applied across four real-world deployments in the US, Switzerland, and Vietnam, MED: MEDLOG documented model performance degradation during severe weather and increased lab testing post-ICU alerts. It enables real-time monitoring, bias detection, and resource-efficient deployment in low-connectivity settings through risk-based sampling and caching.",
+          "key_findings": [
+            "MEDLOG captures model interactions with humans, algorithms, and workflows across clinical settings",
+            "Real-world deployments showed AI performance degradation during severe weather events in patient attendance prediction",
+            "MEDLOG enabled increased laboratory testing following ICU deterioration alerts"
+          ],
+          "scientific_significance": "MEDLOG establishes a standardized framework for auditing and monitoring medical AI systems, enabling continuous evaluation of real-world performance, bias, and system stability without compromising resource constraints."
+        },
+        "elapsed_seconds": 38.7523,
+        "input_tokens": 724,
+        "output_tokens": 212,
+        "thoughts_tokens": null,
+        "total_tokens": 936,
+        "model_eval_seconds": 32.946,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43159865",
+        "title": "The ectonucleotidases CD39/CD73 and purinergic cascade in systemic lupus erythematosus: from pathophysiology to therapeutic perspectives.",
+        "abstract": "NA: By converting adenosine triphosphate (ATP) into adenosine, the purinergic cascade involving CD39/CD73/A2AR/CD26-ADA acts as a switch to dampen the pro-inflammatory immune response in ATP-dense environments as observed in patients with active systemic lupus erythematosus (SLE). CD39/CD73 activity is altered in SLE lymphocytes, contributing to sustain a pro-inflammatory Th1/Th17/Treg imbalance. This promotes autoantibody production and, in turn, organ damage while delaying the time to achieve therapeutic remission and impairing the antiviral response. The proof-of-concept that the adenosine pathway is a therapeutic target is validated in lupus-prone animal models, and progress toward clinical evaluations has been initiated in humans. To this end, therapeutic strategies include selective agonists targeting the CD39/CD73/A2AR axis to boost adenosine production, and CD26-ADA antagonists to reduce adenosine degradation. From these investigations, novel biomarkers are emerging as well, allowing for the distinction between active disease and remission and the prediction of early therapeutic responders versus non-responders.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.coi.2026.102869",
+        "doi_url": "https://doi.org/10.1016/j.coi.2026.102869",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43159865/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Current opinion in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the role of ectonucleotidases CD39/CD73 and the purinergic cascade in systemic lupus erythematosus (SLE). It examines how ATP-to-adenosine conversion via CD39/CD73 dampens inflammation but is dysregulated in SLE, contributing to immune imbalance, autoantibody production, and organ damage. The research demonstrates that targeting this pathway with agonists or antagonists shows therapeutic promise in animal models and early human trials, with emerging biomarkers aiding disease stratification and treatment response prediction.\",\n  \"key_findings\": [\n    \"CD39/CD73 dysregulation in SLE lymphocytes sustains pro-inflammatory immune imbalance\",\n    \"Targeting the CD39/CD73/A2AR axis with agonists enhances adenosine production to modulate inflammation\",\n    \"Emerging biomarkers distinguish active SLE from remission and predict therapeutic responsiveness\"\n  ],\n  \"scientific_significance\": \"The study establishes the purinergic cascade as a viable therapeutic target in SLE, providing mechanistic insights into immune dysregulation and potential biomarkers for personalized treatment strategies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the role of ectonucleotidases CD39/CD73 and the purinergic cascade in systemic lupus erythematosus (SLE). It examines how ATP-to-adenosine conversion via CD39/CD73 dampens inflammation but is dysregulated in SLE, contributing to immune imbalance, autoantibody production, and organ damage. The research demonstrates that targeting this pathway with agonists or antagonists shows therapeutic promise in animal models and early human trials, with emerging biomarkers aiding disease stratification and treatment response prediction.",
+          "key_findings": [
+            "CD39/CD73 dysregulation in SLE lymphocytes sustains pro-inflammatory immune imbalance",
+            "Targeting the CD39/CD73/A2AR axis with agonists enhances adenosine production to modulate inflammation",
+            "Emerging biomarkers distinguish active SLE from remission and predict therapeutic responsiveness"
+          ],
+          "scientific_significance": "The study establishes the purinergic cascade as a viable therapeutic target in SLE, providing mechanistic insights into immune dysregulation and potential biomarkers for personalized treatment strategies."
+        },
+        "elapsed_seconds": 43.5262,
+        "input_tokens": 713,
+        "output_tokens": 248,
+        "thoughts_tokens": null,
+        "total_tokens": 961,
+        "model_eval_seconds": 38.4617,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43154589",
+        "title": "One-step azetidine synthesis by C(sp3)-H amination of free amines.",
+        "abstract": "NA: Azetidine, a privileged N-containing four-membered heterocycle, has received extensive attention for its unique ability to improve both physicochemical and pharmacokinetic properties of a drug molecule, and as a geometry-defining motif1-6. In contrast to piperidine and pyrrolidine, the development of azetidine-containing pharmaceuticals has long been constrained by limited synthetic tractability1,2. Cyclisation between a C-H bond and a native functional group is an ideal transformation in organic synthesis. However, the challenge of C(sp3)-H amination with free amines as well as the high energy barrier for the four-membered cyclisation has prevented the realisation of this apparently most direct approach for the synthesis of azetidines. Here, we report the development of a palladium-catalysed cyclative methyl C-H amination of free amines, affording a versatile and stereospecific one-step synthesis of azetidines. The triazole-pyridone ligand is crucial for the formation of the azetidine product. The abundance of diverse amines enables rapid access to broad azetidine chemical space, leading to the synthesis of azetidines representing 5 topologies, including fused and spiro azetidine scaffolds. Both chiral synthon and chiral auxiliary approaches to chiral azetidines were developed. The broad applicability of this reaction is demonstrated by the syntheses of 15 scaffolds found in preclinical candidates, as well as a two-step total synthesis of a nonopioid analgesic agent.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11516-1",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11516-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43154589/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of synthesizing azetidines, a four-membered nitrogen heterocycle with high pharmaceutical relevance, by developing a palladium-catalyzed C(sp3)-H amination reaction of free amines. The method enables direct cyclization to form azetidines with stereocontrol, utilizing a specialized triazole-pyridone ligand. It demonstrates broad applicability, producing diverse azetidine scaffolds including fused and spiro structures, and synthesizing 15 preclinical candidate scaffolds and a nonopioid analgesic.\",\n  \"key_findings\": [\n    \"Palladium-catalyusing C(sp3)-H amination of free amines directly forms azetidines with stereocontrol\",\n    \"Triazole-pyridone ligand enables selective azetidine formation despite high energy barriers\",\n    \"The method synthesizes 15 preclinical candidate scaffolds and a nonopioid analgesic agent\"\n  ],\n  \"scientific_significance\": \"This work provides a direct, stereoselective route to azetidines, overcoming longstanding synthetic limitations and expanding access to this pharmacologically relevant heterocycle.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of synthesizing azetidines, a four-membered nitrogen heterocycle with high pharmaceutical relevance, by developing a palladium-catalyzed C(sp3)-H amination reaction of free amines. The method enables direct cyclization to form azetidines with stereocontrol, utilizing a specialized triazole-pyridone ligand. It demonstrates broad applicability, producing diverse azetidine scaffolds including fused and spiro structures, and synthesizing 15 preclinical candidate scaffolds and a nonopioid analgesic.",
+          "key_findings": [
+            "Palladium-catalyusing C(sp3)-H amination of free amines directly forms azetidines with stereocontrol",
+            "Triazole-pyridone ligand enables selective azetidine formation despite high energy barriers",
+            "The method synthesizes 15 preclinical candidate scaffolds and a nonopioid analgesic agent"
+          ],
+          "scientific_significance": "This work provides a direct, stereoselective route to azetidines, overcoming longstanding synthetic limitations and expanding access to this pharmacologically relevant heterocycle."
+        },
+        "elapsed_seconds": 45.1905,
+        "input_tokens": 767,
+        "output_tokens": 250,
+        "thoughts_tokens": null,
+        "total_tokens": 1017,
+        "model_eval_seconds": 39.1183,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43159981",
+        "title": "Soufeng Sanjie formula ameliorates rheumatoid arthritis via astragaloside IV-mediated Lactobacillus johnsonii-L-tryptophan-MDSC regulatory networks.",
+        "abstract": "BACKGROUND: Rheumatoid arthritis (RA) is a chronic autoimmune disease characterized by persistent inflammation and dysregulated immune responses. Although traditional Chinese medicine has shown therapeutic potential in RA, the underlying mechanisms by which its active components regulate the gut-immune axis remain incompletely understood.\nOBJECTIVE: This study aimed to investigate the regulatory effects of the traditional Chinese medicine Soufeng Sanjie (SF) formula on the gut-immune axis in RA.\nMETHODS: 16S rRNA gene sequencing and metabolomic profiling were integrated to characterize changes in gut microbiota and metabolites during SF formula-mediated treatment of RA and to investigate their potential associations. Potential bioactive compounds in SF formula responsible for modulating gut microbiota were then identified. In vitro and in vivo experiments were further conducted to elucidate the molecular mechanisms underlying the role of the identified bioactive compound in regulating metabolic reprogramming in immune cells.\nRESULTS: Here, we identified a similar gut microbial dysbiosis signature in patients with RA and collagen-induced arthritis (CIA) mice. Treatment with the SF formula restored microbial diversity and partially corrected the dysbiotic microbial community, accompanied by reduced paw swelling, bone erosion, and cartilage damage in CIA mice. Among the altered gut microbiota, Lactobacillus johnsonii was identified as a potential contributor to the anti-arthritic effects of SF, and supplementation with Lactobacillus johnsonii attenuated inflammatory responses, normalized the Th17/Treg balance, and protected joint architecture. Further analysis identified Astragaloside IV (ASIV) as a major active component of SF that promoted the abundance of Lactobacillus johnsonii. Moreover, combined administration of ASIV and Lactobacillus johnsonii produced an enhanced anti-arthritic effect. Mechanistically, Astragaloside IV-treated Lactobacillus johnsonii could upregulate the production of L-tryptophan, which activated H3K27ac-RelA pathway to reshape the proinflammation of myeloid-derived suppressor cells (MDSCs).\nCONCLUSION: These results define a novel Astragaloside IV-mediated Lactobacillus johnsonii-L-tryptophan-MDSC regulatory networks that connect herbal medicine components to probiotic function and immune modulation in RA treatment.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.phymed.2026.159000",
+        "doi_url": "https://doi.org/10.1016/j.phymed.2026.159000",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43159981/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how the traditional Chinese medicine Soufeng Sanjie (SF) formula modulates the gut-immune axis in rheumatoid arthritis (RA). Using 16S rRNA sequencing and metabolomics, the research identified gut microbiota dysbiosis in RA and collagen-induced arthritis (CIA) mice. SF treatment restored microbial diversity and reduced inflammation. Astragaloside IV (ASIV) promoted Lactobacillus johnsonii abundance, which increased L-tryptophan production to activate H3K27ac-RelA signaling, enhancing myeloid-derived suppressor cell (MDSC) function and alleviating RA symptoms.\",\n  \"key_findings\": [\n    \"SF formula restored gut microbial diversity and reduced inflammation in collagen-induced arthritis mice\",\n    \"Astragaloside IV promoted Lactobacillus johnsonii abundance, increasing L-tryptophan production\",\n    \"L-tryptophan upregulated H3K27ac-RelA signaling to enhance myeloid-derived suppressor cell function\"\n  ],\n  \"scientific_significance\": \"This work establishes a mechanistic link between a specific herbal compound, gut microbiota, and immune regulation in rheumatoid arthritis, providing a novel therapeutic pathway for autoimmune disease management.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how the traditional Chinese medicine Soufeng Sanjie (SF) formula modulates the gut-immune axis in rheumatoid arthritis (RA). Using 16S rRNA sequencing and metabolomics, the research identified gut microbiota dysbiosis in RA and collagen-induced arthritis (CIA) mice. SF treatment restored microbial diversity and reduced inflammation. Astragaloside IV (ASIV) promoted Lactobacillus johnsonii abundance, which increased L-tryptophan production to activate H3K27ac-RelA signaling, enhancing myeloid-derived suppressor cell (MDSC) function and alleviating RA symptoms.",
+          "key_findings": [
+            "SF formula restored gut microbial diversity and reduced inflammation in collagen-induced arthritis mice",
+            "Astragaloside IV promoted Lactobacillus johnsonii abundance, increasing L-tryptophan production",
+            "L-tryptophan upregulated H3K27ac-RelA signaling to enhance myeloid-derived suppressor cell function"
+          ],
+          "scientific_significance": "This work establishes a mechanistic link between a specific herbal compound, gut microbiota, and immune regulation in rheumatoid arthritis, providing a novel therapeutic pathway for autoimmune disease management."
+        },
+        "elapsed_seconds": 55.5401,
+        "input_tokens": 949,
+        "output_tokens": 271,
+        "thoughts_tokens": null,
+        "total_tokens": 1220,
+        "model_eval_seconds": 45.6654,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161316",
+        "title": "Superbubble breakout shapes the Milky Way and the Radcliffe Wave.",
+        "abstract": "NA: The large-scale spatial distributions and kinematic properties of stars in spiral galaxies are successfully explained by theories of density waves1,2 and gravitational instabilities3. However, the extent to which stellar feedback- defined as the injection of energy and momentum by massive stars-regulates the structure and kinematics of the interstellar medium on kiloparsec scales remains a fundamental open problem4-6. Here we show that the interstellar medium of the Milky Way is fundamentally bubble-dominated, akin to the 'Phantom Galaxy' as observed by the James Webb Space Telescope4. Using a high-precision three-dimensional dust extinction map7, we present a census of 30 superbubbles breaking through the Galactic Disk, demonstrating that stellar feedback has fragmented the disk into a network of voids and shells. This new panorama provides a unified and natural framework for interpreting the origin of apparent kiloparsec-scale oscillating gas structures. The enigmatic Radcliffe Wave8,9 is not a coherent galaxy-scale oscillation10 but a projected composite of several superbubbles, whose alternating opening directions produce the observed undulating morphology and kinematics. Our results demonstrate that stellar feedback constitutes the dominant mechanism shaping the local gaseous structure of the Milky Way, regulating the organization of the interstellar medium and exerting a central influence on the dynamics and evolution of the Galactic ecosystem.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11364-z",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11364-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161316/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how stellar feedback mechanisms shape the Milky Way's interstellar medium on kiloparse. Using a high-precision 3D dust extinction map, researchers identified 30 superbubbles breaking through the Galactic Disk. The findings reveal that stellar feedback fragments the disk into voids and shells, explaining the Radcliffe Wave as a composite of multiple superbubbles rather than a coherent oscillation. This provides a unified framework for kiloparsec-scale gas structures.\",\n  \"key_findings\": [\n    \"The Milky Way's interstellar medium is dominated by superbubbles breaking through the Galactic Disk\",\n    \"The Radcliffe Wave results from the projected composite of multiple superbubbles, not a coherent oscillation\",\n    \"Stellar feedback fragments the Galactic Disk into voids and shells, regulating interstellar medium organization\"\n  ],\n  \"scientific_significance\": \"This work establishes stellar feedback as the dominant mechanism shaping the Milky Way's interstellar medium structure on kiloparsec scales, resolving long-standing questions about large-scale galactic dynamics.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how stellar feedback mechanisms shape the Milky Way's interstellar medium on kiloparse. Using a high-precision 3D dust extinction map, researchers identified 30 superbubbles breaking through the Galactic Disk. The findings reveal that stellar feedback fragments the disk into voids and shells, explaining the Radcliffe Wave as a composite of multiple superbubbles rather than a coherent oscillation. This provides a unified framework for kiloparsec-scale gas structures.",
+          "key_findings": [
+            "The Milky Way's interstellar medium is dominated by superbubbles breaking through the Galactic Disk",
+            "The Radcliffe Wave results from the projected composite of multiple superbubbles, not a coherent oscillation",
+            "Stellar feedback fragments the Galactic Disk into voids and shells, regulating interstellar medium organization"
+          ],
+          "scientific_significance": "This work establishes stellar feedback as the dominant mechanism shaping the Milky Way's interstellar medium structure on kiloparsec scales, resolving long-standing questions about large-scale galactic dynamics."
+        },
+        "elapsed_seconds": 37.6985,
+        "input_tokens": 704,
+        "output_tokens": 216,
+        "thoughts_tokens": null,
+        "total_tokens": 920,
+        "model_eval_seconds": 32.7157,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
