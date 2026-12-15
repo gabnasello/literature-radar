@@ -1,0 +1,983 @@
+{
+  "schema_version": 1,
+  "run_id": "20261214T235414Z",
+  "generated_at_utc": "2026-12-15 00:04:48 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 107,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43151629",
+        "title": "Beyond hemostasis: platelets in immune tolerance and homeostasis.",
+        "abstract": "NA: Platelets, the anucleate megakaryocyte-derived cells traditionally known for their role in hemostasis, are now additionally being considered important players in innate and adaptive immunity on the basis of growing experimental evidence. While they are well-known mediators of thromboinflammation, platelets also produce and release (i) transforming growth factor-β (TGF-β) and its latency-associated peptide, (ii) express GARP-a and TGF-β-anchoring receptor, (iii) interact with dendritic cells via CD40 ligand and P-selectin and (iv) influence the development of regulatory T cells during cutaneous tolerance, transplantation and antigen-specific gene therapy. Extracellular vesicles produced by platelets are able to perform similar functions, delivering bioactive substances to monocytes, dendritic cells and lymphocytes. Megakaryocytes, the precursors of platelets, are now being perceived as a heterogeneous group of cells including \"immune megakaryocytes\", implying that the programming of these cells for tolerogenic purposes occurs even prior to their entry into bloodstream. In the mucosal barrier of the gastro-intestinal tract platelets interact with gut microbiota in a reciprocal manner, while they also play a significant role in tissue repair and vascular homeostasis, making them the sentinels of homeostasis rather than mere hemostatic fragments. Loss of this regulatory function may contribute to autoimmune pathology, including the implication of platelets in the development of systemic lupus erythematosus and immune thrombocytopenia. Thus, platelets are not only inflammatory amplifiers, but also context-dependent regulatory elements located at the intersection of immune tolerance, tissue homeostasis and immune activation.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.2013510",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.2013510",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43151629/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates platelets' roles beyond hemostasis, focusing on their contributions to immune tolerance and home. The research reviews platelets' production of TGF-β, expression of immune-related receptors, interactions with immune cells, and influence on regulatory T cells. It highlights platelets as sentinels for homeostasis through mucosal interactions, tissue repair, and immune regulation, suggesting their dual role in both inflammatory and regulatory processes, with implications for autoimmune diseases.\",\n  \"key_findings\": [\n    \"Platelets produce TGF-β and its latency-associated peptide, influencing immune regulation\",\n    \"Platelets express GARP and TGF-β-anchoring receptors, facilitating immune cell interactions\",\n    \"Platelets mediate regulatory T cell development in cutaneous tolerance and transplantation\"\n  ],\n  \"scientific_significance\": \"This work establishes platelets as context-dependent regulators bridging immune tolerance, tissue homeostasis, and immune activation, expanding understanding of their multifaceted roles beyond hemostasis.\"\n}",
+        "parsed": {
+          "summary": "This study investigates platelets' roles beyond hemostasis, focusing on their contributions to immune tolerance and home. The research reviews platelets' production of TGF-β, expression of immune-related receptors, interactions with immune cells, and influence on regulatory T cells. It highlights platelets as sentinels for homeostasis through mucosal interactions, tissue repair, and immune regulation, suggesting their dual role in both inflammatory and regulatory processes, with implications for autoimmune diseases.",
+          "key_findings": [
+            "Platelets produce TGF-β and its latency-associated peptide, influencing immune regulation",
+            "Platelets express GARP and TGF-β-anchoring receptors, facilitating immune cell interactions",
+            "Platelets mediate regulatory T cell development in cutaneous tolerance and transplantation"
+          ],
+          "scientific_significance": "This work establishes platelets as context-dependent regulators bridging immune tolerance, tissue homeostasis, and immune activation, expanding understanding of their multifaceted roles beyond hemostasis."
+        },
+        "elapsed_seconds": 29.824,
+        "input_tokens": 787,
+        "output_tokens": 212,
+        "thoughts_tokens": null,
+        "total_tokens": 999,
+        "model_eval_seconds": 16.1053,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127040",
+        "title": "A general framework for modelling realistic protein evolution in time.",
+        "abstract": "NA: Models of protein evolution are foundational to biology, underpinning essential techniques such as phylogenetic tree inference1-3, ancestral sequence reconstruction4, multiple sequence alignment5, variant effect prediction6 and protein design7. Historically, for computational tractability, these models have relied on the simplifying-but biologically unrealistic-assumption that sites in a given protein evolve independently of each other. A crucial test of any evolutionary model is its ability to simulate realistic evolutionary trajectories, but the independent-sites assumption leads to simulations that poorly reflect the complexity of natural protein evolution. Here we introduce PEINT (protein evolution in time)-a flexible and generalizable deep learning framework for modelling how the entire protein sequence evolves over time while incorporating complex interactions between sites. This framework enables learning realistic patterns of constrained evolutionary transitions directly from millions of protein sequences spanning diverse fold families. Furthermore, unlike classical models that require pre-aligned sequences, PEINT learns indel dynamics directly from raw, unaligned sequences, thereby eliminating potential biases from alignment errors that can lead to incorrect inference of evolutionary patterns. By capturing higher-order epistatic interactions and modelling insertion-deletion processes that classical models typically ignore, PEINT accurately reproduces key signatures of natural evolution, including conservation patterns and family-specific dynamics. When simulating evolution along phylogenetic trees, PEINT generates sequences that preserve protein function, which we validate through experimental characterization of simulated carbonic anhydrase variants that retain enzymatic activity. PEINT thus enables realistic simulation of protein evolution that explores new sequence space while respecting structural and functional constraints. This evolution-informed generative modelling framework offers a powerful new tool for advancing both phylogenetic inference and protein engineering.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11370-1",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11370-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127040/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the limitation of traditional protein evolution models that assume independent site evolution, which fails to capture realistic evolutionary patterns. The authors developed PEINT, a deep learning framework that models full protein sequence evolution over time, incorporating complex site interactions and indel dynamics directly from unaligned sequences. PEINT accurately simulates natural evolutionary trajectories, preserves protein function in experimental variants, and enables realistic exploration of sequence space while respecting structural constraints.\",\n  \"key_findings\": [\n    \"PEINT models protein evolution using deep learning with complex site interactions\",\n    \"PE:INT learns indel dynamics from raw unaligned sequences, avoiding alignment biases\",\n    \"Simulated carbonic anhydrase variants retain enzymatic activity, validating functional preservation\"\n  ],\n  \"scientific_significance\": \"This framework provides a realistic generative model for protein evolution that captures functional constraints and complex interactions, advancing both phylogenetic inference and protein engineering without relying on simplified assumptions.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the limitation of traditional protein evolution models that assume independent site evolution, which fails to capture realistic evolutionary patterns. The authors developed PEINT, a deep learning framework that models full protein sequence evolution over time, incorporating complex site interactions and indel dynamics directly from unaligned sequences. PEINT accurately simulates natural evolutionary trajectories, preserves protein function in experimental variants, and enables realistic exploration of sequence space while respecting structural constraints.",
+          "key_findings": [
+            "PEINT models protein evolution using deep learning with complex site interactions",
+            "PE:INT learns indel dynamics from raw unaligned sequences, avoiding alignment biases",
+            "Simulated carbonic anhydrase variants retain enzymatic activity, validating functional preservation"
+          ],
+          "scientific_significance": "This framework provides a realistic generative model for protein evolution that captures functional constraints and complex interactions, advancing both phylogenetic inference and protein engineering without relying on simplified assumptions."
+        },
+        "elapsed_seconds": 20.6978,
+        "input_tokens": 766,
+        "output_tokens": 196,
+        "thoughts_tokens": null,
+        "total_tokens": 962,
+        "model_eval_seconds": 15,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43151721",
+        "title": "Trophoblast invasion and spiral artery remodeling: a molecular framework for preeclampsia.",
+        "abstract": "NA: Preeclampsia (PE) remains a leading cause of maternal and perinatal morbidity and mortality, yet its pathogenesis is not fully understood. Impaired invasion of extravillous trophoblasts (EVTs) and defective spiral artery remodeling are particularly associated with early-onset PE, defined by clinical onset before 34 weeks of gestation. In late-onset PE, presenting at or after 34 weeks, placental stress may interact with maternal cardiovascular and metabolic susceptibility, resulting in substantial mechanistic overlap between the two phenotypes. This review summarizes the molecular regulation of EVT differentiation, proliferation, migration, and invasion, with a focus on mechanisms of abnormal placentation particularly relevant to early-onset PE. We discuss key signaling pathways, including PI3K/AKT/mTOR, Wnt, MAPK/ERK, JAK/STAT, Notch, and TGF-β, which coordinate epithelial-mesenchymal transition (EMT), integrin switching, MMP-2/MMP-9 secretion, and invadopodia formation. As invasion proceeds, EVTs undergo pseudo-endothelialization, acquiring endothelial markers such as VE-cadherin, PECAM-1, and VCAM-1 and inducing FasL/TRAIL-mediated apoptosis of maternal endothelial cells. Defects at any of these stages, from persistence of a proliferative, non-invasive phenotype to incomplete EMT and pseudovasculogenesis, may impair spiral artery remodeling in PE. Decidual immune cells, including uterine natural killer cells, macrophages, and regulatory T cells, also regulate EVT invasion through KIR-HLA interactions, cytokine networks, and PD-1/PD-L1 signaling. Enhanced pro-inflammatory signaling and weakened immune tolerance may therefore contribute to disease progression. Metabolic disturbances provide an additional regulatory layer: altered lipoprotein concentrations and composition, oxidized low-density lipoprotein, saturated fatty acids, impaired cholesterol homeostasis, and lipid peroxidation may restrict trophoblast invasion, promote antiangiogenic signaling, and aggravate endothelial dysfunction. These interconnected mechanisms identify several therapeutic targets, although current treatment options remain limited. Approaches under investigation include restoring angiogenic balance through placental growth factor supplementation or removal of soluble fms-like tyrosine kinase 1, modulating PI3K/AKT signaling, using nutraceuticals, and developing placenta-targeted delivery systems. Abnormalities in EVT function, vascular remodeling, immune regulation, and lipid metabolism may contribute to PE, but their relative importance varies across disease phenotypes. Therefore, their relevance to early- and late-onset PE should be evaluated separately, and potential preventive and therapeutic strategies should account for disease subtype, gestational timing, and maternal and fetal safety.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fmolb.2026.1987907",
+        "doi_url": "https://doi.org/10.3389/fmolb.2026.1987907",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43151721/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in molecular biosciences",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines molecular mechanisms underlying impaired trophoblast invasion and spiral artery remodeling in preeclamps. It highlights dysregulation in key pathways (PI3K/AKT/mTOR, Wnt, MAPK/ERK, JAK/STAT, Notch, TGF-β) affecting epithelial-mesenchymal transition, invadopodia formation, and EVT differentiation. Defects in EVT invasion, pseudovasculogenesis, and maternal endothelial cell apoptosis contribute to abnormal placentation. Decidual immune cells and metabolic disturbances also play roles, with implications for targeted therapies.\",\n  \"key_findings\": [\n    \"Dysregulated PI3K/AKT/mTOR, Wnt, MAPK/ERK, JAK/STAT, Notch, and TGF-β pathways impair trophoblast invasion and spiral artery remodeling\",\n    \"Defects in extravillous trophoblast differentiation, migration, and pseudovasculogenesis disrupt spiral artery remodeling in preeclampsia\",\n    \"Metabolic disturbances and immune dysregulation through KIR-HLA interactions and cytokine networks exacerbate preeclampsia pathogenesis\"\n  ],\n  \"scientific_significance\": \"This review identifies interconnected molecular mechanisms that collectively explain preeclampsia pathogenesis across early and late-onset phenotypes, emphasizing the need for phenotype-specific therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review examines molecular mechanisms underlying impaired trophoblast invasion and spiral artery remodeling in preeclamps. It highlights dysregulation in key pathways (PI3K/AKT/mTOR, Wnt, MAPK/ERK, JAK/STAT, Notch, TGF-β) affecting epithelial-mesenchymal transition, invadopodia formation, and EVT differentiation. Defects in EVT invasion, pseudovasculogenesis, and maternal endothelial cell apoptosis contribute to abnormal placentation. Decidual immune cells and metabolic disturbances also play roles, with implications for targeted therapies.",
+          "key_findings": [
+            "Dysregulated PI3K/AKT/mTOR, Wnt, MAPK/ERK, JAK/STAT, Notch, and TGF-β pathways impair trophoblast invasion and spiral artery remodeling",
+            "Defects in extravillous trophoblast differentiation, migration, and pseudovasculogenesis disrupt spiral artery remodeling in preeclampsia",
+            "Metabolic disturbances and immune dysregulation through KIR-HLA interactions and cytokine networks exacerbate preeclampsia pathogenesis"
+          ],
+          "scientific_significance": "This review identifies interconnected molecular mechanisms that collectively explain preeclampsia pathogenesis across early and late-onset phenotypes, emphasizing the need for phenotype-specific therapeutic strategies."
+        },
+        "elapsed_seconds": 34.457,
+        "input_tokens": 1020,
+        "output_tokens": 293,
+        "thoughts_tokens": null,
+        "total_tokens": 1313,
+        "model_eval_seconds": 24.6201,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127041",
+        "title": "Dopamine reward transients calibrate movement timing via next-trial updates.",
+        "abstract": "NA: Dopamine neurons have seemingly distinct roles in reinforcement1-3, motivation4,5 and movement6,7, and dopamine-modulating therapies relieve symptoms across a puzzling spectrum of neurological and psychiatric symptoms8. Yet, the relationship among these roles is unclear. Here we show that the tripartite functions of dopamine in mice are causally linked by a process in which phasic striatal dopamine rapidly and persistently recalibrates the propensity to move, a measure of vigour. Using a self-timed movement task, we found that single exposures to dopamine-reward transients (both endogenous and exogenously induced) exerted next-trial updates to movement timing in an unexpected manner. Rather than reinforce specific movement times, dopamine transients quantitatively changed movement timing on the next trial, 10-60 s later, with larger transients leading to earlier movements (and smaller to later), consistent with a stochastic search process that calibrates the frequency of movement. Both abrupt and gradual changes in external and internal contingencies-such as timing criterion, reward content and satiety state-caused changes in the amplitude of dopamine transients that causally altered movement timing. The rapidity and bidirectionality of the next-trial effects are difficult to reconcile with gradual synaptic plasticity, and instead point to more flexible cellular mechanisms, such as dopamine-dependent modulation of neuronal excitability. Our findings shed light on how natural reinforcement, as well as dopamine-related disorders such as Parkinson's disease, could affect behavioural vigour.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11286-w",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11286-w",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127041/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how dopamine reward transients calibrate movement timing through next-trial updates in mice. Using a self-timed movement task, researchers found that single dopamine-reward transients (endogenous or exogenous) quantitatively shift movement timing on subsequent trials, 10-60 seconds later. Larger transients promote earlier movements, smaller ones delay them, suggesting a stochastic search mechanism. The findings indicate dopamine's role in dynamically adjusting movement vigor based on reward contingencies, with implications for understanding Parkinson's disease and reinforcement processes.\",\n  \"key_findings\": [\n    \"Dopamine-reward transients quantitatively shift movement timing on the next trial 10-60 seconds later\",\n    \"Larger transients induce earlier movements while smaller transients delay them\",\n    \"Changes in external or internal contingencies alter dopamine transient amplitude, causally affecting movement timing\"\n  ],\n  \"scientific_significance\": \"The study reveals dopamine's role in dynamically recalibrating movement vigor through next-trial updates, providing a mechanism for how reinforcement processes influence behavioral timing without requiring specific movement reinforcement.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how dopamine reward transients calibrate movement timing through next-trial updates in mice. Using a self-timed movement task, researchers found that single dopamine-reward transients (endogenous or exogenous) quantitatively shift movement timing on subsequent trials, 10-60 seconds later. Larger transients promote earlier movements, smaller ones delay them, suggesting a stochastic search mechanism. The findings indicate dopamine's role in dynamically adjusting movement vigor based on reward contingencies, with implications for understanding Parkinson's disease and reinforcement processes.",
+          "key_findings": [
+            "Dopamine-reward transients quantitatively shift movement timing on the next trial 10-60 seconds later",
+            "Larger transients induce earlier movements while smaller transients delay them",
+            "Changes in external or internal contingencies alter dopamine transient amplitude, causally affecting movement timing"
+          ],
+          "scientific_significance": "The study reveals dopamine's role in dynamically recalibrating movement vigor through next-trial updates, providing a mechanism for how reinforcement processes influence behavioral timing without requiring specific movement reinforcement."
+        },
+        "elapsed_seconds": 23.731,
+        "input_tokens": 747,
+        "output_tokens": 232,
+        "thoughts_tokens": null,
+        "total_tokens": 979,
+        "model_eval_seconds": 18.4319,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43152680",
+        "title": "The immunopharmacology of oral squamous cell carcinoma.",
+        "abstract": "NA: Oral squamous cell carcinoma (OSCC) creates a highly immunosuppressive microenvironment that impairs tumor recognition, dampens lymphocyte function, promotes myeloid and stromal dysfunction, and reduces the durability of therapeutic responses. This review critically assesses the druggable pathways, established and emerging therapies, mechanisms involved in resistance, predictive biomarkers, and immune-related toxicity within the immunopharmacology of OSCC. PD-1/PD-L1 blockade represents only one component of immune modulation. Treatment response is influenced by antigen-presentation defects, regulatory T cells, dysfunctional natural killer cells, tumor-associated macrophages, myeloid-derived suppressor cells, cancer-associated fibroblasts, cytokine and chemokine signaling, hypoxia, adenosine production, and metabolic competition. Therapeutic strategies targeting alternative checkpoints, cytokine pathways, myeloid recruitment and polarization, innate immune sensing, metabolic suppression, and co-stimulation have demonstrated variable preclinical and clinical activity. Primary and acquired resistance result from antigen loss, oncogenic signaling, immune exclusion, recruitment of suppressive myeloid cells, and metabolic adaptation across many tumors. Mixed head and neck cancer patient populations, limited numbers of OSCC cases, non-comparative study designs, insufficient pharmacokinetic/pharmacodynamic evaluation, and computationally derived associations limit interpretation. Future trials should include paired tumor, blood, and saliva analyses, spatial profiling, validated biomarkers, serial target-engagement measurements, and mechanism-based combinations.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1080/1750743X.2026.2774611",
+        "doi_url": "https://doi.org/10.1080/1750743X.2026.2774611",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43152680/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunotherapy",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines oral squamous cell carcinoma (OSCC) immunosuppressive mechanisms and immunopharmacological approaches. It assesses druggable pathways, emerging therapies, resistance mechanisms, biomarkers, and immune toxicities. Key factors include antigen presentation defects, regulatory T cells, dysfunctional natural killer cells, tumor-associated macrophages, and metabolic competition. The study highlights that PD-1/PD-L1 blockade alone is insufficient, and combination strategies targeting multiple immune pathways are needed for durable responses.\",\n  \"key_findings\": [\n    \"OSCC creates an immunosuppressive microenvironment impairing tumor recognition and lymphocyte function\",\n    \"PD- 1/PD-L1 blockade alone is insufficient for effective therapy due to multiple resistance mechanisms\",\n    \"Therapeutic strategies targeting immune checkpoints, cytokines, myeloid cells, and metabolism show variable clinical activity\"\n  ],\n  \"scientific_significance\": \"This review identifies critical immunopharmacological targets and resistance mechanisms in OSCC, emphasizing the need for multi-targeted immunotherapeutic approaches to overcome tumor immunosuppression.\"\n}",
+        "parsed": {
+          "summary": "This review examines oral squamous cell carcinoma (OSCC) immunosuppressive mechanisms and immunopharmacological approaches. It assesses druggable pathways, emerging therapies, resistance mechanisms, biomarkers, and immune toxicities. Key factors include antigen presentation defects, regulatory T cells, dysfunctional natural killer cells, tumor-associated macrophages, and metabolic competition. The study highlights that PD-1/PD-L1 blockade alone is insufficient, and combination strategies targeting multiple immune pathways are needed for durable responses.",
+          "key_findings": [
+            "OSCC creates an immunosuppressive microenvironment impairing tumor recognition and lymphocyte function",
+            "PD- 1/PD-L1 blockade alone is insufficient for effective therapy due to multiple resistance mechanisms",
+            "Therapeutic strategies targeting immune checkpoints, cytokines, myeloid cells, and metabolism show variable clinical activity"
+          ],
+          "scientific_significance": "This review identifies critical immunopharmacological targets and resistance mechanisms in OSCC, emphasizing the need for multi-targeted immunotherapeutic approaches to overcome tumor immunosuppression."
+        },
+        "elapsed_seconds": 23.1913,
+        "input_tokens": 737,
+        "output_tokens": 229,
+        "thoughts_tokens": null,
+        "total_tokens": 966,
+        "model_eval_seconds": 17.8244,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127042",
+        "title": "The dynamic genomic prehistory of glacial western Europe.",
+        "abstract": "NA: Southwestern Europe has long been seen as the exemplar of a glacial refugium where humans have continuously survived climatic challenges1. Consequently, the rich archaeological record of southwestern France is key to understanding European population dynamics in the Upper Palaeolithic. Here we present a genomic transect (23-13 thousand years (kyr) BP) that shows the persistence of a Franco-Iberian glacial refugium legacy, but one that is punctuated by pulses of non-local ancestry. The earliest, Badegoulian2, genome contains unexpected Ancient North Eurasian ancestry of Siberian origin during the Last Glacial Maximum and separately provides the earliest evidence of Balko-Italian refugium ancestry. This three-way mix subsequently disappears. However, persistent Franco-Iberian ancestry is later perturbed by two separate influxes of Balko-Italian ancestry, each of which coincides with climate upturns-one during the Middle Magdalenian (around 19.2 kyr BP) and another at around 14.2 kyr BP that was part of a major population turnover at the end of the Upper Palaeolithic. These transient admixtures speak to the long-distance connectivity but ultimate fragility of human populations in glacial Europe. A higher level of Neanderthal ancestry persists in genomes with Franco-Iberian ancestry, suggesting that this refugium avoided a dilution of archaic heritage that affected other ancient Eurasian populations.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11193-0",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11193-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127042/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines genomic evidence from southwestern Europe spanning 23 to 13 thousand years before present to trace population dynamics during the Last Glacial Maximum. It reveals a Franco-Iberian glacial refugium persisting through multiple climate shifts, with pulses of non-local ancestry from Siberian and Balko-Italian sources. The findings indicate long-distance connectivity but population fragility, while highlighting higher Neanderthal ancestry retention in this refugium compared to other Eurasian groups.\",\n  \"key_findings\": [\n    \"Early Franco-Iberian genomes show unexpected Siberian Ancient North Eurasian ancestry during the Last Glacial Maximum\",\n    \"Balko-Italian ancestry influxes occurred during Middle Magdalenian (19.2 kyr BP) and Upper Palaeolithic (14.2 kyr BP) climate upturns\",\n    \"Franco-Iberian populations retained higher Neanderthal ancestry compared to other ancient Eurasian groups\"\n  ],\n  \"scientific_significance\": \"The study demonstrates how glacial refugia in western Europe maintained genetic continuity despite climatic upheavals, revealing complex population dynamics and long-distance gene flow that shaped human ancestry in post-glacial Europe.\"\n}",
+        "parsed": {
+          "summary": "This study examines genomic evidence from southwestern Europe spanning 23 to 13 thousand years before present to trace population dynamics during the Last Glacial Maximum. It reveals a Franco-Iberian glacial refugium persisting through multiple climate shifts, with pulses of non-local ancestry from Siberian and Balko-Italian sources. The findings indicate long-distance connectivity but population fragility, while highlighting higher Neanderthal ancestry retention in this refugium compared to other Eurasian groups.",
+          "key_findings": [
+            "Early Franco-Iberian genomes show unexpected Siberian Ancient North Eurasian ancestry during the Last Glacial Maximum",
+            "Balko-Italian ancestry influxes occurred during Middle Magdalenian (19.2 kyr BP) and Upper Palaeolithic (14.2 kyr BP) climate upturns",
+            "Franco-Iberian populations retained higher Neanderthal ancestry compared to other ancient Eurasian groups"
+          ],
+          "scientific_significance": "The study demonstrates how glacial refugia in western Europe maintained genetic continuity despite climatic upheavals, revealing complex population dynamics and long-distance gene flow that shaped human ancestry in post-glacial Europe."
+        },
+        "elapsed_seconds": 25.0712,
+        "input_tokens": 733,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 986,
+        "model_eval_seconds": 19.8036,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43153282",
+        "title": "A transitional maturation stage marked by AXL and an interferon-stimulated gene signature in thymic XCR1+ dendritic cells coincides with altered Treg cell development and negative selection.",
+        "abstract": "NA: Thymic and peripheral type 1 conventional dendritic cells (cDC1s) undergo largely similar maturation programs, yet only thymic cDC1 maturation yields a tolerogenic, rather than immunogenic, outcome. The cellular stage and molecular mechanism underlying this divergence remain undefined. Here, we report that mouse thymic cDC1s harbor a transitional stage expressing high levels of receptor tyrosine kinase AXL in the process from immature to mature stages. Transcriptomic analysis revealed that a portion of interferon-stimulated genes (ISGs), which include genes previously classified as immunogenic ISGs, were transiently elevated in a transitional stage expressing high level of Axl mRNA. Inhibition of AXL signaling reduced the frequency of AXL+ fractions in cDC1s, and increased ISG subset expression within the residual AXL+ fractions. Moreover, AXL inhibition reduced the frequencies of thymic regulatory T cells (Tregs) and caspase-3-positive fraction in TCR-signaled thymocyte. Together, our data identify a transitional stage of thymic cDC1 maturation marked by the transient induction and AXL-dependent restraint of an immunogenic ISG program, a process that coincides with altered thymic Treg cell development and negative selection, suggesting that this regulatory step may contribute to the tolerogenic function of thymic cDC1s.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1093/jimmun/vkag325",
+        "doi_url": "https://doi.org/10.1093/jimmun/vkag325",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43153282/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of immunology (Baltimore, Md. : 1950)",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the maturation stage of thymic XCR1+ dendritic cells (cDC1s) that influences Treg cell development and negative selection. Using transcriptomic analysis and AXL signaling inhibition, researchers identified a transitional stage where high AXL expression transiently elevates immunogenic interferon-stimulated genes (ISGs). Inhibition of AXL reduced Treg cell frequencies and caspase-3-positive thymocytes, indicating that AXL-dependent restraint of ISG expression regulates tolerogenic cDC1 maturation.\",\n  \"key_findings\": [\n    \"Thymic cDC1s exhibit a transitional maturation stage marked by high AXL expression\",\n    \"AXL-dependent restraint of immunogenic ISG expression occurs transiently during this stage\",\n    \"AXL inhibition reduces thymic regulatory T cell frequencies and caspase-3-positive thymocytes\"\n  ],\n  \"scientific_significance\": \"This work identifies a molecular mechanism by which thymic dendritic cells establish tolerogenic function through transient AXL-mediated regulation of immunogenic interferon-stimulated genes during T cell development.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the maturation stage of thymic XCR1+ dendritic cells (cDC1s) that influences Treg cell development and negative selection. Using transcriptomic analysis and AXL signaling inhibition, researchers identified a transitional stage where high AXL expression transiently elevates immunogenic interferon-stimulated genes (ISGs). Inhibition of AXL reduced Treg cell frequencies and caspase-3-positive thymocytes, indicating that AXL-dependent restraint of ISG expression regulates tolerogenic cDC1 maturation.",
+          "key_findings": [
+            "Thymic cDC1s exhibit a transitional maturation stage marked by high AXL expression",
+            "AXL-dependent restraint of immunogenic ISG expression occurs transiently during this stage",
+            "AXL inhibition reduces thymic regulatory T cell frequencies and caspase-3-positive thymocytes"
+          ],
+          "scientific_significance": "This work identifies a molecular mechanism by which thymic dendritic cells establish tolerogenic function through transient AXL-mediated regulation of immunogenic interferon-stimulated genes during T cell development."
+        },
+        "elapsed_seconds": 24.4084,
+        "input_tokens": 761,
+        "output_tokens": 237,
+        "thoughts_tokens": null,
+        "total_tokens": 998,
+        "model_eval_seconds": 18.8379,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127043",
+        "title": "Consequences of molecularly induced reactive astrogliosis in vivo.",
+        "abstract": "NA: Astrocytes are glial cells that, through a complex cell biological response called reactive astrogliosis, are implicated in many human brain disorders1. Astrogliosis alters the functions of astrocytes, but how it contributes to central nervous system (CNS) dysfunction remains unclear. This is because the process invariably occurs alongside an underlying disease, which makes it difficult to disentangle cause and consequence. Here, to isolate the effects of reactive astrogliosis in vivo, we used astrocyte-specific expression of leucine-zipper-bearing kinase, a positive regulator of reactive astrogliosis2-4, in an approach we term molecularly induced reactive astrogliosis (MIRA). Striatal MIRA activated mTOR and STAT3 pathways, altered the phosphoproteome, upregulated GFAP and vimentin, triggered reactive-astrocyte molecular signatures, reconfigured astrocyte cell-cell interactions and led to morphological hypertrophy and physiological changes in astrocytes. Mice with striatal MIRA showed increased neuronal activity and ambulation, and impaired motor performance. Brain-wide MIRA-used as a model of diffuse neuroinflammation-induced further behavioural deficits that were indicative of CNS dysfunction, with accompanying molecular alterations related to heightened neuroimmune signalling, extracellular matrix remodelling and the downregulation of synaptic and metabolic gene programs. The molecular signatures of astrocytes with MIRA overlapped with those seen in human neurodegenerative disorders. In summary, we show that reactive astrogliosis-a process that is common to the pathogenesis of many CNS disorders-is sufficient to drive some molecular and cellular changes, neural circuit dysfunctions and behavioural deficits that accompany disease. The mechanisms uncovered could identify therapeutic strategies and targets for several CNS diseases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11316-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11316-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127043/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether reactive astrogliosis alone, without underlying disease, causes CNS dysfunction. Using astrocyte-specific induction of a reactive astrogliosis regulator (MIRA), researchers observed increased neuronal activity, motor deficits, and molecular changes including GFAP upregulation and altered signaling pathways. The findings demonstrate that reactive astrogliosis can independently drive neural circuit dysfunctions and behavioral impairments, with signatures overlapping human neurodegenerative conditions.\",\n  \"key_findings\": [\n    \"MIRA induced astrocyte hypertrophy and altered cell-cell interactions\",\n    \"MIRA caused increased neuronal activity and motor deficits\",\n    \"MIRA molecular signatures overlapped with human neurodegenerative disorders\"\n  ],\n  \"scientific_significance\": \"This work establishes reactive astrogliosis as a sufficient driver of neural circuit dysfunction and behavioral deficits, providing mechanistic insights relevant to neurodegenerative disease pathogenesis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether reactive astrogliosis alone, without underlying disease, causes CNS dysfunction. Using astrocyte-specific induction of a reactive astrogliosis regulator (MIRA), researchers observed increased neuronal activity, motor deficits, and molecular changes including GFAP upregulation and altered signaling pathways. The findings demonstrate that reactive astrogliosis can independently drive neural circuit dysfunctions and behavioral impairments, with signatures overlapping human neurodegenerative conditions.",
+          "key_findings": [
+            "MIRA induced astrocyte hypertrophy and altered cell-cell interactions",
+            "MIRA caused increased neuronal activity and motor deficits",
+            "MIRA molecular signatures overlapped with human neurodegenerative disorders"
+          ],
+          "scientific_significance": "This work establishes reactive astrogliosis as a sufficient driver of neural circuit dysfunction and behavioral deficits, providing mechanistic insights relevant to neurodegenerative disease pathogenesis."
+        },
+        "elapsed_seconds": 21.6638,
+        "input_tokens": 796,
+        "output_tokens": 193,
+        "thoughts_tokens": null,
+        "total_tokens": 989,
+        "model_eval_seconds": 15.3244,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43153532",
+        "title": "Immunotherapy-mediated Engagement of CD4+ T Cells, Including Regulatory T Cells, Induces Trogocytosis and Tumor Cell Killing.",
+        "abstract": "NA: Despite the transformative impact of current immunotherapy, over 50% of patients with advanced melanoma remain unresponsive to current treatments, with many responding patients still dying due to recurrence. Previous work demonstrated that combined radiotherapy (RT) and immunocytokine therapy (IC; anti-GD2 monoclonal antibody linked to IL-2) can eradicate established tumors and induce durable T cell-mediated immunological memory. In this study, we interrogated the specific T cell subsets required for the RT+IC-mediated antitumor and memory responses. Surprisingly, CD4+, but not CD8+, T cells were required for both primary tumor clearance and the establishment of memory. Mechanistic investigations revealed that upon IC-mediated engagement with the tumor, subsets of CD4+ T cells, including both Foxp3⁺ regulatory T cells (Tregs) and Foxp3- CD4+ T cells, trogocytosed GD2 from tumor cells, upregulated cytotoxic granules, and directly mediated tumor cell killing. These findings were validated across both murine models and human melanoma cell lines. These results demonstrate that Foxp3+ Tregs participate in IC-facilitated tumor engagement and exhibit cytotoxic activity alongside other CD4+ T cell populations that mediate direct tumor cytotoxicity, highlighting treatment-related functional heterogeneity of CD4+ T cell subsets.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1158/0008-5472.CAN-26-1796",
+        "doi_url": "https://doi.org/10.1158/0008-5472.CAN-26-1796",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43153532/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer research",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the role of CD4+ T cells in immunotherapy-induced tumor clearance and memory formation using radiotherapy combined with immunocytokine therapy (IC). The research found that CD4+ T cells, including regulatory T cells (Tregs), were essential for tumor eradication and memory responses, unlike CD8+ T cells. Mechanistic analysis showed that IC engagement triggered CD4+ T cells to trogocytose GD2 from tumor cells, upregulate cytotoxic granules, and directly kill tumor cells. These effects were confirmed in murine models and human melanoma cell lines.\",\n  \"key_findings\": [\n    \"CD4+ T cells, including regulatory T cells, are required for tumor clearance and memory responses in immunocytokine therapy\",\n    \"IC-mediated engagement induces CD4+ T cells to trogocytose GD: tumor cells and upregulate cytotoxic granules\",\n    \"Foxp3+ Tregs exhibit direct tumor cytotoxic activity alongside conventional CD4+ T cells\"\n  ],\n  \"scientific_significance\": \"The findings reveal that regulatory T cells can directly mediate tumor cell killing, challenging the traditional view of Tregs as immunosuppressive and highlighting functional heterogeneity within CD4+ T cell subsets during immunotherapy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the role of CD4+ T cells in immunotherapy-induced tumor clearance and memory formation using radiotherapy combined with immunocytokine therapy (IC). The research found that CD4+ T cells, including regulatory T cells (Tregs), were essential for tumor eradication and memory responses, unlike CD8+ T cells. Mechanistic analysis showed that IC engagement triggered CD4+ T cells to trogocytose GD2 from tumor cells, upregulate cytotoxic granules, and directly kill tumor cells. These effects were confirmed in murine models and human melanoma cell lines.",
+          "key_findings": [
+            "CD4+ T cells, including regulatory T cells, are required for tumor clearance and memory responses in immunocytokine therapy",
+            "IC-mediated engagement induces CD4+ T cells to trogocytose GD: tumor cells and upregulate cytotoxic granules",
+            "Foxp3+ Tregs exhibit direct tumor cytotoxic activity alongside conventional CD4+ T cells"
+          ],
+          "scientific_significance": "The findings reveal that regulatory T cells can directly mediate tumor cell killing, challenging the traditional view of Tregs as immunosuppressive and highlighting functional heterogeneity within CD4+ T cell subsets during immunotherapy."
+        },
+        "elapsed_seconds": 26.3139,
+        "input_tokens": 728,
+        "output_tokens": 271,
+        "thoughts_tokens": null,
+        "total_tokens": 999,
+        "model_eval_seconds": 21.1345,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127044",
+        "title": "Prion strain evolution across a species barrier viewed at molecular scale.",
+        "abstract": "NA: Mammalian prions cause transmissible neurodegenerative diseases, exist as distinct biological strains and can pass between species1. Recent structural studies established that prion strains are conformationally distinct fibrillar amyloid assemblies of misfolded cellular prion protein (PrPC)2-7. The conformational selection hypothesis proposed that the barrier limiting cross-species infection relates to the degree of overlap of prion conformations compatible with each mammalian PrPC sequence8,9. Where there is little or no overlap, and consequently a high transmission barrier, two non-mutually exclusive mechanisms were proposed: if prions constitute a cloud or quasispecies rather than a molecular clone, selection of a minor substrain from the ensemble with apparent strain change could result; alternatively, an entirely novel strain that is not present in the infecting ensemble could arise by conformational adaptation9,10. Here, using cryo-electron microscopy, we demonstrate that both mechanisms occur. Mice do not develop clinical disease after challenge with hamster Sc237 prions11,12, but serial passage in mice resulted in a novel prion strain (MRC3) that is fully pathogenic to both mice and hamsters. We show that prions constitute an ensemble and that novel folds can be generated on crossing a transmission barrier. Evolution of prion strains, in which the original templating prion leaves a recognizable structural fingerprint, allows the provenance of new prion strains to be determined with important implications for understanding the zoonotic potential of emerging animal prion diseases and for therapeutic strategies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11392-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11392-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127044/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates prion strain evolution across species barriers using cryo-electron microscopy. It demonstrates that hamster Sc237 prions, which do not cause disease in mice, undergo serial passage to generate a novel pathogenic strain (MRC3) that infects both mice and hamsters. The research confirms prions exist as conformational ensembles capable of generating new structural folds upon crossing species barriers, providing insights into zoonotic transmission risks and strain evolution mechanisms.\",\n  \"key_findings\": [\n    \"Hamster Sc237 prions fail to induce disease in mice but serial passage in mice produces a novel pathogenic strain (MRC3)\",\n    \"Prions function as conformational ensembles that can generate new structural folds when crossing species barriers\",\n    \"The original templating prion leaves a structural fingerprint enabling strain provenance determination\"\n  ],\n  \"scientific_significance\": \"This work establishes that prion strain evolution across species barriers involves conformational adaptation within ensembles, revealing a mechanism for generating novel strains that informs zoonotic disease risk assessment and therapeutic targeting.\"\n}",
+        "parsed": {
+          "summary": "This study investigates prion strain evolution across species barriers using cryo-electron microscopy. It demonstrates that hamster Sc237 prions, which do not cause disease in mice, undergo serial passage to generate a novel pathogenic strain (MRC3) that infects both mice and hamsters. The research confirms prions exist as conformational ensembles capable of generating new structural folds upon crossing species barriers, providing insights into zoonotic transmission risks and strain evolution mechanisms.",
+          "key_findings": [
+            "Hamster Sc237 prions fail to induce disease in mice but serial passage in mice produces a novel pathogenic strain (MRC3)",
+            "Prions function as conformational ensembles that can generate new structural folds when crossing species barriers",
+            "The original templating prion leaves a structural fingerprint enabling strain provenance determination"
+          ],
+          "scientific_significance": "This work establishes that prion strain evolution across species barriers involves conformational adaptation within ensembles, revealing a mechanism for generating novel strains that informs zoonotic disease risk assessment and therapeutic targeting."
+        },
+        "elapsed_seconds": 24.2108,
+        "input_tokens": 759,
+        "output_tokens": 232,
+        "thoughts_tokens": null,
+        "total_tokens": 991,
+        "model_eval_seconds": 18.5903,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43154261",
+        "title": "Intestinal Dosimetric Parameters Associated with Acute Graft-versus-Host Disease in Patients Receiving Total Marrow and Lymphoid Irradiation.",
+        "abstract": "PURPOSE: Acute graft-versus-host disease (aGvHD) is a cause of morbidity and mortality following allogeneic hematopoietic stem cell transplantation (HSCT). Conditioning regimens incorporating total body irradiation (TBI) were associated with higher rates and severity of aGvHD than chemotherapy-based approaches, with gastrointestinal (GI) radiation injury playing a pathogenic role. Total marrow and lymphoid irradiation (TMLI) is an alternative to TBI, selectively targeting bone marrow and lymphoid tissues while reducing dose exposure to organs at risk, particularly the GI tract. However, intestinal TMLI dosimetric parameters associated with aGvHD remain poorly defined. The purposes of this study were to evaluate the association between TMLI intestinal dosimetric parameters and grade ≥2 aGvHD, and to identify dose-volume levels as planning objectives for intestinal sparing.\nMETHODS AND MATERIALS: In this post-hoc analysis, 90 patients undergoing HSCT between August 2015 and April 2024 were analyzed. Conditioning consisted of TMLI followed by thiotepa, fludarabine, and cyclophosphamide, with CD34+ selected grafts and Treg/Tcon adoptive immunotherapy at a 2:1 ratio without post-transplant pharmacological immunosuppression. Dose-volume parameters were extracted for the whole intestine (GUT) and GI segments. ROC curve analysis analysed dosimetric parameters associated with grade ≥2 aGvHD.\nRESULTS: Grade ≥2 aGvHD developed in 25/ 90 patients (28%), with GI involvement in 88% of cases and a median onset of 38 days post-transplant. The dose-volume parameters associated with increased risk of aGvHD were D80cc >10.9 Gy, D120cc >10.3 Gy, and V11Gy >72.1 cc for the colon, and D80cc >11.8 Gy, D120cc >11.4 Gy, and V11Gy >165.8 cc for the GUT.\nCONCLUSIONS: Specific TMLI intestinal dosimetric parameters, particularly high-dose exposure to the colon and GUT, were associated with increased risk of grade ≥2 aGvHD. These findings suggested that the GI dose warranted attention during TMLI planning as it might contribute to triggering aGvHD. The identified dose levels may guide protocol refinement and prospective validation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.ijrobp.2026.11.037",
+        "doi_url": "https://doi.org/10.1016/j.ijrobp.2026.11.037",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43154261/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of radiation oncology, biology, physics",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated TMLI intestinal dosimetric parameters linked to acute graft-versus-host disease (aGvHD) in hematopoietic stem cell transplant recipients. Using a post-hoc analysis of 90 patients, it evaluated dose-volume metrics for the gut and colon. Results showed that higher D80cc, D120cc, and V11Gy thresholds in the colon and gut correlated with increased risk of grade ≥2 aGvHD. The findings suggest optimizing intestinal sparing during TMLI planning to mitigate aGvHD severity.\",\n  \"key_findings\": [\n    \"D80cc >10.9 Gy for the colon and D80cc >11.8 Gy for the gut increased grade ≥2 aGvHD risk\",\n    \"D120cc >10.3 Gy for the colon and D120cc >11.4 Gy for the gut were significant predictors\",\n    \"V11Gy >72.1 cc for the colon and V11Gy >165.8 cc for the gut correlated with higher aGvHD risk\"\n  ],\n  \"scientific_significance\": \"The study identifies specific intestinal dose-volume parameters that predict acute graft-versus-host disease severity, providing actionable metrics for improving radiation therapy planning in hematopoietic stem cell transplants.\"\n}",
+        "parsed": {
+          "summary": "This study investigated TMLI intestinal dosimetric parameters linked to acute graft-versus-host disease (aGvHD) in hematopoietic stem cell transplant recipients. Using a post-hoc analysis of 90 patients, it evaluated dose-volume metrics for the gut and colon. Results showed that higher D80cc, D120cc, and V11Gy thresholds in the colon and gut correlated with increased risk of grade ≥2 aGvHD. The findings suggest optimizing intestinal sparing during TMLI planning to mitigate aGvHD severity.",
+          "key_findings": [
+            "D80cc >10.9 Gy for the colon and D80cc >11.8 Gy for the gut increased grade ≥2 aGvHD risk",
+            "D120cc >10.3 Gy for the colon and D120cc >11.4 Gy for the gut were significant predictors",
+            "V11Gy >72.1 cc for the colon and V11Gy >165.8 cc for the gut correlated with higher aGvHD risk"
+          ],
+          "scientific_significance": "The study identifies specific intestinal dose-volume parameters that predict acute graft-versus-host disease severity, providing actionable metrics for improving radiation therapy planning in hematopoietic stem cell transplants."
+        },
+        "elapsed_seconds": 34.4364,
+        "input_tokens": 995,
+        "output_tokens": 292,
+        "thoughts_tokens": null,
+        "total_tokens": 1287,
+        "model_eval_seconds": 25.0044,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127045",
+        "title": "Generation and measurement of rarefaction shock waves in dense vapours.",
+        "abstract": "NA: Gas dynamics is a mature science, yet some of its questions still remain unanswered. In 1942, Hans Bethe treated the general theory of shock waves1. In 1946, Yakov Zel'dovich independently addressed the same subject2,3. Both highlighted that rarefaction shock waves may form in fluids featuring large heat capacity, in thermodynamic states close to the vapour-liquid critical point. This is impossible for any other fluid, including air or steam. In the 1970s, Philip Thompson refined the theory and initiated the systematic study of nonclassical gas dynamics4,5, but experimental evidence remained elusive. Here we document the discovery of rarefaction shock waves, and therefore of nonclassical gas dynamics, through experiments with a special Ludwieg tube filled with the dense vapour of siloxane D6, a light silicone oil, at high temperature and pressure. The pressure discontinuity was measured, and the shock-wave speed is supersonic, as prescribed by theory. Experimental results are repeatable and comply with several theoretical requirements. Rarefaction shock waves may be exploited in industrial processes, such as the production of micro-particles using the organic fluid as solvent6,7, and the design of shock-less micro organic Rankine cycle turbines and of turbo expanders for large industrial heat pumps8-10. This knowledge also substantiates studies about astrophysical plasmas11,12, and is the cornerstone for future experimental investigations on other nonclassical phenomena, such as compression fans, mixed-wave fields, effects on boundary layers, and unconventional mixed waves in vapour-liquid flows13.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11310-z",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11310-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127045/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the experimental generation and measurement of rarefaction shock waves in dense vapors, addressing a long-standing gap in gas dynamics. Using a specialized Ludwieg tube with siloxane D6 vapor under high temperature and pressure, researchers observed supersonic shock-wave speeds consistent with theoretical predictions. The findings confirm nonclassical gas dynamics phenomena, with potential applications in industrial micro-particle production and heat pump systems, while supporting astrophysical plasma research.\",\n  \"key_findings\": [\n    \"Rarefaction shock waves were generated and measured in dense siloxane D6 vapor using a Ludw: tube\",\n    \"The shock-wave speed was supersonic, aligning with theoretical predictions for nonclassical gas dynamics\",\n    \"The results support industrial applications in micro-particle production and heat pump systems\"\n  ],\n  \"scientific_significance\": \"The experimental validation of rarefaction shock waves in dense vapors provides critical evidence for nonclassical gas dynamics, resolving a theoretical prediction from the 1940s that had remained unobserved experimentally.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the experimental generation and measurement of rarefaction shock waves in dense vapors, addressing a long-standing gap in gas dynamics. Using a specialized Ludwieg tube with siloxane D6 vapor under high temperature and pressure, researchers observed supersonic shock-wave speeds consistent with theoretical predictions. The findings confirm nonclassical gas dynamics phenomena, with potential applications in industrial micro-particle production and heat pump systems, while supporting astrophysical plasma research.",
+          "key_findings": [
+            "Rarefaction shock waves were generated and measured in dense siloxane D6 vapor using a Ludw: tube",
+            "The shock-wave speed was supersonic, aligning with theoretical predictions for nonclassical gas dynamics",
+            "The results support industrial applications in micro-particle production and heat pump systems"
+          ],
+          "scientific_significance": "The experimental validation of rarefaction shock waves in dense vapors provides critical evidence for nonclassical gas dynamics, resolving a theoretical prediction from the 1940s that had remained unobserved experimentally."
+        },
+        "elapsed_seconds": 23.8001,
+        "input_tokens": 773,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 995,
+        "model_eval_seconds": 17.8686,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43154306",
+        "title": "Emerging insights into the role of the tumor microenvironment in prostate cancer: Molecular mechanisms and therapeutic targeting.",
+        "abstract": "NA: Prostate cancer (PCa) is one of the most common malignancies and a leading cause of cancer-related deaths among men. The treatment landscape of metastatic hormone sensitive prostate cancer patients has evolved significantly, with both ADT and ARPI (doublet therapy) and ADT, ARPI and docetaxel (triplet therapy). Although many patients are cured or experience an indolent disease course, a subset eventually progresses towards the aggressive castration-resistant prostate cancer (CRPC) stage, with limited therapeutic options. Thereby, unraveling molecular mechanisms involved in PCa development and progression could increase patients' treatment strategies. The tumor microenvironment (TME), an ecosystem comprising tumor cells, immune cells, stromal cells and tumor-associated microbiota, promotes tumor growth and progression by influencing cancer cell proliferation, metastasis and drug resistance. Specifically, the PCa microenvironment is characterized by infiltrating exhausted cytotoxic CD8+ T lymphocytes (CTLs) together with abundant populations of helper CD4+ T (Th) cells, regulatory CD4+ T (Tregs) cells, myeloid-derived suppressor cells (MDSCs), M2-type macrophages, natural killer cells (NKs), cancer-associated fibroblasts (CAFs), cancer-associated adipocytes (CAAs) and microbial cells. This review explores the molecular mechanisms involved in the intricate bidirectional communication between PCa cells and the surrounding TME, elucidating how this interaction contributes to tumor progression. Emerging therapeutic strategies targeting the pathological interplay between PCa and TME are examined for their potential to improve personalized treatment outcomes.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.critrevonc.2026.105758",
+        "doi_url": "https://doi.org/10.1016/j.critrevonc.2026.105758",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43154306/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Critical reviews in oncology/hematology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines molecular mechanisms and therapeutic targeting within the prostate cancer tumor microenvironment (TME). It highlights how TME components like exhausted CD8+ T cells, Tregs, MDSCs, M2 macrophages, CAFs, and microbial cells interact with prostate cancer cells to drive progression and therapy resistance. The study identifies emerging strategies to target these interactions for improved treatment outcomes in castration-resistant prostate cancer.\",\n  \"key_findings\": [\n    \"Prostate cancer microenvironment features exhausted cytotoxic T cells and immunosuppressive cell populations\",\n    \"Tumor microenvironment interactions promote castration-resistant prostate cancer progression and drug resistance\",\n    \"Emerging therapeutic approaches target TME-cancer cell crosstalk to enhance treatment efficacy\"\n  ],\n  \"scientific_significance\": \"This review provides critical insights into how prostate cancer tumor microenvironment dynamics influence disease progression and therapeutic resistance, advancing understanding of mechanisms that could inform next-generation immunotherapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review examines molecular mechanisms and therapeutic targeting within the prostate cancer tumor microenvironment (TME). It highlights how TME components like exhausted CD8+ T cells, Tregs, MDSCs, M2 macrophages, CAFs, and microbial cells interact with prostate cancer cells to drive progression and therapy resistance. The study identifies emerging strategies to target these interactions for improved treatment outcomes in castration-resistant prostate cancer.",
+          "key_findings": [
+            "Prostate cancer microenvironment features exhausted cytotoxic T cells and immunosuppressive cell populations",
+            "Tumor microenvironment interactions promote castration-resistant prostate cancer progression and drug resistance",
+            "Emerging therapeutic approaches target TME-cancer cell crosstalk to enhance treatment efficacy"
+          ],
+          "scientific_significance": "This review provides critical insights into how prostate cancer tumor microenvironment dynamics influence disease progression and therapeutic resistance, advancing understanding of mechanisms that could inform next-generation immunotherapeutic strategies."
+        },
+        "elapsed_seconds": 21.5914,
+        "input_tokens": 775,
+        "output_tokens": 202,
+        "thoughts_tokens": null,
+        "total_tokens": 977,
+        "model_eval_seconds": 15.8412,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127046",
+        "title": "Quantum simulation of the Dicke model in a two-dimensional ion crystal.",
+        "abstract": "NA: Quantum many-body systems driven far from equilibrium can exhibit phase transitions, chaos and entanglement, but examining these phenomena in large, nearly closed systems remains challenging1,2. The Dicke model, which couples an ensemble of two-level systems collectively to a single bosonic mode, provides a fundamental framework for exploring these phenomena in light-matter interactions3,4. Here we show that a two-dimensional crystal of approximately 100 trapped ions realizes this model and accesses integrable dynamical phase transitions, signatures of chaotic dynamics and fluctuation-driven spin-phonon excitation growth. Adiabatic elimination of the vibrational mode reveals ferromagnetic and paramagnetic dynamical spin phases, whereas strong spin-phonon coupling produces irregular trajectories and local relaxation consistent with quantum thermalization. Following a quench from an unstable fixed point, correlated excitation growth precedes generalized vacuum Rabi collapses and revivals; calibrated calculations identify two-mode squeezing 2.6 dB below the standard quantum limit (SQL), supported by reconstruction from spin measurements. By connecting collective dynamical instabilities to experimentally accessible signatures of quantum correlations, these results establish large ion crystals as a scalable platform for investigating non-equilibrium light-matter dynamics and generating resources for quantum-enhanced sensing5,6.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11346-1",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11346-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127046/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates quantum many-body dynamics in a two-dimensional ion crystal using the Dic. The researchers realized the Dicke model with ~100 trapped ions, observing integrable phase transitions, chaotic dynamics, and spin-phonon excitation growth. Adiabatic elimination revealed ferromagnetic and paramagnetic spin phases, while strong coupling produced irregular trajectories and thermalization. Post-quench dynamics showed correlated excitation growth, vacuum Rabi collapses, and two-mode squeezing 2.6 dB below SQL.\",\n  \"key_findings\": [\n    \"Observation of integrable dynamical phase transitions in a 2D ion crystal implementing the Dicke model\",\n    \"Adiabatic elimination revealed ferromagnetic and paramagnetic dynamical spin phases\",\n    \"Post-quench dynamics exhibited correlated excitation growth, vacuum Rabi collapses, and two-mode squeezing 2.6 dB below SQL\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a scalable platform for studying non-equilibrium light-matter dynamics and quantum correlations in large quantum systems.\"\n}",
+        "parsed": {
+          "summary": "This study investigates quantum many-body dynamics in a two-dimensional ion crystal using the Dic. The researchers realized the Dicke model with ~100 trapped ions, observing integrable phase transitions, chaotic dynamics, and spin-phonon excitation growth. Adiabatic elimination revealed ferromagnetic and paramagnetic spin phases, while strong coupling produced irregular trajectories and thermalization. Post-quench dynamics showed correlated excitation growth, vacuum Rabi collapses, and two-mode squeezing 2.6 dB below SQL.",
+          "key_findings": [
+            "Observation of integrable dynamical phase transitions in a 2D ion crystal implementing the Dicke model",
+            "Adiabatic elimination revealed ferromagnetic and paramagnetic dynamical spin phases",
+            "Post-quench dynamics exhibited correlated excitation growth, vacuum Rabi collapses, and two-mode squeezing 2.6 dB below SQL"
+          ],
+          "scientific_significance": "This work demonstrates a scalable platform for studying non-equilibrium light-matter dynamics and quantum correlations in large quantum systems."
+        },
+        "elapsed_seconds": 22.2506,
+        "input_tokens": 694,
+        "output_tokens": 224,
+        "thoughts_tokens": null,
+        "total_tokens": 918,
+        "model_eval_seconds": 17.4917,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43154506",
+        "title": "Periweaning education of FoxP3-expressing cells establishes long-lived and divergent cell fates.",
+        "abstract": "NA: Long-lived regulatory T cells (Tregs) that develop around weaning are important for oral tolerance later in life. While this \"periweaning\" time is correlated with key factors that promote Treg development, the fate of these cells - or the fate of Tregs that develop earlier, during the \"neonatal\" time - in adulthood is unclear. By tracking ovalbumin-specific endogenous and transferred cells, we found periweaning antigen introduction increased Treg cell persistence in the colon in a cell-extrinsic manner. To further examine whether this developmental timing also shapes the long-term fate of the broader Treg cell population, we used Foxp3eGFP-ERT2-CreROSAlsl-tdTomato mice to constitutively label FoxP3-expressing cells during neonatal and periweaning timepoints. Periweaning-labeled Tregs comprised a greater proportion of the adult colonic Treg compartment than neonatal-labeled Tregs. Using paired single-cell-RNA sequencing and TCR-sequencing, we found periweaning-derived FoxP3+ cells differentiated into T follicular helper cells as well as RORγt+ Tregs, conventional Tregs, and an intermediate Foxp3-expressing Th17 population. Although FoxP3+ cells labeled during the neonatal period contributed to the T follicular helper cell population, only periweaning depletion - using diphtheria-toxin in Foxp3-DTR mice - significantly reduced their proportion in the Peyer's patches, suggesting that the contribution of Tregs to this population is developmentally regulated and long-lived. Overall, these data show that the timing of antigen exposure during postnatal development shapes Treg persistence and fate within the intestine.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.mucimm.2026.100441",
+        "doi_url": "https://doi.org/10.1016/j.mucimm.2026.100441",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43154506/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Mucosal immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how postnatal antigen exposure timing influences regulatory T cell (Treg) development and long-term fate. Using FoxP3-eGFP-ERT2-CreROSAlsl-tdTomato mice to label cells at neonatal and periweaning stages, researchers tracked Treg persistence and differentiation. They found periweaning antigen exposure increased colonic Treg longevity and generated diverse fates, including T follicular helper cells, RORγt+ Tregs, conventional Tregs, and an intermediate Foxp3+ Th17 population. Neonatal Tregs contributed to T follicular helper cells but were less persistent.\",\n  \"key_findings\": [\n    \"Periweaning antigen exposure enhances colonic Treg persistence compared to neonatal development.\",\n    \"Periweaning-derived Tregs differentiate into multiple fates, including T follicular helper cells, RORγt+ Tregs, conventional Tregs, and an intermediate Foxp3+ Th17 population.\",\n    \"Neonatal Tregs contribute to T follicular helper cells but are less persistent than periweaning-derived Tregs.\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that developmental timing of antigen exposure critically shapes long-term Treg fate and persistence in the intestine, revealing a mechanism for postnatal immune tolerance establishment.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how postnatal antigen exposure timing influences regulatory T cell (Treg) development and long-term fate. Using FoxP3-eGFP-ERT2-CreROSAlsl-tdTomato mice to label cells at neonatal and periweaning stages, researchers tracked Treg persistence and differentiation. They found periweaning antigen exposure increased colonic Treg longevity and generated diverse fates, including T follicular helper cells, RORγt+ Tregs, conventional Tregs, and an intermediate Foxp3+ Th17 population. Neonatal Tregs contributed to T follicular helper cells but were less persistent.",
+          "key_findings": [
+            "Periweaning antigen exposure enhances colonic Treg persistence compared to neonatal development.",
+            "Periweaning-derived Tregs differentiate into multiple fates, including T follicular helper cells, RORγt+ Tregs, conventional Tregs, and an intermediate Foxp3+ Th17 population.",
+            "Neonatal Tregs contribute to T follicular helper cells but are less persistent than periweaning-derived Tregs."
+          ],
+          "scientific_significance": "This work demonstrates that developmental timing of antigen exposure critically shapes long-term Treg fate and persistence in the intestine, revealing a mechanism for postnatal immune tolerance establishment."
+        },
+        "elapsed_seconds": 29.1898,
+        "input_tokens": 803,
+        "output_tokens": 277,
+        "thoughts_tokens": null,
+        "total_tokens": 1080,
+        "model_eval_seconds": 22.7644,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127047",
+        "title": "Biotic facilitation drives forest expansion in a Congo Basin rainforest-savanna mosaic.",
+        "abstract": "NA: The expansion of rainforests into savannas is often attributed to large-scale shifts in abiotic drivers1-3. However, observed rates of forest expansion in many ecosystems are appreciably faster than abiotically driven expansion from the forest edge would singularly predict4,5. Consequently, questions arise regarding how forest plants reach, establish and survive in savannas that undergo frequent disturbance, which favours savanna stability1,2,6,7. Biotic interactions that enable seed transport and improved conditions for growth could provide a mechanistic underpinning of forest plant survival and recruitment into savannas8,9. However, such interactions have been challenging to integrate with abiotic drivers or to study at broad scales. Here we show that rainforest expansion in Odzala-Kokoua National Park, Republic of the Congo, is driven by biotic interactions that lead to thicket nucleation, which is seemingly aided by animal-mediated seed dispersal. Plant-plant facilitation then leads to enhanced woody growth in thickets and a reduction in tree susceptibility to fire. These fine-scale facilitative interactions create self-reinforcing feedback loops that enable rainforest trees to persist and ultimately drive an emergent, landscape-scale conversion of savanna to forest. Our results suggest that once environmental conditions favour forests over savannas, biotic interactions, rather than abiotic drivers, shape the transition from savanna to rainforest and lead to rapidly accelerating rates of forest expansion.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11347-0",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11347-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127047/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how rainforest expansion occurs in Congo Basin savanna-forest mosaics, addressing whether biotic interactions accelerate forest growth beyond abiotic predictions. Researchers analyzed Odzala-Kokoua National Park to identify mechanisms enabling forest plant survival in disturbed savannas. Findings indicate animal-mediated seed dispersal facilitates thicket nucleation, which enhances woody growth and reduces tree fire susceptibility. These biotic interactions create self-reinforcing feedback loops that drive rapid landscape-scale forest expansion when environmental conditions favor forests.\",\n  \"key_findings\": [\n    \"Animal-mediated seed dispersal enables thicket nucleation in savannas\",\n    \"Plant-plant facilitation increases woody growth and reduces tree fire susceptibility\",\n    \"Biotic interactions create self-rein:reinforcing feedback loops driving rapid forest expansion\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that biotic interactions, rather than abiotic drivers, can accelerate forest expansion in savanna-forest mosaics when environmental conditions favor forests.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how rainforest expansion occurs in Congo Basin savanna-forest mosaics, addressing whether biotic interactions accelerate forest growth beyond abiotic predictions. Researchers analyzed Odzala-Kokoua National Park to identify mechanisms enabling forest plant survival in disturbed savannas. Findings indicate animal-mediated seed dispersal facilitates thicket nucleation, which enhances woody growth and reduces tree fire susceptibility. These biotic interactions create self-reinforcing feedback loops that drive rapid landscape-scale forest expansion when environmental conditions favor forests.",
+          "key_findings": [
+            "Animal-mediated seed dispersal enables thicket nucleation in savannas",
+            "Plant-plant facilitation increases woody growth and reduces tree fire susceptibility",
+            "Biotic interactions create self-rein:reinforcing feedback loops driving rapid forest expansion"
+          ],
+          "scientific_significance": "This work demonstrates that biotic interactions, rather than abiotic drivers, can accelerate forest expansion in savanna-forest mosaics when environmental conditions favor forests."
+        },
+        "elapsed_seconds": 22.6938,
+        "input_tokens": 737,
+        "output_tokens": 215,
+        "thoughts_tokens": null,
+        "total_tokens": 952,
+        "model_eval_seconds": 17.2504,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43155143",
+        "title": "Multi-omic paired analysis reveals chemotherapy-associated immunosuppressive changes and therapeutic insights in recurrent endometrial carcinoma.",
+        "abstract": "NA: Combination chemotherapy with immune checkpoint blockade has reshaped the treatment landscape for recurrent endometrial carcinoma (EC). However, subgroup analyses have demonstrated limited efficacy in patients previously treated with platinum-based adjuvant chemotherapy. To investigate how prior adjuvant chemotherapy affects the tumor microenvironment (TME) at recurrence, we analyzed 32 matched primary-recurrent EC pairs by performing multi-omic profiling in 20 pairs and multiplex immunohistochemistry (mIHC) in all cases. Recurrent tumors with prior platinum-based adjuvant chemotherapy exhibited increased variant allele frequencies of mutations in MYC signaling-related genes, with enrichment of glycolysis, regulatory T (Treg) cells, and M2 macrophage polarization. mIHC demonstrated increased Treg-cell infiltration and the M2/M1 macrophage ratio in recurrent tumors compared with matched primary tumors. Moreover, progression-free survival after recurrence correlated more strongly with the TME of recurrent tumors than with that of the primary tumors. Platinum-based adjuvant chemotherapy is associated with the emergence of immunosuppressive TME features in recurrent EC.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41698-026-01668-8",
+        "doi_url": "https://doi.org/10.1038/s41698-026-01668-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43155143/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "NPJ precision oncology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how prior platinum-based adjuvant chemotherapy impacts the tumor microenvironment in recurrent endometrial carcinoma. Using multi-omic profiling and multiplex immunohistochemistry on 32 matched primary-recurrent tumor pairs, researchers found recurrent tumors exhibited increased MYC signaling mutations, glycolysis upregulation, and immunosuppressive features like Treg cell infiltration and M2 macrophage polarization. Progression-free survival correlated more strongly with recurrent tumor TME characteristics than primary tumors, suggesting chemotherapy-induced immunosuppression may limit immune checkpoint blockade efficacy in this cancer type.\",\n  \"key_findings\": [\n    \"Recurrent tumors with prior platinum-based adjuvant chemotherapy showed increased variant allele frequencies in MYC signaling-related genes\",\n    \"Enhanced glycolysis and immunosuppressive Treg cell infiltration, M2 macrophage polarization were observed in recurrent tumors\",\n    \"Progression-free survival after recurrence was more strongly associated with recurrent tumor microenvironment features than primary tumor features\"\n  ],\n  \"scientific_significance\": \"This work identifies chemotherapy-induced immunosuppressive tumor microenvironment alterations in recurrent endometrial carcinoma, providing mechanistic insights for improving immunotherapy responses in platinum-treated patients.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how prior platinum-based adjuvant chemotherapy impacts the tumor microenvironment in recurrent endometrial carcinoma. Using multi-omic profiling and multiplex immunohistochemistry on 32 matched primary-recurrent tumor pairs, researchers found recurrent tumors exhibited increased MYC signaling mutations, glycolysis upregulation, and immunosuppressive features like Treg cell infiltration and M2 macrophage polarization. Progression-free survival correlated more strongly with recurrent tumor TME characteristics than primary tumors, suggesting chemotherapy-induced immunosuppression may limit immune checkpoint blockade efficacy in this cancer type.",
+          "key_findings": [
+            "Recurrent tumors with prior platinum-based adjuvant chemotherapy showed increased variant allele frequencies in MYC signaling-related genes",
+            "Enhanced glycolysis and immunosuppressive Treg cell infiltration, M2 macrophage polarization were observed in recurrent tumors",
+            "Progression-free survival after recurrence was more strongly associated with recurrent tumor microenvironment features than primary tumor features"
+          ],
+          "scientific_significance": "This work identifies chemotherapy-induced immunosuppressive tumor microenvironment alterations in recurrent endometrial carcinoma, providing mechanistic insights for improving immunotherapy responses in platinum-treated patients."
+        },
+        "elapsed_seconds": 24.4624,
+        "input_tokens": 670,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 923,
+        "model_eval_seconds": 20.0851,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127048",
+        "title": "Condensate dynamics drive adaptive METTL3 inhibitor resistance.",
+        "abstract": "NA: The RNA methyltransferase METTL3 installs N6-methyladenosine (m6A) on mRNA1,2 and is an emerging therapeutic target in cancer3-9. However, how cells fundamentally and dynamically respond to disruption of the m6A RNA methylation machinery and what drives resistance to the catalytic inhibition of METTL310,11 remains unclear. Here, using genome-wide CRISPR sensitization and resistance screens, we identify the nuclear m6A reader YTHDC1 as a key determinant of METTL3 inhibitor response. YTHDC1 loss markedly sensitizes cancer cells to METTL3 inhibition, whereas its overexpression confers resistance. Catalytic blockade of METTL3 reduces the biophysical dynamics of YTHDC1 condensates in sensitive cancer models and patient samples, whereas healthy human blood cells retain dynamic condensates and intrinsically resistant cancers remain static. Integrated direct RNA nanopore m6A mapping, individual-nucleotide-resolution ultraviolet cross-linking and immunoprecipitation (iCLIP) and quantitative proteomics reveal residual m6A, enhanced YTHDC1 binding on transcripts and YTHDC1-driven restoration of METTL3, MYC and BCL2 programs in response to METTL3 inhibition. Therapeutically, co-targeting with a newly developed YTHDC1 inhibitor or the clinically approved BCL2 inhibitor venetoclax synergistically enhances METTL3-inhibitor efficacy in vitro and in vivo in clinically relevant models. Together, these findings identify an adaptive reorganization of the m6A machinery. The YTHDC1 pathway and its condensate state act as candidate biomarkers and enhancers of therapeutic efficacy in METTL3-targeted cancers.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11357-y",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11357-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127048/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates cellular resistance mechanisms to METTL3 inhibitors, which target RNA methylation. Using CRISPR screens and multi-omics approaches, researchers identified YTHDC1, an m6A reader protein, as critical for resistance. Inhibiting METTL3 reduces YTHDC1 condensate dynamics in cancer cells, while overexpression confers resistance. The findings reveal residual m6A, enhanced YTHDC1 binding, and restored oncogenic pathways, suggesting YTHDC1 inhibition could synergize with METTL3 inhibitors for improved cancer therapy.\",\n  \"key_findings\": [\n    \"YTHDC1 loss sensitizes cancer cells to METTL3 inhibition\",\n    \"METTL3 blockade reduces YTHDC1 condensate dynamics in sensitive models\",\n    \"Co-targeting YTHDC1 with BCL2 inhibitors synergistically enhances METTL3 inhibitor efficacy\"\n  ],\n  \"scientific_significance\": \"The study establishes YTHDC1 condensate dynamics as a key adaptive mechanism driving resistance to METTL3 inhibitors, providing a mechanistic basis for biomarker development and combination therapies in m6A-targeted cancer treatment.\"\n}",
+        "parsed": {
+          "summary": "This study investigates cellular resistance mechanisms to METTL3 inhibitors, which target RNA methylation. Using CRISPR screens and multi-omics approaches, researchers identified YTHDC1, an m6A reader protein, as critical for resistance. Inhibiting METTL3 reduces YTHDC1 condensate dynamics in cancer cells, while overexpression confers resistance. The findings reveal residual m6A, enhanced YTHDC1 binding, and restored oncogenic pathways, suggesting YTHDC1 inhibition could synergize with METTL3 inhibitors for improved cancer therapy.",
+          "key_findings": [
+            "YTHDC1 loss sensitizes cancer cells to METTL3 inhibition",
+            "METTL3 blockade reduces YTHDC1 condensate dynamics in sensitive models",
+            "Co-targeting YTHDC1 with BCL2 inhibitors synergistically enhances METTL3 inhibitor efficacy"
+          ],
+          "scientific_significance": "The study establishes YTHDC1 condensate dynamics as a key adaptive mechanism driving resistance to METTL3 inhibitors, providing a mechanistic basis for biomarker development and combination therapies in m6A-targeted cancer treatment."
+        },
+        "elapsed_seconds": 25.3707,
+        "input_tokens": 789,
+        "output_tokens": 242,
+        "thoughts_tokens": null,
+        "total_tokens": 1031,
+        "model_eval_seconds": 19.1327,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43155490",
+        "title": "TGF-β1 signaling in Crohn's disease.",
+        "abstract": "NA: Crohn's disease (CD), a chronic inflammatory disorder of the gastrointestinal tract, arises from the intricate interplay among genetic predisposition, environmental triggers, and gut microbial communities. Transforming growth factor β1 (TGF-β1) signaling plays crucial roles in modulating intestinal microbiota, immune responses, tissue fibrosis, and colitis-associated cancer (CAC) development in CD patients. TGF-β1 functions as a key immune regulator by modulating T-cell differentiation, particularly influencing Th17 and regulatory T (Treg) cells, which are central to the inflammatory processes in CD. Smad7 overexpression has been reported in the inflamed mucosa of active CD patients, where it may disrupt TGF-β1 signaling and impair immune tolerance, thereby contributing to persistent inflammation, dysbiosis, and a compromised intestinal barrier. Further, TGF-β1 promotes fibrosis through multiple mechanisms, including canonical (Smad-dependent) and non-canonical (non-Smad) signaling pathways, epithelial-to-mesenchymal transition and endothelial-to-mesenchymal transition, and downstream cytokines associated microenvironment. However, the dual role of TGF-β1 in CAC remains unclear. Although it appears to suppress tumor development in the early stages, it may contribute to cancer progression in later stages. To clarify the multifaceted roles of TGF-β1 across the CD continuum, this review summarizes the latest understanding of TGF-β1 signaling in CD, including its roles in immune modulation, microbiota interaction, fibrosis, and CAC progression, as well as potential therapeutic approaches targeting these pathways.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s10020-026-01639-6",
+        "doi_url": "https://doi.org/10.1186/s10020-026-01639-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43155490/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Molecular medicine (Cambridge, Mass.)",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines TGF-β1 signaling in Crohn's disease (CD), focusing on its roles in immune regulation, microbiota interactions, fibrosis, and colitis-associated cancer (CAC). It highlights Smad7 overexpression in active CD inflammation, which disrupts TGF-β1 signaling and impairs immune tolerance. The study clarifies TGF-β1's dual role in CAC progression, noting its potential tumor-suppressive effects early but possible pro-tumorigenic actions later. The findings emphasize TGF-β1's complex contributions to CD pathophysiology and therapeutic targeting opportunities.\",\n  \"key_findings\": [\n    \"Smad7 overexpression in active CD mucosa disrupts TGF-β1 signaling and compromises immune tolerance\",\n    \"TGF-β1 exhibits dual roles in CAC: early tumor suppression and potential late-stage pro-tumorigenic effects\",\n    \"TGF-β1 modulates Th17 and Treg cell differentiation, influencing intestinal inflammation and dysbiosis\"\n  ],\n  \"scientific_significance\": \"This review clarifies TGF-β1's multifaceted contributions to Crohn's disease pathogenesis, providing a foundation for targeted therapeutic strategies addressing immune dysregulation, fibrosis, and cancer progression.\"\n}",
+        "parsed": {
+          "summary": "This review examines TGF-β1 signaling in Crohn's disease (CD), focusing on its roles in immune regulation, microbiota interactions, fibrosis, and colitis-associated cancer (CAC). It highlights Smad7 overexpression in active CD inflammation, which disrupts TGF-β1 signaling and impairs immune tolerance. The study clarifies TGF-β1's dual role in CAC progression, noting its potential tumor-suppressive effects early but possible pro-tumorigenic actions later. The findings emphasize TGF-β1's complex contributions to CD pathophysiology and therapeutic targeting opportunities.",
+          "key_findings": [
+            "Smad7 overexpression in active CD mucosa disrupts TGF-β1 signaling and compromises immune tolerance",
+            "TGF-β1 exhibits dual roles in CAC: early tumor suppression and potential late-stage pro-tumorigenic effects",
+            "TGF-β1 modulates Th17 and Treg cell differentiation, influencing intestinal inflammation and dysbiosis"
+          ],
+          "scientific_significance": "This review clarifies TGF-β1's multifaceted contributions to Crohn's disease pathogenesis, providing a foundation for targeted therapeutic strategies addressing immune dysregulation, fibrosis, and cancer progression."
+        },
+        "elapsed_seconds": 27.3273,
+        "input_tokens": 772,
+        "output_tokens": 268,
+        "thoughts_tokens": null,
+        "total_tokens": 1040,
+        "model_eval_seconds": 21.4682,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127049",
+        "title": "Expanding the lexicon of composite elements in the gene regulatory code.",
+        "abstract": "NA: Cis-regulatory sequences in metazoan genomes contain elaborate combinations of transcription factor (TF) motifs, and DNA binding by sequence-specific TFs initiates the decoding of regulatory information to enable control of gene expression1-5. Simple TF motifs have been extensively catalogued3,6, yet promoters and enhancers contain context-dependent motif combinations whose regulatory syntax remains challenging to decipher2,5. Stereospecific arrangements of simple motifs constitute composite elements (CEs) that enhance DNA-protein interaction specificity and enable combinatorial regulatory logic7-12, but their prevalence and functional diversity remain underexplored12,13. Here, by integrating genome-scale computational discovery (CEseek) with customized massively parallel reporter assays14, we show that CEs comprise an extensive, cell-type-specific higher-order lexicon of the gene regulatory code, including activating, repressing and configuration-dependent elements corroborated by coincident and/or cooperative TF binding in vivo and in vitro. A deep learning model, genome regulatory analysis of simple and composite transcriptional elements (GRACE), trained on massively parallel reporter assay data at single-nucleotide resolution, learns the CE lexicon and predicts activities of variants and alternative stereospecific CE configurations that were not included in the experimental design. Comparative analysis with other sequence-to-function models trained on orthogonal modalities15,16 demonstrates convergence within the CE lexicon while resolving how individual motifs contribute to transcription versus chromatin accessibility. The expanded lexicon enables CE-aware predictions and mechanistic interpretation of disease-associated non-coding variants, moving regulatory annotation beyond isolated motifs towards a higher-order grammar of gene regulation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11356-z",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11356-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127049/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the prevalence and functional diversity of composite elements (CEs) in metazoan gene regulatory sequences. Using genome-scale computational discovery (CEseek) integrated with massively parallel reporter assays, researchers identified a cell-type-specific lexicon of CEs that govern combinatorial regulatory logic. The deep learning model GRACE predicts CE activities and variants, demonstrating how motif combinations influence transcription and chromatin accessibility. The findings advance regulatory annotation by integrating higher-order regulatory syntax with disease variant analysis.\",\n  \"key_findings\": [\n    \"Composite elements (CEs) constitute a cell-type-specific lex: activating, repressing, and configuration-dependent regulatory units\",\n    \"Deep learning model GRACE predicts CE variant activities and alternative configurations not initially designed in experiments\",\n    \"CEs integrate transcriptional regulation and chromatin accessibility mechanisms through motif combinatorial logic\"\n  ],\n  \"scientific_significance\": \"This work establishes a higher-order regulatory grammar for gene expression by revealing the extensive lexicon of composite elements, enabling more accurate interpretation of non-coding genetic variants and advancing functional genomics beyond single-motif analysis.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the prevalence and functional diversity of composite elements (CEs) in metazoan gene regulatory sequences. Using genome-scale computational discovery (CEseek) integrated with massively parallel reporter assays, researchers identified a cell-type-specific lexicon of CEs that govern combinatorial regulatory logic. The deep learning model GRACE predicts CE activities and variants, demonstrating how motif combinations influence transcription and chromatin accessibility. The findings advance regulatory annotation by integrating higher-order regulatory syntax with disease variant analysis.",
+          "key_findings": [
+            "Composite elements (CEs) constitute a cell-type-specific lex: activating, repressing, and configuration-dependent regulatory units",
+            "Deep learning model GRACE predicts CE variant activities and alternative configurations not initially designed in experiments",
+            "CEs integrate transcriptional regulation and chromatin accessibility mechanisms through motif combinatorial logic"
+          ],
+          "scientific_significance": "This work establishes a higher-order regulatory grammar for gene expression by revealing the extensive lexicon of composite elements, enabling more accurate interpretation of non-coding genetic variants and advancing functional genomics beyond single-motif analysis."
+        },
+        "elapsed_seconds": 23.8193,
+        "input_tokens": 763,
+        "output_tokens": 231,
+        "thoughts_tokens": null,
+        "total_tokens": 994,
+        "model_eval_seconds": 18.2087,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43155821",
+        "title": "Tofacitinib therapy improves disease activity and is associated with the restoration of CD4+ regulatory T cell homeostasis in active Takayasu arteritis: a two-year prospective open-label cohort study.",
+        "abstract": "BACKGROUND: To investigate the efficacy of Tofacitinib (TOF) in patients with active Takayasu Arteritis (TAK), and to explore its effect on CD4+ regulatory T cells (Tregs) homeostasis and its relationship with clinical outcomes.\nMETHODS: This was a prospective, open-label cohort study. Thirty-four patients with active TAK and 28 healthy controls (HCs) matched for comparable sex and age were recruited. All patients were treated with glucocorticoids (GCs) and TOF. Complete response (CR) was assessed at the sixth month of treatment, and any relapse occurring after achievement of CR was recorded. Patients were followed up for 24 months, during which regular clinical assessments were conducted for inflammatory parameters, GC dose, vascular imaging, flow cytometric analysis of the CD4+CD25highFOXP3+Treg frequency, the proportion of FOXP3+ cells in CD4+CD25highT cells, the proportions of IFN-γ+ and IL-17 A+ subsets among CD4+CD25highFOXP3+T cells in peripheral blood .SPSS 22.0 (SPSS Inc., USA) was used for data analysis. A P-value of less than 0.05 was defined as indicating statistical significance.\nRESULTS: CR was achieved in 26 out of 34 patients (76.5%) at the six-month endpoint. After six months of TOF therapy, both the mean steroid dosage and the levels of acute-phase reactants decreased significantly.In patients with active TAK, the frequency of CD4+CD25highFOXP3+Tregs and the expression level of FOXP3 in CD4+CD25highT cells were reduced, while the frequencies of IFN-γ+CD4+CD25highFOXP3+T cells and IL-17 A+CD4+CD25highFOXP3+T cells increased.The frequencies of IFN-γ+CD4+CD25highFOXP3+T cells and IL-17 A+CD4+CD25highFOXP3+T cells were positively correlated with disease activity parameters. After six months of effective TOF therapy, the frequency of CD4+CD25highFOXP3+Tregs and the expression of FOXP3 in CD4+CD25highT cells increased in the CR group, while the percentages of IFN-γ+CD4+CD25highFOXP3+T cells and IL-17 A+CD4+CD25highFOXP3+T cells decreased. These changes remained stable throughout the 24-month follow-up period.\nCONCLUSION: TOF effectively induces remission in TAK, particularly in refractory cases, while facilitating GCs tapering and reducing relapse rates. Active TAK is characterized by reduced Treg frequencies and functional impairment, TOF therapy improved TAK disease activity and was associated with the restoration of CD4+Tregs homeostasis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s13075-026-03901-y",
+        "doi_url": "https://doi.org/10.1186/s13075-026-03901-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43155821/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Arthritis research & therapy",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Tofacitinib's efficacy in active Takayasu arteritis (TAK) and its impact on CD4+ regulatory T cell (Treg) homeostasis. Thirty-four TAK patients and 28 healthy controls were treated with glucocorticoids and Tofacitinib for 24 months. At six months, 76.5% achieved complete remission, with reduced steroid use and inflammatory markers. Tofacitinib restored Treg frequencies and FOXP3 expression while decreasing pro-inflammatory Treg subsets, which correlated with improved disease activity and remained stable over two years.\",\n  \"key_findings\": [\n    \"76.5% of TAK patients achieved complete remission at six months with Tofacitinib therapy\",\n    \"Tofacitinib restored CD4+ regulatory T cell frequencies and FOXP3 expression in remission patients\",\n    \"Reduced IFN-γ+ and IL-17A+ Treg subsets correlated with improved disease activity\"\n  ],\n  \"scientific_significance\": \"This study demonstrates Tofacitinib's capacity to restore regulatory T cell homeostasis in active Takayasu arteritis, providing mechanistic insight into its immunomodulatory effects on disease activity.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Tofacitinib's efficacy in active Takayasu arteritis (TAK) and its impact on CD4+ regulatory T cell (Treg) homeostasis. Thirty-four TAK patients and 28 healthy controls were treated with glucocorticoids and Tofacitinib for 24 months. At six months, 76.5% achieved complete remission, with reduced steroid use and inflammatory markers. Tofacitinib restored Treg frequencies and FOXP3 expression while decreasing pro-inflammatory Treg subsets, which correlated with improved disease activity and remained stable over two years.",
+          "key_findings": [
+            "76.5% of TAK patients achieved complete remission at six months with Tofacitinib therapy",
+            "Tofacitinib restored CD4+ regulatory T cell frequencies and FOXP3 expression in remission patients",
+            "Reduced IFN-γ+ and IL-17A+ Treg subsets correlated with improved disease activity"
+          ],
+          "scientific_significance": "This study demonstrates Tofacitinib's capacity to restore regulatory T cell homeostasis in active Takayasu arteritis, providing mechanistic insight into its immunomodulatory effects on disease activity."
+        },
+        "elapsed_seconds": 33.7588,
+        "input_tokens": 1106,
+        "output_tokens": 268,
+        "thoughts_tokens": null,
+        "total_tokens": 1374,
+        "model_eval_seconds": 22.5222,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127050",
+        "title": "Artificial intelligence and the future of public opinion research.",
+        "abstract": "NA: Artificial intelligence (AI) is rapidly transforming survey research, the primary means of measuring public opinion. Although survey research has continually adapted to technological change, generative AI represents an unusually rapid shift that touches every stage of the survey process. Its capacity to generate human-like language has prompted fears that surveys are on the verge of extinction, especially if AI-generated synthetic respondents replace human ones. These concerns reflect genuine risks but often overgeneralize their scope and consequences. Conversely, AI offers new opportunities to improve survey design, implementation and analysis. In this Perspective, we shift attention from broad claims about the promise or peril of AI to the conditions under which it strengthens or compromises public opinion research. We distinguish the various roles of AI in the survey workflow, highlighting the uneven opportunities and risks. As AI becomes more deeply embedded in survey research, methodological transparency becomes both more difficult and more necessary. We argue that standards for transparency and disclosure are essential for the responsible integration of AI into survey research. Transparency enables evaluation of the role of AI in the survey process, facilitates methodological innovation and helps policymakers, journalists and the public to assess the credibility of resulting claims about public opinion.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1038/s41586-026-11396-5",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11396-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127050/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This Perspective examines AI's impact on public opinion research by surveying its roles across the survey workflow. It addresses concerns about AI-generated synthetic respondents replacing humans but emphasizes that AI can enhance survey design, implementation, and analysis when transparency standards are established. The study highlights the need for methodological transparency to evaluate AI's role, ensure responsible integration, and maintain public trust in survey outcomes.\",\n  \"key_findings\": [\n    \"AI's capacity to generate human-like language raises concerns about synthetic respondents replacing human survey participants\",\n    \"AI offers opportunities to improve survey research when transparency standards are implemented\",\n    \"Methodological transparency is critical for evaluating AI's role, ensuring responsible integration, and maintaining public trust in survey outcomes\"\n  ],\n  \"scientific_significance\": \"This study provides a framework for understanding how AI integration in public opinion research can be managed through transparency to preserve methodological rigor and public trust.\"\n}",
+        "parsed": {
+          "summary": "This Perspective examines AI's impact on public opinion research by surveying its roles across the survey workflow. It addresses concerns about AI-generated synthetic respondents replacing humans but emphasizes that AI can enhance survey design, implementation, and analysis when transparency standards are established. The study highlights the need for methodological transparency to evaluate AI's role, ensure responsible integration, and maintain public trust in survey outcomes.",
+          "key_findings": [
+            "AI's capacity to generate human-like language raises concerns about synthetic respondents replacing human survey participants",
+            "AI offers opportunities to improve survey research when transparency standards are implemented",
+            "Methodological transparency is critical for evaluating AI's role, ensuring responsible integration, and maintaining public trust in survey outcomes"
+          ],
+          "scientific_significance": "This study provides a framework for understanding how AI integration in public opinion research can be managed through transparency to preserve methodological rigor and public trust."
+        },
+        "elapsed_seconds": 18.5561,
+        "input_tokens": 661,
+        "output_tokens": 188,
+        "thoughts_tokens": null,
+        "total_tokens": 849,
+        "model_eval_seconds": 14.32,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43155828",
+        "title": "Targeting the immune microenvironment in Duchenne muscular dystrophy: roles of macrophages, eosinophils, regulatory T cells, and neutrophils.",
+        "abstract": "NA: Duchenne muscular dystrophy (DMD) is a progressive, life-limiting muscle disease caused by dystrophin deficiency and characterized by recurrent myofiber necrosis, persistent inflammation, and fibrosis. Although dystrophin-restoring and disease-modifying therapies are advancing, none fully arrests progression, and broad immunosuppression can also attenuate reparative responses. This review critically examines four immune-cell populations in dystrophic muscle: neutrophils, macrophages, eosinophils, and regulatory T cells (Tregs). Neutrophils contribute early oxidative and proteolytic injury through myeloperoxidase and elastase, whereas the role of neutrophil extracellular traps in DMD remains unproven. During normal regeneration, pro-inflammatory macrophages first clear debris and activate repair; they subsequently adopt pro-resolving states that support myogenesis. In DMD, continuous injury disrupts this sequence, sustaining mixed inflammatory and profibrotic macrophage programs, including arginase and TGF-β-associated remodeling. Eosinophil-fibro-adipogenic progenitor (FAP) signaling is context-dependent: experiments in acute injury and young mdx mice differ from findings in aged dystrophic models, and human evidence is limited. Muscle Tregs can restrain inflammation and support regeneration through macrophage reprogramming, amphiregulin, and the FAP-IL-33-ST2 axis. Recent single-cell and lineage studies further identify FAPs, resident macrophages, and trained innate immunity as interconnected therapeutic nodes. Selective, stage-specific modulation of pathogenic immune functions-while preserving host defense and regeneration-should therefore complement, rather than replace, dystrophin-directed treatment.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s13395-026-00447-0",
+        "doi_url": "https://doi.org/10.1186/s13395-026-00447-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43155828/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Skeletal muscle",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines immune cell roles in Duchenne muscular: neutrophils cause early oxidative damage via myeloperoxidase; macrophages sustain mixed inflammatory and profibrotic states due to continuous injury; eosinophil-FAP signaling varies by model and human data is limited; regulatory T cells modulate inflammation through macrophage reprogramming and amphiregulin. The study emphasizes stage-specific immune modulation to complement dystrophin therapies without compromising regeneration.\",\n  \"key_findings\": [\n    \"Neutrophils contribute early oxidative and proteolytic injury via myeloperoxidase and elastase\",\n    \"Macrophages maintain mixed inflammatory and profibrotic states in DMD due to disrupted regeneration cycles\",\n    \"Regulatory T cells support regeneration through macrophage reprogramming and amphiregulin secretion\"\n  ],\n  \"scientific_significance\": \"The study identifies stage-specific immune modulation as a complementary strategy to dystrophin-directed therapies for Duchenne muscular dystrophy, potentially preserving regenerative capacity while mitigating pathological inflammation.\"\n}",
+        "parsed": {
+          "summary": "This review examines immune cell roles in Duchenne muscular: neutrophils cause early oxidative damage via myeloperoxidase; macrophages sustain mixed inflammatory and profibrotic states due to continuous injury; eosinophil-FAP signaling varies by model and human data is limited; regulatory T cells modulate inflammation through macrophage reprogramming and amphiregulin. The study emphasizes stage-specific immune modulation to complement dystrophin therapies without compromising regeneration.",
+          "key_findings": [
+            "Neutrophils contribute early oxidative and proteolytic injury via myeloperoxidase and elastase",
+            "Macrophages maintain mixed inflammatory and profibrotic states in DMD due to disrupted regeneration cycles",
+            "Regulatory T cells support regeneration through macrophage reprogramming and amphiregulin secretion"
+          ],
+          "scientific_significance": "The study identifies stage-specific immune modulation as a complementary strategy to dystrophin-directed therapies for Duchenne muscular dystrophy, potentially preserving regenerative capacity while mitigating pathological inflammation."
+        },
+        "elapsed_seconds": 23.986,
+        "input_tokens": 806,
+        "output_tokens": 221,
+        "thoughts_tokens": null,
+        "total_tokens": 1027,
+        "model_eval_seconds": 17.4992,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43127051",
+        "title": "PARP inhibitors induce centromeric DNA rearrangements.",
+        "abstract": "NA: Poly(ADP-ribose) polymerase inhibitors (PARPi) are used to treat individuals with heritable cancers caused by mutations in the BRCA1 or BRCA2 genes that are required for DNA repair by homologous recombination1-6. PARPi exhibit strong efficacy in ovarian cancer but limited success in triple-negative breast cancers7,8. Prolonged PARPi treatment is also linked to haematologic toxicities, including myelosuppression, increased risk of myelodysplastic syndrome and acute myeloid leukaemia9. Here, using genome-wide sequencing, we found that PARPi treatment caused high levels of structural variants, predominantly within centromeric regions. We also revealed a protective mechanism mediated by the MHF1-MHF2 complex, which recruits FANCM translocase to stabilize replication forks at centromeric repeats. MHF-defective cells were therefore hypersensitive to PARPi treatment. Centromeric replication fork instability, which led to DNA breaks, mitotic catastrophe and cell inviability, was initiated by the removal of bound PARP1 by the FANCJ DNA helicase. MHF1-MHF2 is often amplified in triple-negative breast cancers and its inhibition selectively kills cells that are deficient in homologous recombination. These findings reveal a critical link between centromeric DNA instability and PARPi response, highlighting implications for both haematologic toxicity and targeted cancer therapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11379-6",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11379-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43127051/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how poly(ADP-ribose) polymerase inhibitors (PARPi) cause DNA structural variants in cancer cells. Using genome-wide sequencing, researchers identified high levels of centromeric DNA rearrangements during PARPi treatment. The findings revealed a protective mechanism involving the MHF1-MHF2 complex, which stabilizes replication forks at centromeric regions. MHF-defective cells showed increased sensitivity to PARPi, with centromeric replication fork instability leading to cell death. These results provide insights into PARPi-induced haematologic toxicities and targeted therapy strategies for homologous recombination-deficient cancers.\",\n  \"key_findings\": [\n    \"PARPi treatment induces high levels of structural variants, predominantly within centromeric regions\",\n    \"The MHF1-MHF2 complex stabilizes replication forks at centusing centromeric repeats to protect against PARPi-induced damage\",\n    \"MHF-defective cells exhibit hypersensitivity to PARPi due to centromeric replication fork instability and cell death\"\n  ],\n  \"scientific_significance\": \"This work establishes a direct link between centromeric DNA instability and PARPi response, advancing understanding of mechanisms underlying haematologic toxicities and offering a target for improving PARPi efficacy in homologous recombination-deficient cancers.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how poly(ADP-ribose) polymerase inhibitors (PARPi) cause DNA structural variants in cancer cells. Using genome-wide sequencing, researchers identified high levels of centromeric DNA rearrangements during PARPi treatment. The findings revealed a protective mechanism involving the MHF1-MHF2 complex, which stabilizes replication forks at centromeric regions. MHF-defective cells showed increased sensitivity to PARPi, with centromeric replication fork instability leading to cell death. These results provide insights into PARPi-induced haematologic toxicities and targeted therapy strategies for homologous recombination-deficient cancers.",
+          "key_findings": [
+            "PARPi treatment induces high levels of structural variants, predominantly within centromeric regions",
+            "The MHF1-MHF2 complex stabilizes replication forks at centusing centromeric repeats to protect against PARPi-induced damage",
+            "MHF-defective cells exhibit hypersensitivity to PARPi due to centromeric replication fork instability and cell death"
+          ],
+          "scientific_significance": "This work establishes a direct link between centromeric DNA instability and PARPi response, advancing understanding of mechanisms underlying haematologic toxicities and offering a target for improving PARPi efficacy in homologous recombination-deficient cancers."
+        },
+        "elapsed_seconds": 26.4814,
+        "input_tokens": 729,
+        "output_tokens": 270,
+        "thoughts_tokens": null,
+        "total_tokens": 999,
+        "model_eval_seconds": 21.2159,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
