@@ -1,0 +1,981 @@
+{
+  "schema_version": 1,
+  "run_id": "20261216T081812Z",
+  "generated_at_utc": "2026-12-16 08:29:23 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 59,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43160198",
+        "title": "CellSeekr: A Unified, Boolean-Guided scRNA-seq Discovery Platform for Immune Cell Characterization in Cancer and Treatment Contexts.",
+        "abstract": "NA: Single-cell RNA sequencing (scRNA-seq) enables detailed characterization of cellular heterogeneity and identification of potential therapeutic targets and biomarkers in cancer. However, analyzing large patient datasets often requires computational expertise, and accessible tools for comparing biologically defined immune cell populations across disease and treatment conditions remain limited. Here, we developed CellSeekr (https://cellseekr.com), a freely accessible, web-based scRNA-seq analysis platform integrating curated patient datasets, precomputed differential gene expression analysis, and gene expression-based Boolean gating. CellSeekr enables users to define immune cell populations using predefined or custom molecular signatures, quantify population abundance, and compare gene expression across patient groups without programming expertise, supporting hypothesis-driven investigations of immune cell phenotypes and gene expression patterns across cancer types and treatment conditions. We validated CellSeekr by benchmarking differentially expressed genes against published findings across five cancer types, achieving 91-100% directional concordance among overlapping genes. Analysis of 41 healthy blood samples yielded T-cell, NK-cell, B-cell, monocyte, and dendritic-cell proportions consistent with established reference ranges. Across glioblastoma, non-small cell lung cancer, breast cancer, and prostate cancer, CellSeekr recapitulated tumor-associated regulatory T-cell (Treg) enrichment, characteristic differences in IL2, IFNG, and LRRC32 expression between Tregs and conventional CD4+ T cells, and enrichment of CTLA4-expressing Tregs. Through hypothesis-driven analyses, complementary analyses further identified tumor-associated enrichment of TNFRSF4 and TNFRSF18, linking differential gene expression to defined immune cell populations. Together, these findings establish CellSeekr as an accessible, validated platform for investigating cancer-associated immune heterogeneity and prioritizing candidate therapeutic targets and biomarkers.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1158/2767-9764.CRC-26-0470",
+        "doi_url": "https://doi.org/10.1158/2767-9764.CRC-26-0470",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43160198/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer research communications",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed CellSeekr, a web-based scRNA-seq analysis platform designed to simplify immune cell characterization in cancer research. The platform integrates precomputed gene expression data, Boolean gating, and curated datasets to enable non-expert users to define immune populations, quantify abundances, and compare expression across cancer types and treatments. Validation across five cancers showed high concordance with published findings, consistent reference cell proportions in healthy samples, and accurate identification of tumor-associated regulatory T-cell enrichment and key immune markers.\",\n  \"key_findings\": [\n    \"CellSeekr achieves 91-100% directional concordance with published findings across five cancer types\",\n    \"Analysis of healthy blood samples yields T-cell, NK-cell, B-cell, monocyte, and dendritic-cell proportions matching reference ranges\",\n    \"The platform accurately identifies tumor-associated regulatory T-cell enrichment and characteristic gene expression patterns in cancer types\"\n  ],\n  \"scientific_significance\": \"CellSeekr provides an accessible, validated method for non-expert researchers to investigate immune cell heterogeneity in cancer, facilitating hypothesis-driven discovery of therapeutic targets and biomarkers through standardized, user-friendly scRNA-seq analysis.\"\n}",
+        "parsed": {
+          "summary": "This study developed CellSeekr, a web-based scRNA-seq analysis platform designed to simplify immune cell characterization in cancer research. The platform integrates precomputed gene expression data, Boolean gating, and curated datasets to enable non-expert users to define immune populations, quantify abundances, and compare expression across cancer types and treatments. Validation across five cancers showed high concordance with published findings, consistent reference cell proportions in healthy samples, and accurate identification of tumor-associated regulatory T-cell enrichment and key immune markers.",
+          "key_findings": [
+            "CellSeekr achieves 91-100% directional concordance with published findings across five cancer types",
+            "Analysis of healthy blood samples yields T-cell, NK-cell, B-cell, monocyte, and dendritic-cell proportions matching reference ranges",
+            "The platform accurately identifies tumor-associated regulatory T-cell enrichment and characteristic gene expression patterns in cancer types"
+          ],
+          "scientific_significance": "CellSeekr provides an accessible, validated method for non-expert researchers to investigate immune cell heterogeneity in cancer, facilitating hypothesis-driven discovery of therapeutic targets and biomarkers through standardized, user-friendly scRNA-seq analysis."
+        },
+        "elapsed_seconds": 32.0529,
+        "input_tokens": 817,
+        "output_tokens": 245,
+        "thoughts_tokens": null,
+        "total_tokens": 1062,
+        "model_eval_seconds": 18.3746,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161317",
+        "title": "AMOC weakening unlikely to cool large parts of Europe in a warming climate.",
+        "abstract": "NA: The Atlantic Meridional Overturning Circulation (AMOC) regulates Earth's heat transport and is projected to weaken in a warming climate1,2. A widely discussed impact of AMOC weakening is European cooling3-5. However, existing research provides limited evidence on the combined temperature effect of AMOC-induced cooling and global warming across Europe. Here we show that end-of-century AMOC weakening is unlikely to cool most European regions below preindustrial temperatures. Using 72 new single-model Earth system simulations with freshwater hosing alongside different anthropogenic forcings, we find a remarkably linear and scenario-independent effect of additional AMOC weakening on European temperatures. This allows us to infer the end-of-century magnitude of AMOC weakening that would cool a given European region under different levels of global warming. Large parts of Europe could only cool to below preindustrial temperatures in low-emissions scenarios and with high AMOC weakening, beyond the magnitudes projected by CMIP6 (Coupled Model Intercomparison Project Phase 6) models. Ireland and Britain, however, could face net cooling already at medium AMOC weakening (35-50%). A multi-model extension indicates that the magnitudes of AMOC weakening leading to regional net cooling exhibit stronger inter-model agreement than differences in AMOC cooling sensitivities suggest, paving the way for a more targeted discussion of the concrete impacts of a given scenario of AMOC weakening.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11361-2",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11361-2",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161317/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether Atlantic Meridional Overturning Circulation (AMOC) weakening in a warming climate could cool large parts of Europe below preindustrial temperatures. Using 72 Earth system simulations with freshwater hosing, the authors demonstrate that end-of-century AMOC weakening is unlikely to cause such cooling in most European regions. Instead, significant cooling requires low-emissions scenarios and extreme AMOC weakening beyond CMIP6 projections. Ireland and Britain may experience net cooling at moderate weakening levels (35-50%).\",\n  \"key_findings\": [\n    \"End-of-century AMOC weakening unlikely to cool most European regions below preindustrial temperatures\",\n    \"Significant cooling requires low-emissions scenarios and extreme AMOC weakening beyond CMIP6 projections\",\n    \"Ireland and Britain may experience net cooling at moderate AMOC weakening (35-50%)\"\n  ],\n  \"scientific_significance\": \"The study provides robust evidence that AMOC weakening in a warming climate has limited capacity to counteract global warming's thermal effects in most of Europe, clarifying the conditions under which regional cooling could occur.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether Atlantic Meridional Overturning Circulation (AMOC) weakening in a warming climate could cool large parts of Europe below preindustrial temperatures. Using 72 Earth system simulations with freshwater hosing, the authors demonstrate that end-of-century AMOC weakening is unlikely to cause such cooling in most European regions. Instead, significant cooling requires low-emissions scenarios and extreme AMOC weakening beyond CMIP6 projections. Ireland and Britain may experience net cooling at moderate weakening levels (35-50%).",
+          "key_findings": [
+            "End-of-century AMOC weakening unlikely to cool most European regions below preindustrial temperatures",
+            "Significant cooling requires low-emissions scenarios and extreme AMOC weakening beyond CMIP6 projections",
+            "Ireland and Britain may experience net cooling at moderate AMOC weakening (35-50%)"
+          ],
+          "scientific_significance": "The study provides robust evidence that AMOC weakening in a warming climate has limited capacity to counteract global warming's thermal effects in most of Europe, clarifying the conditions under which regional cooling could occur."
+        },
+        "elapsed_seconds": 22.3592,
+        "input_tokens": 720,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 954,
+        "model_eval_seconds": 17.5242,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161199",
+        "title": "Microfold Cell-Targeting Living Bacterial Vaccine Enhances Tumor Immunotherapy and Radiotherapy Efficacy.",
+        "abstract": "NA: Oral tumor vaccines hold promise for harnessing the gut's extensive immune reservoir, yet their efficacy is constrained by inefficient mucosal penetration and poor antigen delivery to intestinal antigen-presenting cells. Herein, an engineered probiotic Escherichia coli Nissle 1917 (EcN) is constructed to generate microfold (M) cell-targeted outer membrane vesicles (OMVs) that overcome these barriers. Coupling a lactic acid-responsive promoter to CKS9-fused outer membrane protein A (OmpA) enables tumor microenvironment-triggered release of OMVs, which selectively bind M cells and undergo transcytosisacross the intestinal epithelium. This targeted nanovesicle platform efficiently delivers antigens to underlying dendritic cells (DCs), drives robust DC maturation, enhances cross-presentation, and induces a profound shift in the T cell compartment that features expanded tumor-specific CD8+ cytotoxic T cells and suppressed regulatory T cells. In colorectal cancer and melanoma lung metastasis models, oral vaccination suppresses tumor growth, establishes durable central and effector memory T cell pools, and prevents distal tumor outgrowth. Furthermore, this approach synergizes with radiotherapy to amplify therapeutic efficacy, establishing an M cell-targeted, microbiome-derived nanovesicle platform as a non-invasive, highly effective strategy for cancer immunotherapy and long-term immune surveillance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/advs.78357",
+        "doi_url": "https://doi.org/10.1002/advs.78357",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161199/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study engineered a probiotic E. coli strain to produce microfold (M) cell-targeted outer membrane vesicles (OMVs) that overcome mucosal barriers for oral tumor vaccination. The OMVs, triggered by the tumor microenvironment, deliver antigens to dendritic cells, enhancing cross-presentation and shifting T cell responses toward tumor-specific CD8+ cytotoxic T cells while suppressing regulatory T cells. In colorectal cancer and melanoma models, oral vaccination reduced tumor growth, established durable T cell memory, and synergized with radiotherapy to improve outcomes.\",\n  \"key_findings\": [\n    \"Engineered probiotic E. coli generates M cell-targeted OMVs for efficient mucosal antigen delivery\",\n    \"Tumor microenvironment-triggered release of OMVs enhances dendritic cell maturation and cross-presentation\",\n    \"Oral vaccination suppresses tumor growth in colorectal cancer and melanoma models while synergizing with radiotherapy\"\n  ],\n  \"scientific_significance\": \"This approach establishes a microbiome-derived nanovesicle platform that enhances cancer immunotherapy efficacy through targeted antigen delivery to intestinal immune cells, offering a non-invasive strategy for durable anti-tumor immune responses.\"\n}",
+        "parsed": {
+          "summary": "This study engineered a probiotic E. coli strain to produce microfold (M) cell-targeted outer membrane vesicles (OMVs) that overcome mucosal barriers for oral tumor vaccination. The OMVs, triggered by the tumor microenvironment, deliver antigens to dendritic cells, enhancing cross-presentation and shifting T cell responses toward tumor-specific CD8+ cytotoxic T cells while suppressing regulatory T cells. In colorectal cancer and melanoma models, oral vaccination reduced tumor growth, established durable T cell memory, and synergized with radiotherapy to improve outcomes.",
+          "key_findings": [
+            "Engineered probiotic E. coli generates M cell-targeted OMVs for efficient mucosal antigen delivery",
+            "Tumor microenvironment-triggered release of OMVs enhances dendritic cell maturation and cross-presentation",
+            "Oral vaccination suppresses tumor growth in colorectal cancer and melanoma models while synergizing with radiotherapy"
+          ],
+          "scientific_significance": "This approach establishes a microbiome-derived nanovesicle platform that enhances cancer immunotherapy efficacy through targeted antigen delivery to intestinal immune cells, offering a non-invasive strategy for durable anti-tumor immune responses."
+        },
+        "elapsed_seconds": 24.0015,
+        "input_tokens": 738,
+        "output_tokens": 247,
+        "thoughts_tokens": null,
+        "total_tokens": 985,
+        "model_eval_seconds": 18.7512,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161318",
+        "title": "Electric and magnetic multipoles in g-wave altermagnet CrSb.",
+        "abstract": "NA: Over the past few years, altermagnets have emerged as a third class of collinear magnets with broken time-reversal symmetry, offering novel opportunities for spintronics beyond conventional magnets1-4. In contrast to ferromagnets with a net magnetic dipole moment, altermagnets break time-reversal symmetry through antiferroic magnetic dipoles locked to higher-order multipoles5-12. However, direct real-space evidence of multipole order is missing. Here we integrate synchrotron X-ray diffraction, polarized neutron diffraction and Wannier modelling to directly observe electric and magnetic multipoles in the canonical g-wave altermagnet chromium antimonide (CrSb). Our model-free reconstruction of the valence electron density based on core differential Fourier synthesis visualizes a pronounced directional anisotropy of the valence electron density distribution, alternating between Cr sublattices2. This evidences the antiferroic order of electric hexadecapoles predicted in g-wave altermagnets5. Its coexistence with antiferroic magnetic dipoles induces ferroic triakontadipoles, the order parameter of a g-wave altermagnet, reflected in the anisotropic spin-density distribution5,11,12. We further identify a microscopic model of altermagnetism that relates the g-wave multipole and the g-wave spin splitting. Through direct observation and quantification of multipoles, this work provides a real-space fingerprint of altermagnetism and establishes a general probe of hidden multipole order in quantum materials13,14.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11344-3",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11344-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161318/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the real-space evidence of electric and magnetic multipoles in the g-wave altermagnet CrSb. Using synchrotron X-ray diffraction, polarized neutron diffraction, and Wann. modelling, researchers reconstructed the valence electron density distribution. The findings reveal antiferroic electric hexadecapoles alternating between chromium sublattices, coexisting with antiferroic magnetic dipoles to form ferroic triakontadipoles. This provides direct evidence of multipole order in altermagnets.\",\n  \"key_findings\": [\n    \"Direct observation of antiferroic electric hexadecapoles in CrSb valence electron density\",\n    \"Coexistence of antiferroic magnetic dipoles and electric hexadecapoles forming ferroic triakontadipoles\",\n    \"Model-free reconstruction of valence electron density revealing directional anisotropy between Cr sublattices\"\n  ],\n  \"scientific_significance\": \"This work establishes a real-space fingerprint for multipole order in altermagnets, advancing understanding of hidden magnetic and electric multipole interactions in quantum materials.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the real-space evidence of electric and magnetic multipoles in the g-wave altermagnet CrSb. Using synchrotron X-ray diffraction, polarized neutron diffraction, and Wann. modelling, researchers reconstructed the valence electron density distribution. The findings reveal antiferroic electric hexadecapoles alternating between chromium sublattices, coexisting with antiferroic magnetic dipoles to form ferroic triakontadipoles. This provides direct evidence of multipole order in altermagnets.",
+          "key_findings": [
+            "Direct observation of antiferroic electric hexadecapoles in CrSb valence electron density",
+            "Coexistence of antiferroic magnetic dipoles and electric hexadecapoles forming ferroic triakontadipoles",
+            "Model-free reconstruction of valence electron density revealing directional anisotropy between Cr sublattices"
+          ],
+          "scientific_significance": "This work establishes a real-space fingerprint for multipole order in altermagnets, advancing understanding of hidden magnetic and electric multipole interactions in quantum materials."
+        },
+        "elapsed_seconds": 25.0699,
+        "input_tokens": 778,
+        "output_tokens": 247,
+        "thoughts_tokens": null,
+        "total_tokens": 1025,
+        "model_eval_seconds": 19.0878,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43162654",
+        "title": "Stage-dependent timing of CD4+ T-cell depletion determines synergy with 5-Fudr chemotherapy and coincides with DC-NK-Treg remodeling in experimental murine lymphoma.",
+        "abstract": "INTRODUCTION: Regulatory T cells (Tregs) accumulate in the tumor microenvironment and impede antitumor immunity, but GK1.5, the antibody classically used to deplete Tregs, removes conventional CD4+ helper T cells together with CD4+FOXP3+ Tregs. We asked whether the timing of transient CD4+ T-cell depletion, rather than depletion itself, determines synergy with the chemotherapeutic agent 5-fluoro-2'-deoxyuridine (5-Fudr) in experimental murine lymphoma (Dalton's lymphoma, DL).\nMETHODS: DL-bearing mice were treated with 5-Fudr and the CD4-depleting monoclonal antibody GK1.5 in both treatment orders, initiated at an early stage (day 4 post-tumor-transplantation, PTT) and at a mid-advanced stage (day 10 PTT). Tumor burden was followed by abdominal circumference, body weight and survival. Depletion kinetics, splenic Treg and myeloid frequencies, serum cytokines, dendritic-cell and NK-cell function, memory phenotype and adoptive transfer of CD3+-enriched T lymphocytes were assessed.\nRESULTS: Outcome depended on timing. Chemotherapy-first dosing, 5-Fudr(d4)→GK1.5(d18), outperformed the reverse order at the early stage, whereas depleting CD4+ T cells before chemotherapy, GK1.5(d10)→5-Fudr(d14), produced the greatest tumor regression and survival extension at the mid-advanced stage, when tumor-associated CD4+FOXP3+ cells are maximally expanded. GK1.5-mediated depletion of CD4+ T cells was transient (>95% within 48 h, recovery by day 14) and removed conventional and regulatory CD4+ subsets in parallel. Immunological profiling of the early-stage 5-Fudr(d4)→GK1.5(d18) regimen showed reduced splenic CD4+CD25+FOXP3+ and CD8+CD25+FOXP3+ populations and CD11b+Ly6C+ myeloid cells, lowered serum TGF-β, and restored IL-12p70, IFN-γ and TNF-α toward healthy-control levels. These changes coincided with, though were not shown to be mechanistically required for, increased dendritic-cell tumoricidal activity, expanded NK-cell frequency and cytotoxicity, and reduced splenic PD-1 staining. Adoptive transfer of CD3+-enriched T lymphocytes from treated donors extended survival in recipients, consistent with a memory-associated phenotype.\nDISCUSSION: These findings indicate that the antitumor benefit of combining CD4+ T-cell depletion with chemotherapy in Dalton's lymphoma is stage-dependent, and identify the mid-advanced stage as the window in which depletion-before-chemotherapy sequencing is associated with the greatest effect.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fimmu.2026.1951096",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1951096",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43162654/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how the timing of transient CD4+ T-cell depletion with GK1.5 antibody affects synergy with 5-Fudr chemotherapy in murine lymphoma. Mice were treated with chemotherapy-first or depletion-first regimens at early (day 4) and mid-advanced (day 10) tumor stages. Depletion-first at mid-stage induced maximal tumor regression and survival extension, coinciding with reduced regulatory T cells, myeloid suppression, and restored cytokine profiles. The findings highlight stage-dependent therapeutic sequencing for optimal immune modulation.\",\n  \"key_findings\": [\n    \"Depletion of CD4+ T cells before chemotherapy at mid-advanced tumor stages maximized tumor regression and survival in Dalton's lymphoma.\",\n    \"GK1.5-mediated depletion was transient (>95% within 48 h) and removed both conventional and regulatory CD4+ subsets.\",\n    \"Early-stage chemotherapy followed by depletion restored cytokine profiles (IL-12p70, IFN-γ, TNF-α) and enhanced dendritic-cell and NK-cell activity.\"\n  ],\n  \"scientific_significance\": \"The study establishes that stage-dependent timing of CD4+ T-cell depletion relative to chemotherapy critically influences antitumor immune responses in murine lymphoma, providing a mechanistic basis for optimizing immunotherapeutic sequencing.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how the timing of transient CD4+ T-cell depletion with GK1.5 antibody affects synergy with 5-Fudr chemotherapy in murine lymphoma. Mice were treated with chemotherapy-first or depletion-first regimens at early (day 4) and mid-advanced (day 10) tumor stages. Depletion-first at mid-stage induced maximal tumor regression and survival extension, coinciding with reduced regulatory T cells, myeloid suppression, and restored cytokine profiles. The findings highlight stage-dependent therapeutic sequencing for optimal immune modulation.",
+          "key_findings": [
+            "Depletion of CD4+ T cells before chemotherapy at mid-advanced tumor stages maximized tumor regression and survival in Dalton's lymphoma.",
+            "GK1.5-mediated depletion was transient (>95% within 48 h) and removed both conventional and regulatory CD4+ subsets.",
+            "Early-stage chemotherapy followed by depletion restored cytokine profiles (IL-12p70, IFN-γ, TNF-α) and enhanced dendritic-cell and NK-cell activity."
+          ],
+          "scientific_significance": "The study establishes that stage-dependent timing of CD4+ T-cell depletion relative to chemotherapy critically influences antitumor immune responses in murine lymphoma, providing a mechanistic basis for optimizing immunotherapeutic sequencing."
+        },
+        "elapsed_seconds": 34.728,
+        "input_tokens": 1080,
+        "output_tokens": 281,
+        "thoughts_tokens": null,
+        "total_tokens": 1361,
+        "model_eval_seconds": 23.7991,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161319",
+        "title": "The safety and scalability trade-off over 20 years of autonomous driving.",
+        "abstract": "NA: Safety and scalability are fundamental requirements for artificial intelligence (AI) systems. Autonomous driving, long regarded as one of the most promising domains for physical AI deployment, has continuously advanced its technical capabilities while refining its guiding principles for achieving these goals since the 2004 DARPA Grand Challenge. Commercial deployments, including Waymo's robotaxi services and Tesla's Full Self-Driving (Supervised) in the USA, and Baidu's robotaxi operations in China, have enabled increasingly low-supervision autonomous driving within constrained regions. Yet these systems continue to face challenges in reliability, long-tail generalization and sociotechnical integration, reflecting an unresolved tension between safety guarantees and real-world scalability. After two decades of development, the field now provides a mature case study from which to examine the pursuit of safe and scalable autonomy through technological concept shifts, debates, engineering practices and achievements. We highlight what has been attempted, what has succeeded and what has repeatedly failed, and discuss the lessons for the future of autonomous driving and, more broadly, physical AI agents that must operate safely and robustly at scale.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1038/s41586-026-11374-x",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11374-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161319/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines the long-term tension between safety and scalability in autonomous driving systems over two decades. It reviews technological advancements, commercial deployments, and persistent challenges like reliability and generalization. The analysis identifies recurring failures and lessons for achieving safe, scalable AI deployment in physical environments, emphasizing the unresolved trade-off despite significant progress.\",\n  \"key_findings\": [\n    \"Commercial autonomous driving services have advanced from supervised systems to low-supervision operations in constrained regions\",\n    \"Persistent challenges in reliability and long-tail generalization remain despite two decades of development\",\n    \"The field reveals recurring failures in balancing safety guarantees with real-world scalability\"\n  ],\n  \"scientific_significance\": \"This analysis provides a mature framework for understanding the safety-scalability trade-off in physical AI systems, offering insights applicable to future autonomous technologies.\"\n}",
+        "parsed": {
+          "summary": "This study examines the long-term tension between safety and scalability in autonomous driving systems over two decades. It reviews technological advancements, commercial deployments, and persistent challenges like reliability and generalization. The analysis identifies recurring failures and lessons for achieving safe, scalable AI deployment in physical environments, emphasizing the unresolved trade-off despite significant progress.",
+          "key_findings": [
+            "Commercial autonomous driving services have advanced from supervised systems to low-supervision operations in constrained regions",
+            "Persistent challenges in reliability and long-tail generalization remain despite two decades of development",
+            "The field reveals recurring failures in balancing safety guarantees with real-world scalability"
+          ],
+          "scientific_significance": "This analysis provides a mature framework for understanding the safety-scalability trade-off in physical AI systems, offering insights applicable to future autonomous technologies."
+        },
+        "elapsed_seconds": 16.8268,
+        "input_tokens": 657,
+        "output_tokens": 170,
+        "thoughts_tokens": null,
+        "total_tokens": 827,
+        "model_eval_seconds": 12.9205,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43162853",
+        "title": "Single-cell immune landscape and phosphoprotein signaling dynamics underlying remote ischemic preconditioning in focal cerebral ischemia.",
+        "abstract": "BACKGROUND: Remote ischemic preconditioning (RIPreC) of the limbs is a powerful endogenous neuroprotective strategy against ischemic stroke, yet its high-dimensional systemic and central immunomodulatory mechanisms remain poorly understood. This study aims to decipher the comprehensive immune landscape and intracellular signaling networks modulated by RIPreC using single-cell mass cytometry (CyTOF).\nMETHODS: Male C57BL/6 mice were subjected to three cycles of limb RIPreC (15 min/cycle) 24 hours prior to middle cerebral artery occlusion (MCAO). At days 1 and 3 post-stroke, single-cell suspensions from the ischemic brain and peripheral blood were analyzed using a 35-antibody CyTOF panel. High-dimensional clustering, dimensionality reduction (SPADE), and phos-protein profiling were employed to resolve immune cell phenotypes and signaling events.\nRESULTS: CyTOF resolved approximately 10 distinct immune subsets in both cerebral and peripheral compartments. RIPreC significantly suppressed the accumulation or infiltration of proinflammatory microglia, CD4+ T cells, CD8+ T cells, and monocyte-derived macrophages (MoDMs) into the ischemic brain at days 1 and 3. Concurrently, RIPreC robustly attenuated post-stroke peripheral lymphopenia by expanding peripheral B cells, regulatory T cells (Tregs), and monocytes. Intracellular signaling analysis revealed that stroke elicited widespread hyperactivation of inflammatory pathways, which was markedly attenuated by RIPreC. Crucially, phosphorylated P38 (p-P38) MAPK was identified as the singular, universally modulated signaling hub shared across the primary immune cell lineages responding to RIPreC-namely microglia in the ischemic brain, and monocytes in the peripheral blood.\nCONCLUSIONS: Our findings demonstrate that RIPreC orchestrates a highly coordinated immune response that attenuates local neuroinflammation while counteracting systemic immunodepression. The identification of the p-p38 MAPK pathway as a cross-compartmental convergent signaling hub highlights an exploratory candidate target for future therapeutic strategies aimed at modulating post-stroke neuroinflammation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fimmu.2026.1973607",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1973607",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43162853/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated remote ischemic preconditioning (RIPreC) mechanisms in focal cerebral ischemia using single-cell mass cytometry. Researchers analyzed immune landscapes and phosphoprotein signaling in brain and blood post-stroke. RIPreC reduced proinflammatory cell infiltration into the ischemic brain and mitigated peripheral lymphopenia by expanding regulatory T cells and B cells. It also suppressed hyperactivated inflammatory pathways, with phosphorylated P38 MAPK identified as a universal signaling hub across immune cell lineages.\",\n  \"key_findings\": [\n    \"RIPreC suppressed proinflammatory microglia, CD4+ T cells, CD8+ T cells, and monocyte-derived macrophages in the ischemic brain\",\n    \"RIPreC expanded peripheral B cells, regulatory T cells, and monocytes to counteract lymphopenia\",\n    \"Phosphorylated P38 MAPK was the singular signaling hub modulated across immune cell lineages by RIPreC\"\n  ],\n  \"scientific_significance\": \"The identification of phosphorylated P38 MAPK as a cross-compartmental signaling hub provides a potential mechanistic target for modulating neuroinflammation post-stroke.\"\n}",
+        "parsed": {
+          "summary": "This study investigated remote ischemic preconditioning (RIPreC) mechanisms in focal cerebral ischemia using single-cell mass cytometry. Researchers analyzed immune landscapes and phosphoprotein signaling in brain and blood post-stroke. RIPreC reduced proinflammatory cell infiltration into the ischemic brain and mitigated peripheral lymphopenia by expanding regulatory T cells and B cells. It also suppressed hyperactivated inflammatory pathways, with phosphorylated P38 MAPK identified as a universal signaling hub across immune cell lineages.",
+          "key_findings": [
+            "RIPreC suppressed proinflammatory microglia, CD4+ T cells, CD8+ T cells, and monocyte-derived macrophages in the ischemic brain",
+            "RIPreC expanded peripheral B cells, regulatory T cells, and monocytes to counteract lymphopenia",
+            "Phosphorylated P38 MAPK was the singular signaling hub modulated across immune cell lineages by RIPreC"
+          ],
+          "scientific_significance": "The identification of phosphorylated P38 MAPK as a cross-compartmental signaling hub provides a potential mechanistic target for modulating neuroinflammation post-stroke."
+        },
+        "elapsed_seconds": 27.718,
+        "input_tokens": 904,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 1157,
+        "model_eval_seconds": 19.9129,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161470",
+        "title": "Trans-branching controls polyubiquitin chain signalling in DNA replication.",
+        "abstract": "NA: Polyubiquitin chains convey various cellular signals, both degradative and non-degradative, via their distinct geometries1. Branched polyubiquitin chains involving more than one linkage are abundant in cells2,3, but little is known about their functions4. Here we show that branching on the essential DNA replication clamp proliferating cell nuclear antigen (PCNA)-mediated by the ubiquitin-conjugating enzyme UBE2K and involving lysines 63 and 48 of ubiquitin-orchestrates the response to DNA replication problems. Branched chains accumulate on PCNA in response to DNA lesions, replication stress or incomplete Okazaki fragment processing and trigger the loss of PCNA from chromatin. Through the use of inhibitors, we infer that this effect is due to extraction by VCP (also known as p97), a ubiquitin-dependent segregase that cooperates with a set of ubiquitin-binding adaptors and generally facilitates degradation via the disassembly of protein complexes or dislocation from membranes5. VCP-dependent removal of PCNA paves the way for a BRCA1-dependent pathway of daughter-strand gap repair on the lagging strand. Our results therefore provide a mechanistic basis for the toxicity of inhibitors of the PCNA-specific deubiquitylating enzyme USP1 in BRCA1-deficient cells. An unexpected preference of UBE2K to operate in trans suggests a general concept by which polyubiquitin chain branching can organize hierarchies and switch functionalities between ubiquitin signals.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11384-9",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11384-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161470/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how branched polyubiquitin chains regulate DNA replication stress responses. Using molecular and cellular techniques, the authors demonstrate that UBE2K-mediated branching on PCNA, involving ubiquitin lysines 63 and 4.8, accumulates during DNA damage or replication stress. These branched chains trigger PCNA removal from chromatin via VCP-dependent extraction, enabling BRCA1-mediated repair of lagging strand gaps. The findings reveal a mechanism for USP1 inhibitor toxicity in BRCA1-deficient contexts and suggest trans-branching as a universal strategy for polyubiquitin signal diversification.\",\n  \"key_findings\": [\n    \"UBE2K-mediated branching on PCNA accumulates during DNA replication stress\",\n    \"Branched chains trigger VCP-dependent PCNA extraction from chromatin\",\n    \"Trans-branching enables functional switching of polyubiquitin signals\"\n  ],\n  \"scientific_significance\": \"This work establishes trans-branching as a fundamental mechanism for organizing hierarchical polyubiquitin chain signaling in DNA replication stress responses.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how branched polyubiquitin chains regulate DNA replication stress responses. Using molecular and cellular techniques, the authors demonstrate that UBE2K-mediated branching on PCNA, involving ubiquitin lysines 63 and 4.8, accumulates during DNA damage or replication stress. These branched chains trigger PCNA removal from chromatin via VCP-dependent extraction, enabling BRCA1-mediated repair of lagging strand gaps. The findings reveal a mechanism for USP1 inhibitor toxicity in BRCA1-deficient contexts and suggest trans-branching as a universal strategy for polyubiquitin signal diversification.",
+          "key_findings": [
+            "UBE2K-mediated branching on PCNA accumulates during DNA replication stress",
+            "Branched chains trigger VCP-dependent PCNA extraction from chromatin",
+            "Trans-branching enables functional switching of polyubiquitin signals"
+          ],
+          "scientific_significance": "This work establishes trans-branching as a fundamental mechanism for organizing hierarchical polyubiquitin chain signaling in DNA replication stress responses."
+        },
+        "elapsed_seconds": 26.0909,
+        "input_tokens": 749,
+        "output_tokens": 226,
+        "thoughts_tokens": null,
+        "total_tokens": 975,
+        "model_eval_seconds": 20.5947,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43163137",
+        "title": "Eubiotic Gut Microbiota-Driven Colitis Resistance Recapitulates the Short-Chain Fatty Acid-Treg Axis of Human Ulcerative Colitis.",
+        "abstract": "BACKGROUND AND AIMS: Inflammatory bowel disease is a chronic, refractory inflammatory disorder. In ulcerative colitis (UC), reduced short-chain fatty acid (SCFA) production and diminished colonic regulatory T (Treg) cells are thought to contribute to pathogenesis, with aberrant gut microbiota acting upstream. However, most animal models rely on comparisons between mouse strains of differing genetic backgrounds, making it difficult to recapitulate the protective effects of a eubiotic microbiota together with their downstream effectors, such as SCFAs and Treg cells, in a tractable system. We previously showed that dextran sulfate sodium (DSS)-induced colitis susceptibility differs markedly among genetically similar Balb/c substrains from different suppliers, mainly due to differences in the gut microbiota. Here, we examined whether this model recapitulates the relationship between SCFAs and colonic T cell responses reported in human UC.\nMETHODS: Colonic T cells were analyzed by flow cytometry, and SCFA levels were quantified by gas chromatography‒mass spectrometry in substrains with differential susceptibility to DSS-induced colitis. To assess the contribution of the gut microbiota to these phenotypes, cohousing experiments were performed to normalize microbiota between the substrains.\nRESULTS: After DSS challenge, colonic Treg populations expanded in both groups, but the expansion was significantly greater in colitis-resistant SLC mice than in susceptible Charles River mice. All 3 major SCFAs (acetate, butyrate, propionate) declined with colitis in susceptible mice, but cohousing that disrupted the resistant microbiota selectively lowered acetate, in parallel with reduced colonic Treg cells and loss of resistance. Thus, a eubiotic microbiota is associated with colitis resistance through a microbiota-dependent acetate-Treg relationship.\nCONCLUSION: This model recapitulates a microbiota-dependent acetate-Treg phenotype linked to human UC pathology and provides a tractable platform for dissecting the protective mechanisms of a eubiotic microbiota.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.gastha.2026.101130",
+        "doi_url": "https://doi.org/10.1016/j.gastha.2026.101130",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43163137/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Gastro hep advances",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether a genetically similar mouse model with differential gut microbiota susceptibility to DSS-induced colitis recapitulates the short-chain fatty acid (SCFA)-Treg axis in human ulcerative colitis (UC). Using flow cytometry and gas chromatography-mass spectrometry, researchers found colitis-resistant mice exhibited greater Treg expansion and maintained higher SCFA levels, particularly acetate, compared to susceptible mice. Cohousing disrupted the resistant microbiota, reducing acetate and Treg cells, thereby confirming a microbiota-dependent acetate-Treg axis critical for colitis resistance.\",\n  \"key_findings\": [\n    \"Colitis-resistant mice showed significantly greater Treg expansion post-DSS challenge than susceptible mice.\",\n    \"All three major SCFAs declined in susceptible mice during colitis, with acetate reduction specifically linked to microbiota disruption.\",\n    \"Cohousing experiments demonstrated that microbiota disruption in resistant mice reduced acetate levels and colonic Treg cells, abolishing colitis resistance.\"\n  ],\n  \"scientific_significance\": \"This model provides a tractable system to study microbiota-driven acetate-Treg interactions in colitis resistance, offering insights into UC pathophysiology and potential therapeutic targets.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether a genetically similar mouse model with differential gut microbiota susceptibility to DSS-induced colitis recapitulates the short-chain fatty acid (SCFA)-Treg axis in human ulcerative colitis (UC). Using flow cytometry and gas chromatography-mass spectrometry, researchers found colitis-resistant mice exhibited greater Treg expansion and maintained higher SCFA levels, particularly acetate, compared to susceptible mice. Cohousing disrupted the resistant microbiota, reducing acetate and Treg cells, thereby confirming a microbiota-dependent acetate-Treg axis critical for colitis resistance.",
+          "key_findings": [
+            "Colitis-resistant mice showed significantly greater Treg expansion post-DSS challenge than susceptible mice.",
+            "All three major SCFAs declined in susceptible mice during colitis, with acetate reduction specifically linked to microbiota disruption.",
+            "Cohousing experiments demonstrated that microbiota disruption in resistant mice reduced acetate levels and colonic Treg cells, abolishing colitis resistance."
+          ],
+          "scientific_significance": "This model provides a tractable system to study microbiota-driven acetate-Treg interactions in colitis resistance, offering insights into UC pathophysiology and potential therapeutic targets."
+        },
+        "elapsed_seconds": 29.3031,
+        "input_tokens": 872,
+        "output_tokens": 255,
+        "thoughts_tokens": null,
+        "total_tokens": 1127,
+        "model_eval_seconds": 21.7956,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161471",
+        "title": "Lipid kinase PI5P4Kγ suppresses dendritic cell-driven anti-tumour immunity.",
+        "abstract": "NA: Phosphoinositide signalling is frequently dysregulated in cancer, and genes encoding components of PI3K pathways are among the most commonly mutated genes in cancer1. Although PI3K inhibitors have been clinically approved, their efficacy remains limited, motivating the exploration of alternative nodes within the phosphoinositide networks2. Type 2 phosphatidylinositol-5-phosphate 4-kinases are a family of understudied lipid kinases that regulate phosphoinositide dynamics with a poorly defined role in tumour immunity. Here we use novel genetic and pharmacological tools to identify a critical role for PI5P4Kγ (encoded by Pip4k2c) in regulating anti-tumour immunity. Specific deletion of Pip4k2c in dendritic cells (DCs) resulted in a significant reduction in tumour burden, concomitant with an increased frequency of intratumoural DCs and expansion of highly functional CD4+ and CD8+ effector T cells. To explore the therapeutic potential of targeting PI5P4Kγ, we generated a highly selective small-molecule degrader and demonstrate that degradation of endogenous PI5P4Kγ alone delays tumour growth and enhances anti-tumour immunity. Together, our results show that DC-specific loss of Pip4k2c profoundly increases anti-tumour immunity, and that targeting endogenous PI5P4Kγ may be a promising strategy to increase anti-tumour immune responses.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11130-1",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11130-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161471/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the role of lipid kinase PI5P4Kγ in dendritic cell-mediated anti-tumour immunity. Using genetic and pharmacological approaches, researchers found that deleting Pip4k2c in dendritic cells reduced tumour burden, increased intratumoural dendritic cells, and expanded functional CD4+ and CD8+ T cells. Targeting PI5P4Kγ with a selective degrader delayed tumour growth and enhanced immune responses, suggesting its potential as a therapeutic target to boost anti-tumour immunity.\",\n  \"key_findings\": [\n    \"Deletion of Pip4k2c in dendritic cells reduced tumour burden\",\n    \"Increased intratumoural dendritic cells and functional T cell expansion\",\n    \"PI5P4Kγ degradation delayed tumour growth and enhanced anti-tumour immunity\"\n  ],\n  \"scientific_significance\": \"This work identifies PI5P4Kγ as a critical regulator of dendritic cell function in anti-tumour immunity, providing a novel therapeutic target to enhance immune responses against cancer.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the role of lipid kinase PI5P4Kγ in dendritic cell-mediated anti-tumour immunity. Using genetic and pharmacological approaches, researchers found that deleting Pip4k2c in dendritic cells reduced tumour burden, increased intratumoural dendritic cells, and expanded functional CD4+ and CD8+ T cells. Targeting PI5P4Kγ with a selective degrader delayed tumour growth and enhanced immune responses, suggesting its potential as a therapeutic target to boost anti-tumour immunity.",
+          "key_findings": [
+            "Deletion of Pip4k2c in dendritic cells reduced tumour burden",
+            "Increased intratumoural dendritic cells and functional T cell expansion",
+            "PI5P4Kγ degradation delayed tumour growth and enhanced anti-tumour immunity"
+          ],
+          "scientific_significance": "This work identifies PI5P4Kγ as a critical regulator of dendritic cell function in anti-tumour immunity, providing a novel therapeutic target to enhance immune responses against cancer."
+        },
+        "elapsed_seconds": 24.3712,
+        "input_tokens": 745,
+        "output_tokens": 227,
+        "thoughts_tokens": null,
+        "total_tokens": 972,
+        "model_eval_seconds": 18.8133,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43163544",
+        "title": "The gut microbiome in skeletal homeostasis and osteoporosis: a triangulation of mechanistic, clinical, and Mendelian randomization evidence.",
+        "abstract": "NA: Osteoporosis is a multifactorial skeletal disorder characterized by progressive bone loss, disruption of trabecular and cortical microarchitecture, and compromised biomechanical competence, resulting in susceptibility to fragility fractures and substantial morbidity. Despite advances in anti-osteoporotic pharmacotherapy, current interventions target downstream consequences of skeletal imbalance rather than the molecular, immunological, metabolic and environmental determinants of disease initiation and progression. Emerging evidence identifies the gut microbiota as an important regulator of skeletal physiology, revealing the gut-bone axis as an underappreciated network integrating microbial metabolism, barrier function, immune homeostasis, inflammatory regulation, and endocrine signaling to influence bone remodeling. Firstly, we examined how microbiota-derived metabolites, namely short-chain fatty acids (SCFAs), trimethylamine-N-oxide (TMAO), tryptophan-derived indoles and bile acids, link intestinal microbial activity to osteoblast and osteoclast biology. These metabolites act through immunometabolic and endocrine pathways involving regulatory T-cell differentiation, Wnt/β-catenin signaling, RANKL-dependent osteoclastogenesis, oxidative stress and inflammatory cytokines. Secondly, clinical evidence links alterations in gut microbial composition and functional capacity, intestinal barrier integrity, and circulating metabolomic profiles to impaired bone mineral density (BMD), accelerated skeletal turnover, and increased fracture susceptibility in postmenopausal women and patients with metabolic disorders. Thirdly, we examined the emerging contribution of Mendelian randomization (MR) and other genetically informed methodologies, identifying potential associations, but not causal links, among specific microbial taxa, microbiota-derived metabolites, and clinically relevant skeletal outcomes. We further assessed dietary, probiotic, prebiotic and pharmacological strategies targeting the gut-bone axis, together with the context-dependent nature of microbiota-mediated regulation. By integrating mechanistic outcomes from experimental models, translational observations from clinical cohorts, and genetically informed evidence, this review synthesizes microbiota-driven regulation of bone metabolism. Across these streams, however, no target reaches concordance: most pathways rest on a single study design, apparent replication across MR studies often reflects shared GWAS resources rather than independence, and no gut-derived biomarker has been validated prospectively. We apply an explicit evidence grade to every claim: findings supported only by rodent or in vitro work are identified as such, and no microbiota-targeted intervention has been shown to reduce fractures in humans.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fmicb.2026.1963896",
+        "doi_url": "https://doi.org/10.3389/fmicb.2026.1963896",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43163544/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in microbiology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates the gut microbiome's role in skeletal homeostasis and osteoporosis by integrating mechanistic, clinical, and Mendelian randomization evidence. It examines how microbial metabolites influence bone remodeling via immunometabolic pathways, links gut microbiota alterations to bone density and fracture risk in clinical cohorts, and assesses genetic associations without establishing causality. The study highlights inconsistent evidence across methodologies, with no validated microbiota-targeted interventions reducing fractures in humans.\",\n  \"key_findings\": [\n    \"Microbial metabolites like SCFAs, TMAO, indoles, and bile acids modulate osteoblast and osteoclast activity through immunometabolic and endocrine pathways.\",\n    \"Clinical evidence associates gut microbiota composition, barrier integrity, and metabolomic profiles with reduced bone mineral density and increased fracture risk in postmenopausal women and metabolic disorder patients.\",\n    \"Mendelian randomization studies identify potential associations between microbial taxa/metabolites and skeletal outcomes but lack causal validation, with no microbiota-targeted intervention proven to reduce fractures in humans.\"\n  ],\n  \"scientific_significance\": \"This synthesis clarifies the gut-bone axis as a complex regulatory network where microbiota-derived signals influence skeletal physiology, yet underscores the current lack of consensus on causal mechanisms and clinically actionable interventions.\"\n}",
+        "parsed": {
+          "summary": "This review investigates the gut microbiome's role in skeletal homeostasis and osteoporosis by integrating mechanistic, clinical, and Mendelian randomization evidence. It examines how microbial metabolites influence bone remodeling via immunometabolic pathways, links gut microbiota alterations to bone density and fracture risk in clinical cohorts, and assesses genetic associations without establishing causality. The study highlights inconsistent evidence across methodologies, with no validated microbiota-targeted interventions reducing fractures in humans.",
+          "key_findings": [
+            "Microbial metabolites like SCFAs, TMAO, indoles, and bile acids modulate osteoblast and osteoclast activity through immunometabolic and endocrine pathways.",
+            "Clinical evidence associates gut microbiota composition, barrier integrity, and metabolomic profiles with reduced bone mineral density and increased fracture risk in postmenopausal women and metabolic disorder patients.",
+            "Mendelian randomization studies identify potential associations between microbial taxa/metabolites and skeletal outcomes but lack causal validation, with no microbiota-targeted intervention proven to reduce fractures in humans."
+          ],
+          "scientific_significance": "This synthesis clarifies the gut-bone axis as a complex regulatory network where microbiota-derived signals influence skeletal physiology, yet underscores the current lack of consensus on causal mechanisms and clinically actionable interventions."
+        },
+        "elapsed_seconds": 31.1456,
+        "input_tokens": 947,
+        "output_tokens": 271,
+        "thoughts_tokens": null,
+        "total_tokens": 1218,
+        "model_eval_seconds": 22.0463,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161472",
+        "title": "Polo-like kinase 3 restricts HIV-1 translation in resting CD4+ T cells.",
+        "abstract": "NA: The persistence of HIV-1 reservoirs in resting CD4+ T cells despite the administration of antiretroviral therapy (ART) remains a major barrier to achieving a cure1-9. Here we identify polo-like kinase 3 (PLK3) as a host antiviral factor with the ability to suppress HIV-1 translation by targeting rare host tRNAs-specifically, tRNA-Ile-TAT and tRNA-Leu-TAA-in resting CD4+ T cells. Genetic silencing or pharmacological inhibition of PLK3 enhanced HIV-1 infection in resting CD4+ T cells, whereas the expression of PLK3 suppressed the production of HIV-1, HIV-2 and SIV, but not murine leukaemia virus or hepatitis B virus, in producer cells. We also identify that nucleophosmin 1 (NPM1), a nucleocytoplasmic shuttling phosphoprotein, is a PLK3 substrate with the ability to bind to these rare tRNAs. The loss of NPM1 disrupts PLK3-tRNA interactions, abolishing the PLK3-mediated inhibition of viral protein synthesis. Notably, PLK3 suppresses HIV-1 protein synthesis in transcriptionally active reservoirs from ART-treated individuals ex vivo. The inhibition of PLK3 increases the production of viral proteins in active reservoirs without cellular stimulation, thereby rendering infected cells vulnerable to CAR-T-cell-mediated clearance. Moreover, the inhibition of PLK3 enhances the CAR-T-cell-mediated elimination of HIV-1 reservoirs in vivo. Together, these findings provide evidence that PLK3 is a key host regulator of HIV-1 translation in resting CD4+ T cells as well as a potential therapeutic target for reservoir eradication that may lead to a functional cure.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11412-8",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11412-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161472/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how HIV-1 persists in resting CD4+ T cells despite antiretroviral therapy. Researchers identified polo-like kinase 3 (PLK3) as a host factor that suppresses HIV-1 translation by targeting rare tRNAs (tRNA-Ile-TAT and tRNA-Leu-TAA) in these cells. Genetic or pharmacological inhibition of PLK3 increased HIV-1 infection, while PLK3 expression reduced HIV-1, HIV-2, and SIV production but not other viruses. The study also found nucleophosmin 1 (NPM1) as a PLK3 substrate that binds these tRNAs, and PLK3 inhibition enhanced CAR-T cell-mediated reservoir clearance.\",\n  \"key_findings\": [\n    \"PLK3 suppresses HIV-1 translation in resting CD4+ T cells by targeting specific rare tRNAs\",\n    \"PLK3 inhibition increases HIV-1 production in resting CD4+ T cells and enhances CAR-T cell-mediated reservoir clearance\",\n    \"NPM1 acts as a PLK3 substrate that binds rare tRNAs to mediate PLK3's antiviral effect\"\n  ],\n  \"scientific_significance\": \"PLK3 represents a host factor that regulates HIV-1 translation in resting CD4+ T cells, offering a potential therapeutic target for eliminating viral reservoirs and achieving a functional cure.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how HIV-1 persists in resting CD4+ T cells despite antiretroviral therapy. Researchers identified polo-like kinase 3 (PLK3) as a host factor that suppresses HIV-1 translation by targeting rare tRNAs (tRNA-Ile-TAT and tRNA-Leu-TAA) in these cells. Genetic or pharmacological inhibition of PLK3 increased HIV-1 infection, while PLK3 expression reduced HIV-1, HIV-2, and SIV production but not other viruses. The study also found nucleophosmin 1 (NPM1) as a PLK3 substrate that binds these tRNAs, and PLK3 inhibition enhanced CAR-T cell-mediated reservoir clearance.",
+          "key_findings": [
+            "PLK3 suppresses HIV-1 translation in resting CD4+ T cells by targeting specific rare tRNAs",
+            "PLK3 inhibition increases HIV-1 production in resting CD4+ T cells and enhances CAR-T cell-mediated reservoir clearance",
+            "NPM1 acts as a PLK3 substrate that binds rare tRNAs to mediate PLK3's antiviral effect"
+          ],
+          "scientific_significance": "PLK3 represents a host factor that regulates HIV-1 translation in resting CD4+ T cells, offering a potential therapeutic target for eliminating viral reservoirs and achieving a functional cure."
+        },
+        "elapsed_seconds": 28.1105,
+        "input_tokens": 804,
+        "output_tokens": 294,
+        "thoughts_tokens": null,
+        "total_tokens": 1098,
+        "model_eval_seconds": 22.1229,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43163647",
+        "title": "The IL-10-mediated cellular interaction network in the hepatocellular carcinoma immune microenvironment: from immunosuppression to therapeutic opportunities.",
+        "abstract": "NA: Interleukin-10 (IL-10) is a pleiotropic cytokine with potent anti-inflammatory and immunosuppressive properties, initially recognized for its role in maintaining tissue homeostasis and mitigating excessive inflammatory damage. However, in the context of hepatocellular carcinoma (HCC), IL-10 has emerged as a pivotal node driving immune evasion and tumor progression. Current studies remain inadequate in distinguishing the functional discrepancies of IL-10 derived from different cellular sources, while clinical strategies targeting IL-10 continue to face challenges such as off-target effects and hepatotoxicity. This review systematically explores the diverse cellular sources of IL-10 within the HCC tumor microenvironment (TME), including tumor cells, regulatory T cells, tumor-associated macrophages, and regulatory B cells. Furthermore, It elucidates the complex IL-10-mediated interactions among immune cells and the mechanistic basis of IL-10/STAT3 signaling in tumor progression. Finally, we integrate key clinical trials of IL-10 pathway modulators and objectively review the potential strategies and practical challenges of targeting the IL-10 pathway, encompassing direct neutralization strategies, natural products targeting IL-10, and synergistic combination therapies. Finally, we objectively evaluate the potential strategies and practical bottlenecks of targeting the IL-10 pathway, encompassing direct neutralization strategies, natural products targeting IL-10, and synergistic combination therapies. By revealing the dual, context-dependent characteristics of IL-10, this review provides critical insights for developing precision immunotherapies against liver cancer.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.2009126",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.2009126",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43163647/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines IL-10's role in hepatocellular carcinoma (HCC) immune microenvironments, focusing on its immunosuppressive functions and therapeutic potential. It analyzes cellular sources of IL-10 (tumor cells, regulatory T cells, macrophages, B cells), IL-10-mediated immune interactions, and IL-10/STAT3 signaling mechanisms driving tumor progression. The study evaluates clinical strategies targeting IL-10 pathways, including neutralization, natural products, and combination therapies, highlighting challenges like off-target effects and hepatotoxicity while emphasizing precision immunotherapy opportunities.\",\n  \"key_findings\": [\n    \"IL-10 from multiple cellular sources (tumor cells, regulatory T cells, macrophages, B cells) contributes to HCC immunosuppression\",\n    \"IL-10/STAT3 signaling promotes tumor progression within the HCC tumor microenvironment\",\n    \"Targeting IL-10 pathways via neutralization, natural products, or combinations shows therapeutic potential but faces challenges like hepatotoxicity\"\n  ],\n  \"scientific_significance\": \"This review clarifies IL-10's dual role in HCC immune evasion and therapy development, providing a foundation for context-specific immunotherapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review examines IL-10's role in hepatocellular carcinoma (HCC) immune microenvironments, focusing on its immunosuppressive functions and therapeutic potential. It analyzes cellular sources of IL-10 (tumor cells, regulatory T cells, macrophages, B cells), IL-10-mediated immune interactions, and IL-10/STAT3 signaling mechanisms driving tumor progression. The study evaluates clinical strategies targeting IL-10 pathways, including neutralization, natural products, and combination therapies, highlighting challenges like off-target effects and hepatotoxicity while emphasizing precision immunotherapy opportunities.",
+          "key_findings": [
+            "IL-10 from multiple cellular sources (tumor cells, regulatory T cells, macrophages, B cells) contributes to HCC immunosuppression",
+            "IL-10/STAT3 signaling promotes tumor progression within the HCC tumor microenvironment",
+            "Targeting IL-10 pathways via neutralization, natural products, or combinations shows therapeutic potential but faces challenges like hepatotoxicity"
+          ],
+          "scientific_significance": "This review clarifies IL-10's dual role in HCC immune evasion and therapy development, providing a foundation for context-specific immunotherapeutic strategies."
+        },
+        "elapsed_seconds": 25.965,
+        "input_tokens": 778,
+        "output_tokens": 261,
+        "thoughts_tokens": null,
+        "total_tokens": 1039,
+        "model_eval_seconds": 20.1875,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161473",
+        "title": "Ordered Pyrin inflammasome assembly is licensed by regulated condensation.",
+        "abstract": "NA: How dynamic, multivalent protein assemblies generate specific cellular outputs remains a central question in biology. Here we show that Pyrin inflammasome activation is initiated by regulated condensate formation. Pyrin is linked to protection against plague and the autoinflammatory disorder familial Mediterranean fever1,2. However, the mechanisms that control Pyrin inflammasome assembly via phosphorylation and 14-3-3 binding3,4 remain unknown. We find that Pyrin's intrinsically disordered region enhances formation of Pyrin domain (PYD) filaments, which cryogenic electron microscopy reveals to have a conserved architecture for inflammasome assembly5. Pyrin assembles into condensates through cooperative multivalent interactions involving its PYD, intrinsically disordered region and C-terminal region-a process enhanced by two common mutations associated with familial Mediterranean fever. Pyrin condensates are metastable intermediates that promote PYD filament formation and selectively recruit the adaptor ASC and effector pro-caspase-1, enabling inflammasome assembly5,6. Phosphorylation-dependent 14-3-3 binding compacts Pyrin and inhibits intermolecular interactions, whereas 14-3-3 dissociation-the established Pyrin activation trigger-reorganizes Pyrin interdomain contacts, leading to condensate formation. Although all PYDs contribute to clustering, productive ASC nucleation depends on specific interactions mediated by the Pyrin PYD. In THP-1 macrophages, activated Pyrin first forms dynamic condensates that mature into solid complexes, and disrupting this initial condensate formation inhibits Pyrin signalling. Together, these findings demonstrate that, when unbound by 14-3-3, Pyrin organizes into condensates that seed the assembly of the ordered, functional inflammasome complex. Disordered assemblies can therefore give rise to ordered supramolecular immune-signalling platforms.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11408-4",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11408-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161473/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how Pyrin inflammasome assembly is regulated. Using cryogenic electron microscopy and cellular models, researchers demonstrate that Pyrin forms metastable condensates through cooperative interactions between its PYD domain, intrinsically disordered region, and C-terminal region. These condensates facilitate ordered inflammasome assembly by selectively recruiting ASC and pro-caspase-1, with phosphorylation-dependent 14-3-3 binding acting as a regulatory switch. The findings reveal that disordered protein assemblies can template functional immune signaling platforms.\",\n  \"key_findings\": [\n    \"Pyrin forms metastable condensates via cooperative interactions between PYD, intrinsically disordered region, and C-terminal region\",\n    \"Condensates selectively recruit ASC and pro-caspase-1 to enable inflammasome assembly\",\n    \"Phosphorylation-dependent 14-3-3 binding regulates Pyrin assembly by inhibiting intermolecular interactions until activation\"\n  ],\n  \"scientific_significance\": \"This work establishes that disordered protein assemblies can template ordered supramolecular immune signaling platforms, providing a mechanistic basis for how regulated condensates generate specific cellular outputs in inflammasome activation.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how Pyrin inflammasome assembly is regulated. Using cryogenic electron microscopy and cellular models, researchers demonstrate that Pyrin forms metastable condensates through cooperative interactions between its PYD domain, intrinsically disordered region, and C-terminal region. These condensates facilitate ordered inflammasome assembly by selectively recruiting ASC and pro-caspase-1, with phosphorylation-dependent 14-3-3 binding acting as a regulatory switch. The findings reveal that disordered protein assemblies can template functional immune signaling platforms.",
+          "key_findings": [
+            "Pyrin forms metastable condensates via cooperative interactions between PYD, intrinsically disordered region, and C-terminal region",
+            "Condensates selectively recruit ASC and pro-caspase-1 to enable inflammasome assembly",
+            "Phosphorylation-dependent 14-3-3 binding regulates Pyrin assembly by inhibiting intermolecular interactions until activation"
+          ],
+          "scientific_significance": "This work establishes that disordered protein assemblies can template ordered supramolecular immune signaling platforms, providing a mechanistic basis for how regulated condensates generate specific cellular outputs in inflammasome activation."
+        },
+        "elapsed_seconds": 26.7402,
+        "input_tokens": 847,
+        "output_tokens": 257,
+        "thoughts_tokens": null,
+        "total_tokens": 1104,
+        "model_eval_seconds": 19.7632,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43163812",
+        "title": "Activation of lung conventional dendritic cells initiating type 2 allergic airway inflammation.",
+        "abstract": "NA: Allergic asthma is characterized by type 2 airway inflammation driven primarily by allergen-specific type 2 helper T (Th2) cells that produce the type 2 cytokines IL-4, IL-5, and IL-13. Lung conventional dendritic cells (cDCs) play a pivotal role in the development of allergic inflammation by promoting the differentiation of allergen-specific naïve CD4+ T cells into Th2 cells. However, the mechanisms by which cDCs induce Th2 differentiation remain unclear, in part because cDCs do not produce IL-4, a canonical Th2-polarizing cytokine. Recent single-cell transcriptomic analyses have revealed distinct functions of cDC subsets in T-cell activation, including Th2 induction, while complementary studies have begun to elucidate the mechanisms by which cDCs promote Th2 polarization. Many allergens possess protease activity, and others are associated with microbial products that activate airway epithelial cells. In response, epithelial cells release alarmins that stimulate various lung immune cells, including cDCs. Importantly, cDCs are activated before presenting allergen-derived peptides to naïve T cells and promoting Th2 differentiation, whereas cDCs in the steady state can induce regulatory T cells (Tregs) and thereby contribute to immune tolerance. Understanding how cDC activation shifts immune responses from a tolerogenic state toward Th2-mediated inflammation is therefore critical for elucidating the initiation of allergic asthma. In this minireview, we provide an updated overview of lung cDC subsets and their functions, with a particular focus on the mechanisms regulating cDC activation and cDC-mediated Th2 induction. We also discuss potential therapeutic strategies that harness the tolerogenic functions of cDCs to prevent or suppress allergic airway inflammation.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1989102",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1989102",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43163812/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This minireview investigates how lung conventional dendritic cells (cDCs) initiate type 2 allergic airway inflammation in asthma. It examines cDC subsets' roles in promoting allergen-specific Th2 differentiation, highlighting their activation mechanisms prior to antigen presentation. The study clarifies that cDCs shift from tolerogenic to inflammatory states via epithelial-derived alarmins, particularly in response to allergen proteases or microbial products. This mechanism is critical for understanding early allergic asthma pathogenesis.\",\n  \"key_findings\": [\n    \"Lung cDCs activate before presenting allergen peptides to naïve T cells, initiating Th2 differentiation\",\n    \"cDCs shift from tolerogenic to inflammatory states via epithelial alarmins triggered by allergen proteases or microbial products\",\n    \"cDC subsets differentially regulate Th2 polarization versus regulatory T cell induction\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of how lung dendritic cells transition from immune tolerance to type 2 inflammation, providing mechanistic insights critical for developing targeted asthma therapies.\"\n}",
+        "parsed": {
+          "summary": "This minireview investigates how lung conventional dendritic cells (cDCs) initiate type 2 allergic airway inflammation in asthma. It examines cDC subsets' roles in promoting allergen-specific Th2 differentiation, highlighting their activation mechanisms prior to antigen presentation. The study clarifies that cDCs shift from tolerogenic to inflammatory states via epithelial-derived alarmins, particularly in response to allergen proteases or microbial products. This mechanism is critical for understanding early allergic asthma pathogenesis.",
+          "key_findings": [
+            "Lung cDCs activate before presenting allergen peptides to naïve T cells, initiating Th2 differentiation",
+            "cDCs shift from tolerogenic to inflammatory states via epithelial alarmins triggered by allergen proteases or microbial products",
+            "cDC subsets differentially regulate Th2 polarization versus regulatory T cell induction"
+          ],
+          "scientific_significance": "This review advances understanding of how lung dendritic cells transition from immune tolerance to type 2 inflammation, providing mechanistic insights critical for developing targeted asthma therapies."
+        },
+        "elapsed_seconds": 23.4031,
+        "input_tokens": 801,
+        "output_tokens": 223,
+        "thoughts_tokens": null,
+        "total_tokens": 1024,
+        "model_eval_seconds": 17.0031,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161475",
+        "title": "Reaction-generated Zn3(OH)3-Cu interfaces for CO2 hydrogenation to methanol.",
+        "abstract": "NA: Catalyst surfaces often restructure under reaction conditions, hindering the direct correlation of catalytic performance with the structure of operating active sites and rational catalyst optimization. This challenge is acute in methanol synthesis from carbon dioxide (CO2 + 3H2 → CH3OH + H2O) over industrial Cu-ZnO-Al2O3 catalysts1, in which metallic CuZn alloys and ZnO-Cu interfaces interconvert with the gas environment2-5, leaving the origin of Cu-Zn synergy unresolved. Meanwhile, CO2 activation requires elevated temperatures (>500 K), where CO formation via the reverse water-gas-shift reaction limits methanol selectivity6,7. Here we show that controlled water concentrations in CO2 and H2 feed generate and sustain Zn3(OH)3 motifs on CuZn surfaces, enabling CO2-to-methanol conversion with no detectable CO at 473 K and a turnover frequency of 1.1 molecules per site per second. Operando microscopy and spectroscopy track mobile Zn3-based species, the structure of which is resolved by non-contact atomic force microscopy after quenching, and methanol formation scales linearly with their surface coverage. Theoretical modelling indicates that the fluxional Zn3(OH)3-Cu interface directs CO2 hydrogenation to methanol through a formate intermediate while completely suppressing CO formation. Water concentration needs to be precisely controlled to form and maintain this active interface: insufficient water favours the less-active CuZn alloy, whereas excess water over-hydroxylates the Zn3(OH)3 motifs and blocks the active interfacial sites.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11307-8",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11307-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161475/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how reaction conditions affect Cu-Zn catalyst interfaces for CO2 hydrogenation to methanol. By controlling water concentration in CO2 and H2 feed, the researchers generated stable Zn3(OH)3-Cu interfaces that enable CO2-to-methanol conversion without detectable CO at 473 K. The active interface operates with a turnover frequency of 1.1 molecules per site per second, and methanol yield scales linearly with interface coverage. The findings resolve the origin of Cu-Zn synergy in methanol synthesis.\",\n  \"key_findings\": [\n    \"Controlled water concentration in CO2 and H2 feed generates stable Zn3(OH)3-Cu interfaces for CO2 hydrogenation to methanol\",\n    \"The active interface operates at 473 K with no detectable CO and a turnover frequency of 1.1 molecules per site per second\",\n    \"Methanol formation scales linearly with Zn3(OH)3-Cu interface coverage\"\n  ],\n  \"scientific_significance\": \"This work identifies a specific interfacial structure that enables efficient CO2-to-methanol conversion by suppressing CO formation, providing a mechanistic basis for optimizing industrial methanol synthesis catalysts.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how reaction conditions affect Cu-Zn catalyst interfaces for CO2 hydrogenation to methanol. By controlling water concentration in CO2 and H2 feed, the researchers generated stable Zn3(OH)3-Cu interfaces that enable CO2-to-methanol conversion without detectable CO at 473 K. The active interface operates with a turnover frequency of 1.1 molecules per site per second, and methanol yield scales linearly with interface coverage. The findings resolve the origin of Cu-Zn synergy in methanol synthesis.",
+          "key_findings": [
+            "Controlled water concentration in CO2 and H2 feed generates stable Zn3(OH)3-Cu interfaces for CO2 hydrogenation to methanol",
+            "The active interface operates at 473 K with no detectable CO and a turnover frequency of 1.1 molecules per site per second",
+            "Methanol formation scales linearly with Zn3(OH)3-Cu interface coverage"
+          ],
+          "scientific_significance": "This work identifies a specific interfacial structure that enables efficient CO2-to-methanol conversion by suppressing CO formation, providing a mechanistic basis for optimizing industrial methanol synthesis catalysts."
+        },
+        "elapsed_seconds": 26.743,
+        "input_tokens": 800,
+        "output_tokens": 262,
+        "thoughts_tokens": null,
+        "total_tokens": 1062,
+        "model_eval_seconds": 20.4856,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43164680",
+        "title": "Peripheral Blood Th17/Treg Cells and Cytokines Levels in High-Risk MDS Patients and their Correlation with IPSS-R and Prognosis.",
+        "abstract": "BACKGROUND: Myelodysplastic syndrome (MDS) includes a variety of disorders related to hematopoietic stem cells. Th17 and Treg cells and their related cytokines play a key role in MDS. This study aimed to discuss the difference in the expression of peripheral-blood Th17/Treg cells and serum cytokine levels among MDS patients with different risk stratification and aimed to analyze their correlation with responses and prognosis after taking Azacitidine (AZA).\nMETHODS: This study included 45 MDS patients and 30 healthy controls. Patients with MDS were classified into low-risk (L-MDS, n = 15) and high-risk (H-MDS, n = 30) groups based on the revised International Prognostic Scoring System (IPSS-R). H-MDS patients were given AZA. The peripheral blood Th17 (CD4 + IL-17A +) and Treg (CD4 + FOXP3 +) cell proportions were analyzed by flow cytometry, and the serum IL-17A and TGF-β1 levels were measured by ELISA. To assess how serum IL-17 A and TGF-β1 levels relate to Azacitidine treatment response, the ROC curve was utilized. For the purpose of survival analysis, Kaplan-Meier analysis and log-rank test were utilized. Multivariate analysis was conducted using Cox proportional hazards regression model to determine survival-related factors.\nRESULTS: Peripheral blood Th17 cell proportions and serum IL-17A levels were higher in L-MDS patients than in healthy controls, whereas H-MDS patients exhibited lower Th17 cell proportions and serum IL-17A levels compared to healthy controls. Both L-MDS and H-MDS patients exhibited higher peripheral blood Treg cell proportions and serum TGF-β1 levels compared to healthy controls. Furthermore, H-MDS patients demonstrated higher peripheral blood Treg cell proportions and serum TGF-β1 levels than L-MDS patients. After taking AZA, the serum IL-17A level in H-MDS group increased, and the serum TGF-β1 level decreased. ROC curve analysis results indicate that serum IL-17A or TGF-β1 levels demonstrate good predictive value for response to treatment with Azacitidine. Survival analysis reveals that H-MDS patients with low-level IL-17A or high-level TGF-β1 exhibit shorter overall survival. Multivariate Cox analysis confirms that IL-17A and TGF-β1 are independent prognostic factors for survival in H-MDS patients.\nCONCLUSIONS: The peripheral blood Th17/Treg cell proportions and IL-17 A and TGF-β1 levels are closely linked to MDS's risk stratification, treatment response, and prognosis, which means they can be potential biomarkers for MDS patients' risk assessment and individualized treatment strategies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.7754/Clin.Lab.2025.251125",
+        "doi_url": "https://doi.org/10.7754/Clin.Lab.2025.251125",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43164680/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical laboratory",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated peripheral blood Th17/Treg cell proportions and serum cytokine levels in high-risk MDS patients compared to low-risk and healthy controls. Using flow cytometry and ELISA, researchers found higher Th17 and IL-17A in low-risk patients versus controls, while high-risk patients showed lower Th17 and IL-17A but higher Treg and TGF-β1. After Azacitidine treatment, IL-17A increased and TGF-β1 decreased in high-risk patients. Serum IL-17A and TGF-β1 levels correlated with treatment response and shorter survival in high-risk MDS, suggesting their potential as prognostic biomarkers.\",\n  \"key_findings\": [\n    \"High-risk MDS patients exhibited lower peripheral Th17 cell proportions and serum IL-17A levels compared to low-risk patients\",\n    \"Serum IL-17A and TGF-β1 levels demonstrated predictive value for Azacitidine treatment response\",\n    \"Low IL-17A and high TGF-β1 levels in high-risk MDS were associated with shorter overall survival\"\n  ],\n  \"scientific_significance\": \"The study identifies serum IL-17A and TGF-β1 as independent prognostic biomarkers for survival in high-risk MDS, advancing understanding of immune dysregulation in disease stratification and treatment outcomes.\"\n}",
+        "parsed": {
+          "summary": "This study investigated peripheral blood Th17/Treg cell proportions and serum cytokine levels in high-risk MDS patients compared to low-risk and healthy controls. Using flow cytometry and ELISA, researchers found higher Th17 and IL-17A in low-risk patients versus controls, while high-risk patients showed lower Th17 and IL-17A but higher Treg and TGF-β1. After Azacitidine treatment, IL-17A increased and TGF-β1 decreased in high-risk patients. Serum IL-17A and TGF-β1 levels correlated with treatment response and shorter survival in high-risk MDS, suggesting their potential as prognostic biomarkers.",
+          "key_findings": [
+            "High-risk MDS patients exhibited lower peripheral Th17 cell proportions and serum IL-17A levels compared to low-risk patients",
+            "Serum IL-17A and TGF-β1 levels demonstrated predictive value for Azacitidine treatment response",
+            "Low IL-17A and high TGF-β1 levels in high-risk MDS were associated with shorter overall survival"
+          ],
+          "scientific_significance": "The study identifies serum IL-17A and TGF-β1 as independent prognostic biomarkers for survival in high-risk MDS, advancing understanding of immune dysregulation in disease stratification and treatment outcomes."
+        },
+        "elapsed_seconds": 34.5174,
+        "input_tokens": 1061,
+        "output_tokens": 298,
+        "thoughts_tokens": null,
+        "total_tokens": 1359,
+        "model_eval_seconds": 24.2102,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161476",
+        "title": "The oldest known elephant butchery event.",
+        "abstract": "NA: Direct evidence places the first stone tool production and the origin of the genus Homo between 3.3 million and 2.6 million years ago1-4. Simple flaked stone tools (Oldowan industry5), which facilitated access to animal tissues, are linked to biological and behavioural shifts in the evolutionary trajectory of Homo6-9. However, the timing and role of stone tools in hominin foraging remain unclear due to limited evidence linking the earliest Oldowan technology to specific dietary adaptations4,10. Here we report on the Ali Toyta 2 (AT2) site, located in the Ledi-Geraru Research Project area in the Afar Region, Ethiopia. The AT2 site is dated to 2.6 million years ago and preserves the remains of a single elephant carcass together with hundreds of stone tools. It offers previously undocumented insights into Plio-Pleistocene hominin behaviour at a rarely achieved intra-annual temporal resolution. Refitted artefacts show that the toolkit spanned multiple stages of manufacture and was derived from several distinct parent cobbles, the combined mass of which exceeds what a single individual could have transported. The pattern of refitting stone artefacts and the spatial locations of skeletal elements and cut marks show that tool manufacture was spatially focused on the carcass itself. Combined with the spatial distribution of reduction sequences, this suggests that multiple individuals contributed to stone-tool production and carcass processing in the short period during which the elephant retained its nutritional value. This links tool manufacture directly to butchery. AT2 demonstrates that the earliest Oldowan stone tools were used by hominins to exploit tissues from the largest mammals in this landscape, creating high-density nutrient patches that placed hominins in competition with carnivores. Later in human evolutionary history, sites recording the consumption of large mammals, including elephant butchery sites, become an important part of the Palaeolithic record11,12. The findings at AT2 provide strong support for models that view stone artefact manufacture as an early catalyst for niche expansion in Pliocene hominins.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11386-7",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11386-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161476/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the earliest use of Oldowan stone tools for elephant butchery, identifying a 2.6-million-year-old site in Ethiopia where hominins processed a single elephant carcass using hundreds of tools. The findings demonstrate that multiple individuals contributed to tool production and carcass processing within a short timeframe, linking stone tool manufacture directly to butchusing large mammals. This provides evidence that early hominins exploited high-nutrient resources from elephants, creating competition with carnivores and suggesting stone tools facilitated niche expansion.\",\n  \"key_findings\": [\n    \"A 2.6-million-year-old elephant carcass was butchered using hundreds of Oldowan stone tools at the Ali Toyta 2 site in Ethiopia.\",\n    \"Multiple individuals contributed to tool production and carcass processing within a short temporal window.\",\n    \"The study links early stone tool use to exploiting large mammals, creating nutrient-rich patches that intensified competition with carnivores.\"\n  ],\n  \"scientific_significance\": \"This research establishes the earliest documented case of hominin butchery of large mammals using Oldowan tools, providing critical evidence for the role of stone tool technology in driving early hominin dietary adaptations and niche expansion.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the earliest use of Oldowan stone tools for elephant butchery, identifying a 2.6-million-year-old site in Ethiopia where hominins processed a single elephant carcass using hundreds of tools. The findings demonstrate that multiple individuals contributed to tool production and carcass processing within a short timeframe, linking stone tool manufacture directly to butchusing large mammals. This provides evidence that early hominins exploited high-nutrient resources from elephants, creating competition with carnivores and suggesting stone tools facilitated niche expansion.",
+          "key_findings": [
+            "A 2.6-million-year-old elephant carcass was butchered using hundreds of Oldowan stone tools at the Ali Toyta 2 site in Ethiopia.",
+            "Multiple individuals contributed to tool production and carcass processing within a short temporal window.",
+            "The study links early stone tool use to exploiting large mammals, creating nutrient-rich patches that intensified competition with carnivores."
+          ],
+          "scientific_significance": "This research establishes the earliest documented case of hominin butchery of large mammals using Oldowan tools, providing critical evidence for the role of stone tool technology in driving early hominin dietary adaptations and niche expansion."
+        },
+        "elapsed_seconds": 26.1101,
+        "input_tokens": 859,
+        "output_tokens": 248,
+        "thoughts_tokens": null,
+        "total_tokens": 1107,
+        "model_eval_seconds": 18.9687,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43164983",
+        "title": "Depletion of CCR8+ Treg cells restores dendritic cell function to drive anti-tumor immunity.",
+        "abstract": "NA: CCR8-targeted regulatory T (Treg) cell depletion is a potent strategy to overcome tumor immunosuppression, yet the cellular mechanisms driving the subsequent immune response have remained unclear. This study demonstrates that anti-CCR8 antibody treatment promotes anti-tumor immunity by specifically relieving mature dendritic cells (DCs) enriched in immunoregulatory molecules (mregDCs) from Treg cell-mediated suppression. Using single-cell RNA sequencing and spatial transcriptomics in a murine colon carcinoma model, we revealed that CCR8+ Treg cell depletion induces rapid upregulation of costimulatory and activation signals in intratumoral mregDCs. The treatment also decreased mregDCs proximity to suppressive Treg cells while promoting closer interactions with both CD4+ and CD8+ effector T cells. This reactivation was also evident in tumor-draining lymph nodes, where tumor antigen-bearing migratory DCs-representing the dLN-migrating counterparts of intratumoral mregDCs-exhibited enhanced maturation, accompanied by robust priming of tumor-specific CD8+ T cells. Therapeutic efficacy was dependent on lymphocyte egress, confirming the critical role of peripheral priming. In addition, multiplex immunohistochemistry in human colorectal cancer revealed a preferential spatial association between CCR8+ Treg cells and LAMP3+ DCs (human DCs exhibiting features associated with the mregDC state), supporting the clinical relevance of this axis. Collectively, these findings indicate that anti-CCR8 therapy restores a critical antigen-presentation axis by liberating mregDCs from Treg cell-mediated suppression, thereby re-initiating the cancer-immunity cycle.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s00262-026-04526-5",
+        "doi_url": "https://doi.org/10.1007/s00262-026-04526-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43164983/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer immunology, immunotherapy : CII",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how CCR8+ regulatory T cell depletion enhances anti-tumor immunity by restoring dendritic cell function. Using murine colon carcinoma models and single-cell RNA sequencing, researchers found that anti-CCR8 antibody treatment relieves suppression on mature immunoregulatory dendritic cells (mregDCs), increasing costimulatory signals and promoting interactions with effector T cells. The approach also demonstrated enhanced tumor antigen presentation in lymph nodes and clinical relevance in human colorectal cancer via spatial association between CCR8+ Tregs and LAMP3+ DCs.\",\n  \"key_findings\": [\n    \"Anti-CCR8 antibody treatment relieves Treg-mediated suppression on mature immunoregulatory dendritic cells (m:regDCs) in tumors\",\n    \"Depletion induces rapid upregulation of costimulatory signals in intratumoral mregDCs and enhances interactions with effector T cells\",\n    \"Human colorectal cancer shows spatial association between CCR8+ Tregs and LAMP3+ DCs, indicating clinical relevance\"\n  ],\n  \"scientific_significance\": \"This work establishes CCR8+ Treg cell depletion as a mechanism to restore dendritic cell function and anti-tumor immunity by overcoming immunosuppression, providing a targetable axis for cancer immunotherapy.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how CCR8+ regulatory T cell depletion enhances anti-tumor immunity by restoring dendritic cell function. Using murine colon carcinoma models and single-cell RNA sequencing, researchers found that anti-CCR8 antibody treatment relieves suppression on mature immunoregulatory dendritic cells (mregDCs), increasing costimulatory signals and promoting interactions with effector T cells. The approach also demonstrated enhanced tumor antigen presentation in lymph nodes and clinical relevance in human colorectal cancer via spatial association between CCR8+ Tregs and LAMP3+ DCs.",
+          "key_findings": [
+            "Anti-CCR8 antibody treatment relieves Treg-mediated suppression on mature immunoregulatory dendritic cells (m:regDCs) in tumors",
+            "Depletion induces rapid upregulation of costimulatory signals in intratumoral mregDCs and enhances interactions with effector T cells",
+            "Human colorectal cancer shows spatial association between CCR8+ Tregs and LAMP3+ DCs, indicating clinical relevance"
+          ],
+          "scientific_significance": "This work establishes CCR8+ Treg cell depletion as a mechanism to restore dendritic cell function and anti-tumor immunity by overcoming immunosuppression, providing a targetable axis for cancer immunotherapy."
+        },
+        "elapsed_seconds": 26.9676,
+        "input_tokens": 796,
+        "output_tokens": 272,
+        "thoughts_tokens": null,
+        "total_tokens": 1068,
+        "model_eval_seconds": 20.6678,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161477",
+        "title": "The contribution of animal pollinators to world crops.",
+        "abstract": "NA: Pollinator-dependent crops are expanding worldwide1, while many stressors contribute to declines in pollinator populations2. This growing reliance on pollination services, coupled with shrinking pollinator populations, underscores a critical intersection between environmental conservation and food security in the Anthropocene. Whereas much of the research on pollinator contribution has focused on globally produced crops like coffee and apples3,4, overlooked regional crops, such as açaí or niger seed, also provide invaluable nutritional, economic and climate resilience benefits to local communities5,6. Here we present a meta-analysis with data from 893 studies across 80 countries to examine the contribution of animal pollination to yield and quality in 436 crops (182 global, 254 regional). We assess the contribution of 55 managed pollinator species and document 1,041 flower-visiting taxa. We found that nearly 90% of crops benefit from animal pollination in terms of yield or quality, with pollinators being responsible for 13.4% of the total annual crop production worldwide. The absence of pollinators reduces crop yield by 55% and quality by 30% on average across all crops. Notably, regional crops benefit more from animal pollination than global crops. Our findings reveal that the reliance of agriculture on animal pollination is significantly greater than previously estimated1,7, underscoring the critical role of diverse pollinator communities in sustaining crop production across various scales and ensuring food security and resilience worldwide.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11389-4",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11389-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161477/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study quantifies the global and regional contribution of animal pollinators to crop production using meta-analysis data from 893 studies across 80 countries. It assesses 436 crops, finding that 90% benefit from animal pollination, with pollinators contributing 13.4% of global annual crop production. Pollinator absence reduces yield by 55% and quality by 30% on average. Regional crops show greater dependency than global crops, highlighting the critical role of diverse pollinators for food security.\",\n  \"key_findings\": [\n    \"90% of crops benefit from animal pollination in yield or quality\",\n    \"Pollinators contribute 13.4% of global annual crop production\",\n    \"Regional crops exhibit higher pollinator dependency than global crops\"\n  ],\n  \"scientific_significance\": \"The study establishes that animal pollinators are more critical to global food security than previously estimated, emphasizing the need for diverse pollinator conservation across agricultural scales.\"\n}",
+        "parsed": {
+          "summary": "This study quantifies the global and regional contribution of animal pollinators to crop production using meta-analysis data from 893 studies across 80 countries. It assesses 436 crops, finding that 90% benefit from animal pollination, with pollinators contributing 13.4% of global annual crop production. Pollinator absence reduces yield by 55% and quality by 30% on average. Regional crops show greater dependency than global crops, highlighting the critical role of diverse pollinators for food security.",
+          "key_findings": [
+            "90% of crops benefit from animal pollination in yield or quality",
+            "Pollinators contribute 13.4% of global annual crop production",
+            "Regional crops exhibit higher pollinator dependency than global crops"
+          ],
+          "scientific_significance": "The study establishes that animal pollinators are more critical to global food security than previously estimated, emphasizing the need for diverse pollinator conservation across agricultural scales."
+        },
+        "elapsed_seconds": 21.6193,
+        "input_tokens": 744,
+        "output_tokens": 216,
+        "thoughts_tokens": null,
+        "total_tokens": 960,
+        "model_eval_seconds": 16.3071,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165102",
+        "title": "Comparative study of the effects of urolithins on glioblastoma multiforme: network pharmacology, in silico, and in vitro evaluation.",
+        "abstract": "PURPOSE: Glioblastoma (GBM) is an aggressive brain tumor with a dismal prognosis, underscoring the urgent need for novel therapies. This study investigates the anti-glioblastoma potential of urolithins, gut microbiota-derived metabolites, by comparing the therapeutic potentials of urolithin A (UA), its methylated derivative (mUA), and urolithin B (UB).\nMETHODS: We employed an integrated strategy combining network pharmacology, in silico analysis including transcription factor (TF), microRNA enrichment, and immune deconvolution, together with in vitro validation through cell viability and cell cycle analysis in U-87 MG cells.\nRESULTS: KEGG analysis associated urolithins with core cancer pathways, including Rap1 and PI3K-Akt signaling, with mUA uniquely enriching pathways in central carbon metabolism and the PD-1/PD-L1 checkpoint. Regulatory network analysis identified key upstream regulators, with the AEBP2/TRPS1 TF pair co-targeting the mUA network and hsa-miR-21-5p emerging as a central miRNA hub. Molecular docking predicted the most favorable docking scores for UA and mUA against AKT1 (-9.85 and - 9.72 kcal/mol, respectively), while UB exhibited a favorable predicted docking score to MMP9 (-7.69 kcal/mol). Immune infiltration analysis indicated that these hub targets, particularly AKT1 and NFKB1, were significantly correlated with immunosuppressive cell populations, including M2 macrophages and Tregs, correlative findings that do not demonstrate immune remodeling. In vitro validation confirmed that all urolithins significantly reduced cell viability, while UA exhibited the most cytotoxic effects, with the lowest IC₅₀ (76.17 µM) and the largest sub-G1 fraction.\nCONCLUSION: These urolithins showed preliminary cytotoxicity in U-87 MG cells, with UA the most potent in that assay. The broader predicted target set of mUA is hypothesis-generating and requires biochemical and multi-model validation before any claim of concurrent oncogenic, metabolic, or immunomodulatory interference.",
+        "publication_types": [
+          "Journal Article",
+          "Comparative Study"
+        ],
+        "doi": "10.1007/s40199-026-00702-1",
+        "doi_url": "https://doi.org/10.1007/s40199-026-00702-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165102/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Daru : journal of Faculty of Pharmacy, Tehran University of Medical Sciences",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study evaluated urolithins' anti-glioblastoma potential using network pharmacology, in silico analysis of transcription factors and microRNAs, and in vitro cell assays. Urolithin A (UA) demonstrated the strongest cytotoxicity in U-87 MG cells, with the lowest IC₅₀ and highest sub-G1 fraction. Molecular docking indicated UA and mUA bind AKT1, while UB interacts with MMP9. The findings suggest urolithins target key cancer pathways but require further validation for therapeutic application.\",\n  \"key_findings\": [\n    \"UA showed the lowest IC₅₀ (76.17 µM) and highest sub-G1 fraction in U-87 MG cells\",\n    \"mUA uniquely enriched central carbon metabolism and PD-1/PD-L1 checkpoint pathways\",\n    \"UA and mUA predicted to bind AKT1 with favorable docking scores (-9.85 and -9.72 kcal/mol)\"\n  ],\n  \"scientific_significance\": \"The study identifies urolithins as potential multi-target agents for glioblastoma by linking gut microbiota metabolites to cancer pathways, providing a hypothesis for concurrent metabolic, signaling, and immune modulation.\"\n}",
+        "parsed": {
+          "summary": "This study evaluated urolithins' anti-glioblastoma potential using network pharmacology, in silico analysis of transcription factors and microRNAs, and in vitro cell assays. Urolithin A (UA) demonstrated the strongest cytotoxicity in U-87 MG cells, with the lowest IC₅₀ and highest sub-G1 fraction. Molecular docking indicated UA and mUA bind AKT1, while UB interacts with MMP9. The findings suggest urolithins target key cancer pathways but require further validation for therapeutic application.",
+          "key_findings": [
+            "UA showed the lowest IC₅₀ (76.17 µM) and highest sub-G1 fraction in U-87 MG cells",
+            "mUA uniquely enriched central carbon metabolism and PD-1/PD-L1 checkpoint pathways",
+            "UA and mUA predicted to bind AKT1 with favorable docking scores (-9.85 and -9.72 kcal/mol)"
+          ],
+          "scientific_significance": "The study identifies urolithins as potential multi-target agents for glioblastoma by linking gut microbiota metabolites to cancer pathways, providing a hypothesis for concurrent metabolic, signaling, and immune modulation."
+        },
+        "elapsed_seconds": 28.9583,
+        "input_tokens": 921,
+        "output_tokens": 260,
+        "thoughts_tokens": null,
+        "total_tokens": 1181,
+        "model_eval_seconds": 20.668,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161478",
+        "title": "Perovskite/silicon tandem solar modules for automotive photovoltaics.",
+        "abstract": "NA: Vehicle-integrated photovoltaics offer a transformative pathway to extend the range of electric vehicles, yet their deployment is constrained by the limited onboarding area and the intrinsic efficiency-to-weight ceilings of single-junction silicon. Perovskite/silicon tandem solar cells could overcome this bottleneck, but the instability of wide-bandgap perovskites remains a critical barrier1-3. Here we demonstrate a positional-selective molecular enrichment strategy that stabilizes wide-bandgap perovskites for high-performance tandems. By comparing structurally related additives, we identify 2-(2,6-dichlorophenylamino)-2-imidazoline as a transient kinetic growth modulator that promotes layered intermediate-phase formation and oriented crystallization, and subsequently redistributes to both interfaces to optimize energy-level alignment and suppress operational halide segregation. This dual-stage process enables certified perovskite/silicon tandem cells with efficiencies of 34.63% over 98.20 mm2 and 30.13% over 19,625.74 mm2, as well as a certified 4,758.32-cm2 tandem module with 28.01% efficiency (133.26 W). Encapsulated devices retain 86.8% after 1,622 hours under 85 °C and 85% relative humidity and withstand rigorous ISO 16750-3 mechanical random vibration testing with 98.8% retention. In on-vehicle field operations, a tandem micro-module retains 90.2% after 202 days (4,848 hours) and a full-scale module retains 91.5% after 51 days while delivering 1.19 kWh m-2 d-1. Global simulations predict average range extensions of 20.2 km d-1 for sport utility vehicles and 38.5 km d-1 for heavy-duty vehicles, supporting standard-compliant tandem vehicle-integrated photovoltaics as an auxiliary energy route for global sustainable mobility.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11296-8",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11296-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161478/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of efficient, stable vehicle-integrated photovoltaics by developing perovskite/silicon tandem solar modules. Using a positional-selective molecular enrichment strategy, researchers stabilized wide-bandgap perovskites with a transient kinetic growth modulator. The approach enabled tandem cells with 34.63% efficiency over 98.20 mm² and a 28.01% efficient 4,758.32 cm² module. Devices retained 86.8% efficiency after 1,622 hours under harsh conditions and demonstrated robust field performance, supporting potential range extensions of 20.2 km d⁻¹ for sport utility vehicles and 38.5 km d⁻¹ for heavy-duty vehicles.\",\n  \"key_findings\": [\n    \"A positional-selective molecular enrichment strategy stabilized wide-bandgap perovskites for high-performance tandem solar cells\",\n    \"Tandem modules achieved 28.01% efficiency over 4,758.32 cm² with 86.8% retention after 1,622 hours under 85°C and 85% humidity\",\n    \"Field tests showed 90.2% retention after 202 days for micro-modules and 91.5% retention after 51 days for full-scale modules\"\n  ],\n  \"scientific_significance\": \"This work establishes a scalable method to stabilize perovskite/silicon tandems for practical automotive photovoltaics, advancing the feasibility of high-efficiency, durable solar energy integration in electric vehicles.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of efficient, stable vehicle-integrated photovoltaics by developing perovskite/silicon tandem solar modules. Using a positional-selective molecular enrichment strategy, researchers stabilized wide-bandgap perovskites with a transient kinetic growth modulator. The approach enabled tandem cells with 34.63% efficiency over 98.20 mm² and a 28.01% efficient 4,758.32 cm² module. Devices retained 86.8% efficiency after 1,622 hours under harsh conditions and demonstrated robust field performance, supporting potential range extensions of 20.2 km d⁻¹ for sport utility vehicles and 38.5 km d⁻¹ for heavy-duty vehicles.",
+          "key_findings": [
+            "A positional-selective molecular enrichment strategy stabilized wide-bandgap perovskites for high-performance tandem solar cells",
+            "Tandem modules achieved 28.01% efficiency over 4,758.32 cm² with 86.8% retention after 1,622 hours under 85°C and 85% humidity",
+            "Field tests showed 90.2% retention after 202 days for micro-modules and 91.5% retention after 51 days for full-scale modules"
+          ],
+          "scientific_significance": "This work establishes a scalable method to stabilize perovskite/silicon tandems for practical automotive photovoltaics, advancing the feasibility of high-efficiency, durable solar energy integration in electric vehicles."
+        },
+        "elapsed_seconds": 36.1579,
+        "input_tokens": 905,
+        "output_tokens": 341,
+        "thoughts_tokens": null,
+        "total_tokens": 1246,
+        "model_eval_seconds": 28.2445,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165773",
+        "title": "Advances in Understanding the Regulatory Mechanisms of Regulatory T Cells in Bone Regeneration.",
+        "abstract": "NA: Bone regeneration is a tightly coordinated, multistage process driven by dynamic interactions among immune cells, mesenchymal stem cells (MSCs, members of the pericyte family of cells), osteoblasts, and osteoclasts. Immune microenvironment homeostasis is essential for efficient bone repair. Regulatory T cells (Tregs)-a specialized CD4⁺CD25⁺Foxp3⁺ subset-serve as key immune-skeletal modulators and lie at the heart of osteoimmunology. Recent preclinical and mechanistic studies reveal that Tregs promote bone regeneration through 2 synergistic mechanisms: suppressing excessive local inflammation to create a stable, prohealing microenvironment; and directly enhancing the proliferation, osteogenic differentiation, survival, and function of bone progenitor and effector cells-thereby accelerating bone formation and remodeling. Herein, the authors systematically summarize Treg phenotypes, differentiation dynamics, and functional heterogeneity within the bone injury microenvironment. The authors detail the core molecular mediators and canonical signaling pathways through which Tregs regulate both osteogenesis and osteoclastogenesis. The authors analyze multidimensional crosstalk between Tregs and key bone-regenerating cells. Finally, we critically discuss recent advances and translational applications of Treg-targeted therapies for critical-sized bone defects, delayed fracture healing, and implant osseointegration. Accumulating preclinical findings support that Tregs represent a promising immunomodulatory target to facilitate bone repair, yet substantial hurdles remain before routine clinical implementation. This review aims to provide a systematic theoretical foundation for understanding osteoimmunological regulation and developing novel, targeted therapies for refractory bone repair disorders.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1097/SCS.0000000000013646",
+        "doi_url": "https://doi.org/10.1097/SCS.0000000000013646",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165773/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "The Journal of craniofacial surgery",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines regulatory T cells (Tregs) as critical immune-skeletal modulators in bone regeneration. It synthesizes Treg phenotypes, differentiation, and functional heterogeneity within bone injury microenvironments. The study details molecular mediators and signaling pathways enabling Tregs to suppress inflammation and enhance osteogenic differentiation of bone progenitor cells. Key findings include Tregs promoting bone formation via dual mechanisms: reducing excessive inflammation and directly stimulating osteoblast activity. The research highlights Tregs as promising targets for improving bone repair in critical defects and delayed healing, though clinical translation faces challenges.\",\n  \"key_findings\": [\n    \"Tregs suppress excessive local inflammation to establish a prohealing microenvironment\",\n    \"Tregs directly enhance osteogenic differentiation and survival of bone progenitor cells\",\n    \"Tregs represent a promising immunomodulatory target for critical bone defects and delayed fracture healing\"\n  ],\n  \"scientific_significance\": \"This review establishes Tregs as pivotal regulators bridging immune and skeletal homeostasis, providing mechanistic insights for targeted bone repair therapies.\"\n}",
+        "parsed": {
+          "summary": "This review examines regulatory T cells (Tregs) as critical immune-skeletal modulators in bone regeneration. It synthesizes Treg phenotypes, differentiation, and functional heterogeneity within bone injury microenvironments. The study details molecular mediators and signaling pathways enabling Tregs to suppress inflammation and enhance osteogenic differentiation of bone progenitor cells. Key findings include Tregs promoting bone formation via dual mechanisms: reducing excessive inflammation and directly stimulating osteoblast activity. The research highlights Tregs as promising targets for improving bone repair in critical defects and delayed healing, though clinical translation faces challenges.",
+          "key_findings": [
+            "Tregs suppress excessive local inflammation to establish a prohealing microenvironment",
+            "Tregs directly enhance osteogenic differentiation and survival of bone progenitor cells",
+            "Tregs represent a promising immunomodulatory target for critical bone defects and delayed fracture healing"
+          ],
+          "scientific_significance": "This review establishes Tregs as pivotal regulators bridging immune and skeletal homeostasis, providing mechanistic insights for targeted bone repair therapies."
+        },
+        "elapsed_seconds": 23.274,
+        "input_tokens": 781,
+        "output_tokens": 221,
+        "thoughts_tokens": null,
+        "total_tokens": 1002,
+        "model_eval_seconds": 17.294,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161479",
+        "title": "Young donor extracellular vesicles enhance mRNA vaccination in aged mice.",
+        "abstract": "NA: Messenger RNA-lipid nanoparticle (mRNA-LNP) vaccines elicit humoral and cellular immunity across infectious disease and cancer1-3, but ageing can compromise antibody and T cell responses to mRNA vaccination4-7. Here we show that small extracellular vesicles isolated from lipopolysaccharide-activated macrophages of young donors (YoungEV) enhance mRNA-LNP vaccination by transiently improving vaccine-relevant functions in aged dendritic cells (DCs). YoungEV improved antigen presentation, co-stimulatory molecule expression, IL-12p70 production and migration, thereby promoting type 1-skewed adaptive immunity in aged mice. It also enhanced SARS-CoV-2 vaccine responses and the efficacy of therapeutic tumour mRNA vaccination. A similar donor-age-dependent effect was observed in human monocyte-derived DCs from older adults in vitro. EV-associated extracellular nicotinamide phosphoribosyltransferase was enriched in YoungEV and contributed to the maintenance of intracellular nicotinamide adenine dinucleotide. YoungEV treatment was accompanied by changes consistent with increased PI3K-AKT-mTOR signalling. YoungEV activity was restricted to the early priming window, with the strongest functional responses in DCs that acquired both YoungEV and mRNA-LNP. Physical coupling increased dual delivery to individual DCs and further enhanced vaccine responses. These findings identify age-associated DC dysfunction as a modifiable barrier to mRNA vaccination and provide a mechanistic proof of concept for temporally coordinated improvement of antigen-presenting cell function in aged hosts.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11131-0",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11131-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161479/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how aging impacts mRNA-LNP vaccine efficacy in mice and whether young donor extracellular vesicles (YoungEV) can mitigate this. Researchers isolated YoungEV from lipopolysac:charide-activated macrophages and demonstrated they transiently enhance aged dendritic cell function by improving antigen presentation, co-stimulatory signaling, IL-12p70 production, and migration. This promoted type 1-skewed immunity and boosted SARS-CoV-2 and tumor vaccine responses. The findings suggest YoungEV could address age-related immune decline in mRNA vaccination.\",\n  \"key_findings\": [\n    \"YoungEV from young donors transiently improve aged dendritic cell antigen presentation and co-stimulatory signaling\",\n    \"YoungEV enhance IL-12p70 production and migration in aged dendritic cells, promoting type 1-skewed immunity\",\n    \"YoungEV boost SARS-CoV-2 and therapeutic tumor mRNA vaccine responses in aged mice\"\n  ],\n  \"scientific_significance\": \"This work identifies age-associated dendritic cell dysfunction as a modifiable barrier to mRNA vaccination and provides mechanistic evidence for temporally coordinated enhancement of antigen-presenting cell function in aged hosts.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how aging impacts mRNA-LNP vaccine efficacy in mice and whether young donor extracellular vesicles (YoungEV) can mitigate this. Researchers isolated YoungEV from lipopolysac:charide-activated macrophages and demonstrated they transiently enhance aged dendritic cell function by improving antigen presentation, co-stimulatory signaling, IL-12p70 production, and migration. This promoted type 1-skewed immunity and boosted SARS-CoV-2 and tumor vaccine responses. The findings suggest YoungEV could address age-related immune decline in mRNA vaccination.",
+          "key_findings": [
+            "YoungEV from young donors transiently improve aged dendritic cell antigen presentation and co-stimulatory signaling",
+            "YoungEV enhance IL-12p70 production and migration in aged dendritic cells, promoting type 1-skewed immunity",
+            "YoungEV boost SARS-CoV-2 and therapeutic tumor mRNA vaccine responses in aged mice"
+          ],
+          "scientific_significance": "This work identifies age-associated dendritic cell dysfunction as a modifiable barrier to mRNA vaccination and provides mechanistic evidence for temporally coordinated enhancement of antigen-presenting cell function in aged hosts."
+        },
+        "elapsed_seconds": 25.5299,
+        "input_tokens": 756,
+        "output_tokens": 250,
+        "thoughts_tokens": null,
+        "total_tokens": 1006,
+        "model_eval_seconds": 20.0096,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
