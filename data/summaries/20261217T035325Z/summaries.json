@@ -1,0 +1,985 @@
+{
+  "schema_version": 1,
+  "run_id": "20261217T035325Z",
+  "generated_at_utc": "2026-12-17 04:03:05 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 11,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43172332",
+        "title": "Tanshinone I Exerts Antitumor Immunity by Targeting RING1B to Promote TFEB Degradation and Inhibit Regulatory T Cell Function.",
+        "abstract": "NA: Aberrant activation of regulatory T cells (Tregs) in the immunosuppressive tumor microenvironment (ITME) drives tumor immune escape. Transcription factor EB (TFEB) critically modulates Treg suppressive function and represents a viable immunotherapeutic target. This study aimed to identify a natural small-molecule compound capable of downregulating TFEB and explore its effects and mechanisms on Treg function and antitumor immunity. We integrated high-throughput screening, cellular and molecular assays, and in vivo tumor models. A HEK293T-TFEB-HiBiT cell line was constructed to screen natural compounds. Biochemical assays and Treg-specific Rnf2 conditional knockout mice were used to validate target and in vivo function, including anti-PD-1 combination treatment. Tanshinone I (Tan I) was identified as a TFEB downregulator. Tan I suppressed Treg inhibitory function, enhancing CD8+ T cell cytotoxicity. Mechanistically, Tan I directly bound to E3 ligase RING1B, strengthened the RING1B-TFEB interaction, and promoted TFEB ubiquitination and proteasomal degradation. Treg-specific RING1B knockout abolished Tan I's antitumor activity. In tumor models, Tan I remodeled the ITME, exerted antitumor efficacy, and synergized with anti-PD-1 therapy. Tan I enhances antitumor immunity by suppressing Treg function via the RING1B/TFEB axis and potentiates anti-PD-1 immunotherapy. Tan I holds potential as a novel natural candidate for cancer immunotherapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/ptr.70528",
+        "doi_url": "https://doi.org/10.1002/ptr.70528",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43172332/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Phytotherapy research : PTR",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how tanshinone I (Tan I) modulates regulatory T cell (Treg) function and antitumor immunity by targeting TFEB degradation. Using high-throughput screening and in vitro/in vivo models, Tan I was identified as a TFEB downregulator that binds RING1B to promote TFEB ubiquitination and proteasomal degradation. This mechanism suppressed Treg immunosuppression, enhanced CD8+ T cell cytotoxicity, and synergized with anti-PD-1 therapy in tumor models, demonstrating potential for cancer immunotherapy.\",\n  \"key_findings\": [\n    \"Tan I directly binds RING1B to promote TFEB ubiquitination and proteasomal degradation\",\n    \"Tan I suppresses Treg inhibitory function, enhancing CD8+ T cell cytotoxicity\",\n    \"Tan I synergizes with anti-PD-1 therapy to exert antitumor efficacy in vivo\"\n  ],\n  \"scientific_significance\": \"This work identifies a natural compound that targets the RING1B/TFEB axis to overcome Treg-mediated immunosuppression, providing a mechanistic basis for enhancing cancer immunotherapy efficacy through Treg modulation.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how tanshinone I (Tan I) modulates regulatory T cell (Treg) function and antitumor immunity by targeting TFEB degradation. Using high-throughput screening and in vitro/in vivo models, Tan I was identified as a TFEB downregulator that binds RING1B to promote TFEB ubiquitination and proteasomal degradation. This mechanism suppressed Treg immunosuppression, enhanced CD8+ T cell cytotoxicity, and synergized with anti-PD-1 therapy in tumor models, demonstrating potential for cancer immunotherapy.",
+          "key_findings": [
+            "Tan I directly binds RING1B to promote TFEB ubiquitination and proteasomal degradation",
+            "Tan I suppresses Treg inhibitory function, enhancing CD8+ T cell cytotoxicity",
+            "Tan I synergizes with anti-PD-1 therapy to exert antitumor efficacy in vivo"
+          ],
+          "scientific_significance": "This work identifies a natural compound that targets the RING1B/TFEB axis to overcome Treg-mediated immunosuppression, providing a mechanistic basis for enhancing cancer immunotherapy efficacy through Treg modulation."
+        },
+        "elapsed_seconds": 30.4464,
+        "input_tokens": 800,
+        "output_tokens": 251,
+        "thoughts_tokens": null,
+        "total_tokens": 1051,
+        "model_eval_seconds": 17.6629,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161492",
+        "title": "Lineages leading to European dog breeds diverged by the high Middle Ages.",
+        "abstract": "NA: Most modern dog breeds emerged from intense selective breeding during the nineteenth century, a process that aimed to fix particular combinations of traits in each breed1. This selective breeding included severe genetic bottlenecks and crossbreeding events, obscuring the evolutionary history of dogs when inferred from modern genomes alone2-4. Although studies using ancient DNA have shed light on the early stages of genetic diversification in dogs5-7, much less is known about the key transitions that occurred in more recent historical periods. Here, by analysing 51 newly sequenced ancient European dog genomes, we identify a European population that exhibits genetic continuity from a dog lineage that stabilized 4,000 years ago through admixture between western and eastern Eurasian ancestries. We detect genetic differentiation in some dog lineages only 1,000 years ago, and show that these were the precursors of several contemporary breeds or breed groups, such as the galgo, greyhound-like sighthounds and the dachshund. By contrast, earlier European dogs, including the morphologically diverse Roman dogs, were not structured into the differentiated precursor lineages used in the construction of modern breeds. Our results reveal a hidden layer of canine history, and demonstrate that palaeogenomic analysis can uncover genetic structure that was present well before the formal establishment of dog breeds.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11383-w",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11383-w",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161492/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the evolutionary history of European dog breeds by analysing 51 ancient European dog genomes. It identifies a lineage stabilised 4,00.000 years ago that later diversified through western and eastern Eurasian admixture. The research reveals genetic differentiation in some lineages 1,000 years ago, corresponding to precursors of modern breeds like greyhounds and dachshunds. Earlier European dogs lacked this structural differentiation, indicating that key breed precursors emerged before formal breed establishment.\",\n  \"key_findings\": [\n    \"Ancient European dog genomes show genetic continuity from a lineage stabilised 4,000 years ago\",\n    \"Genetic differentiation in some lineages occurred 1,000 years ago, predating modern breed formation\",\n    \"These lineages correspond to precursors of contemporary breeds such as greyhounds and dachshunds\"\n  ],\n  \"scientific_significance\": \"The study demonstrates that palaeogenomic analysis can uncover pre-breed genetic structure in dogs, revealing evolutionary transitions that occurred centuries before formal breed classification.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the evolutionary history of European dog breeds by analysing 51 ancient European dog genomes. It identifies a lineage stabilised 4,00.000 years ago that later diversified through western and eastern Eurasian admixture. The research reveals genetic differentiation in some lineages 1,000 years ago, corresponding to precursors of modern breeds like greyhounds and dachshunds. Earlier European dogs lacked this structural differentiation, indicating that key breed precursors emerged before formal breed establishment.",
+          "key_findings": [
+            "Ancient European dog genomes show genetic continuity from a lineage stabilised 4,000 years ago",
+            "Genetic differentiation in some lineages occurred 1,000 years ago, predating modern breed formation",
+            "These lineages correspond to precursors of contemporary breeds such as greyhounds and dachshunds"
+          ],
+          "scientific_significance": "The study demonstrates that palaeogenomic analysis can uncover pre-breed genetic structure in dogs, revealing evolutionary transitions that occurred centuries before formal breed classification."
+        },
+        "elapsed_seconds": 20.0809,
+        "input_tokens": 705,
+        "output_tokens": 231,
+        "thoughts_tokens": null,
+        "total_tokens": 936,
+        "model_eval_seconds": 15.7963,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43172375",
+        "title": "Immune-mediated cardiovascular injury in systemic lupus erythematosus: From vascular dysfunction to myocardial disease.",
+        "abstract": "NA: Cardiac involvement in Systemic Lupus Erythematosus (SLE) can affect all components of cardiovascular system, including the pericardium, endocardium and myocardium, is not uncommon, and becomes even more prominent in the presence of lupus nephritis. Cardiac involvement in these patients represents a serious, often underestimated and underdiagnosed complication that can lead to severe clinical consequences with increased morbidity and mortality. Its pathogenesis remains incompletely understood. SLE typically affects young females, in whom cardiovascular disease is uncommon. Therefore, traditional risk factors appear to have only a restricted role, whereas immune-mediated mechanisms intrinsic to SLE, and often intensified by kidney involvement, are thought to be critical. However, cardiovascular manifestations arise in only a subset of patients, suggesting even more complicated pathways. Dysregulation of innate immunity, mediated by Interferon-α (INF-α) pathway, and characterized by the activation of Toll-like receptors (TLRs), and involvement of macrophages, neutrophils and neutrophil extracellular trap (NET) formation-alongside aberrant adaptive immune responses, including lowered activation thresholds, impaired function of regulatory T cells (Tregs), expansion of specific B- and T-cell subsets, and increased numbers of autoreactive cells, plasmablasts, and plasma cells, synergise as a well developed framework connecting endothelial injury, defective repair, immunothrombosis, atherosclerosis and myocardial dysfunction. Lupus nephritis, dyslipoproteinemia and treatment-related metabolic changes can further amplify cardiovascular risk. Current and emerging immune-targeted therapies offer plausible opportunities to reduce vascular injury, but dedicated cardiovascular outcome evidence remains limited. A combined approach to lupus control, thrombosis prevention when indicated and conventional cardiovascular risk management is therefore essential.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.autrev.2026.104269",
+        "doi_url": "https://doi.org/10.1016/j.autrev.2026.104269",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43172375/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Autoimmunity reviews",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates immune-mediated cardiovascular injury mechanisms in Systemic Lup: Erythematosus (SLE), focusing on how SLE-related immune dysregulation contributes to cardiac complications. The research examines the interplay between innate and adaptive immune pathways, including interferon-α signaling, TLR activation, and autoantibody production, in driving vascular dysfunction and myocardial disease. Findings indicate that immune-mediated processes, particularly when exacerbated by lupus nephritis, significantly increase cardiovascular risk despite low traditional risk factors in SLE patients.\",\n  \"key_findings\": [\n    \"SLE patients exhibit immune dysregulation involving interferon-α pathways, TLR activation, and autoantibody production that drive vascular injury and myocardial dysfunction\",\n    \"Lupus nephritis amplifies cardiovascular risk through immune-mediated mechanisms, even in the absence of traditional cardiovascular risk factors\",\n    \"Current immune-targeted therapies may reduce vascular injury but require cardiovascular outcome evidence to optimize patient management\"\n  ],\n  \"scientific_significance\": \"This work elucidates the critical role of SLE-specific immune dysregulation in cardiovascular pathogenesis, highlighting pathways that could be targeted to mitigate cardiac complications in lupus patients.\"\n}",
+        "parsed": {
+          "summary": "This study investigates immune-mediated cardiovascular injury mechanisms in Systemic Lup: Erythematosus (SLE), focusing on how SLE-related immune dysregulation contributes to cardiac complications. The research examines the interplay between innate and adaptive immune pathways, including interferon-α signaling, TLR activation, and autoantibody production, in driving vascular dysfunction and myocardial disease. Findings indicate that immune-mediated processes, particularly when exacerbated by lupus nephritis, significantly increase cardiovascular risk despite low traditional risk factors in SLE patients.",
+          "key_findings": [
+            "SLE patients exhibit immune dysregulation involving interferon-α pathways, TLR activation, and autoantibody production that drive vascular injury and myocardial dysfunction",
+            "Lupus nephritis amplifies cardiovascular risk through immune-mediated mechanisms, even in the absence of traditional cardiovascular risk factors",
+            "Current immune-targeted therapies may reduce vascular injury but require cardiovascular outcome evidence to optimize patient management"
+          ],
+          "scientific_significance": "This work elucidates the critical role of SLE-specific immune dysregulation in cardiovascular pathogenesis, highlighting pathways that could be targeted to mitigate cardiac complications in lupus patients."
+        },
+        "elapsed_seconds": 23.4148,
+        "input_tokens": 813,
+        "output_tokens": 250,
+        "thoughts_tokens": null,
+        "total_tokens": 1063,
+        "model_eval_seconds": 17.5403,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43161493",
+        "title": "Origin of Earth's volatiles from mercury isotopes in Ryugu and Bennu.",
+        "abstract": "NA: The origin and delivery of Earth's volatile elements remain central questions in planetary science1,2. Volatiles show substantial depletions in terrestrial planets relative to bulk Solar System composition, yet the relative importance of processes governing these patterns remains debated1,3-5. Isotopic anomalies of refractory elements define a non-carbonaceous-carbonaceous (NC-CC) dichotomy reflecting inner and outer Solar System reservoirs6-11. Determining NC-CC sources of volatile elements12,13 is therefore essential for understanding the origin(s) of Earth's volatiles. Mercury is highly volatile but its isotope signatures have been difficult to interpret owing to the lack of well-constrained Solar System references. Here we report Hg elemental and isotopic measurements of Ryugu and Bennu samples returned by the Hayabusa2 and OSIRIS-REx missions, combined with the most pristine CI1 chondrite, Oued Chebeika 002. Although sample filtering may not recover representative parent bodies, this study provides our best current estimate of the Solar System's Hg concentration (200 ± 76 ng g-1). The Hg isotope compositions of selected chondritic materials reveal a difference between NC and CC-like meteorites, potentially extending this fundamental isotopic division to highly volatile elements. However, secondary processes on parent bodies, including Hg loss, redistribution and local enrichment, cannot be excluded. Earth's mantle has an intermediary Hg isotopic composition relative to the selected meteorite groups, requiring a contribution of approximately 10% CC-like, volatile-rich material, consistent with similar constraints from zinc isotopes, although this estimate depends on the selected endmembers and their representativeness. Mercury isotopes bridge the gap between moderately and highly volatile elements and provide a basis for further investigating the processes governing their distribution during planet formation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41586-026-11444-0",
+        "doi_url": "https://doi.org/10.1038/s41586-026-11444-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161493/",
+        "journal_id": "nature",
+        "journal_name": "Nature",
+        "report_id": "nature__20261129__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the origin of Earth's volatiles using mercury isotopes from carbonaceous chondrites Ryugu and Bennu, alongside the CI1 chondrite Oued Chebeika . It quantifies the Solar System's Hg concentration and reveals isotopic differences between non-carbonaceous (NC) and carbonaceous (CC) meteorites. Earth's mantle shows an intermediary Hg composition, suggesting ~10% CC-like volatile-rich material contributed to Earth's volatiles, consistent with zinc isotopic constraints.\",\n  \"key_findings\": [\n    \"Mercury isotopes distinguish non-carbonaceous and carbonaceous meteorite groups\",\n    \"Solar System's Hg concentration estimated at 200 ± 76 ng g⁻¹\",\n    \"Earth's mantle requires ~10% CC-like volatile-rich material for its Hg composition\"\n  ],\n  \"scientific_significance\": \"This work establishes mercury isotopes as a critical tracer for volatile element origins, bridging inner and outer Solar System reservoirs during planetary formation.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the origin of Earth's volatiles using mercury isotopes from carbonaceous chondrites Ryugu and Bennu, alongside the CI1 chondrite Oued Chebeika . It quantifies the Solar System's Hg concentration and reveals isotopic differences between non-carbonaceous (NC) and carbonaceous (CC) meteorites. Earth's mantle shows an intermediary Hg composition, suggesting ~10% CC-like volatile-rich material contributed to Earth's volatiles, consistent with zinc isotopic constraints.",
+          "key_findings": [
+            "Mercury isotopes distinguish non-carbonaceous and carbonaceous meteorite groups",
+            "Solar System's Hg concentration estimated at 200 ± 76 ng g⁻¹",
+            "Earth's mantle requires ~10% CC-like volatile-rich material for its Hg composition"
+          ],
+          "scientific_significance": "This work establishes mercury isotopes as a critical tracer for volatile element origins, bridging inner and outer Solar System reservoirs during planetary formation."
+        },
+        "elapsed_seconds": 21.5729,
+        "input_tokens": 828,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 1050,
+        "model_eval_seconds": 15.5824,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43172485",
+        "title": "Chronic adolescent stress and adult morphine exposure interact to disrupt Th17:Treg balance in a sex-specific manner.",
+        "abstract": "NA: A functional immune system relies on the maintenance of pro- and anti-inflammatory balance. When this balance is skewed, individuals exhibit increased susceptibility to infection or autoimmune disease. Developmental stress and opioid exposure have each been shown to induce immune dysregulation through altering the balance between pro- and anti-inflammatory signaling. In this study, we characterized the effects of developmental stress exposure and subsequent morphine dependence and spontaneous withdrawal on immune function, specifically T cell profile, in male and female rats. Male and female Wistar rats were exposed to chronic adolescent stress, followed by chronic morphine in adulthood. Repeated blood draws were conducted and processed for flow cytometry to examine circulating T cell profile characteristics longitudinally across the spectrum of exposure. At euthanasia, splenic T cell profile was also assessed. Chronic adolescent stress exposure and induction of morphine dependence each led to imbalances in a subset of immunostimulatory and immunosuppressive T cell populations in a sex-dependent manner. While overall T cell levels were primarily influenced by time and sex, stress and morphine interacted to shift immune balance, particularly in regulatory T cells and T cell ratios. Notably, prior stress exposure exacerbated morphine-related immune alterations, indicating heightened sensitivity to opioid effects. Future work aimed at interventions targeting the immune system in individuals who have experienced chronic adolescent stress and chronic opioid exposure may identify novel therapeutic strategies to mitigate immune dysregulation and its downstream consequences.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.bbi.2026.107336",
+        "doi_url": "https://doi.org/10.1016/j.bbi.2026.107336",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43172485/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Brain, behavior, and immunity",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how chronic adolescent stress and adult morphine exposure interact to disrupt immune balance in rats, focusing on T cell subpopulations. Using longitudinal flow cytometry in male and female Wistar rats, researchers found sex-specific alterations in Th17:Treg ratios. Stress and morph:ine independently caused immune dysregulation, but their interaction exacerbated regulatory T cell deficits, particularly in females. The findings suggest potential immune-targeted interventions for individuals with dual exposure histories.\",\n  \"key_findings\": [\n    \"Chronic adolescent stress and morphine exposure independently alter T cell balance in a sex-dependent manner\",\n    \"Stress and morphine interact to exacerbate regulatory T cell deficits, especially in females\",\n    \"Prior stress exposure heightens sensitivity to morphine-induced immune dysregulation\"\n  ],\n  \"scientific_significance\": \"The study demonstrates a sex-specific interaction between developmental stress and opioid exposure on immune regulation, providing mechanistic insights into how early-life adversity and substance use converge to disrupt immune homeostasis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how chronic adolescent stress and adult morphine exposure interact to disrupt immune balance in rats, focusing on T cell subpopulations. Using longitudinal flow cytometry in male and female Wistar rats, researchers found sex-specific alterations in Th17:Treg ratios. Stress and morph:ine independently caused immune dysregulation, but their interaction exacerbated regulatory T cell deficits, particularly in females. The findings suggest potential immune-targeted interventions for individuals with dual exposure histories.",
+          "key_findings": [
+            "Chronic adolescent stress and morphine exposure independently alter T cell balance in a sex-dependent manner",
+            "Stress and morphine interact to exacerbate regulatory T cell deficits, especially in females",
+            "Prior stress exposure heightens sensitivity to morphine-induced immune dysregulation"
+          ],
+          "scientific_significance": "The study demonstrates a sex-specific interaction between developmental stress and opioid exposure on immune regulation, providing mechanistic insights into how early-life adversity and substance use converge to disrupt immune homeostasis."
+        },
+        "elapsed_seconds": 19.3969,
+        "input_tokens": 733,
+        "output_tokens": 213,
+        "thoughts_tokens": null,
+        "total_tokens": 946,
+        "model_eval_seconds": 14.645,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43172592",
+        "title": "Dual-functional metal-phenolic nanocoated engineered Bifidobacterium for targeted delivery and ROS-scavenging delivery against ulcerative colitis.",
+        "abstract": "NA: Ulcerative colitis (UC), a major subtype of inflammatory bowel disease, is characterized by intestinal barrier disruption, gut microbiota dysbiosis, and aberrant mucosal immune activation. Oral administration of Bifidobacterium holds great promise for UC therapy, yet its in vivo efficacy is severely compromised by gastric-bile erosion and excessive reactive oxygen species (ROS) within inflamed colonic lesions. Herein, we construct a dual-functional metal-phenolic nanocoated probiotic (M-TFe@Bb) via in-situ assembly of tannic acid-Fe3+ network on Bifidobacterium surface followed by covalent mannose modification. The compact metal-phenolic shell acts as a physical shield to improve gastrointestinal tolerance of encapsulated Bifidobacterium and endows intrinsic ROS-scavenging capability, while surface-grafted mannose enables targeted recognition toward mannose receptor overexpressing inflamed mucosa. In dextran sulfate sodium salt (DSS) induced colitis mice, orally delivered M-Fe@Bb achieves efficient colonic lesion accumulation and sustained local colonization. Mechanistically, M-Fe@Bb alleviates oxidative stress, restores intestinal tight-junction integrity, rewires innate-adaptive immune homeostasis by promoting M2-macrophage polarization and Treg cells enrichment, and comprehensively remodels dysregulated gut microbiota. Compared with uncoated or non-targeted Bifidobacterium counterparts, M-TFe@Bb exhibits superior therapeutic performance against acute UC. This work presents a facile single-cell nanoengineering strategy to simultaneously enhance Bifidobacterium stability, targeting capability, and antioxidative function, offering a feasible nano-bio paradigm for precision Bifidobacterium biotherapy of inflammatory bowel diseases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.ijpharm.2026.127767",
+        "doi_url": "https://doi.org/10.1016/j.ijpharm.2026.127767",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43172592/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of pharmaceutics",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates enhancing oral Bifidobacterium efficacy for ulcerative colitis (UC) by engineering a dual-functional nanocoating. The researchers developed a metal-phenolic shell on Bifidobacterium to protect against gastric erosion and scavenge reactive oxygen species (ROS), while adding mannose for targeted delivery to inflamed tissue. In DSS-induced colitis mice, the engineered probiotic showed improved colonic retention, reduced oxidative stress, restored gut barrier function, and better immune regulation compared to uncoated strains, demonstrating superior therapeutic outcomes for UC.\",\n  \"key_findings\": [\n    \"Engineered Bifidobacterium with metal-phenolic shell improved gastrointestinal tolerance and ROS-scavenging capability\",\n    \"Surface-grafted mannose enabled targeted delivery to mannose receptor-expressing inflamed colonic mucosa\",\n    \"The nanoengineered probiotic reduced oxidative stress, restored tight-junction integrity, and promoted M2 macrophage polarization and Treg cell enrichment in colitis models\"\n  ],\n  \"scientific_significance\": \"This work advances a single-cell nanoengineering approach to simultaneously enhance probiotic stability, targeting precision, and antioxidant function, providing a scalable platform for targeted microbiome-based therapies in inflammatory bowel diseases.\"\n}",
+        "parsed": {
+          "summary": "This study investigates enhancing oral Bifidobacterium efficacy for ulcerative colitis (UC) by engineering a dual-functional nanocoating. The researchers developed a metal-phenolic shell on Bifidobacterium to protect against gastric erosion and scavenge reactive oxygen species (ROS), while adding mannose for targeted delivery to inflamed tissue. In DSS-induced colitis mice, the engineered probiotic showed improved colonic retention, reduced oxidative stress, restored gut barrier function, and better immune regulation compared to uncoated strains, demonstrating superior therapeutic outcomes for UC.",
+          "key_findings": [
+            "Engineered Bifidobacterium with metal-phenolic shell improved gastrointestinal tolerance and ROS-scavenging capability",
+            "Surface-grafted mannose enabled targeted delivery to mannose receptor-expressing inflamed colonic mucosa",
+            "The nanoengineered probiotic reduced oxidative stress, restored tight-junction integrity, and promoted M2 macrophage polarization and Treg cell enrichment in colitis models"
+          ],
+          "scientific_significance": "This work advances a single-cell nanoengineering approach to simultaneously enhance probiotic stability, targeting precision, and antioxidant function, providing a scalable platform for targeted microbiome-based therapies in inflammatory bowel diseases."
+        },
+        "elapsed_seconds": 24.9021,
+        "input_tokens": 828,
+        "output_tokens": 268,
+        "thoughts_tokens": null,
+        "total_tokens": 1096,
+        "model_eval_seconds": 18.8981,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43173225",
+        "title": "Functional Dichotomy of Developmental Foxp3+ Treg Cell Subsets in the Visceral Adipose Tissue of Lean and Obese Mice.",
+        "abstract": "NA: Chronic inflammation and loss of Foxp3+ regulatory T (Treg) cells in the visceral adipose tissue (VAT) are hallmarks of the pathogenesis of insulin resistance and obesity. This study explores the roles of VAT Treg cells from thymic (tTreg) and peripheral (pTreg) developmental origin, revealing their opposing roles in metabolic inflammation. Obesity selectively destabilizes VAT tTreg cells, but not pTreg cells, through pro-inflammatory cytokine signaling known to downregulate Foxp3 expression, thereby driving their clonal expansion into obesogenic Foxp3⁻IFN-γ⁺ effector T cells and enhancing pro-inflammatory type 1 responses. Genetic tTreg ablation prevents this shift, promoting anti-inflammatory type 2 responses, reduced body weight, and improved insulin resistance. Compared to their tTreg counterpart, pTreg cells are functionally well adapted to maintain VAT homeostasis and protect against obesity. Genetic pTreg ablation promotes spontaneous obesity symptoms even with physiological calorie intake, and worsened VAT inflammation and liver steatosis on a high-calorie diet. These findings highlight tTreg instability as a pathogenic threat and pTreg cells as crucial regulators of metabolic homeostasis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41467-026-79861-3",
+        "doi_url": "https://doi.org/10.1038/s41467-026-79861-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43173225/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Nature communications",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the functional differences between thymic (tTreg) and peripheral (pTreg) Foxp3+ regulatory T cells in visceral adipose tissue (VAT) across lean and obese mice. It reveals that obesity selectively destabilizes tTreg cells via pro-inflammatory cytokines, driving their conversion to pro-inflammatory effector cells and worsening metabolic inflammation. In contrast, pTreg cells maintain VAT homeostasis and protect against obesity. Genetic ablation of tTreg cells improves insulin sensitivity and reduces weight, while pTreg loss causes spontaneous obesity and liver steatosis.\",\n  \"key_findings\": [\n    \"Obesity selectively destabilizes VAT thymic regulatory T cells through pro-inflammatory cytokine signaling\",\n    \"Genetic ablation of VAT thymic regulatory T cells improves insulin sensitivity and reduces body weight\",\n    \"VAT peripheral regulatory T cells maintain homeostasis and prevent obesity even with normal calorie intake\"\n  ],\n  \"scientific_significance\": \"The study identifies a critical developmental dichotomy in regulatory T cell subsets that governs metabolic inflammation and obesity pathogenesis, highlighting tTreg instability as a key driver of insulin resistance and pTreg cells as essential protectors against metabolic dysregulation.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the functional differences between thymic (tTreg) and peripheral (pTreg) Foxp3+ regulatory T cells in visceral adipose tissue (VAT) across lean and obese mice. It reveals that obesity selectively destabilizes tTreg cells via pro-inflammatory cytokines, driving their conversion to pro-inflammatory effector cells and worsening metabolic inflammation. In contrast, pTreg cells maintain VAT homeostasis and protect against obesity. Genetic ablation of tTreg cells improves insulin sensitivity and reduces weight, while pTreg loss causes spontaneous obesity and liver steatosis.",
+          "key_findings": [
+            "Obesity selectively destabilizes VAT thymic regulatory T cells through pro-inflammatory cytokine signaling",
+            "Genetic ablation of VAT thymic regulatory T cells improves insulin sensitivity and reduces body weight",
+            "VAT peripheral regulatory T cells maintain homeostasis and prevent obesity even with normal calorie intake"
+          ],
+          "scientific_significance": "The study identifies a critical developmental dichotomy in regulatory T cell subsets that governs metabolic inflammation and obesity pathogenesis, highlighting tTreg instability as a key driver of insulin resistance and pTreg cells as essential protectors against metabolic dysregulation."
+        },
+        "elapsed_seconds": 22.1295,
+        "input_tokens": 709,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 968,
+        "model_eval_seconds": 17.7457,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43173457",
+        "title": "Biological sex defines regulatory T-cell reprogramming trajectories in immune-related adverse events and autoimmunity.",
+        "abstract": "BACKGROUND: Immune checkpoint inhibitors (ICIs) targeting the PD-1/PD-L1 and CTLA-4 pathways have revolutionized cancer therapy but are frequently associated with immune-related adverse events (irAEs), i.e. inflammatory toxicities that resemble classical autoimmune diseases and reflect disruption of peripheral tolerance. Regulatory T cells (Tregs), key mediators of immune homeostasis, are directly affected by checkpoint blockade and have previously been shown to undergo extensive inflammatory and metabolic reprogramming during irAEs. Given the established role of biological sex in shaping immune regulation, inflammatory signaling and Treg biology, we investigated in this study whether sex-dependent mechanisms contribute to Treg dysfunction during irAE development and whether these responses differ from those observed in spontaneous autoimmune disease.\nMETHODS: We performed a sex-based integrative transcriptomic analysis of bulk RNA sequencing datasets derived from peripheral blood Tregs isolated from patients with advanced melanoma and additional solid tumors treated with anti-PD-1 immunotherapy, as well as from individuals with chronic autoimmune diseases and healthy controls. Differential gene expression, pathway enrichment and network-level analyses were conducted separately in male and female cohorts to characterize inflammatory, metabolic and tolerance-associated transcriptional programs linked to irAEs and autoimmune disease.\nRESULTS: Sex-based analyses revealed both shared and distinct transcriptional programs associated with irAEs and autoimmunity. Female-derived Tregs exhibited broader transcriptional remodeling during autoimmune disease, characterized by extensive enrichment of immune regulatory, inflammatory, metabolic and oxidative stress-associated biological processes, whereas male-derived Tregs displayed comparatively more restricted remodeling involving both immune-related and metabolic pathways. In contrast, irAE-associated Tregs exhibited a distinct pattern of sex-dependent transcriptional organization, indicating that biological sex shapes Treg adaptation differently between the two settings of peripheral tolerance breakdown. Comparative analyses further demonstrated that although autoimmune disease and irAEs shared common biological processes, the degree, directionality and organization of these transcriptional responses differed substantially between the sexes, supporting disease-specific rather than uniform Treg adaptation.\nCONCLUSIONS: These findings demonstrate that biological sex significantly influences Treg-associated transcriptional remodeling during peripheral tolerance breakdown. Rather than imposing a common regulatory program, biological sex shapes disease-specific transcriptional trajectories according to the inflammatory context in which immune tolerance is disrupted. These results provide new insight into sex-dependent mechanisms of immune regulation and highlight the importance of incorporating biological sex as a biological variable in studies investigating immune-mediated disease, biomarker development and personalized immunology.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s13293-026-00980-z",
+        "doi_url": "https://doi.org/10.1186/s13293-026-00980-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43173457/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Biology of sex differences",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how biological sex influences regulatory T-cell (Treg) reprogramming during immune-related adverse events (irAEs) and autoimmunity following cancer immunotherapy. Using sex-based transcriptomic analysis of peripheral blood Tregs from melanoma patients, autoimmune disease patients, and healthy controls, the research found sex-specific transcriptional remodeling patterns. Female Tregs showed broader immune regulatory and inflammatory reprogramming in autoimmunity, while irAE-associated T:regs exhibited sex-dependent transcriptional organization distinct from autoimmune responses. These findings indicate sex shapes disease-specific Treg adaptation mechanisms during immune tolerance breakdown.\",\n  \"key_findings\": [\n    \"Female Tregs exhibit broader transcriptional remodeling in autoimmune disease, including immune regulatory and inflammatory pathways\",\n    \"Male Tregs show more restricted transcriptional changes during irAEs, involving immune and metabolic pathways\",\n    \"Sex-dependent transcriptional organization differs between irAEs and autoimmune disease, indicating disease-specific Treg adaptation\"\n  ],\n  \"scientific_significance\": \"This work establishes that biological sex fundamentally shapes distinct transcriptional trajectories of regulatory T cells during immune tolerance disruption, providing critical insights into sex-specific mechanisms of immune regulation that must be considered in immunotherapy and autoimmune disease research.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how biological sex influences regulatory T-cell (Treg) reprogramming during immune-related adverse events (irAEs) and autoimmunity following cancer immunotherapy. Using sex-based transcriptomic analysis of peripheral blood Tregs from melanoma patients, autoimmune disease patients, and healthy controls, the research found sex-specific transcriptional remodeling patterns. Female Tregs showed broader immune regulatory and inflammatory reprogramming in autoimmunity, while irAE-associated T:regs exhibited sex-dependent transcriptional organization distinct from autoimmune responses. These findings indicate sex shapes disease-specific Treg adaptation mechanisms during immune tolerance breakdown.",
+          "key_findings": [
+            "Female Tregs exhibit broader transcriptional remodeling in autoimmune disease, including immune regulatory and inflammatory pathways",
+            "Male Tregs show more restricted transcriptional changes during irAEs, involving immune and metabolic pathways",
+            "Sex-dependent transcriptional organization differs between irAEs and autoimmune disease, indicating disease-specific Treg adaptation"
+          ],
+          "scientific_significance": "This work establishes that biological sex fundamentally shapes distinct transcriptional trajectories of regulatory T cells during immune tolerance disruption, providing critical insights into sex-specific mechanisms of immune regulation that must be considered in immunotherapy and autoimmune disease research."
+        },
+        "elapsed_seconds": 25.757,
+        "input_tokens": 932,
+        "output_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 1184,
+        "model_eval_seconds": 18.0885,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43173898",
+        "title": "A PBX1-Responsive Transcriptional Module Is Associated with Aggressive Behaviour and Treg-Enriched Niches in Intrahepatic Cholangiocarcinoma.",
+        "abstract": "NA: Background/Objectives: Intrahepatic cholangiocarcinoma (iCCA) is an aggressive primary liver malignancy with limited durable treatment benefit, yet the transcriptional regulators sustaining its malignant cell states remain incompletely defined. Here, we identify pre-B-cell leukaemia transcription factor 1 (PBX1), a TALE-family homeodomain transcription factor, as a regulator contributing to malignant phenotypes of iCCA cells and define a PBX1-responsive invasion- and metastasis-associated transcriptional module. Methods: We used paired clinical specimens, PBX1 loss-of-function assays in HuCCT1 and RBE cells, bulk RNA sequencing, PBX1 CUT&Tag chromatin profiling, an integrated 43,431-cell single-cell RNA-sequencing atlas, multi-cohort survival and clinicopathologic analyses, and an immunocompetent syngeneic mouse model. Results: PBX1 was consistently upregulated at the mRNA and protein levels in iCCA tissues, and its depletion suppressed proliferation, migration, and invasion while promoting apoptosis in both human iCCA cell lines. RNA sequencing after PBX1 knockdown identified 14 concordantly downregulated genes, from which we defined an invasion/metastasis-associated (MS) module comprising AXIN2, BASP1, CDK15, GPC6, NRP2, and PAPPA2. In two independent iCCA cohorts, patient-level MS module scores correlated with bulk PBX1 expression and were associated with shorter overall survival; in the cohort with clinicopathologic data, they were also associated with an advanced TNM stage, perineural invasion, and lymph-node metastasis. In the single-cell atlas, PBX1 and the module were significantly positively correlated within each of the four candidate malignant epithelial subtypes and were associated with epithelial-mesenchymal transition Hallmark enrichment in most of these subtypes; module scores correlated with Treg and macrophage proportions across accessions, and module-high accessions showed stronger inferred communication with Treg and endothelial cells. In a subcutaneous syngeneic model, stable Pbx1 depletion suppressed tumour growth, restored E-cadherin, reduced N-cadherin, and shifted intratumoural CD4 T cells from a FOXP3- to a T-bet-associated pattern. Conclusions: Together, these findings identify the PBX1-responsive MS module as a candidate readout of PBX1 activity in iCCA; whether the module mediates PBX1-dependent phenotypes, whether PBX1 influences the immune microenvironment, and whether PBX1 affects metastasis remain to be tested functionally.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/cancers18233845",
+        "doi_url": "https://doi.org/10.3390/cancers18233845",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43173898/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancers",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates PBX1's role in aggressive intrahepatic cholangiocarcinoma (iCCA) by identifying a PBX1-responsive transcriptional module linked to invasion, metastasis, and immune microenvironment alterations. Using clinical specimens, cell lines, RNA sequencing, CUT&Tag profiling, single-cell atlases, and mouse models, researchers found PBX1 upregulation in iCCA tissues, with its depletion reducing proliferation and invasion while increasing apoptosis. The module, comprising AXIN2, BASP1, CDK15, GPC6, NRP2, and PAPPA2, correlated with poor survival, advanced disease stages, and Treg-enriched niches in patients. The findings suggest PBX1 drives malignant phenotypes and immune modulation in iCCA.\",\n  \"key_findings\": [\n    \"PBX1 is upregulated in iCCA tissues and its depletion suppresses proliferation, migration, and invasion while promoting apoptosis\",\n    \"A PBX1-responsive module (AXIN2, BASP1, CDK15, GPC6, NRP2, PAPPA2) correlates with shorter overall survival and advanced disease features\",\n    \"Module-high tumors show Treg-enriched niches and shifts in CD4 T cells toward T-bet-associated phenotypes\"\n  ],\n  \"scientific_significance\": \"This work identifies a PBX1-driven transcriptional module that links transcriptional regulation to aggressive tumor behavior and immune microenvironment remodeling in intrahepatic cholangiocarcinoma.\"\n}",
+        "parsed": {
+          "summary": "This study investigates PBX1's role in aggressive intrahepatic cholangiocarcinoma (iCCA) by identifying a PBX1-responsive transcriptional module linked to invasion, metastasis, and immune microenvironment alterations. Using clinical specimens, cell lines, RNA sequencing, CUT&Tag profiling, single-cell atlases, and mouse models, researchers found PBX1 upregulation in iCCA tissues, with its depletion reducing proliferation and invasion while increasing apoptosis. The module, comprising AXIN2, BASP1, CDK15, GPC6, NRP2, and PAPPA2, correlated with poor survival, advanced disease stages, and Treg-enriched niches in patients. The findings suggest PBX1 drives malignant phenotypes and immune modulation in iCCA.",
+          "key_findings": [
+            "PBX1 is upregulated in iCCA tissues and its depletion suppresses proliferation, migration, and invasion while promoting apoptosis",
+            "A PBX1-responsive module (AXIN2, BASP1, CDK15, GPC6, NRP2, PAPPA2) correlates with shorter overall survival and advanced disease features",
+            "Module-high tumors show Treg-enriched niches and shifts in CD4 T cells toward T-bet-associated phenotypes"
+          ],
+          "scientific_significance": "This work identifies a PBX1-driven transcriptional module that links transcriptional regulation to aggressive tumor behavior and immune microenvironment remodeling in intrahepatic cholangiocarcinoma."
+        },
+        "elapsed_seconds": 32.7573,
+        "input_tokens": 1010,
+        "output_tokens": 324,
+        "thoughts_tokens": null,
+        "total_tokens": 1334,
+        "model_eval_seconds": 24.0331,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43175066",
+        "title": "Oral Tolerance and Early Food Introduction: From Immune Mechanisms to Clinical Practice: A Narrative Review.",
+        "abstract": "NA: During the first years of life, the developing immune system encounters dietary proteins through the gut and the skin. The dual-allergen exposure hypothesis proposes that oral exposure favors tolerance, while exposure through an impaired skin barrier may promote allergic sensitization, particularly in infants with eczema. In this narrative review for clinicians and researchers interested in childhood food allergy, we examine how the route and timing of exposure shape these immune responses. Studies in children with eczema link skin barrier dysfunction to food sensitization, while studies in mouse models have helped clarify how antigen-presenting cells and regulatory T cells contribute to oral tolerance. The role of the gut microbiome in this process remains unclear in human infants. Alongside these mechanistic studies, prevention trials have asked whether introducing allergenic foods earlier in infancy can reduce allergy risk. The clearest evidence comes from peanut studies. Regular peanut consumption from infancy reduced the risk of peanut allergy in children at high risk, and the benefit persisted into adolescence. A meta-analysis also found that earlier egg introduction reduced the risk of egg allergy, although results varied across trials that used different egg preparations and enrolled different groups of infants. Evidence for early cow's milk introduction is of very low certainty, and few trials have examined other individual foods. Finally, we discuss early food introduction in the context of complementary feeding, the periodic reassessment of established food allergy, the use of milk and egg ladders in selected children, and the benefits and limitations of oral immunotherapy.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/nu18234101",
+        "doi_url": "https://doi.org/10.3390/nu18234101",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43175066/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Nutrients",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This narrative review examines how early food exposure routes and timing influence immune responses in infants, particularly those with eczema. It synthesizes evidence that skin barrier dysfunction may promote food sensitization, while oral exposure fosters tolerance via regulatory T cells and antigen-presenting cells. Peanut consumption from infancy reduced peanut allergy risk in high-risk children, and early egg introduction showed reduced egg allergy risk, though results were inconsistent. The gut microbiome's role remains unclear, and evidence for other foods is limited.\",\n  \"key_findings\": [\n    \"Early peanut consumption reduced peanut allergy risk in high-risk infants\",\n    \"Early egg introduction decreased egg allergy risk but with inconsistent results across trials\",\n    \"Evidence for early cow's milk introduction is of very low certainty\"\n  ],\n  \"scientific_significance\": \"This review clarifies the immunological mechanisms linking early food exposure routes to allergic outcomes, providing a foundation for evidence-based clinical practices in food allergy prevention.\"\n}",
+        "parsed": {
+          "summary": "This narrative review examines how early food exposure routes and timing influence immune responses in infants, particularly those with eczema. It synthesizes evidence that skin barrier dysfunction may promote food sensitization, while oral exposure fosters tolerance via regulatory T cells and antigen-presenting cells. Peanut consumption from infancy reduced peanut allergy risk in high-risk children, and early egg introduction showed reduced egg allergy risk, though results were inconsistent. The gut microbiome's role remains unclear, and evidence for other foods is limited.",
+          "key_findings": [
+            "Early peanut consumption reduced peanut allergy risk in high-risk infants",
+            "Early egg introduction decreased egg allergy risk but with inconsistent results across trials",
+            "Evidence for early cow's milk introduction is of very low certainty"
+          ],
+          "scientific_significance": "This review clarifies the immunological mechanisms linking early food exposure routes to allergic outcomes, providing a foundation for evidence-based clinical practices in food allergy prevention."
+        },
+        "elapsed_seconds": 18.368,
+        "input_tokens": 737,
+        "output_tokens": 198,
+        "thoughts_tokens": null,
+        "total_tokens": 935,
+        "model_eval_seconds": 13.5745,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43175423",
+        "title": "Inflammation After Acute Myocardial Infarction: Mechanisms, Multimodal Assessment, and Targeted Therapy.",
+        "abstract": "NA: Inflammation is a major determinant of myocardial healing and long-term prognosis following acute myocardial infarction (AMI). While an early inflammatory response is required for necrotic debris clearance and scar formation, failure to resolve inflammation promotes adverse ventricular remodeling, heart failure, and recurrent cardiovascular events. Post-infarction inflammation is a dynamic and heterogeneous biological process that may persist as residual inflammatory risk despite optimal secondary prevention. This narrative review summarizes the molecular and cellular mechanisms governing infarct healing and examines how circulating biomarkers, echocardiography, cardiac magnetic resonance, and positron emission tomography provide complementary information on systemic inflammation, tissue injury, edema, fibrosis, immune cell activity, and repair. We discuss evidence supporting targeted immunomodulatory therapies, including Interleukin-1, Interleukin-6, inflammasome-directed strategies, colchicine, and regulatory T-cell modulation. The heterogeneous results of these trials indicate that therapeutic efficacy depends not only on target selection, but also on inflammatory burden, treatment timing, dose and duration, endpoint choice, and safety. Advances in inflammatory biology, molecular imaging, and patient stratification may guide the future development of more effective immunomodulatory strategies after AMI.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/jcm15239464",
+        "doi_url": "https://doi.org/10.3390/jcm15239464",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43175423/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of clinical medicine",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines post-acute myocardial infarction inflammation, its role in healing and adverse outcomes, and assessment methods. It analyzes molecular mechanisms, biomarkers, and imaging techniques to evaluate systemic inflammation, tissue injury, and immune responses. The study highlights that targeted immunomodulatory therapies show heterogeneous efficacy, influenced by inflammatory burden, timing, and endpoint selection. It suggests advances in inflammatory biology and imaging could improve post-AMI immunomodulatory strategies.\",\n  \"key_findings\": [\n    \"Post-infarction inflammation contributes to adverse remodeling and heart failure if unresolved\",\n    \"Multimodal assessments (biomarkers, echocardiography, cardiac MRI, PET) provide complementary insights into inflammatory processes\",\n    \"Targeted immunomusing therapies exhibit variable efficacy depending on inflammatory burden, timing, and endpoint selection\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of post-AMI inflammatory dynamics and identifies critical factors influencing immunomodulatory therapy efficacy, guiding future targeted interventions.\"\n}",
+        "parsed": {
+          "summary": "This review examines post-acute myocardial infarction inflammation, its role in healing and adverse outcomes, and assessment methods. It analyzes molecular mechanisms, biomarkers, and imaging techniques to evaluate systemic inflammation, tissue injury, and immune responses. The study highlights that targeted immunomodulatory therapies show heterogeneous efficacy, influenced by inflammatory burden, timing, and endpoint selection. It suggests advances in inflammatory biology and imaging could improve post-AMI immunomodulatory strategies.",
+          "key_findings": [
+            "Post-infarction inflammation contributes to adverse remodeling and heart failure if unresolved",
+            "Multimodal assessments (biomarkers, echocardiography, cardiac MRI, PET) provide complementary insights into inflammatory processes",
+            "Targeted immunomusing therapies exhibit variable efficacy depending on inflammatory burden, timing, and endpoint selection"
+          ],
+          "scientific_significance": "This review advances understanding of post-AMI inflammatory dynamics and identifies critical factors influencing immunomodulatory therapy efficacy, guiding future targeted interventions."
+        },
+        "elapsed_seconds": 18.4544,
+        "input_tokens": 700,
+        "output_tokens": 210,
+        "thoughts_tokens": null,
+        "total_tokens": 910,
+        "model_eval_seconds": 14.2505,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43176032",
+        "title": "Associations of Lactobacillus helveticus PP0208 and Its Derivatives with Allergic Rhinitis-Related Phenotypes, Immune Parameters, and Gut Microbiota in OVA-Challenged Mice.",
+        "abstract": "NA: Allergic rhinitis (AR) is a prevalent IgE-mediated inflammatory disease driven by Th2-skewed immune dysregulation, and gut-immune-targeted interventions, including probiotic supplementation, have attracted growing attention as adjunctive strategies. This study characterized the phenotypic, immune, microbial, and metabolic associations of Lactobacillus helveticus PP0208 and its derivatives-live bacteria (Lh-PP0208), heat-killed PP0208 (Lh-PP0208-HK), and PP0208-derived extracellular vesicles (Lh-PP0208-EVs)-in an OVA-challenged AR mouse model. Supplementation with L. helveticus PP0208 and its derivatives was associated with alleviated nasal allergic symptoms, reduced splenic hypertrophy, decreased nasal mucosal eosinophil and mast cell infiltration, and mitigated pulmonary and colonic mucosal structural changes. The intervention was associated with a Th1/Th2-related cytokine profile (elevated IFN-γ and IL-10; reduced IL-4 and IgE) and an increased proportion of splenic CD4+CD25+FOXP3+ Treg cells. 16S rRNA gene amplicon sequencing revealed that L. helveticus PP0208 and its derivatives were associated with shifts in gut microbial community structure, microbial co-occurrence networks, and partial increases in several genera depleted under OVA challenge, including Limosilactobacillus and Ligilactobacillus. Untargeted metabolomics further revealed associated shifts in gut metabolic profiles, involving amino acid, SCFA-related and immune-related pathways. Integrated multi-omics correlation analysis revealed associations between differential gut bacteria, metabolite features and allergic symptoms. Collectively, L. helveticus PP0208 and its derivatives were associated with reduced allergic symptoms, a shift toward a Th1/Treg-oriented cytokine profile, partial shifts toward control-like gut-microbiota community structures, and altered fecal metabolic profiles enriched in SCFA-related and amino-acid pathways. These correlative findings provide preliminary evidence for strain-derived multi-form interventions against allergic inflammation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/ijms272310592",
+        "doi_url": "https://doi.org/10.3390/ijms272310592",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43176032/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Lactobacillus helveticus PP0208 and its derivatives' effects on allergic rhinitis in OVA-challenged mice. Using multi-omics approaches, the researchers assessed phenotypic, immune, microbial, and metabolic changes. Results showed reduced nasal symptoms, splenic hypertrophy, and eosinophil/mast cell infiltration, alongside a Th1/Treg-skewed cytokine profile and gut microbiota shifts. The findings suggest probiotic interventions may modulate allergic responses through immune and microbial mechanisms.\",\n  \"key_findings\": [\n    \"L. helveticus PP0208 and derivatives alleviated nasal allergic symptoms in OVA-challenged mice\",\n    \"Intervention reduced splenic hypertrophy and nasal mucosal eosinophil/mast cell infiltration\",\n    \"Gut microbiota shifts included increased Limosilactobacillus and Ligilactobacillus genera under OVA challenge\"\n  ],\n  \"scientific_significance\": \"This study provides preliminary evidence that specific Lactobacillus strains and their derivatives can modulate allergic inflammation through immune and gut microbiota pathways, offering potential probiotic strategies for allergic rhinitis management.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Lactobacillus helveticus PP0208 and its derivatives' effects on allergic rhinitis in OVA-challenged mice. Using multi-omics approaches, the researchers assessed phenotypic, immune, microbial, and metabolic changes. Results showed reduced nasal symptoms, splenic hypertrophy, and eosinophil/mast cell infiltration, alongside a Th1/Treg-skewed cytokine profile and gut microbiota shifts. The findings suggest probiotic interventions may modulate allergic responses through immune and microbial mechanisms.",
+          "key_findings": [
+            "L. helveticus PP0208 and derivatives alleviated nasal allergic symptoms in OVA-challenged mice",
+            "Intervention reduced splenic hypertrophy and nasal mucosal eosinophil/mast cell infiltration",
+            "Gut microbiota shifts included increased Limosilactobacillus and Ligilactobacillus genera under OVA challenge"
+          ],
+          "scientific_significance": "This study provides preliminary evidence that specific Lactobacillus strains and their derivatives can modulate allergic inflammation through immune and gut microbiota pathways, offering potential probiotic strategies for allergic rhinitis management."
+        },
+        "elapsed_seconds": 25.9726,
+        "input_tokens": 939,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 1192,
+        "model_eval_seconds": 18.1876,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43176038",
+        "title": "Enhanced Activating FcγR Engagement Improves Antitumor Activity of Anti-OX40 Antibodies in FcγR-Humanized Mice.",
+        "abstract": "NA: Murine antibodies targeting mouse OX40, a costimulatory receptor expressed on activated effector T (Teff) cells and more abundantly on regulatory T (Treg) cells, have shown potent antitumor activities in multiple mouse models. Yet, the development of human antibody drugs targeting OX40 for cancer immunotherapy has largely been unsuccessful, with most failing in clinical trials due to low efficacy despite the functional similarity between mouse and human OX40s. In this study, human IgG anti-OX40 antibodies with enhanced binding to human activating Fcγ receptors (FcγRs) were generated and evaluated in FcγR-humanized mice. Compared with matched antibodies containing natural human IgG constant domains, the engineered anti-OX40 antibody exhibited superior antitumor activity and enhanced depletion of intratumoral Treg cells, with minimal effects on splenic Treg cells. Our findings suggest that enhancing the engagement of activating FcγRs represents a promising strategy to improve the therapeutic potential of anti-OX40 antibodies in cancer immunotherapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/ijms272310601",
+        "doi_url": "https://doi.org/10.3390/ijms272310601",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43176038/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated enhancing the binding of human anti-OX40 antibodies to activating Fcγ receptors to improve antitumor efficacy. Using FcγR-humanized mice, researchers generated engineered antibodies with superior engagement of activating FcγRs compared to natural human IgG. The engineered antibody demonstrated enhanced tumor suppression and increased intratumoral regulatory T cell depletion without significant splenic effects. These results indicate that optimizing FcγR engagement could improve anti-OX40 antibody therapeutics for cancer immunotherapy.\",\n  \"key_findings\": [\n    \"Engineered anti-OX40 antibodies with enhanced activating FcγR binding showed superior antitumor activity in FcγR-humanized mice\",\n    \"The engineered antibody increased intratumoral regulatory T cell depletion while sparing splenic regulatory T cells\",\n    \"Enhanced activating FcγR engagement improved therapeutic potential of anti-OX40 antibodies for cancer immunotherapy\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that optimizing antibody-FcγR interactions can enhance the efficacy of OX40-targeted immunotherapies by improving tumor-infiltrating regulatory T cell modulation.\"\n}",
+        "parsed": {
+          "summary": "This study investigated enhancing the binding of human anti-OX40 antibodies to activating Fcγ receptors to improve antitumor efficacy. Using FcγR-humanized mice, researchers generated engineered antibodies with superior engagement of activating FcγRs compared to natural human IgG. The engineered antibody demonstrated enhanced tumor suppression and increased intratumoral regulatory T cell depletion without significant splenic effects. These results indicate that optimizing FcγR engagement could improve anti-OX40 antibody therapeutics for cancer immunotherapy.",
+          "key_findings": [
+            "Engineered anti-OX40 antibodies with enhanced activating FcγR binding showed superior antitumor activity in FcγR-humanized mice",
+            "The engineered antibody increased intratumoral regulatory T cell depletion while sparing splenic regulatory T cells",
+            "Enhanced activating FcγR engagement improved therapeutic potential of anti-OX40 antibodies for cancer immunotherapy"
+          ],
+          "scientific_significance": "This work demonstrates that optimizing antibody-FcγR interactions can enhance the efficacy of OX40-targeted immunotherapies by improving tumor-infiltrating regulatory T cell modulation."
+        },
+        "elapsed_seconds": 20.3246,
+        "input_tokens": 676,
+        "output_tokens": 243,
+        "thoughts_tokens": null,
+        "total_tokens": 919,
+        "model_eval_seconds": 16.4425,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43176041",
+        "title": "Current and Future Immune Targets in Treating Inflammatory Bowel Disease.",
+        "abstract": "NA: Inflammatory bowel disease (IBD), comprising Crohn's disease and ulcerative colitis, arises from a dysregulated interplay between innate and adaptive immunity, epithelial barrier dysfunction, and the gut microbiota. Over the past two decades, immune-targeted therapies-including tumor necrosis factor-α inhibitors, integrin antagonists, and interleukin-12/23 blockade-have transformed disease management, yet primary non-response and secondary loss of response remain common, defining a persistent therapeutic ceiling. This review synthesizes current understanding of the immune pathways driving IBD, from innate microbial and nucleic-acid sensing and regulated cell death to the IL-23/Th17 axis and cytokine networks that differentiate Crohn's disease from ulcerative colitis, and critically appraises the current immune-targeted armamentarium-corticosteroids, thiopurines, methotrexate, Janus kinase inhibitors, sphingosine-1-phosphate receptor modulators, IL-23p19 inhibitors, and integrin inhibitors-with attention to comparative positioning, safety, and biomarker-guided treatment selection. We further examine evolving and investigational targets, including innate lymphoid cells, tissue-resident memory T cells, TL1A-driven stromal-immune crosstalk and fibrosis, chimeric antigen receptor regulatory T-cell (CAR-Treg) tolerance induction, epigenetic and metabolic reprogramming, and microbiome-directed therapeutics, alongside the emerging paradigms of treat-to-target management and therapeutic drug monitoring. By integrating mechanistic insight with clinical trial data and explicitly addressing unresolved questions and translational barriers, this review aims to provide clinicians and researchers with a critically synthesized, forward-looking framework for personalized, mechanism-based immunotherapy in IBD.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/ijms272310605",
+        "doi_url": "https://doi.org/10.3390/ijms272310605",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43176041/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines immune targets for inflammatory bowel disease (IBD) treatment, analyzing current and emerging pathways from innate immunity to cytokine networks. It evaluates existing therapies like TNF-α inhibitors and IL-23 blockers, identifies persistent treatment challenges, and explores novel targets including innate lymphoid cells, tissue-resident memory T cells, and microbiome interactions. The study emphasizes mechanism-based approaches to improve personalized immunotherapy while addressing unresolved clinical and translational barriers in IBD management.\",\n  \"key_findings\": [\n    \"Current immune-targeted therapies for IBD face primary non-response and secondary loss of response despite clinical benefits\",\n    \"Emerging targets include innate lymphoid cells, tissue-resident memory T cells, and microbiome-directed interventions\",\n    \"The review highlights the need for mechanism-based, personalized immunotherapy strategies to overcome therapeutic ceilings in IBD\"\n  ],\n  \"scientific_significance\": \"This review provides a comprehensive synthesis of immune mechanisms and therapeutic targets in IBD, advancing the understanding of pathway-specific interventions to enhance personalized treatment strategies beyond current immunotherapies.\"\n}",
+        "parsed": {
+          "summary": "This review examines immune targets for inflammatory bowel disease (IBD) treatment, analyzing current and emerging pathways from innate immunity to cytokine networks. It evaluates existing therapies like TNF-α inhibitors and IL-23 blockers, identifies persistent treatment challenges, and explores novel targets including innate lymphoid cells, tissue-resident memory T cells, and microbiome interactions. The study emphasizes mechanism-based approaches to improve personalized immunotherapy while addressing unresolved clinical and translational barriers in IBD management.",
+          "key_findings": [
+            "Current immune-targeted therapies for IBD face primary non-response and secondary loss of response despite clinical benefits",
+            "Emerging targets include innate lymphoid cells, tissue-resident memory T cells, and microbiome-directed interventions",
+            "The review highlights the need for mechanism-based, personalized immunotherapy strategies to overcome therapeutic ceilings in IBD"
+          ],
+          "scientific_significance": "This review provides a comprehensive synthesis of immune mechanisms and therapeutic targets in IBD, advancing the understanding of pathway-specific interventions to enhance personalized treatment strategies beyond current immunotherapies."
+        },
+        "elapsed_seconds": 21.2721,
+        "input_tokens": 799,
+        "output_tokens": 225,
+        "thoughts_tokens": null,
+        "total_tokens": 1024,
+        "model_eval_seconds": 15.607,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43176293",
+        "title": "Targeting FGFR4 Signaling in Tumor-Infiltrating Tregs Enhances Anti-Tumor Immunity in Hepatocellular Carcinoma.",
+        "abstract": "NA: Depletion of systemic regulatory T cells (Tregs) can enhance anti-tumor immunity and lead to tumor rejection. However, severe autoimmune disorders may arise following systemic Treg loss, which could be mitigated by selectively depleting tumor-infiltrating (TI)-Tregs. In this study, we demonstrate that fibroblast growth factor (FGF19)/fibroblast growth factor receptor (FGFR4) signaling plays a critical role in the functional specialization of TI-Tregs in hepatocellular carcinoma (HCC). The expression of FGFR4 was found to be elevated in TI-Tregs compared to extra-tumoral Tregs, and deletion of FGFR4 resulted in impaired function and a reduction in the quantity of TI-Tregs, likely due to attenuation of the PI3K-Akt signaling pathway. Furthermore, elevated levels of FGF19 were associated with an enrichment of TI-Tregs and correlated with a poor response to programmed cell death protein 1 (PD-1) blockade in HCC. Importantly, inhibition of FGF19/FGFR4 signaling in Tregs improved effective anti-tumor immune responses without triggering autoimmunity. In conclusion, our findings present a promising strategy for targeting TI-Tregs to enhance antitumor immunotherapy in HCC while minimizing the risk of autoimmune disorders.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/ijms272310854",
+        "doi_url": "https://doi.org/10.3390/ijms272310854",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43176293/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the role of FGF19/FGFR4 signaling in tumor-infiltrating regulatory T cells (Tregs) within hepatocellular carcinoma (HCC). By depleting FGFR4 in TI-Tregs, researchers observed impaired Treg function and reduced cell numbers, linked to PI3K-Akt pathway attenuation. Elevated FGF19 correlated with TI-Treg enrichment and poor response to PD-1 blockade. Targeting this pathway enhanced anti-tumor immunity without autoimmune complications, offering a potential strategy for HCC immunotherapy.\",\n  \"key_findings\": [\n    \"FGFR4 expression is elevated in tumor-infiltrating Tregs compared to extra-tumoral Tregs in HCC\",\n    \"FGFR4 deletion impaired TI-Treg function and reduced their quantity via PI3K-Akt pathway attenuation\",\n    \"Elevated FGF19 levels correlated with TI-Treg enrichment and poor PD-1 blockade response in HCC\"\n  ],\n  \"scientific_significance\": \"This work identifies FGF19/FGFR4 signaling as a critical axis for TI-Treg specialization in HCC, providing a targeted approach to enhance immunotherapy efficacy while avoiding autoimmune risks.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the role of FGF19/FGFR4 signaling in tumor-infiltrating regulatory T cells (Tregs) within hepatocellular carcinoma (HCC). By depleting FGFR4 in TI-Tregs, researchers observed impaired Treg function and reduced cell numbers, linked to PI3K-Akt pathway attenuation. Elevated FGF19 correlated with TI-Treg enrichment and poor response to PD-1 blockade. Targeting this pathway enhanced anti-tumor immunity without autoimmune complications, offering a potential strategy for HCC immunotherapy.",
+          "key_findings": [
+            "FGFR4 expression is elevated in tumor-infiltrating Tregs compared to extra-tumoral Tregs in HCC",
+            "FGFR4 deletion impaired TI-Treg function and reduced their quantity via PI3K-Akt pathway attenuation",
+            "Elevated FGF19 levels correlated with TI-Treg enrichment and poor PD-1 blockade response in HCC"
+          ],
+          "scientific_significance": "This work identifies FGF19/FGFR4 signaling as a critical axis for TI-Treg specialization in HCC, providing a targeted approach to enhance immunotherapy efficacy while avoiding autoimmune risks."
+        },
+        "elapsed_seconds": 21.9853,
+        "input_tokens": 724,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 977,
+        "model_eval_seconds": 17.3756,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43176359",
+        "title": "Vildagliptin Ameliorates Experimental Autoimmune Encephalomyelitis in Association with Modulation of DPP-4/GLP-1 Signaling.",
+        "abstract": "NA: Multiple sclerosis (MS) is a chronic inflammatory and neurodegenerative disease of the central nervous system (CNS), and increasing evidence implicates the gut-immune axis in its pathogenesis. Dipeptidyl peptidase-4 (DPP-4) regulates the degradation of glucagon-like peptide-1 (GLP-1) and has emerged as an immunometabolic regulator. However, whether DPP-4 inhibition is associated with changes in intestinal and immune pathways during autoimmune neuroinflammation remains unclear. Here, we investigated the effects of the clinically approved DPP-4 inhibitor vildagliptin in experimental autoimmune encephalomyelitis (EAE). Vildagliptin was administered prophylactically or as an early intervention to female C57BL/6 mice with EAE, and disease severity, CNS pathology, peripheral T-cell responses, intestinal GLP-1-related signaling, gut microbiota composition, and short-chain fatty acids (SCFAs) were evaluated. Vildagliptin significantly reduced EAE severity, body weight loss, spinal cord inflammatory infiltration and demyelination. These effects were accompanied by reduced Th1 and Th17 responses and increased Treg proportions in vivo and in vitro. In the early-intervention experiment, vildagliptin treatment was initiated uniformly on day 8 after immunization, when the first mouse in the experimental cohort developed clinical signs and was associated with reduced EAE severity. Vildagliptin was associated with changes in the EAE-associated gut microbial profile and increased fecal acetate, propionate and butyrate levels. Antibiotic treatment substantially attenuated the protective and immunomodulatory effects of vildagliptin. Collectively, these findings suggest that the effects of vildagliptin in EAE are associated with changes in gut microbiota composition, microbial metabolites, intestinal GLP-1-related signaling and peripheral immune responses. The specific causal contributions of these factors remain to be established.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/ijms272310921",
+        "doi_url": "https://doi.org/10.3390/ijms272310921",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43176359/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether the DPP-4 inhibitor vildagliptin modulates autoimmune neuroinflammation in experimental autoimmune encephalomyelitis (EAE). Using prophylactic and early-intervention approaches in C57BL/6 mice, vildagliptin reduced EAE severity, spinal cord demyelination, and inflammatory infiltration. It decreased Th1/Th17 responses while increasing Treg proportions. Additionally, vildagliptin altered gut microbiota composition and elevated short-chain fatty acids, with antibiotic treatment diminishing its protective effects. The findings indicate gut-immune axis modulation via DPP-4/GLP-1 signaling may contribute to EAE amelioration.\",\n  \"key_findings\": [\n    \"Vildagliptin reduced EAE severity, body weight loss, and spinal cord demyelination\",\n    \"Vildagliptin decreased Th1/Th17 responses and increased Treg proportions\",\n    \"Vildagliptin elevated fecal short-chain fatty acids and altered gut microbiota composition\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that DPP-4 inhibition can modulate gut-immune crosstalk to ameliorate autoimmune neuroinflammation, providing mechanistic insights into the role of GLP-1 signaling in neurodegenerative diseases.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether the DPP-4 inhibitor vildagliptin modulates autoimmune neuroinflammation in experimental autoimmune encephalomyelitis (EAE). Using prophylactic and early-intervention approaches in C57BL/6 mice, vildagliptin reduced EAE severity, spinal cord demyelination, and inflammatory infiltration. It decreased Th1/Th17 responses while increasing Treg proportions. Additionally, vildagliptin altered gut microbiota composition and elevated short-chain fatty acids, with antibiotic treatment diminishing its protective effects. The findings indicate gut-immune axis modulation via DPP-4/GLP-1 signaling may contribute to EAE amelioration.",
+          "key_findings": [
+            "Vildagliptin reduced EAE severity, body weight loss, and spinal cord demyelination",
+            "Vildagliptin decreased Th1/Th17 responses and increased Treg proportions",
+            "Vildagliptin elevated fecal short-chain fatty acids and altered gut microbiota composition"
+          ],
+          "scientific_significance": "This work demonstrates that DPP-4 inhibition can modulate gut-immune crosstalk to ameliorate autoimmune neuroinflammation, providing mechanistic insights into the role of GLP-1 signaling in neurodegenerative diseases."
+        },
+        "elapsed_seconds": 26.7701,
+        "input_tokens": 869,
+        "output_tokens": 283,
+        "thoughts_tokens": null,
+        "total_tokens": 1152,
+        "model_eval_seconds": 20.123,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43176512",
+        "title": "Patterns of IL-1 Receptor Expression on Subpopulations of Mononuclear Cells in Healthy Donors and in Atopic Dermatitis.",
+        "abstract": "NA: Atopic dermatitis (AD) is a chronic inflammatory disease in which the interleukin-1 (IL-1) signaling pathway plays one of the critical roles. The biological response to IL-1 is governed by the balance between the signaling receptor IL-1R1 and the decoy receptor IL-1R2. This study aimed to comprehensively characterize the baseline co-expression profile of these receptors on circulating peripheral blood immune cell subsets and to assess disease-associated remodeling in AD. Using multicolor flow cytometry with quantitative calibration beads, we measured both the percentage of receptor-positive cells and the absolute number of receptor molecules per cell across 12 distinct populations-including main lineages (CD3+, CD14+, CD19+) and specific T-cell subsets (Tregs, Tconv, naive/memory CD4+/CD8+)-in 20 healthy donors and 20 patients with acute-stage AD. In healthy donors, we identified a fundamental dichotomy between CD4+ and CD8+ T cells: CD4+ T cells were predominantly double-negative (IL-1R1-IL-1R2-), particularly naive CD4+CD45RA+ cells, whereas CD8+ lymphocytes frequently expressed IL-1R1 or both receptors simultaneously. Regulatory T cells (Tregs) exhibited a distinct predominance of the decoy IL-1R2, while monocytes displayed the highest absolute receptor density among all populations. In AD, a widespread shift toward the double-negative phenotype occurred across most lymphoid and myeloid populations, driven predominantly by the downregulation of surface IL-1R1, suggesting a compensatory mechanism of immune desensitization to pro-inflammatory IL-1β. However, specific remodeling was also evident: CD8+ cells transitioned toward IL-1R2 dominance, and naive CD4+CD45RA+ cells exhibited a dramatic shift characterized by a sharp decrease in double-negative cells and a massive increase in the double-positive (IL-1R1+IL-1R2+) phenotype. Furthermore, a logistic classification model based on three specific immunophenotypic parameters-(1) absolute IL-1R1 count on Tregs, (2) absolute IL-1R1 count on naive CD4+ T cells, and (3) the percentage of double-negative naive CD4+ T cells-achieved complete separation of the groups (AUC = 1.000) in exploratory analysis. These data reveal the profound complexity of IL-1 receptor landscape regulation in AD, highlighting potential mechanisms of altered immune sensitivity and providing a basis for targeted immunomodulatory strategies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3390/ijms272311077",
+        "doi_url": "https://doi.org/10.3390/ijms272311077",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43176512/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of molecular sciences",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study characterized IL-1 receptor expression patterns on immune subsets in healthy donors and atopic dermatitis (AD) patients using multicolor flow cytometry. It measured receptor percentages and absolute counts across 12 cell populations in 20 healthy donors and 20 acute AD patients. In healthy donors, CD4+ T cells were predominantly IL-1R1-IL-1R2-, while CD8+ cells frequently expressed both receptors. AD patients showed widespread IL-1R1 downregulation, with naive CD4+ T cells shifting to IL-1R1+IL-1R2+ double-positive cells. A logistic model using three parameters achieved perfect group separation.\",\n  \"key_findings\": [\n    \"CD4+ T cells in healthy donors were predominantly double-negative for IL-1 receptors\",\n    \"AD patients exhibited widespread downregulation of surface IL-1R1 across immune subsets\",\n    \"Naive CD4+ T cells in AD shifted from double-negative to double-positive IL-1 receptor phenotype\"\n  ],\n  \"scientific_significance\": \"The study reveals critical immune receptor remodeling in AD that may underpin immune desensitization mechanisms, providing a foundation for targeted IL-1 pathway interventions.\"\n}",
+        "parsed": {
+          "summary": "This study characterized IL-1 receptor expression patterns on immune subsets in healthy donors and atopic dermatitis (AD) patients using multicolor flow cytometry. It measured receptor percentages and absolute counts across 12 cell populations in 20 healthy donors and 20 acute AD patients. In healthy donors, CD4+ T cells were predominantly IL-1R1-IL-1R2-, while CD8+ cells frequently expressed both receptors. AD patients showed widespread IL-1R1 downregulation, with naive CD4+ T cells shifting to IL-1R1+IL-1R2+ double-positive cells. A logistic model using three parameters achieved perfect group separation.",
+          "key_findings": [
+            "CD4+ T cells in healthy donors were predominantly double-negative for IL-1 receptors",
+            "AD patients exhibited widespread downregulation of surface IL-1R1 across immune subsets",
+            "Naive CD4+ T cells in AD shifted from double-negative to double-positive IL-1 receptor phenotype"
+          ],
+          "scientific_significance": "The study reveals critical immune receptor remodeling in AD that may underpin immune desensitization mechanisms, providing a foundation for targeted IL-1 pathway interventions."
+        },
+        "elapsed_seconds": 27.4695,
+        "input_tokens": 994,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 1253,
+        "model_eval_seconds": 18.9168,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43176658",
+        "title": "Persistent IgE-Mediated Cow's Milk Allergy: Immunological Mechanisms, Clinical Predictors, and Therapeutic Implications.",
+        "abstract": "NA: Persistent immunoglobulin E (IgE)-mediated cow's milk allergy (CMA) poses a significant and underappreciated clinical burden into adolescence and adulthood. Although CMA often spontaneously resolves in early childhood, a subset of patients retain clinical reactivity. Persistent CMA can involve severe allergic reactions, including anaphylaxis following accidental ingestion of cow's milk proteins, with affected patients often harboring other atopic conditions. Recent studies implicate chronic T helper 2 (Th2)-mediated inflammation, IgE-dependent mast cell and basophil activation, altered regulatory T cell responses, and sustained casein- or whey-specific IgE production. Animal models further implicate class-switch recombination in IgG1+ memory B cells and Th2 CD4+ cell stimulation in the perpetuation of IgE responses. Epithelial barrier dysfunction, IL-4/IL-13/STAT6 signaling, epigenetic influences, and alterations in intestinal microflora are discussed in relation to oral tolerance. Longitudinal evidence from human studies that distinguish persistent from resolving disease remains limited. Current therapeutic strategies target these allergic pathways to induce desensitization but are constrained by safety limitations and variable long-term efficacy. By integrating human CMA observations with mechanistic insights from animal and cellular studies, this narrative review evaluates proposed immunological mechanisms, clinical predictors, and therapeutic implications of persistence, underscoring the need for prospective comparisons of persistent and resolving CMA in order to develop novel treatments that promote lasting immune tolerance and improve clinical outcomes.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3390/cells15232230",
+        "doi_url": "https://doi.org/10.3390/cells15232230",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43176658/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cells",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines persistent IgE-mediated cow's milk allergy (CMA) in adolescents and adults, highlighting mechanisms like chronic Th2 inflammation, sustained IgE production, and epithelial barrier dysfunction. It identifies clinical predictors such as atopic conditions and anaphylaxis risk. The study emphasizes the need for prospective comparisons between persistent and resolving CMA to develop therapies promoting long-term immune tolerance, noting current treatments' safety and efficacy limitations.\",\n  \"key_findings\": [\n    \"Persistent CMA involves chronic Th2-mediated inflammation and sustained IgE production\",\n    \"Clinical predictors include atopic conditions and anaphylaxis risk from accidental milk ingestion\",\n    \"Current therapies for CMA face safety and efficacy limitations requiring prospective studies for lasting tolerance\"\n  ],\n  \"scientific_significance\": \"This review synthesizes immunological mechanisms and clinical predictors of persistent cow's milk allergy, advancing understanding of pathways to long-term immune tolerance and informing targeted therapeutic strategies for atopic conditions.\"\n}",
+        "parsed": {
+          "summary": "This review examines persistent IgE-mediated cow's milk allergy (CMA) in adolescents and adults, highlighting mechanisms like chronic Th2 inflammation, sustained IgE production, and epithelial barrier dysfunction. It identifies clinical predictors such as atopic conditions and anaphylaxis risk. The study emphasizes the need for prospective comparisons between persistent and resolving CMA to develop therapies promoting long-term immune tolerance, noting current treatments' safety and efficacy limitations.",
+          "key_findings": [
+            "Persistent CMA involves chronic Th2-mediated inflammation and sustained IgE production",
+            "Clinical predictors include atopic conditions and anaphylaxis risk from accidental milk ingestion",
+            "Current therapies for CMA face safety and efficacy limitations requiring prospective studies for lasting tolerance"
+          ],
+          "scientific_significance": "This review synthesizes immunological mechanisms and clinical predictors of persistent cow's milk allergy, advancing understanding of pathways to long-term immune tolerance and informing targeted therapeutic strategies for atopic conditions."
+        },
+        "elapsed_seconds": 19.0524,
+        "input_tokens": 759,
+        "output_tokens": 202,
+        "thoughts_tokens": null,
+        "total_tokens": 961,
+        "model_eval_seconds": 14.0123,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43178391",
+        "title": "Heterogeneity of lung cancer CAFs and mechanisms of treatment resistance.",
+        "abstract": "NA: Resistance to immunotherapy, chemotherapy and targeted therapy remains the main obstacle to durable benefit in lung cancer, and the fibroblast-rich stroma is increasingly implicated. Cancer-associated fibroblasts (CAFs) are heterogeneous. Single-cell and spatial transcriptomics have resolved a few recurring states: myofibroblastic (myCAF), inflammatory (iCAF) and antigen-presenting (apCAF). The same approaches have defined populations by single markers such as FAP, LRRC15, CD248, Meflin and CTHRC1. The two are not interchangeable. States describe what CAFs do; markers identify cells whose function still depends on context, and the two are often conflated. How each state contributes depends on the treatment. Checkpoint blockade is less effective where matrix and TGF-β keep T cells at the margin, and where CXCL12 recruits regulatory and myeloid cells. apCAFs complicate this picture: they can support CD4+ T-cell immunity, yet after chemoimmunotherapy they may favor Treg expansion. Chemotherapy exposes other CAF functions: cytokine-driven EMT and survival signaling, ANXA3, drug efflux through CD248/IL-8/NF-κB/ABCB1, redox support and extracellular vesicles. Together, these functions help tumor cells tolerate cisplatin. Targeted therapy is bypassed rather than blocked: HGF, IGF, FGF and NRG1 restore survival signaling through MET, IGF1R, FGFR and HER3, and CTHRC1+ CAFs link TGF-β/Smad3 signaling to glycolysis and lactate production. TGF-β may contribute to resistance across all three treatment settings, although its role differs between them: it is linked to immune suppression in immunotherapy, EMT-associated survival in chemotherapy, and metabolic adaptation in targeted therapy. That distinction matters more than the pathway itself when designing combinations. Much of the evidence still comes from cell culture, co-culture, spatial profiling and mouse models, and few studies connect a defined CAF state to outcome in patients. Closing that gap, by pairing spatial profiling with response data and testing combinations in the right setting, is the most direct way forward.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.2022553",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.2022553",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43178391/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates heterogeneity in lung cancer cancer-associated fibroblasts (CAFs) and their roles in treatment resistance across immunotherapy, chemotherapy, and targeted therapy. Using single-cell and spatial transcriptomics, it identifies distinct CAF states (myCAF, iCAF, apCAF) and markers. Key findings include how CAF states influence immune responses, chemotherapy tolerance via EMT and drug efflux, and targeted therapy resistance through signaling bypass. The research highlights TGF-β's context-dependent role in resistance mechanisms and emphasizes the need for patient-specific CAF state analysis to guide combination therapies.\",\n  \"key_findings\": [\n    \"CAFs exhibit distinct functional states (myCAF, iCAF, apCAF) and marker-defined populations that are not interchangeable\",\n    \"apCAFs support CD4+ T-cell immunity but may promote Treg expansion post-chemoimmunotherapy\",\n    \"Chemotherapy resistance involves CAF-driven EMT, drug efflux via CD248/IL-8/NF-κB/ABCB1, and redox support\"\n  ],\n  \"scientific_significance\": \"This work clarifies how CAF heterogeneity and functional states contribute to treatment resistance mechanisms across diverse therapies, providing a foundation for context-specific combination strategies to overcome resistance in lung cancer.\"\n}",
+        "parsed": {
+          "summary": "This study investigates heterogeneity in lung cancer cancer-associated fibroblasts (CAFs) and their roles in treatment resistance across immunotherapy, chemotherapy, and targeted therapy. Using single-cell and spatial transcriptomics, it identifies distinct CAF states (myCAF, iCAF, apCAF) and markers. Key findings include how CAF states influence immune responses, chemotherapy tolerance via EMT and drug efflux, and targeted therapy resistance through signaling bypass. The research highlights TGF-β's context-dependent role in resistance mechanisms and emphasizes the need for patient-specific CAF state analysis to guide combination therapies.",
+          "key_findings": [
+            "CAFs exhibit distinct functional states (myCAF, iCAF, apCAF) and marker-defined populations that are not interchangeable",
+            "apCAFs support CD4+ T-cell immunity but may promote Treg expansion post-chemoimmunotherapy",
+            "Chemotherapy resistance involves CAF-driven EMT, drug efflux via CD248/IL-8/NF-κB/ABCB1, and redox support"
+          ],
+          "scientific_significance": "This work clarifies how CAF heterogeneity and functional states contribute to treatment resistance mechanisms across diverse therapies, providing a foundation for context-specific combination strategies to overcome resistance in lung cancer."
+        },
+        "elapsed_seconds": 26.6948,
+        "input_tokens": 908,
+        "output_tokens": 272,
+        "thoughts_tokens": null,
+        "total_tokens": 1180,
+        "model_eval_seconds": 19.5212,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43178479",
+        "title": "Abnormal CCL3-CCR1 signaling in the monocyte/macrophage-osteoclast axis: a crucial mechanism in osteosarcoma lung metastasis.",
+        "abstract": "BACKGROUND: Pulmonary metastasis is the dominant pattern of distant metastasis in osteosarcoma and severely impairs patient survival, yet the molecular mechanisms underlying osteosarcoma lung metastasis remain poorly understood.\nMETHODS: In this exploratory study, we integrated bioinformatic analyses and experimental validation to examine whether disruption of CCL3-CCR1-mediated crosstalk between monocytes/macrophages and osteoclasts is associated with osteosarcoma pulmonary metastasis. Single-cell transcriptome data (1 osteosarcoma patient with lung metastasis and 5 patients with primary non-metastatic osteosarcoma) and bulk RNA sequencing data were analyzed, followed by experimental validation in an orthotopic osteosarcoma mouse model and in vitro osteoclast assays.\nRESULTS: Osteosarcoma patients with concurrent pulmonary metastasis exhibited decreased monocyte/macrophage infiltration and fewer osteoclasts in primary tumor tissues compared with patients without metastasis. In an orthotopic osteosarcoma mouse model, treatment with an anti-CCL3 antibody suppressed glyoxylate and dicarboxylate metabolism and altered the metabolic reprogramming of osteoclasts, as demonstrated by qPCR of Aco2 and Mdh1 in tumor tissues and by in vitro osteoclast assays, including itaconate measurement; multiplex immunofluorescence and qPCR showed that these changes were accompanied by reduced CD8+ T cell infiltration and increased regulatory T cell accumulation, consistent with an immunosuppressive niche associated with osteosarcoma pulmonary metastasis.\nCONCLUSION: Taken together, this study supports a metabolism-immunity axis linking CCL3-CCR1 signaling and osteoclast metabolic reprogramming to immunosuppression in osteosarcoma metastasis. Disrupted CCL3-CCR1 signaling may contribute to lung metastatic progression, and reactivation of this axis may represent a potential therapeutic strategy to limit pulmonary dissemination of osteosarcoma.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fimmu.2026.1984875",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1984875",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43178479/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated CCL3-CCR1 signaling in osteosarcoma lung metastasis using bioinformatic analyses of patient data and orthotopic mouse models. It found reduced monocyte/macrophage infiltration and osteoclasts in metastatic tumors, with anti-CCL3 treatment altering osteoclast metabolism and promoting immunosuppression via reduced CD8+ T cells and increased regulatory T cells. The findings suggest CCL3-CCR1 disruption drives metastasis through metabolic-immune crosstalk.\",\n  \"key_findings\": [\n    \"Osteosarcoma patients with pulmonary metastasis showed decreased monocyte/macrophage infiltration and osteoclasts in primary tumors\",\n    \"Anti-CCL3 treatment suppressed osteoclast glyoxylate and dicarboxylate metabolism, altering metabolic reprogramming\",\n    \"Metabolic changes correlated with reduced CD8+ T cell infiltration and increased regulatory T cells, indicating immunosuppression\"\n  ],\n  \"scientific_significance\": \"This work identifies CCL3-CCR1 signaling disruption as a metabolic-immune mechanism driving osteosarcoma lung metastasis, providing a potential therapeutic target for limiting metastatic dissemination.\"\n}",
+        "parsed": {
+          "summary": "This study investigated CCL3-CCR1 signaling in osteosarcoma lung metastasis using bioinformatic analyses of patient data and orthotopic mouse models. It found reduced monocyte/macrophage infiltration and osteoclasts in metastatic tumors, with anti-CCL3 treatment altering osteoclast metabolism and promoting immunosuppression via reduced CD8+ T cells and increased regulatory T cells. The findings suggest CCL3-CCR1 disruption drives metastasis through metabolic-immune crosstalk.",
+          "key_findings": [
+            "Osteosarcoma patients with pulmonary metastasis showed decreased monocyte/macrophage infiltration and osteoclasts in primary tumors",
+            "Anti-CCL3 treatment suppressed osteoclast glyoxylate and dicarboxylate metabolism, altering metabolic reprogramming",
+            "Metabolic changes correlated with reduced CD8+ T cell infiltration and increased regulatory T cells, indicating immunosuppression"
+          ],
+          "scientific_significance": "This work identifies CCL3-CCR1 signaling disruption as a metabolic-immune mechanism driving osteosarcoma lung metastasis, providing a potential therapeutic target for limiting metastatic dissemination."
+        },
+        "elapsed_seconds": 24.0802,
+        "input_tokens": 859,
+        "output_tokens": 247,
+        "thoughts_tokens": null,
+        "total_tokens": 1106,
+        "model_eval_seconds": 17.5371,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43178488",
+        "title": "B cells in the tumor microenvironment: heterogeneity, divergent immunological roles, and therapeutic opportunities.",
+        "abstract": "NA: In recent years, most studies in tumor immunology have focused on T lymphocytes, while the biological functions of B cells have been relatively underemphasized. In this review, we explore the paradoxical dual functions of B cells in tumor immunity, which can either suppress or promote tumor progression depending on the microenvironmental context. This review summarizes recent findings on B cell heterogeneity, recruitment, and functional plasticity within the tumor microenvironment. The article elaborates on the core anti-tumor mechanisms, including antibody-dependent cytotoxicity, antigen presentation, and tertiary lymphoid structure formation. It also analyzes the immunosuppressive pathways driven by regulatory B cells, highlighting their context-dependent pro-oncogenic activity, reciprocal crosstalk with regulatory T cells, and the balanced functional interplay among marginal zone B cells, follicular B cells and regulatory B cells. The interplay between B cells and immunotherapeutic approaches, emerging strategies for subset-specific targeting, and key challenges in clinical translation are also elucidated. Since fully understanding B cell biology paves the way for next-generation cancer immunotherapies, this review synthesizes recent findings on the multifaceted functions of B cells within the tumor microenvironment.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1997038",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1997038",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43178488/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines B cell heterogeneity and dual roles in tumor immunity, highlighting context-dependent tumor-suppressive and tumor-promoting functions. It synthesizes mechanisms like antibody-dependent cytotoxicity, antigen presentation, and tertiary lymphoid structures, alongside immunosuppressive pathways via regulatory B cells. The study emphasizes B cell interactions with T cells and therapeutic opportunities for subset-specific targeting in cancer immunotherapy.\",\n  \"key_findings\": [\n    \"B cells exhibit context-dependent tumor-suppressive and tumor-promoting activities\",\n    \"Regulatory B cells drive immunosuppressive pathways with pro-oncogenic potential\",\n    \"B cell subsets interact with regulatory T cells and influence therapeutic strategies\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of B cell plasticity in tumor immunity, providing a foundation for developing targeted immunotherapies.\"\n}",
+        "parsed": {
+          "summary": "This review examines B cell heterogeneity and dual roles in tumor immunity, highlighting context-dependent tumor-suppressive and tumor-promoting functions. It synthesizes mechanisms like antibody-dependent cytotoxicity, antigen presentation, and tertiary lymphoid structures, alongside immunosuppressive pathways via regulatory B cells. The study emphasizes B cell interactions with T cells and therapeutic opportunities for subset-specific targeting in cancer immunotherapy.",
+          "key_findings": [
+            "B cells exhibit context-dependent tumor-suppressive and tumor-promoting activities",
+            "Regulatory B cells drive immunosuppressive pathways with pro-oncogenic potential",
+            "B cell subsets interact with regulatory T cells and influence therapeutic strategies"
+          ],
+          "scientific_significance": "This review advances understanding of B cell plasticity in tumor immunity, providing a foundation for developing targeted immunotherapies."
+        },
+        "elapsed_seconds": 15.9808,
+        "input_tokens": 688,
+        "output_tokens": 176,
+        "thoughts_tokens": null,
+        "total_tokens": 864,
+        "model_eval_seconds": 11.8844,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43178500",
+        "title": "A narrative review of evidence for ketogenic diets and ketone body supplementation in inflammatory bowel disease.",
+        "abstract": "NA: Inflammatory bowel disease (IBD) is a spectrum of chronic conditions characterized by intestinal inflammation, including ulcerative colitis (UC) and Crohn's disease (CD). Despite advances in immunosuppressive and biologic therapies, many patients experience refractory disease, treatment nonresponse, or ongoing subclinical inflammation. Current therapeutic strategies primarily target immune dysregulation, yet the multifactorial pathogenesis of IBD also involves environmental exposures and gut microbiota alterations. Diet has emerged as a key factor influencing IBD onset and course. Given this, dietary interventions such as exclusive enteral nutrition, the Mediterranean diet, and, more recently, the ketogenic diet (KD) and exogenous β-hydroxybutyrate (BHB) supplementation are being explored as adjunctive or alternative therapies. The objective of this narrative review was to describe the rationale for KD and BHB in IBD and to review published preclinical and clinical studies of these dietary approaches and their impact on IBD outcomes. The review included MEDLINE-indexed articles using controlled vocabulary and keyword searches, followed by manual screening of references. Preclinical studies demonstrate that ketosis and BHB attenuate colitis through multiple mechanisms, including inhibition of the NLRP3 inflammasome, suppression of proinflammatory cytokines (TNF-α, IL-6, IL-1β), enhancement of intestinal barrier function, polarization of macrophages toward anti-inflammatory M2 phenotypes, expansion of regulatory T cells, and favorable modulation of gut microbiota composition. Early clinical evidence, limited to case reports and small series, suggests potential benefits of KD in symptom improvement and quality of life. However, robust clinical trials evaluating safety, efficacy, optimal dosing, and sustainability are lacking. Overall, KD and BHB represent promising novel strategies for IBD management, warranting further investigation as potential adjuncts to current medical therapy.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1937871",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1937871",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43178500/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This narrative review examines ketogenic diets and ketone body supplementation in inflammatory bowel disease (IBD). It assesses preclinical and clinical evidence for their potential to modulate IBD pathogenesis through anti-inflammatory mechanisms. The review found that ketosis and β-hydroxybutyrate reduce colitis severity via NLRP3 inflammasome inhibition, cytokine suppression, and gut microbiota modulation. Early clinical data indicate symptom improvement but lack robust trials for safety and efficacy.\",\n  \"key_findings\": [\n    \"Preclinical studies show ketosis and β-hydroxybutyrate attenuate colitis by inhibiting NLRP3 inflammasome activation\",\n    \"Early clinical evidence suggests symptom improvement in IBD but lacks large-scale trials\",\n    \"Ketogenic diets and ketone body supplementation may offer adjunctive benefits through anti-inflammatory mechanisms\"\n  ],\n  \"scientific_significance\": \"This review identifies dietary interventions as promising adjunctive strategies for managing IBD by targeting multiple pathophysiological pathways, highlighting the potential for ketosis to modulate immune responses and gut microbiota.\"\n}",
+        "parsed": {
+          "summary": "This narrative review examines ketogenic diets and ketone body supplementation in inflammatory bowel disease (IBD). It assesses preclinical and clinical evidence for their potential to modulate IBD pathogenesis through anti-inflammatory mechanisms. The review found that ketosis and β-hydroxybutyrate reduce colitis severity via NLRP3 inflammasome inhibition, cytokine suppression, and gut microbiota modulation. Early clinical data indicate symptom improvement but lack robust trials for safety and efficacy.",
+          "key_findings": [
+            "Preclinical studies show ketosis and β-hydroxybutyrate attenuate colitis by inhibiting NLRP3 inflammasome activation",
+            "Early clinical evidence suggests symptom improvement in IBD but lacks large-scale trials",
+            "Ketogenic diets and ketone body supplementation may offer adjunctive benefits through anti-inflammatory mechanisms"
+          ],
+          "scientific_significance": "This review identifies dietary interventions as promising adjunctive strategies for managing IBD by targeting multiple pathophysiological pathways, highlighting the potential for ketosis to modulate immune responses and gut microbiota."
+        },
+        "elapsed_seconds": 22.0324,
+        "input_tokens": 823,
+        "output_tokens": 229,
+        "thoughts_tokens": null,
+        "total_tokens": 1052,
+        "model_eval_seconds": 16.056,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43178860",
+        "title": "Latest advances in adenosine-mediated tumor immune mechanisms in hepatocellular carcinoma.",
+        "abstract": "NA: Hepatocellular carcinoma (HCC) is a highly malignant tumor characterized by an immunosuppressive tumor microenvironment (TME) that significantly limits the efficacy of immunotherapy. Adenosine, a critical immunometabolic regulator, exerts potent immunosuppressive effects within the HCC TME primarily through the CD39/CD73-adenosine-A2A receptor (A2AR) signaling axis. Here, we summarize the pathways of adenosine generation in the HCC TME and elucidate the regulatory mechanisms by which adenosine modulates the functions of various immune cells, including T cells, dendritic cells, plasmacytoid dendritic cells, and regulatory T cells. We also discuss the synergistic role of hypoxia-inducible factors in promoting adenosine metabolism. We emphasize that these latest preclinical study findings still require rigorous clinical trials to validate their efficacy and explore the potential for clinical translation. The narrative review further highlights recent therapeutic strategies targeting the adenosine signaling pathway, encompassing A2AR antagonists, nanodelivery systems, and combination immunotherapies such as agents targeting programmed cell death protein 1 and programmed death ligand 1, with an emphasis on preclinical and clinical research progress. By integrating multi-omics data and single-cell analyses, this article aims to provide a comprehensive theoretical foundation for the development of more effective immunotherapeutic approaches against HCC.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1982613",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1982613",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43178860/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines adenosine's role in hepatocellular carcinoma (HCC) immunosuppression via the CD39/CD73-adenosine-A2AR axis. It details adenosine generation pathways, immune cell modulation mechanisms, and hypoxia-induced metabolic regulation. The study highlights preclinical evidence for adenosine-targeting therapies including A2AR antagonists, nanodelivery systems, and immunotherapy combinations. Findings indicate these strategies require clinical validation before translation.\",\n  \"key_findings\": [\n    \"Adenosine in HCC TME suppresses immune cells via CD39/CD73-A2AR signaling\",\n    \"Hypoxia-inducible factors enhance adenosine metabolism in HCC\",\n    \"Preclinical studies support adenosine-targeting therapies for HCC immunotherapy\"\n  ],\n  \"scientific_significance\": \"This review provides a comprehensive framework for developing adenosine-targeted immunotherapies in hepatocellular carcinoma by integrating preclinical mechanisms with emerging therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review examines adenosine's role in hepatocellular carcinoma (HCC) immunosuppression via the CD39/CD73-adenosine-A2AR axis. It details adenosine generation pathways, immune cell modulation mechanisms, and hypoxia-induced metabolic regulation. The study highlights preclinical evidence for adenosine-targeting therapies including A2AR antagonists, nanodelivery systems, and immunotherapy combinations. Findings indicate these strategies require clinical validation before translation.",
+          "key_findings": [
+            "Adenosine in HCC TME suppresses immune cells via CD39/CD73-A2AR signaling",
+            "Hypoxia-inducible factors enhance adenosine metabolism in HCC",
+            "Preclinical studies support adenosine-targeting therapies for HCC immunotherapy"
+          ],
+          "scientific_significance": "This review provides a comprehensive framework for developing adenosine-targeted immunotherapies in hepatocellular carcinoma by integrating preclinical mechanisms with emerging therapeutic strategies."
+        },
+        "elapsed_seconds": 20.0299,
+        "input_tokens": 733,
+        "output_tokens": 221,
+        "thoughts_tokens": null,
+        "total_tokens": 954,
+        "model_eval_seconds": 15.2771,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43178877",
+        "title": "Modified Xiaoyao San (MXYS) attenuates experimental autoimmune thyroiditis in rats: associations with gut microbiota remodeling, short-chain fatty acid metabolism, and Th17/Treg skewing.",
+        "abstract": "BACKGROUND: Hashimoto's thyroiditis (HT) is a common chronic autoimmune thyroid disease characterized by immune dysregulation, particularly an imbalance between Th17 and Treg cells. Growing evidence suggests that gut microbiota dysbiosis and altered metabolism of short-chain fatty acids (SCFAs) may contribute to thyroid autoimmunity through the gut-thyroid axis. Modified Xiaoyao San (MXYS), a botanical drug formula derived from Xiaoyao San (XYS), has been used clinically for HT; however, its underlying mechanisms remain unclear.\nMETHODS: An experimental autoimmune thyroiditis (EAT) rat model was established to evaluate the effects of MXYS. Thyroid function, autoantibodies, histopathological changes, and Th17/Treg balance were assessed. Gut microbiota composition and functional potential were characterized using metagenomic sequencing, and fecal SCFA levels were quantified using targeted metabolomics. Because the high-dose group (MXYS-H) showed the most pronounced effects on thyroid injury, metagenomic and fecal SCFA analyses were performed in the control, model, L-T4, and MXYS-H groups. Spearman correlation analysis, redundancy analysis, and integrated correlation network analysis were performed to explore associations among gut microbiota, SCFAs, thyroid-related indices, and immune parameters; these analyses are correlative and do not establish causality.\nRESULTS: MXYS attenuated thyroid inflammatory injury and reduced serum TPOAb and TgAb levels in EAT rats, with concomitant changes in serum thyroid hormone levels. Furthermore, MXYS reduced peripheral Th17 cells and the Th17/Treg ratio and was associated with altered RORγt/FOXP3 expression in thyroid tissue. In the MXYS-H group, MXYS was associated with remodeling of the gut microbiota composition, partial shifts in microbial functional potential, and partial changes in fecal SCFA levels; dose-response relationships for the microbiome and SCFAs were not established because the low- and medium-dose groups were not profiled. Correlation analyses revealed associations among key microbial taxa, SCFA levels, thyroid-related indices, and Th17/Treg-associated immune parameters.\nCONCLUSION: MXYS attenuates experimental autoimmune thyroiditis in EAT rats and is associated with changes in fecal microbiota composition, fecal SCFA levels, and Th17/Treg-associated immune parameters. Causal direction among these components cannot be established from the present data; nevertheless, these findings support further mechanistic investigation of a microbiota-SCFA-immune network in the pharmacological effects of MXYS.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fphar.2026.1988938",
+        "doi_url": "https://doi.org/10.3389/fphar.2026.1988938",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43178877/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in pharmacology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Modified Xiaoyao San (MXYS) effects on experimental autoimmune thyroiditis (EAT) in rats, examining gut microbiota, short-chain fatty acid (SCFA) metabolism, and Th17/Treg immune balance. MXYS reduced thyroid inflammation, autoantibodies, and Th17/Treg skewing while altering gut microbiota composition and SCFA levels. Correlation analyses linked microbial changes, SCFAs, and immune parameters, but causal relationships remain unproven. The findings suggest MXYS modulates the gut-thyroid axis via microbiota-SCFA-immune interactions.\",\n  \"key_findings\": [\n    \"MXYS reduced thyroid inflammation and serum TPOAb/TgAb levels in EAT rats\",\n    \"MXYS decreased peripheral Th17 cells and Th17/Treg ratio with altered RORγt/FOXP3 expression\",\n    \"MXYS induced gut microbiota remodeling and partial SCFA level changes correlated with immune parameters\"\n  ],\n  \"scientific_significance\": \"This study identifies microbiota-SCFA-immune interactions as a potential mechanism for MXYS' immunomodulatory effects in autoimmune thyroiditis, advancing understanding of gut-thyroid axis contributions to thyroid autoimmunity.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Modified Xiaoyao San (MXYS) effects on experimental autoimmune thyroiditis (EAT) in rats, examining gut microbiota, short-chain fatty acid (SCFA) metabolism, and Th17/Treg immune balance. MXYS reduced thyroid inflammation, autoantibodies, and Th17/Treg skewing while altering gut microbiota composition and SCFA levels. Correlation analyses linked microbial changes, SCFAs, and immune parameters, but causal relationships remain unproven. The findings suggest MXYS modulates the gut-thyroid axis via microbiota-SCFA-immune interactions.",
+          "key_findings": [
+            "MXYS reduced thyroid inflammation and serum TPOAb/TgAb levels in EAT rats",
+            "MXYS decreased peripheral Th17 cells and Th17/Treg ratio with altered RORγt/FOXP3 expression",
+            "MXYS induced gut microbiota remodeling and partial SCFA level changes correlated with immune parameters"
+          ],
+          "scientific_significance": "This study identifies microbiota-SCFA-immune interactions as a potential mechanism for MXYS' immunomodulatory effects in autoimmune thyroiditis, advancing understanding of gut-thyroid axis contributions to thyroid autoimmunity."
+        },
+        "elapsed_seconds": 27.7506,
+        "input_tokens": 995,
+        "output_tokens": 263,
+        "thoughts_tokens": null,
+        "total_tokens": 1258,
+        "model_eval_seconds": 19.2409,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
