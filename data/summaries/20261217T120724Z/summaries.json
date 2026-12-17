@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "run_id": "20261217T120724Z",
+  "generated_at_utc": "2026-12-17 12:18:49 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 11,
+  "remaining_after_run": 0,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43179485",
+        "title": "Cuproptosis-related PDE3B promotes gastric cancer and modulates CD8⁺ T cell-mediated antitumor immunity.",
+        "abstract": "NA: This study aimed to investigate the potential role of the cuproptosis-related gene PDE3B in gastric cancer (GC) progression, cuproptosis sensitivity, and CD8⁺ T cell-mediated immune regulation. Based on TCGA, GTEx, GC single-cell RNA sequencing, and spatial transcriptomic datasets, we analyzed the expression profiles, prognostic significance, and immune microenvironment associations of 42 cuproptosis-related genes (CRGs). Candidate genes were identified using LASSO and Cox regression analyses. The expression of PDE3B, its effects on cell proliferation, and its role in regulating cuproptosis sensitivity were further validated using qRT-PCR, Western blotting, and CCK-8 assays. Finally, the effects of PDE3B on immune cell function were evaluated in vivo. PDE3B was markedly upregulated in GC and was associated with poor prognosis, advanced clinical stage, and increased genomic instability. PDE3B knockdown suppressed GC cell proliferation and increased sensitivity to cuproptosis, whereas PDE3B overexpression produced the opposite effects. Multi-omics analyses revealed that high PDE3B expression was associated with an immunosuppressive tumor microenvironment. ​ PDE3B expression was predominantly enriched in CD8⁺ T cells. In vivo experiments further showed that PDE3B knockdown combined with ES-Cu treatment promoted CD8⁺ T cell accumulation and proliferative activity in tumor tissues and the spleen, increased the proportions of Granzyme⁺ CD8⁺ T cells, IFN-γ⁺ CD8⁺ T cells, and Tcm, and reduced Treg cell abundance. PDE3B is a prognostically relevant cuproptosis-related factor in GC. Aberrant upregulation of PDE3B not only promotes GC cell proliferation and confers resistance to cuproptosis, but also contributes to immune microenvironment remodeling and malignant progression by modulating CD8⁺ T cell function.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s12032-026-03587-x",
+        "doi_url": "https://doi.org/10.1007/s12032-026-03587-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43179485/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Medical oncology (Northwood, London, England)",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated PDE3B's role in gastric cancer (GC) progression, cuproptosis sensitivity, and CD8⁺ T cell immunity. Using multi-omics data from TCGA, GTEx, and single-cell RNA sequencing, researchers identified PDE3B as a cuproptosis-related gene upregulated in GC. PDE3B knockdown suppressed tumor cell proliferation, increased cuproptosis sensitivity, and enhanced CD8⁺ T cell activity, while overexpression had opposing effects. High PDE3B levels correlated with poor prognosis, advanced stages, genomic instability, and immunosuppressive microenvironments.\",\n  \"key_findings\": [\n    \"PDE3B is upregulated in gastric cancer and associated with poor prognosis, advanced clinical stage, and genomic instability\",\n    \"PDE3B knockdown suppresses gastric cancer cell proliferation and increases cuproptosis sensitivity\",\n    \"PDE3B modulates CD8⁺ T cell function by promoting Granzyme⁺ and IFN-γ⁺ subsets while reducing Tregs\"\n  ],\n  \"scientific_significance\": \"This work identifies PDE3B as a key cuproptosis regulator that drives gastric cancer progression through dual mechanisms of tumor cell proliferation and immunosuppressive microenvironment remodeling.\"\n}",
+        "parsed": {
+          "summary": "This study investigated PDE3B's role in gastric cancer (GC) progression, cuproptosis sensitivity, and CD8⁺ T cell immunity. Using multi-omics data from TCGA, GTEx, and single-cell RNA sequencing, researchers identified PDE3B as a cuproptosis-related gene upregulated in GC. PDE3B knockdown suppressed tumor cell proliferation, increased cuproptosis sensitivity, and enhanced CD8⁺ T cell activity, while overexpression had opposing effects. High PDE3B levels correlated with poor prognosis, advanced stages, genomic instability, and immunosuppressive microenvironments.",
+          "key_findings": [
+            "PDE3B is upregulated in gastric cancer and associated with poor prognosis, advanced clinical stage, and genomic instability",
+            "PDE3B knockdown suppresses gastric cancer cell proliferation and increases cuproptosis sensitivity",
+            "PDE3B modulates CD8⁺ T cell function by promoting Granzyme⁺ and IFN-γ⁺ subsets while reducing Tregs"
+          ],
+          "scientific_significance": "This work identifies PDE3B as a key cuproptosis regulator that drives gastric cancer progression through dual mechanisms of tumor cell proliferation and immunosuppressive microenvironment remodeling."
+        },
+        "elapsed_seconds": 73.2429,
+        "input_tokens": 862,
+        "output_tokens": 268,
+        "thoughts_tokens": null,
+        "total_tokens": 1130,
+        "model_eval_seconds": 31.284,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43180202",
+        "title": "Antibody Responses Unimpaired following Long-Term Analgesic Administration in Jamaican Fruit Bats (Artibeus Jamaicensis).",
+        "abstract": "NA: Bats are a model to study emerging infectious diseases and immune responses. This may result in clinical signs or pain and potential distress. Opioids and NSAIDs can be used to mitigate the potential pain or distress associated with infectious agents. Here we aim to determine how buprenorphine HCl (BUP), an opioid, and meloxicam (MEL), an NSAID, affect the immune response in Jamaican fruit bats. Blood was sampled from three male and 3 female bats in each group for baseline IgG determination and then immunized subcutaneously with keyhole limpet hemocyanin (KLH) emulsified in complete Freund's adjuvant. Subcutaneous doses of buprenorphine (BUP) at 1 mg/kg, meloxicam (MEL) at 5 mg/kg, or saline at 0.15 mL (SAL) were given daily for 21 days. On day 21, bats were boosted with KLH emulsified in incomplete Freund's adjuvant. On day 28, bats were euthanized, and blood was collected to determine serum IgG responses. Antibody titer responses to KLH were determined by ELISA. The bats in all groups were seronegative before immunization. After immunization and treatments, all groups had elevated antibody titers. There were no statistical differences in the antibody titers of bats treated with either BUP- or MEL-treated compared with SAL-treated bats. Overall, these results suggest that the use of BUP or MEL has minimal effect on bat antibody responses.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.30802/AALAS-JAALAS-26-081",
+        "doi_url": "https://doi.org/10.30802/AALAS-JAALAS-26-081",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43180202/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of the American Association for Laboratory Animal Science : JAALAS",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether long-term administration of buprenorphine (BUP) or meloxicam (MEL) affects antibody responses in Jamaican fruit bats. Bats were immunized with keyhole limpet hemocyanin (KLH) and treated with BUP, MEL, or saline for 21 days. Serum IgG titers were measured post-immunization. Results showed no significant differences in antibody responses between treatment groups, indicating both analgesics are compatible with immune function in this bat species.\",\n  \"key_findings\": [\n    \"No statistical differences in KLH-specific IgG titers between BUP, MEL, and saline-treated bats\",\n    \"All groups exhibited elevated antibody responses post-immunization\",\n    \"Bats remained seronegative prior to immunization\"\n  ],\n  \"scientific_significance\": \"The findings demonstrate that common analgesics used in laboratory settings do not impair immune responses in Jamaican fruit bats, supporting their utility as models for studying infectious disease immunity without analgesic interference.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether long-term administration of buprenorphine (BUP) or meloxicam (MEL) affects antibody responses in Jamaican fruit bats. Bats were immunized with keyhole limpet hemocyanin (KLH) and treated with BUP, MEL, or saline for 21 days. Serum IgG titers were measured post-immunization. Results showed no significant differences in antibody responses between treatment groups, indicating both analgesics are compatible with immune function in this bat species.",
+          "key_findings": [
+            "No statistical differences in KLH-specific IgG titers between BUP, MEL, and saline-treated bats",
+            "All groups exhibited elevated antibody responses post-immunization",
+            "Bats remained seronegative prior to immunization"
+          ],
+          "scientific_significance": "The findings demonstrate that common analgesics used in laboratory settings do not impair immune responses in Jamaican fruit bats, supporting their utility as models for studying infectious disease immunity without analgesic interference."
+        },
+        "elapsed_seconds": 43.7173,
+        "input_tokens": 792,
+        "output_tokens": 223,
+        "thoughts_tokens": null,
+        "total_tokens": 1015,
+        "model_eval_seconds": 25.1531,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43180626",
+        "title": "Exploratory analysis of peripheral TIM-3/TIGIT-related immune features in paediatric adenoid hypertrophy.",
+        "abstract": "NA: Adenoid hypertrophy (AH) is a common paediatric disorder involving enlargement of nasopharyngeal lymphoid tissue and may be accompanied by peripheral immune alterations. This exploratory peripheral-blood case-control study evaluated TIM-3/TIGIT-related immune features in 24 children with AH and 8 healthy controls using Western blotting, flow cytometry, ELISA, in vitro functional assays, and machine-learning integration. PBMC densitometry showed higher TIM-3 expression in AH than in controls (1.31 ± 0.22 vs. 0.79 ± 0.14 relative units, P < 0.001) and higher TIGIT expression (3.17 ± 0.54 vs. 1.17 ± 0.29 relative units, P < 0.001). Flow cytometry showed higher frequencies of TIM-3⁺CD4⁺ T cells (25.6 ± 8.4% vs. 18.2 ± 7.1%, adjusted P = 0.032), TIM-3⁺CD8⁺ T cells (35.8 ± 10.2% vs. 26.5 ± 9.5%, adjusted P = 0.008), and TIGIT⁺ CD4⁺CD25⁺CD127lo/- putative regulatory T cells (75.6 ± 16.3% vs. 65.2 ± 15.0%, adjusted P = 0.041). Serum sTIM-3 and sTIGIT concentrations were also higher in AH (4.85 ± 1.32 vs. 3.41 ± 1.05 ng/mL, P = 0.0067; and 8.92 ± 2.14 vs. 6.78 ± 1.87 ng/mL, P = 0.0175, respectively). In a functional subset of 12 children with AH and 8 controls, dual TIM-3/TIGIT blockade increased IFN-γ secretion from 338 ± 96 to 548 ± 123 pg/mL, IL-2 secretion from 228 ± 72 to 367 ± 93 pg/mL, and proliferating T cells from 41.2 ± 7.8% to 57.0 ± 8.8% in the AH group (all adjusted P ≤ 0.002). After exclusion of the A/N ratio, repeated stratified four-fold cross-validation of a random-forest model based on eight immunological variables yielded mean balanced accuracy of 0.64 (95% empirical interval 0.51-0.76) and mean ROC AUC of 0.81 (0.71-0.86). The machine-learning estimates were exploratory and were not externally validated. These results identify peripheral immune correlates and exploratory candidate biomarkers associated with AH; they do not establish a local adenoid mechanism, causality, clinical diagnostic performance, or therapeutic efficacy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s13205-026-05111-4",
+        "doi_url": "https://doi.org/10.1007/s13205-026-05111-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43180626/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "3 Biotech",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This exploratory study investigated peripheral immune features related to TIM-3 and TIGIT in children with adenoid hypertrophy (AH) compared to healthy controls. Using case-control analysis with Western blotting, flow cytometry, ELISA, and machine learning, researchers found significantly elevated TIM-3 and TIGIT expression on immune cells and serum levels in AH patients. Functional assays demonstrated enhanced T-cell responses after dual TIM-3/TIGIT blockade. The machine-learning model showed moderate predictive accuracy but was not externally validated. These findings suggest potential peripheral immune correlates of AH without establishing causality or clinical utility.\",\n  \"key_findings\": [\n    \"Higher TIM-3 expression on peripheral blood mononuclear cells in AH patients (1.31 ± 0.22 vs. 0.79 ± 0.14 relative units, P < 0.001)\",\n    \"Increased frequencies of TIM-3⁺CD4⁺ and TIM-3⁺CD8⁺ T cells in AH (25.6 ± 8.4% vs. 18.2 ± 7.1% and 35.8 ± 10.2% vs. 26.5 ± 9.5%)\",\n    \"Dual TIM-3/TIGIT blockade improved T-cell proliferation and cytokine secretion in AH patients\"\n  ],\n  \"scientific_significance\": \"The study identifies peripheral immune markers potentially associated with adenoid hypertrophy, providing exploratory evidence for TIM-3/TIGIT pathways in pediatric immune dysregulation without establishing causality or clinical application.\"\n}",
+        "parsed": {
+          "summary": "This exploratory study investigated peripheral immune features related to TIM-3 and TIGIT in children with adenoid hypertrophy (AH) compared to healthy controls. Using case-control analysis with Western blotting, flow cytometry, ELISA, and machine learning, researchers found significantly elevated TIM-3 and TIGIT expression on immune cells and serum levels in AH patients. Functional assays demonstrated enhanced T-cell responses after dual TIM-3/TIGIT blockade. The machine-learning model showed moderate predictive accuracy but was not externally validated. These findings suggest potential peripheral immune correlates of AH without establishing causality or clinical utility.",
+          "key_findings": [
+            "Higher TIM-3 expression on peripheral blood mononuclear cells in AH patients (1.31 ± 0.22 vs. 0.79 ± 0.14 relative units, P < 0.001)",
+            "Increased frequencies of TIM-3⁺CD4⁺ and TIM-3⁺CD8⁺ T cells in AH (25.6 ± 8.4% vs. 18.2 ± 7.1% and 35.8 ± 10.2% vs. 26.5 ± 9.5%)",
+            "Dual TIM-3/TIGIT blockade improved T-cell proliferation and cytokine secretion in AH patients"
+          ],
+          "scientific_significance": "The study identifies peripheral immune markers potentially associated with adenoid hypertrophy, providing exploratory evidence for TIM-3/TIGIT pathways in pediatric immune dysregulation without establishing causality or clinical application."
+        },
+        "elapsed_seconds": 85.1182,
+        "input_tokens": 1204,
+        "output_tokens": 357,
+        "thoughts_tokens": null,
+        "total_tokens": 1561,
+        "model_eval_seconds": 46.5124,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43181296",
+        "title": "Frutinone A inhibits lung tumor growth via the PTGIS/p53 signaling pathway.",
+        "abstract": "NA: Non-small cell lung cancer (NSCLC) remains a leading cause of cancer-related mortality, with drug resistance and low response rates limiting current immunotherapies. Prostaglandin I2 synthase (PTGIS) is downregulated in lung adenocarcinoma and associated with poor prognosis, yet no PTGIS-targeted agents exist. Here, we identify Frutinone A (FA), a natural chromonocoumarin compound nominated through Traditional Chinese Medicine Systems Pharmacology (TCMSP)-based screening of ginseng constituents, as a PTGIS-interacting agent with anti-NSCLC activity. Molecular docking and dynamics simulations revealed stable FA-PTGIS binding, confirmed by surface plasmon resonance (KD = 0.24μM). In vitro and in vivo, FA upregulated PTGIS expression, enhanced p53 phosphorylation, and triggered Bax/Bcl-2/Caspase-3-mediated apoptosis while suppressing MMP2-driven migration and invasion. PTGIS knockdown partially abrogated these effects, and FA rescued PTGIS expression and p53 phosphorylation in PTGIS-knockdown cells. Conversely, p53 knockdown demonstrated that FA upregulates PTGIS independently of p53, while its downstream pro-apoptotic and anti-invasive effects are p53-dependent. Consistently, FA sensitivity tracked with p53 functional status across cell lines (IC50: 42μM in p53 wild-type A549, 268μM in p53-mutant H1975, and 785μM in p53-null H1299 cells). Transcriptomic and flow cytometric analyses further showed that FA remodels the tumor immune microenvironment by increasing CD8⁺ T cell, natural killer (NK) cell, and M1 macrophage infiltration, reducing regulatory T cells and CD8⁺ T cell exhaustion markers (PD-1, Tim-3), and upregulating GITR and CD107a. Collectively, FA exerts dual anti-NSCLC effects: PTGIS/p53-mediated tumor suppression and immune microenvironment modulation, establishing PTGIS as a targetable candidate and FA as a promising lead compound for PTGIS-directed strategies in NSCLC.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.phrs.2026.109833",
+        "doi_url": "https://doi.org/10.1016/j.phrs.2026.109833",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43181296/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Pharmacological research",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Frutinone A (FA) as a PTGIS-targeted agent against non-small cell lung cancer (NSCLC). Using molecular docking, dynamics simulations, and in vitro/in vivo models, FA upregulated PTGIS expression, enhanced p53 phosphorylation, and induced apoptosis via Bax/Bcl-2/Caspase-3 pathways while inhibiting migration. PTGIS knockdown partially reversed these effects, and FA's efficacy correlated with p53 status. Transcriptomic analysis revealed FA modulates the tumor immune microenvironment by increasing cytotoxic immune cells and reducing immunosuppressive markers.\",\n  \"key_findings\": [\n    \"FA upregulates PTGIS expression and enhances p53 phosphorylation in NSCLC cells\",\n    \"FA induces apoptosis via Bax/Bcl-2/Caspase-3 pathways and suppresses MMP2-driven migration\",\n    \"FA's anti-tumor efficacy correlates with p53 functional status and remodels the tumor immune microenvironment\"\n  ],\n  \"scientific_significance\": \"This work identifies PTGIS as a targetable pathway for NSCLC therapy and demonstrates a natural compound with dual mechanisms of tumor suppression and immune modulation.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Frutinone A (FA) as a PTGIS-targeted agent against non-small cell lung cancer (NSCLC). Using molecular docking, dynamics simulations, and in vitro/in vivo models, FA upregulated PTGIS expression, enhanced p53 phosphorylation, and induced apoptosis via Bax/Bcl-2/Caspase-3 pathways while inhibiting migration. PTGIS knockdown partially reversed these effects, and FA's efficacy correlated with p53 status. Transcriptomic analysis revealed FA modulates the tumor immune microenvironment by increasing cytotoxic immune cells and reducing immunosuppressive markers.",
+          "key_findings": [
+            "FA upregulates PTGIS expression and enhances p53 phosphorylation in NSCLC cells",
+            "FA induces apoptosis via Bax/Bcl-2/Caspase-3 pathways and suppresses MMP2-driven migration",
+            "FA's anti-tumor efficacy correlates with p53 functional status and remodels the tumor immune microenvironment"
+          ],
+          "scientific_significance": "This work identifies PTGIS as a targetable pathway for NSCLC therapy and demonstrates a natural compound with dual mechanisms of tumor suppression and immune modulation."
+        },
+        "elapsed_seconds": 53.9263,
+        "input_tokens": 917,
+        "output_tokens": 250,
+        "thoughts_tokens": null,
+        "total_tokens": 1167,
+        "model_eval_seconds": 29.7322,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43181322",
+        "title": "Hyaluronic acid-functionalized redox-responsive miR-26a-5p nanoplatform potentiates anti-PD-L1 therapy via PTGS2/COX-2 suppression in HBV-related HCC.",
+        "abstract": "NA: Hepatitis B virus (HBV) X protein (HBx) is a key driver of hepatocellular carcinoma (HCC) progression. Restoring tumor-suppressive microRNAs offers a potential strategy to counteract HBx-associated malignancy, but their therapeutic application is constrained by poor stability, inefficient cellular uptake, rapid clearance, and inadequate tumor specificity. Here, integrated bioinformatic analyses and validation in clinical specimens revealed marked downregulation of miR-26a-5p in HBV-related HCC. Restoring miR-26a-5p suppressed the proliferation, migration, invasion, and epithelial-mesenchymal transition (EMT) in HBx-expressing HCC cells by directly targeting PTGS2 and suppressing COX-2 signaling. To enable systemic delivery, we developed a disulfide-bridged, hyaluronic acid-functionalized mesoporous silica nanoplatform (miR-26a-5p@MSN-HA) for CD44-mediated tumor targeting and glutathione- and pH-responsive intracellular release. The nanoplatform exhibited favorable stability, enhanced cellular uptake, and increased hepatic miR-26a-5p delivery, and inhibited the growth of HBV-related HCC patient-derived organoids (PDOs) and tumors in subcutaneous and orthotopic xenograft models. In an immunocompetent HBx-transgenic orthotopic model, it remodeled the immunosuppressive tumor microenvironment, attenuating CD8+ T-cell exhaustion and shifting tumor-associated macrophages toward an M1-like phenotype. Combination with anti-PD-L1 further enhanced therapeutic efficacy by increasing CD8+ T-cell infiltration and antitumor cytokine production while reducing regulatory T-cell accumulation and PGE₂-mediated immunosuppression. These findings establish the miR-26a-5p/PTGS2 axis as a therapeutic vulnerability and provide a tumor-targeted strategy that integrates oncogenic pathway inhibition with immune reprogramming for HBV-related HCC.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.jconrel.2026.115632",
+        "doi_url": "https://doi.org/10.1016/j.jconrel.2026.115632",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43181322/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of controlled release : official journal of the Controlled Release Society",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated restoring miR-26a-5p to counteract HBV X protein-driven hepatocellular carcinoma (HCC) progression. Using bioinformatic analysis and clinical specimens, researchers identified miR-26a-5p downregulation in HBV-related HCC. They engineered a hyaluronic acid-functionalized, redox-responsive nanoplatform for targeted delivery, which suppressed PTGS2/COX-2 signaling, inhibited tumor growth in models, and enhanced anti-PD-L1 therapy by reducing immunosuppression and improving T-cell function.\",\n  \"key_findings\": [\n    \"miR-26a-5p restoration suppressed HBx-driven HCC proliferation, migration, and EMT via PTGS2/COX-2 inhibition\",\n    \"The nanoplatform achieved CD44-mediated tumor targeting and glutathione/pH-responsive release, improving hepatic delivery\",\n    \"Combination with anti-PD-L1 therapy increased CD8+ T-cell infiltration and reduced immunosuppressive factors in HBV-related HCC\"\n  ],\n  \"scientific_significance\": \"This work identifies a tumor-targeted mechanism for dual oncogenic pathway inhibition and immune reprogramming in HBV-related HCC, offering a novel therapeutic strategy for this high-risk cancer subtype.\"\n}",
+        "parsed": {
+          "summary": "This study investigated restoring miR-26a-5p to counteract HBV X protein-driven hepatocellular carcinoma (HCC) progression. Using bioinformatic analysis and clinical specimens, researchers identified miR-26a-5p downregulation in HBV-related HCC. They engineered a hyaluronic acid-functionalized, redox-responsive nanoplatform for targeted delivery, which suppressed PTGS2/COX-2 signaling, inhibited tumor growth in models, and enhanced anti-PD-L1 therapy by reducing immunosuppression and improving T-cell function.",
+          "key_findings": [
+            "miR-26a-5p restoration suppressed HBx-driven HCC proliferation, migration, and EMT via PTGS2/COX-2 inhibition",
+            "The nanoplatform achieved CD44-mediated tumor targeting and glutathione/pH-responsive release, improving hepatic delivery",
+            "Combination with anti-PD-L1 therapy increased CD8+ T-cell infiltration and reduced immunosuppressive factors in HBV-related HCC"
+          ],
+          "scientific_significance": "This work identifies a tumor-targeted mechanism for dual oncogenic pathway inhibition and immune reprogramming in HBV-related HCC, offering a novel therapeutic strategy for this high-risk cancer subtype."
+        },
+        "elapsed_seconds": 56.1714,
+        "input_tokens": 900,
+        "output_tokens": 276,
+        "thoughts_tokens": null,
+        "total_tokens": 1176,
+        "model_eval_seconds": 32.8029,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43181462",
+        "title": "Inflammasomes within self-sustaining immune-stromal networks in periodontitis.",
+        "abstract": "BACKGROUND: Periodontitis is initiated by an inflammatory response to polymicrobial plaque accumulation, which triggers the emergence of dysbiotic microbial communities that, in turn, subvert the host inflammatory-immune response to create a nonresolving tissue-destructive chronic inflammation. Inflammasomes are intracellular platforms implicated in the process by linking microbial and danger sensing to interleukin (IL)-1β and IL-18 maturation and pyroptotic cell death. However, recent evidence suggests that their relevance to periodontitis extends beyond the initiation of innate inflammation.\nMETHODS: This narrative review provides an integrative perspective on the role of inflammasomes in shaping the immune-stromal networks that sustain periodontal inflammation, drive tissue destruction, and compromise inflammatory resolution and healing. Particular emphasis is placed on the convergence of microbial and host-derived danger signals, innate and adaptive immune responses, and periodontal resident cell programs, highlighting how inflammasome-dependent signaling, loss of tissue competence, and osteoimmune dysregulation collectively perpetuate tissue damage and impair periodontal homeostasis.\nRESULTS: We propose that inflammasomes participate in a self-sustaining inflammatory circuit. Microbial signals initially establish inflammasome competence and activation, whereas continuing inflammation, metabolic and organelle stress, pyroptotic injury, and tissue destruction generate host-derived danger signals capable of reinforcing inflammasome activity. Inflammasome-derived mediators intersect with antigen presentation, Th17/Treg regulation, neutrophil recruitment, B-cell responses, and stromal-cell activation, and these responses reciprocally generate inflammatory and tissue-derived signals that sustain innate danger sensing. Periodontal matrix degradation, RANKL-dependent osteoclastogenesis, impaired compensatory bone formation, and dysfunction of regenerative cell populations may represent interconnected consequences of a periodontal environment in which inflammatory amplification exceeds capacity for resolution.\nCONCLUSIONS: Current evidence shifts inflammasomes from being isolated mediators of periodontal inflammation to context-dependent components of a multicellular network linking danger sensing with inflammation persistence and unbalanced tissue homeostasis. Therapeutic translation may consequently require more than direct inflammasome inhibition, favoring strategies that selectively interrupt pathological feedback circuits while preserving antimicrobial defense and physiological repair.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1111/prd.70113",
+        "doi_url": "https://doi.org/10.1111/prd.70113",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43181462/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Periodontology 2000",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates how inflammasomes contribute to self-sustaining immune-stromal networks in periodontitis. It integrates microbial and host-derived danger signals, innate and adaptive immune responses, and periodontal cell programs to demonstrate that inflammasome activity perpetuates tissue destruction through reciprocal signaling loops. The study identifies inflammasomes as context-dependent components of a network that sustains inflammation and disrupts tissue homeostasis, suggesting therapeutic strategies targeting feedback circuits rather than direct inhibition.\",\n  \"key_findings\": [\n    \"Inflammasomes form self-sustaining circuits where microbial signals initiate activation and host-derived danger signals reinforce activity\",\n    \"Inflammasome-derived mediators intersect with immune responses, including Th17/Treg regulation, neutrophil recruitment, and stromal-cell activation\",\n    \"Periodontal tissue destruction results from interconnected consequences of inflammatory amplification exceeding resolution capacity\"\n  ],\n  \"scientific_significance\": \"This work redefines inflammasomes as integral components of multicellular networks sustaining periodontitis, highlighting the necessity for therapies targeting pathological feedback loops rather than isolated inflammasome inhibition.\"\n}",
+        "parsed": {
+          "summary": "This review investigates how inflammasomes contribute to self-sustaining immune-stromal networks in periodontitis. It integrates microbial and host-derived danger signals, innate and adaptive immune responses, and periodontal cell programs to demonstrate that inflammasome activity perpetuates tissue destruction through reciprocal signaling loops. The study identifies inflammasomes as context-dependent components of a network that sustains inflammation and disrupts tissue homeostasis, suggesting therapeutic strategies targeting feedback circuits rather than direct inhibition.",
+          "key_findings": [
+            "Inflammasomes form self-sustaining circuits where microbial signals initiate activation and host-derived danger signals reinforce activity",
+            "Inflammasome-derived mediators intersect with immune responses, including Th17/Treg regulation, neutrophil recruitment, and stromal-cell activation",
+            "Periodontal tissue destruction results from interconnected consequences of inflammatory amplification exceeding resolution capacity"
+          ],
+          "scientific_significance": "This work redefines inflammasomes as integral components of multicellular networks sustaining periodontitis, highlighting the necessity for therapies targeting pathological feedback loops rather than isolated inflammasome inhibition."
+        },
+        "elapsed_seconds": 52.9606,
+        "input_tokens": 914,
+        "output_tokens": 241,
+        "thoughts_tokens": null,
+        "total_tokens": 1155,
+        "model_eval_seconds": 28.8442,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43181552",
+        "title": "Compartmentalized cytotoxic CD4+ T cell responses in anti-Yo paraneoplastic cerebellar degeneration.",
+        "abstract": "BACKGROUND: Paraneoplastic cerebellar degeneration associated with anti-Yo antibodies (Yo-PCD) is a rare neurological syndrome affecting patients with breast and gynecological cancers. Although T cell-mediated immune responses against Purkinje cell antigens are thought to drive neuronal injury, the cellular mechanisms underlying disease remain poorly understood. We aimed to define the immune landscape associated with this disorder across the blood and central nervous system.\nMETHODS: We performed single-cell RNA sequencing with paired T-cell receptor sequencing on immune cells isolated from blood and cerebrospinal fluid from six patients with Yo-PCD. Samples from individuals with multiple sclerosis, idiopathic intracranial hypertension and patients with ovarian cancer without neurological disease served as additional controls. Immune cell states, clonal expansion, and compartment-specific transcriptional programs were analyzed.\nRESULTS: Patients with Yo-PCD exhibit impaired immune tolerance programs in myeloid cells and regulatory T cells, including reduced expression of the transforming growth factor-β pathway. Myeloid cells display distinct compartment-specific activation states, with major histocompatibility complex class I programs in blood and class II in cerebrospinal fluid. Moreover, cytotoxic CD4-positive T cells, are selectively clonally expanded in cerebrospinal fluid, span progressive differentiation states, and share T-cell receptor clonotypes with CD4 T cells, consistent with local functional reprogramming.\nCONCLUSIONS: These findings identify compartmentalized immune responses as a defining feature of Yo-PCD and establish cytotoxic CD4-positive T cells as candidate mediators of disease. This work provides a baseline for developing biomarkers and immune-targeted therapeutic strategies in this devastating neurological disorder.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s43856-026-01841-x",
+        "doi_url": "https://doi.org/10.1038/s43856-026-01841-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43181552/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Communications medicine",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated compartmentalized cytotoxic CD4+ T cell responses in anti-Yo paraneoplastic cerebellar degeneration (Yo-PCD) using single-cell RNA sequencing and T-cell receptor analysis from blood and cerebrospinal fluid of six patients. Results showed impaired immune tolerance in myeloid cells and regulatory T cells, compartment-specific activation states (MHC-I in blood, MHC-II in cerebrospinal fluid), and selective clonal expansion of cytotoxic CD4+ T cells in cerebrospinal fluid. These findings suggest local immune reprogramming drives neuronal injury in Yo-PCD.\",\n  \"key_findings\": [\n    \"Impaired immune tolerance programs in myeloid cells and regulatory T cells\",\n    \"Compartment-specific activation states: MHC-I in blood, MHC-II in cerebrospinal fluid\",\n    \"Selective clonal expansion of cytotoxic CD4+ T cells in cerebrospinal fluid\"\n  ],\n  \"scientific_significance\": \"This study identifies compartmentalized cytotoxic CD4+ T cell responses as a key mechanism in Yo-PCD, advancing understanding of autoimmune targeting in paraneoplastic neurological syndromes.\"\n}",
+        "parsed": {
+          "summary": "This study investigated compartmentalized cytotoxic CD4+ T cell responses in anti-Yo paraneoplastic cerebellar degeneration (Yo-PCD) using single-cell RNA sequencing and T-cell receptor analysis from blood and cerebrospinal fluid of six patients. Results showed impaired immune tolerance in myeloid cells and regulatory T cells, compartment-specific activation states (MHC-I in blood, MHC-II in cerebrospinal fluid), and selective clonal expansion of cytotoxic CD4+ T cells in cerebrospinal fluid. These findings suggest local immune reprogramming drives neuronal injury in Yo-PCD.",
+          "key_findings": [
+            "Impaired immune tolerance programs in myeloid cells and regulatory T cells",
+            "Compartment-specific activation states: MHC-I in blood, MHC-II in cerebrospinal fluid",
+            "Selective clonal expansion of cytotoxic CD4+ T cells in cerebrospinal fluid"
+          ],
+          "scientific_significance": "This study identifies compartmentalized cytotoxic CD4+ T cell responses as a key mechanism in Yo-PCD, advancing understanding of autoimmune targeting in paraneoplastic neurological syndromes."
+        },
+        "elapsed_seconds": 46.6653,
+        "input_tokens": 786,
+        "output_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 1038,
+        "model_eval_seconds": 28.6076,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43181672",
+        "title": "Quercetin Ameliorates Renal Fibrosis and Th17/Treg Imbalance in IgA Nephropathy Rats by Inhibiting NLRP3/Caspase-1/IL-1β Signaling Pathway.",
+        "abstract": "OBJECTIVE: To investigate the protective effect and underlying mechanism of quercetin in rats with IgA nephropathy (IgAN).\nMETHODS: Network pharmacology and molecular docking simulations were performed to reveal the molecular mechanisms and possible targets of quercetin for IgAN treatment, followed by experimental validation. After modeling, 40 Sprague-Dawley rats were randomly assigned to 5 groups through simple randomization (n=8 per group), including model, positive control (losartan, 80 mg/kg), low- and high-dose quercetin (50 and 150 mg/kg, respectively), and NOD-like receptor thermal protein domain associated protein 3 (NLRP3) inhibitor (MCC950, 10 mg/kg) groups. After 8 weeks of treatment, renal function was assessed. Inflammatory cytokines and IgA levels were measured using enzyme-linked immunosorbent assay. Transmission electron microscope, and hematoxylin-eosin, Masson's trichrome, and periodic acid-Schiff staining was employed to observe morphological changes and renal fibrosis. Immunofluorescence (IF) was used to detect the deposition of IgA complexes. Immunohistochemistry was performed to assess the expressions of fibronectin, collagen IV, NLRP3, cleaved Caspase-1 (p20), interleukin (IL)-1β, IL-6, tumor necrosis factor alpha, p-Akt, forkhead box P3, and retinoic acid receptor-related orphan receptor gamma t (RORγt). Double IF staining was used to detect the expression and co-localization of cleaved Caspase-1 (p20) and RORγt in glomerulus. Quantitative real-time PCR was conducted to evaluate mRNA levels.\nRESULTS: Network pharmacology revealed that NLRP3 was the key signaling pathway modulated by quercetin in IgAN rats. Compared with the model group, renal function was significantly improved in the quercetin, losartan and MCC950 groups (P<0.05). Moreover, levels of proinflammatory cytokines and IgA were reduced (P<0.05). Quercetin treatment also effectively attenuated renal injury and fibrosis while restoring T helper type 17 (Th17)/regulatory T (Treg) cells immune homeostasis (P<0.05). Furthermore, quercetin administration significantly decreased the expressions of extracellular matrix proteins, potential targets and inhibited the NLRP3/Caspase-1/IL-1β signaling pathway (P<0.05).\nCONCLUSION: Quercetin can protect renal function, mitigate renal fibrosis and glomerular IgA deposition, as well as promote Th17/Treg balance in IgAN by partially inhibiting the NLRP3/Caspase-1/IL-1β signaling pathway.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s11655-026-3974-6",
+        "doi_url": "https://doi.org/10.1007/s11655-026-3974-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43181672/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Chinese journal of integrative medicine",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated quercetin's protective effects against IgA nephropathy (IgAN) in rats, focusing on its mechanism involving the NLRP3/Caspase-1/IL-1β pathway. Using network pharmacology, molecular docking, and in vivo experiments, researchers assessed renal function, inflammation, fibrosis, and immune cell balance. Quercetin significantly improved renal function, reduced proinflammatory markers and IgA deposition, attenuated fibrosis, and restored Th17/Treg balance by inhibiting the NLRP3/Caspase-1/IL-1β pathway.\",\n  \"key_findings\": [\n    \"Quercetin improved renal function and reduced proinflammatory cytokines and IgA levels in IgAN rats\",\n    \"Quercetin attenuated renal fibrosis and glomerular injury while restoring Th17/Treg immune balance\",\n    \"Quercetin inhibited the NLRP3/Caspase-1/IL-1β signaling pathway, reducing extracellular matrix protein expression\"\n  ],\n  \"scientific_significance\": \"This study identifies quercetin as a potential therapeutic agent targeting the NLRP3 inflammasome pathway to mitigate renal fibrosis and immune dysregulation in IgA nephropathy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated quercetin's protective effects against IgA nephropathy (IgAN) in rats, focusing on its mechanism involving the NLRP3/Caspase-1/IL-1β pathway. Using network pharmacology, molecular docking, and in vivo experiments, researchers assessed renal function, inflammation, fibrosis, and immune cell balance. Quercetin significantly improved renal function, reduced proinflammatory markers and IgA deposition, attenuated fibrosis, and restored Th17/Treg balance by inhibiting the NLRP3/Caspase-1/IL-1β pathway.",
+          "key_findings": [
+            "Quercetin improved renal function and reduced proinflammatory cytokines and IgA levels in IgAN rats",
+            "Quercetin attenuated renal fibrosis and glomerular injury while restoring Th17/Treg immune balance",
+            "Quercetin inhibited the NLRP3/Caspase-1/IL-1β signaling pathway, reducing extracellular matrix protein expression"
+          ],
+          "scientific_significance": "This study identifies quercetin as a potential therapeutic agent targeting the NLRP3 inflammasome pathway to mitigate renal fibrosis and immune dysregulation in IgA nephropathy."
+        },
+        "elapsed_seconds": 67.5545,
+        "input_tokens": 1098,
+        "output_tokens": 273,
+        "thoughts_tokens": null,
+        "total_tokens": 1371,
+        "model_eval_seconds": 34.1553,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43181880",
+        "title": "Gut microbiota, immune cell traits, and colorectal cancer across populations: insights from integrated genetic analyses.",
+        "abstract": "BACKGROUND: The gut microbiota is closely linked to host immune regulation and may contribute to the development of colorectal cancer (CRC). Understanding how microbial features relate to immune cell phenotypes and CRC across different populations may provide biological and translational insights.\nMETHODS: We integrated large-scale genome-wide association (GWAS) datasets from European and East Asian populations to examine associations among gut microbiota, immune cell traits, and CRC risk using genetic instruments as proxies. Mediation was assessed via a stepwise framework: the exposure-mediator effect (β₁) was estimated by univariable MR (UVMR), and the mediator-outcome effect (β₂) by multivariable MR (MVMR) to avoid confounding by the upstream exposure. Mediation proportions were derived using the product method with delta-method standard errors. Key findings were externally validated using independent gut microbiota GWAS datasets.\nRESULTS: In European cohorts, we identified 16 microbial taxa and 33 immune traits showing genetically predicted associations with CRC risk. MVMR-based mediation analysis identified six microbiota-immune-CRC pathways, with the largest mediation proportions observed for effector-memory T-cell subsets within double-negative T cells linking Holdemania to CRC (8.68%, 95% CI: 0-19.47%) and CD19 expression on IgD⁺CD38⁻ B cells mediating the CAG-822 sp000432855-CRC association (6.47%, 95% CI: 0-13.55%). Additional pathways involved CD4⁺ Treg counts (Brachyspirales, 5.61%) and HLA-DR⁺⁺ monocytes (Succinivibrionaceae, 0.25%). External validation confirmed the Holdemania-CRC association in the MiBioGen cohort (OR = 1.14, P = 5.11 × 10⁻⁴) and the Prevotella-CRC association in the Dutch Microbiome Project (OR = 1.16, P = 0.017). In East Asian cohorts, 12 and 21 microbial taxa were linked to colon and rectal cancer risk, respectively.\nCONCLUSIONS: Our findings highlight population-specific microbiota and immune phenotypes associated with CRC risk and provide MVMR-based evidence that immune traits may partially mediate microbiota-related CRC susceptibility. The implicated pathways may inform biomarker development for CRC risk stratification and generate hypotheses for future mechanistic research.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s12957-026-04600-3",
+        "doi_url": "https://doi.org/10.1186/s12957-026-04600-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43181880/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "World journal of surgical oncology",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study integrated genome-wide association data from European and East Asian populations to investigate gut microbiota, immune cell traits, and colorectal cancer (CRC) risk. Using Mendelian randomization, it identified 16 microbial taxa and 33 immune traits associated with CRC in Europeans and 12/21 taxa linked to colon/rectal cancer in East Asians. Mediation analysis revealed six pathways where immune traits partially mediate microbiota-CRC associations, with significant effects observed in specific immune subsets and microbial groups.\",\n  \"key_findings\": [\n    \"Genetic instruments identified 16 microbial taxa and 33 immune traits associated with CRC risk in European cohorts\",\n    \"Mendelian randomization revealed six microbiota-immune-CRC pathways, including effector-memory T-cell subsets linking Holdemania to CRC (8.68% mediation)\",\n    \"External validation confirmed Holdemania-CRC association in MiBioGen cohort (OR=1.14, P=5.11×10⁻⁴) and Prevotella-CRC association in Dutch Microbiome Project (OR=1.16, P=0.017)\"\n  ],\n  \"scientific_significance\": \"This work provides population-specific evidence that gut microbiota influences colorectal cancer risk through immune-mediated pathways, advancing understanding of microbiome-immune interactions in cancer development.\"\n}",
+        "parsed": {
+          "summary": "This study integrated genome-wide association data from European and East Asian populations to investigate gut microbiota, immune cell traits, and colorectal cancer (CRC) risk. Using Mendelian randomization, it identified 16 microbial taxa and 33 immune traits associated with CRC in Europeans and 12/21 taxa linked to colon/rectal cancer in East Asians. Mediation analysis revealed six pathways where immune traits partially mediate microbiota-CRC associations, with significant effects observed in specific immune subsets and microbial groups.",
+          "key_findings": [
+            "Genetic instruments identified 16 microbial taxa and 33 immune traits associated with CRC risk in European cohorts",
+            "Mendelian randomization revealed six microbiota-immune-CRC pathways, including effector-memory T-cell subsets linking Holdemania to CRC (8.68% mediation)",
+            "External validation confirmed Holdemania-CRC association in MiBioGen cohort (OR=1.14, P=5.11×10⁻⁴) and Prevotella-CRC association in Dutch Microbiome Project (OR=1.16, P=0.017)"
+          ],
+          "scientific_significance": "This work provides population-specific evidence that gut microbiota influences colorectal cancer risk through immune-mediated pathways, advancing understanding of microbiome-immune interactions in cancer development."
+        },
+        "elapsed_seconds": 63.8437,
+        "input_tokens": 992,
+        "output_tokens": 290,
+        "thoughts_tokens": null,
+        "total_tokens": 1282,
+        "model_eval_seconds": 35.3896,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43182351",
+        "title": "Folic acid-primed NKG2A+ DNT cells ameliorate type 1 diabetes via the STING pathway.",
+        "abstract": "BACKGROUND: Type 1 diabetes (T1D) is an endocrine metabolic disorder caused by autoimmune-mediated pancreatic β-cell destruction. While effector T cells have been the main focus of pathogenic studies, regulatory subsets such as regulatory T cells (Tregs) have shown limited efficacy in restoring long-term immune tolerance. Emerging evidence suggests that double-negative T (DNT) cells may also contribute to T1D regulation, though their roles appear heterogeneous across autoimmune diseases. This study aimed to elucidate the heterogeneity of DNT cell subsets, particularly the function and mechanism of a newly identified natural killer (NK) cell lectin-like receptor subfamily C member 1 (NKG2A)+ DNT cell population in T1D.\nMETHODS: Single-cell RNA sequencing data analysis and flow cytometry were performed to analyze the quantitative changes, functional states, and phenotypic characteristics of DNT cells in T1D patients and non-obese diabetic (NOD) mice. Molecular biology experiments and Sting1 knockout (Sting1 -/-) mice were used to explore the upstream and downstream regulatory mechanisms underlying NKG2A+ DNT cell function. Further in vivo intervention experiments in NOD mice were conducted to investigate potential preventive and therapeutic targets for T1D.\nRESULTS: We identified NKG2A+ DNT cells as a distinct immunoregulatory subset significantly reduced in both T1D patients and NOD mice and negatively correlated with disease severity. Transcriptomic profiling revealed that these cells share similarities with Tregs, and functional assays confirmed that NKG2A+ DNT cells exhibited enhanced regulatory activity and anti-inflammatory cytokine production compared to NKG2A- DNT cells. However, under disease conditions, NKG2A+ DNT cells displayed reduced activation and proliferation, along with increased exhaustion. Additionally, we observed a modest positive correlation between the proportion of peripheral blood NKG2A+ DNT cells and serum folic acid (FA) levels in T1D patients. Further mechanistic studies revealed that FA promotes the generation and function of NKG2A+ DNT cells via the cyclic GMP-AMP synthase (cGAS)-stimulator of interferon genes (STING) pathway, as evidenced by experiments using Sting1 -/- mice. Adoptive transfer of NKG2A+ DNT cells significantly prevented T1D onset in NOD mice, outperforming the transfer of total DNT cells. Moreover, combined therapy with anti-CD3 monoclonal antibody and FA-supplemented diet synergistically reversed NOD mice hyperglycemia, demonstrating superior efficacy compared to anti-CD3 monotherapy.\nCONCLUSION: This study identifies a novel immunoregulatory DNT cell subset (NKG2A+ DNT cells) and unveils the crucial protective role of the FA-STING-NKG2A+ DNT cell axis in T1D immunopathogenesis. These findings not only uncover a novel mechanism underlying T1D pathogenesis but also provide a theoretical foundation for developing FA-assisted immunotherapies. Future clinical trials investigating FA supplementation in combination with anti-CD3 therapy are warranted to translate these findings into effective strategies for T1D prevention and treatment.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.mmr.2026.100087",
+        "doi_url": "https://doi.org/10.1016/j.mmr.2026.100087",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43182351/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Military Medical Research",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the role of NKG2A+ double-negative T (DNT) cells in type 1 diabetes (T1D) pathogenesis and treatment. Using single-cell RNA sequencing, flow cytometry, and mechanistic experiments in NOD mice, researchers identified NKG2A+ DNT cells as immunoregulatory subsets reduced in T1D patients and NOD mice. These cells exhibited enhanced regulatory activity via the STING pathway, which is activated by folic acid. Adoptive transfer of NKG2A+ DNT cells prevented T1D in NOD mice, and folic acid supplementation with anti-CD3 therapy synergistically reversed hyperglycemia.\",\n  \"key_findings\": [\n    \"NKG2A+ DNT cells are immunoregulatory subsets significantly reduced in T1D patients and NOD mice, negatively correlated with disease severity\",\n    \"NKG2A+ DNT cells enhance regulatory activity and anti-inflammatory cytokine production via the STING pathway activated by folic acid\",\n    \"Adoptive transfer of NKG2A+ DNT cells prevents T1D onset in NOD mice, and folic acid with anti-CD3 therapy synergistically reverses hyperglycemia\"\n  ],\n  \"scientific_significance\": \"The study establishes a novel folic acid-STING-NKG2A+ DNT cell axis that provides a mechanistic basis for immunomodulatory strategies in type 1 diabetes.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the role of NKG2A+ double-negative T (DNT) cells in type 1 diabetes (T1D) pathogenesis and treatment. Using single-cell RNA sequencing, flow cytometry, and mechanistic experiments in NOD mice, researchers identified NKG2A+ DNT cells as immunoregulatory subsets reduced in T1D patients and NOD mice. These cells exhibited enhanced regulatory activity via the STING pathway, which is activated by folic acid. Adoptive transfer of NKG2A+ DNT cells prevented T1D in NOD mice, and folic acid supplementation with anti-CD3 therapy synergistically reversed hyperglycemia.",
+          "key_findings": [
+            "NKG2A+ DNT cells are immunoregulatory subsets significantly reduced in T1D patients and NOD mice, negatively correlated with disease severity",
+            "NKG2A+ DNT cells enhance regulatory activity and anti-inflammatory cytokine production via the STING pathway activated by folic acid",
+            "Adoptive transfer of NKG2A+ DNT cells prevents T1D onset in NOD mice, and folic acid with anti-CD3 therapy synergistically reverses hyperglycemia"
+          ],
+          "scientific_significance": "The study establishes a novel folic acid-STING-NKG2A+ DNT cell axis that provides a mechanistic basis for immunomodulatory strategies in type 1 diabetes."
+        },
+        "elapsed_seconds": 72.4315,
+        "input_tokens": 1101,
+        "output_tokens": 309,
+        "thoughts_tokens": null,
+        "total_tokens": 1410,
+        "model_eval_seconds": 39.0542,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43184211",
+        "title": "Abstract Supplement: Biomarkers.",
+        "abstract": "BACKGROUND: Neuroinflammation is a common hallmark of primary tauopathies, and is associated with worse clinical outcomes over time. However, the role of peripheral blood immune cells in these conditions remains under-investigated. Our study aims to characterise blood-based immune cell profiles in patients with progressive supranuclear palsy (PSP) and corticobasal syndrome (CBS), and test their associations with neurodegeneration and clinical outcomes.\nMETHODS: Peripheral blood immune cells from fresh whole blood were characterized with high-dimensional mass cytometry (29 markers) in n=60 people with PSP/CBS and n=21 age- and sex-matched controls. Cell type abundance was defined as the ratio of counts for each gated population divided by live cells. Hierarchical clustering analyses were performed on cell populations to reduce data dimensionality. Regressions with plasma NfL levels and cognitive scores, and survival analyses were applied to identify clinically relevant patterns of immune dysregulation.\nRESULTS: A global increase in the covariance of immune cells count was observed in patients with PSP/CBS (>2fold degree change vs controls, p < 0.0001). Higher cluster scores of antigen presentation, predominantly by classical monocytes, were seen in people with PSP/CBS (antigen presentation cluster β=1.19, p-FDR=0.03). Conversely, lower cluster scores of autoimmune cells, driven by Treg cells, were seen in people with PSP/CBS (Treg-driven cluster β= -1.31, p-FDR=0.005). Further, impaired phenotypic transition from classical to nonclassical monocytes was associated with lower memory and total scores in global measures of cognition (ACE-R) (Classical Monocytes: Memory ACE-R: rho= -0.36, p-FDR =0.03, Total ACE-R: rho= -0.28, p-FDR=0.08), while nonclassical monocytes were negatively associated with plasma NfL levels (NfL: Nonclassical monocytes β= -0.77, p-FDR=0.03). Lower Treg cluster abundance was associated with worse scores on fluency tests (rho=0.28, p-FDR=0.05) and shorter survival in people with PSP/CBS (HR=0.78 (0.33-1.00), p-FDR =0.016).\nCONCLUSION: We identified peripheral blood-based immunophenotypic profiles of individuals with PSP/CBS that are associated with neurodegeneration (NfL) and poorer clinical outcomes (cognition and survival). Specifically, dysregulation of monocyte phenotypic transition and reduced Treg abundance were associated with worse prognosis in PSP/CBS. Our work suggests that peripheral blood immune cells can serve as biomarkers in people with PSP/CBS and points to potential immunotherapy targets of primary tauopathies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/alz71966_007392",
+        "doi_url": "https://doi.org/10.1002/alz71966_007392",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43184211/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+        "report_id": "regulatory-t-cells__20261206__20261214"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated peripheral blood immune cell profiles in progressive supranuclear palsy (PSP) and corticobasal syndrome (CBS) patients compared to controls using high-dimensional mass cytometry. The analysis revealed increased immune cell covariance, higher antigen presentation by classical monocytes, and reduced regulatory T cells in PSP/CBS. These immune dysregulations correlated with cognitive decline, elevated neurofilament light protein, and shorter survival, suggesting peripheral immune markers could inform prognosis and immunotherapy targets in primary tauopathies.\",\n  \"key_findings\": [\n    \"PSP/CBS patients showed significantly higher immune cell covariance compared to controls (p < 0.0001)\",\n    \"Increased antigen presentation cluster scores driven by classical monocytes were associated with cognitive impairment\",\n    \"Reduced regulatory T cell abundance correlated with poorer fluency test performance and shorter survival in PSP/CBS\"\n  ],\n  \"scientific_significance\": \"This work identifies peripheral blood immune signatures that predict neurodegeneration and clinical outcomes in primary tauopathies, providing potential biomarkers and therapeutic targets for these conditions.\"\n}",
+        "parsed": {
+          "summary": "This study investigated peripheral blood immune cell profiles in progressive supranuclear palsy (PSP) and corticobasal syndrome (CBS) patients compared to controls using high-dimensional mass cytometry. The analysis revealed increased immune cell covariance, higher antigen presentation by classical monocytes, and reduced regulatory T cells in PSP/CBS. These immune dysregulations correlated with cognitive decline, elevated neurofilament light protein, and shorter survival, suggesting peripheral immune markers could inform prognosis and immunotherapy targets in primary tauopathies.",
+          "key_findings": [
+            "PSP/CBS patients showed significantly higher immune cell covariance compared to controls (p < 0.0001)",
+            "Increased antigen presentation cluster scores driven by classical monocytes were associated with cognitive impairment",
+            "Reduced regulatory T cell abundance correlated with poorer fluency test performance and shorter survival in PSP/CBS"
+          ],
+          "scientific_significance": "This work identifies peripheral blood immune signatures that predict neurodegeneration and clinical outcomes in primary tauopathies, providing potential biomarkers and therapeutic targets for these conditions."
+        },
+        "elapsed_seconds": 59.5595,
+        "input_tokens": 1055,
+        "output_tokens": 228,
+        "thoughts_tokens": null,
+        "total_tokens": 1283,
+        "model_eval_seconds": 28.1005,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
