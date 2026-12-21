@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T115824Z",
+  "generated_at_utc": "2026-12-21 12:11:43 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 179,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43148564",
+        "title": "Neuronal STRIP1 links stress to tumor immune evasion via meningeal lymphatics.",
+        "abstract": "NA: Chronic stress promotes cancer progression through poorly understood brain-body interactions. Here, we identify the cytosolic scaffold protein STRIP1 as a stress-inducible neurosecretory factor linking central noradrenergic signaling to peripheral immune evasion. In mice, stress activates noradrenergic locus coeruleus neurons, triggering β2-adrenergic receptor-dependent, TMED10-mediated unconventional secretion of STRIP1 from cortical glutamatergic neurons. Meningeal lymphatic vessels transport STRIP1 into the circulation and tumor microenvironment, where it binds a CD44-TM4SF1 complex on tumor cells to activate SRC-STAT3 signaling and PD-L1 expression, paralyzing antitumor immunity. Disrupting this axis blocks stress-accelerated tumor growth and synergizes with PD-1 blockade to eradicate resistant tumors. In patients, serum STRIP1 predicts poor survival and tracks tumor recurrence, and a cerebrospinal fluid-to-serum gradient (>10:1) persists across species. These findings define STRIP1 as a druggable neuroimmune checkpoint and reveal a route by which stress suppresses tumor immunity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.018",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.018",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43148564/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how chronic stress promotes cancer progression through brain-body interactions. Researchers identified STRIP1, a cytosolic scaffold protein, as a stress-inducible factor secreted by cortical neurons via noradrenergic signaling. STRIP1 is transported to tumors via meningeal lymphatics, where it activates immune evasion by binding tumor cell receptors to upregulate PD-L1. Disrupting this pathway inhibits stress-driven tumor growth and enhances immunotherapy efficacy. Serum STRIP1 levels correlate with poor patient outcomes.\",\n  \"key_findings\": [\n    \"STRIp1 is secreted from cortical neurons via β2-adrenergic receptor-dependent unconventional secretion\",\n    \"Meningeal lymphatics transport STRIP1 to the tumor microenvironment, activating PD-L1 expression\",\n    \"Serum STRIP1 levels predict poor survival and tumor recurrence in patients\"\n  ],\n  \"scientific_significance\": \"This work establishes a mechanistic link between stress-induced neurosecretion and tumor immune evasion, providing a novel target for modulating stress-related cancer progression.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how chronic stress promotes cancer progression through brain-body interactions. Researchers identified STRIP1, a cytosolic scaffold protein, as a stress-inducible factor secreted by cortical neurons via noradrenergic signaling. STRIP1 is transported to tumors via meningeal lymphatics, where it activates immune evasion by binding tumor cell receptors to upregulate PD-L1. Disrupting this pathway inhibits stress-driven tumor growth and enhances immunotherapy efficacy. Serum STRIP1 levels correlate with poor patient outcomes.",
+          "key_findings": [
+            "STRIp1 is secreted from cortical neurons via β2-adrenergic receptor-dependent unconventional secretion",
+            "Meningeal lymphatics transport STRIP1 to the tumor microenvironment, activating PD-L1 expression",
+            "Serum STRIP1 levels predict poor survival and tumor recurrence in patients"
+          ],
+          "scientific_significance": "This work establishes a mechanistic link between stress-induced neurosecretion and tumor immune evasion, providing a novel target for modulating stress-related cancer progression."
+        },
+        "elapsed_seconds": 41.0919,
+        "input_tokens": 677,
+        "output_tokens": 226,
+        "thoughts_tokens": null,
+        "total_tokens": 903,
+        "model_eval_seconds": 21.6915,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43211633",
+        "title": "First-in-class positron emission tomography tracer for in vivo imaging of senescence.",
+        "abstract": "NA: The role of senescence in cancer pathogenesis and therapy is complex. While the senescence-associated cell-cycle arrest counteracts tumor progression, the long-term prognosis of tumor diseases is limited by therapy-induced intratumoral accumulation of secretory-active senescent cells, which can modulate the tumor microenvironment and suppress anti-tumor immune responses. Senotherapeutics are under development for elimination (senolytics) or modulation (senomorphics) of senescent cells, holding promise to improve the outcome of cancer therapies. However, a prerequisite for the personalized application of such therapeutics is the ability to detect and quantify senescence non-invasively in vivo. We herein describe the development and in vitro and in vivo characterization of [18F]FPyGal, a first-in-class senescence positron emission tomography (PET) tracer based on a radiofluorinated substrate of senescence-associated β-galactosidase. Interim analysis of a clinical phase I/II trial (EudraCT 2019-002846-19) investigating [18F]FPyGal in cancer patients showed a significant correlation of PET signals with histological senescence markers and revealed marked intratumoral senescence heterogeneity after therapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.032",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.032",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43211633/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed [18F]FPyGal, a novel PET tracer for non-invasive in vivo imaging of senescence. The tracer targets senescence-associated β-galactosidase. In vitro and in vivo characterization demonstrated its ability to correlate with histological sen: markers and reveal intratumoral senescence heterogeneity following therapy. The findings support the potential for personalized senotherapeutics by enabling non-invasive senescence quantification in cancer patients.\",\n  \"key_findings\": [\n    \"Development of [18F]FPyGal as a first-in-class PET tracer for senescence imaging\",\n    \"Significant correlation between PET signals and histological senescence markers\",\n    \"Marked intratumoral senescence heterogeneity observed post-therapy\"\n  ],\n  \"scientific_significance\": \"This study provides a non-invasive method to quantify senescence in vivo, advancing the potential for personalized senotherapeutic interventions in cancer treatment.\"\n}",
+        "parsed": {
+          "summary": "This study developed [18F]FPyGal, a novel PET tracer for non-invasive in vivo imaging of senescence. The tracer targets senescence-associated β-galactosidase. In vitro and in vivo characterization demonstrated its ability to correlate with histological sen: markers and reveal intratumoral senescence heterogeneity following therapy. The findings support the potential for personalized senotherapeutics by enabling non-invasive senescence quantification in cancer patients.",
+          "key_findings": [
+            "Development of [18F]FPyGal as a first-in-class PET tracer for senescence imaging",
+            "Significant correlation between PET signals and histological senescence markers",
+            "Marked intratumoral senescence heterogeneity observed post-therapy"
+          ],
+          "scientific_significance": "This study provides a non-invasive method to quantify senescence in vivo, advancing the potential for personalized senotherapeutic interventions in cancer treatment."
+        },
+        "elapsed_seconds": 27.931,
+        "input_tokens": 705,
+        "output_tokens": 208,
+        "thoughts_tokens": null,
+        "total_tokens": 913,
+        "model_eval_seconds": 19.788,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131365",
+        "title": "A universal platform for semiconducting hydrogels and circuits.",
+        "abstract": "NA: Semiconducting hydrogels integrate semiconductor functionality with tissue-like softness and biocompatibility, offering opportunities for biointerfacing electronics. However, their integration into functional circuits has been limited by material constraints and fabrication challenges. We established a platform for semiconducting hydrogels that accommodates diverse semiconducting and hydrogel-forming polymers, achieving tailored semiconductivity with tunable mechanical and biological properties. This platform achieved submicron patterning down to 800 nanometers and transistor densities up to 167,000 transistors per square centimeter, enabling fully hydrogel-based elastic circuits. We further demonstrate hydrogel-based amplifiers with >400-fold biosignal amplification and metabolite detection down to 900 pM, enabling robust operation in biological environments. This work transforms hydrogels from passive or single electronic elements into active, integrated, and scalable electronic systems for biointerfacing.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aec6049",
+        "doi_url": "https://doi.org/10.1126/science.aec6049",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131365/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of integrating semiconducting hydrogels into functional circuits by developing a universal platform that accommodates diverse polymers. The approach enables tailored semiconductivity with tunable mechanical and biological properties, achieving submicron patterning (800 nm) and high transistor density (167,000 cm⁻²). The platform demonstrates hydrogel-based amplifiers with >400-fold biosignal amplification and metabolite detection at 900 pM, enabling robust biointerfacing electronics.\",\n  \"key_findings\": [\n    \"Achieved submicron patterning down to 800 nanometers\",\n    \"Transistor densities up to 167,000 per square centimeter\",\n    \"Hydrogel-based amplifiers with >400-fold biosignal amplification and metabolite detection at 900 pM\"\n  ],\n  \"scientific_significance\": \"This work advances semiconducting hydrogels from passive materials to active, integrated electronic systems capable of high-performance biointerfacing applications.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of integrating semiconducting hydrogels into functional circuits by developing a universal platform that accommodates diverse polymers. The approach enables tailored semiconductivity with tunable mechanical and biological properties, achieving submicron patterning (800 nm) and high transistor density (167,000 cm⁻²). The platform demonstrates hydrogel-based amplifiers with >400-fold biosignal amplification and metabolite detection at 900 pM, enabling robust biointerfacing electronics.",
+          "key_findings": [
+            "Achieved submicron patterning down to 800 nanometers",
+            "Transistor densities up to 167,000 per square centimeter",
+            "Hydrogel-based amplifiers with >400-fold biosignal amplification and metabolite detection at 900 pM"
+          ],
+          "scientific_significance": "This work advances semiconducting hydrogels from passive materials to active, integrated electronic systems capable of high-performance biointerfacing applications."
+        },
+        "elapsed_seconds": 27.67,
+        "input_tokens": 634,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 868,
+        "model_eval_seconds": 21.5523,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204667",
+        "title": "Tyrosine halogenation converts α-defensins into potent immunomodulators.",
+        "abstract": "NA: Neutrophils are immune cells that eliminate microbes using a powerful arsenal of reactive oxygen species, hypohalous acids, proteases, and antimicrobial peptides, yet how these cytotoxic effectors act in concert remains poorly understood. Here, we identify an unrecognized synergy between oxidative and nonoxidative neutrophil defenses. Myeloperoxidase-derived hypohalous acids selectively halogenate α-defensins [human neutrophil peptides 1 to 3 (HNP1-3)] at tyrosine residues. This posttranslational modification occurs in both human and rat neutrophils and is prominent in diseases marked by neutrophil-rich inflammation. Halogenation increased HNP1 hydrophobicity without altering its structure, reprogramming these peptides into potent immunomodulatory mediators. Our analysis of the human haloproteome revealed an oxidative mechanism by which hypohalous acids rewire immune protein functions, uncovering an unexpected layer of cooperation between neutrophil effector systems.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aee6948",
+        "doi_url": "https://doi.org/10.1126/science.aee6948",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204667/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how neutrophil-derived α-defensins (HNP1-3) are modified by myeloperoxidase-generated hypohalous acids to become immunomodulators. The research identifies tyrosine halogenation as a posttranslational mechanism that enhances hydrophobicity without structural changes, converting these peptides into potent immunomodulatory mediators. This oxidative process occurs in human and rat neut as well as inflammatory conditions, revealing a synergy between neutrophil oxidative and nonoxidative defense systems.\",\n  \"key_findings\": [\n    \"Myeloperoxidase-derived hypohalous acids halogenate α-defensins at tyrosine residues\",\n    \"Halogenation increases HNP1 hydrophobicity without structural alterations\",\n    \"This modification converts α-defensins into potent immunomodulators in neutrophil-rich inflammation\"\n  ],\n  \"scientific_significance\": \"The study reveals an oxidative mechanism by which hypohalous acids rewire immune protein functions, uncovering a previously unrecognized synergy between neutrophil oxidative and nonoxidative defense systems.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how neutrophil-derived α-defensins (HNP1-3) are modified by myeloperoxidase-generated hypohalous acids to become immunomodulators. The research identifies tyrosine halogenation as a posttranslational mechanism that enhances hydrophobicity without structural changes, converting these peptides into potent immunomodulatory mediators. This oxidative process occurs in human and rat neut as well as inflammatory conditions, revealing a synergy between neutrophil oxidative and nonoxidative defense systems.",
+          "key_findings": [
+            "Myeloperoxidase-derived hypohalous acids halogenate α-defensins at tyrosine residues",
+            "Halogenation increases HNP1 hydrophobicity without structural alterations",
+            "This modification converts α-defensins into potent immunomodulators in neutrophil-rich inflammation"
+          ],
+          "scientific_significance": "The study reveals an oxidative mechanism by which hypohalous acids rewire immune protein functions, uncovering a previously unrecognized synergy between neutrophil oxidative and nonoxidative defense systems."
+        },
+        "elapsed_seconds": 28.1187,
+        "input_tokens": 642,
+        "output_tokens": 233,
+        "thoughts_tokens": null,
+        "total_tokens": 875,
+        "model_eval_seconds": 21.6621,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43112837",
+        "title": "Gut microbial enzyme activity reveals MASH-protective metabolites.",
+        "abstract": "NA: Gut microbial enzymes transform endogenous metabolites, influencing host health, yet correlative sequencing-based microbiota profiling cannot measure their activities, limiting mechanistic understanding and therapeutic discovery. We developed a functional framework integrating compatible reactions to assess enzyme activities across 262 endobiotic transformations, validating robustness through reproducibility and perturbation experiments. Activity profiling of microbiota from patients with metabolic dysfunction-associated steatohepatitis (MASH) identified potential benefits of the newly identified microbial amino-acid-conjugated bile acid aspartate-conjugated lithocholic acid (AspLCA) and the heme catabolite stercobilinogen against MASH. Integrated lipidomics and ceramide-metabolizing enzyme activity analyses revealed that AspLCA ameliorates MASH by inhibiting the intestinal NEU3-ceramide axis. Bacterial genetic manipulation, defined consortia, and binding assays demonstrated that stercobilinogen selectively enriches the commensal Parabacteroides distasonis by targeting the microbial sigma factor sig-SBG (stercobilinogen-related sigma factor), improving MASH. These findings advance our understanding of microbial endogenous metabolite metabolism, identify therapeutic targets for MASH, and establish a framework for investigating microbial enzyme-associated metabolic diseases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.008",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.008",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43112837/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed a functional framework to measure gut microbial enzyme activities across endobiotic transformations, addressing limitations of prior microbiota profiling. Activity profiling in metabolic dysfunction-associated steatohepatitis (MASH) patients identified aspartate-conjugated lithocholic acid (AspLCA) and stercobilinogen as protective metabolites. AspLCA inhibits the intestinal NEU3-ceramide axis, while stercobilinogen enriches Parabacteroides distasonis via sigma factor sig-SBG. These findings provide mechanistic insights into MASH pathophysiology and potential therapeutic targets.\",\n  \"key_findings\": [\n    \"AspLCA inhibits the intestinal NEU3-ceramide axis to ameliorate MASH\",\n    \"Stercbobilinogen selectively enriches Parabacteroides distasonis through sigma factor sig-SBG\",\n    \"Microbial amino-acid-conjugated bile acids and heme catabolites show protective effects against MASH\"\n  ],\n  \"scientific_significance\": \"The study establishes a functional framework for assessing gut microbial enzyme activities, revealing specific metabolites that protect against metabolic dysfunction-associated steatohepatitis through defined molecular mechanisms.\"\n}",
+        "parsed": {
+          "summary": "This study developed a functional framework to measure gut microbial enzyme activities across endobiotic transformations, addressing limitations of prior microbiota profiling. Activity profiling in metabolic dysfunction-associated steatohepatitis (MASH) patients identified aspartate-conjugated lithocholic acid (AspLCA) and stercobilinogen as protective metabolites. AspLCA inhibits the intestinal NEU3-ceramide axis, while stercobilinogen enriches Parabacteroides distasonis via sigma factor sig-SBG. These findings provide mechanistic insights into MASH pathophysiology and potential therapeutic targets.",
+          "key_findings": [
+            "AspLCA inhibits the intestinal NEU3-ceramide axis to ameliorate MASH",
+            "Stercbobilinogen selectively enriches Parabacteroides distasonis through sigma factor sig-SBG",
+            "Microbial amino-acid-conjugated bile acids and heme catabolites show protective effects against MASH"
+          ],
+          "scientific_significance": "The study establishes a functional framework for assessing gut microbial enzyme activities, revealing specific metabolites that protect against metabolic dysfunction-associated steatohepatitis through defined molecular mechanisms."
+        },
+        "elapsed_seconds": 32.9749,
+        "input_tokens": 697,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 956,
+        "model_eval_seconds": 25.2019,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43185885",
+        "title": "Integrative Analysis of the Mucosa-Associated Microbiota-Treg Cell Immune Network in Colorectal Cancer.",
+        "abstract": "NA: Mucosa-associated microbial alterations and regulatory T cell (Treg cell) changes have each been implicated in colorectal cancer (CRC), but their relationship remains incompletely characterized. We integrated a 16S rRNA cohort comprising 20 non-tumor colorectal mucosal samples and 20 CRC tumor mucosal samples, TCGA bulk transcriptomic data, and a single-cell RNA-sequencing dataset containing seven normal/non-tumor and 16 CRC tumor samples, followed by in vitro functional validation. Microbial composition varied descriptively between the two mucosal tissue groups, while independent transcriptomic datasets showed differences in estimated Treg infiltration and Treg-associated programs. Single-cell analysis resolved 15 clusters and predicted altered communication involving Treg cells, CD8+ T cells, and epithelial cells, and Treg-associated genes were enriched in cytokine-receptor, JAK-STAT, T-cell-receptor, and intestinal IgA-related pathways. Conditioned medium from HCT116 cells exposed to Fusobacterium nucleatum and/or Bacteroides fragilis increased the proportion of CD4+ CD25+ FOXP3+ Treg-like cells and enhanced FOXP3, IL10, TGFB1, IL-10, and TGF-beta1. The STAT3 inhibitor Stattic reduced STAT3 phosphorylation, FOXP3 expression, and Treg-like-cell induction. In a three-cell co-culture system, Fn/Bf-CM-induced Treg-like cells suppressed CD8+ T-cell proliferation and effector-molecule expression and reduced HCT116-cell apoptosis and LDH release; these effects were partially reversed by Stattic. These results support a candidate STAT3-associated immunoregulatory model in vitro but do not establish an in vivo causal or metabolic mechanism.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/jbt.71193",
+        "doi_url": "https://doi.org/10.1002/jbt.71193",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43185885/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of biochemical and molecular toxicology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study integrated mucosal microbiome data from 20 non-tumor and 20 CRC tumor samples with transcriptomic and single-cell RNA-seq datasets to investigate microbial-Treg cell interactions in colorectal cancer. Microbial composition differed between groups, while transcriptomic analyses revealed altered Treg infiltration and associated pathways. Single-cell analysis identified 15 clusters and predicted Treg-CD8+ T cell-epithelial cell communication. Functional validation showed Fusobacterium nucleatum and Bacteroides frag. conditioned medium increased Treg-like cells and suppressed CD8+ T cells, with STAT3 inhibition reversing these effects.\",\n  \"key_findings\": [\n    \"Microbial composition varied between non-tumor and CRC tumor mucosal samples\",\n    \"Single-cell analysis resolved 15 clusters and predicted altered Treg-CD8+ T cell-epithelial cell communication\",\n    \"Fusobacterium nucleatum and Bacteroides fragilis conditioned medium increased Treg-like cells and suppressed CD8+ T-cell proliferation\"\n  ],\n  \"scientific_significance\": \"The study provides in vitro evidence for a STAT3-dependent immunoregulatory mechanism linking specific gut microbes to Treg cell function in colorectal cancer, advancing understanding of microbiome-immune interactions in tumor microenvironments.\"\n}",
+        "parsed": {
+          "summary": "This study integrated mucosal microbiome data from 20 non-tumor and 20 CRC tumor samples with transcriptomic and single-cell RNA-seq datasets to investigate microbial-Treg cell interactions in colorectal cancer. Microbial composition differed between groups, while transcriptomic analyses revealed altered Treg infiltration and associated pathways. Single-cell analysis identified 15 clusters and predicted Treg-CD8+ T cell-epithelial cell communication. Functional validation showed Fusobacterium nucleatum and Bacteroides frag. conditioned medium increased Treg-like cells and suppressed CD8+ T cells, with STAT3 inhibition reversing these effects.",
+          "key_findings": [
+            "Microbial composition varied between non-tumor and CRC tumor mucosal samples",
+            "Single-cell analysis resolved 15 clusters and predicted altered Treg-CD8+ T cell-epithelial cell communication",
+            "Fusobacterium nucleatum and Bacteroides fragilis conditioned medium increased Treg-like cells and suppressed CD8+ T-cell proliferation"
+          ],
+          "scientific_significance": "The study provides in vitro evidence for a STAT3-dependent immunoregulatory mechanism linking specific gut microbes to Treg cell function in colorectal cancer, advancing understanding of microbiome-immune interactions in tumor microenvironments."
+        },
+        "elapsed_seconds": 62.2974,
+        "input_tokens": 1091,
+        "output_tokens": 457,
+        "thoughts_tokens": null,
+        "total_tokens": 1548,
+        "model_eval_seconds": 13.5943,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131313",
+        "title": "Engineered protein circuits for cancer therapy.",
+        "abstract": "NA: A central challenge in cancer therapy is selectively killing cancer cells while minimizing resistance. Here, we engineered modular protease-based protein circuits that can sense mutant RAS and conditionally activate cell death. The circuits were delivered transiently as mRNA in lipid nanoparticles and selectively eliminated RAS-mutant cancer cells in culture and in vivo. Compared to RAS inhibitors, circuits killed cancer cells independently of oncogene addiction, achieved potent cytotoxicity rather than cytostasis, and functioned at low RAS occupancy through catalysis rather than stoichiometric inhibition. Circuits also acquired minimal resistance under prolonged selection, while remaining potent against prevalent drug-resistance mechanisms. Together, these results establish design principles for engineering therapeutic protein circuits and highlight their potential to overcome longstanding limitations of existing therapeutic modalities.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.ady7257",
+        "doi_url": "https://doi.org/10.1126/science.ady7257",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131313/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study engineered modular protease-based protein circuits that detect mutant RAS and trigger cell death in cancer cells. The circuits, delivered via mRNA in lipid nanoparticles, selectively killed R. The circuits functioned independently of oncogene addiction, achieved potent cytotoxicity, and maintained efficacy against drug resistance mechanisms without significant resistance development. These results demonstrate a promising approach for targeted cancer therapy with minimal resistance risks.\",\n  \"key_findings\": [\n    \"Engineered protein circuits sense mutant RAS and conditionally activate cell death\",\n    \"Circuits killed cancer cells independently of oncogene addiction\",\n    \"Circuits maintained potent efficacy against drug resistance with minimal resistance development\"\n  ],\n  \"scientific_significance\": \"This work establishes design principles for therapeutic protein circuits that overcome limitations of traditional cancer therapies by enabling selective targeting of RAS-mutant cells without resistance development.\"\n}",
+        "parsed": {
+          "summary": "This study engineered modular protease-based protein circuits that detect mutant RAS and trigger cell death in cancer cells. The circuits, delivered via mRNA in lipid nanoparticles, selectively killed R. The circuits functioned independently of oncogene addiction, achieved potent cytotoxicity, and maintained efficacy against drug resistance mechanisms without significant resistance development. These results demonstrate a promising approach for targeted cancer therapy with minimal resistance risks.",
+          "key_findings": [
+            "Engineered protein circuits sense mutant RAS and conditionally activate cell death",
+            "Circuits killed cancer cells independently of oncogene addiction",
+            "Circuits maintained potent efficacy against drug resistance with minimal resistance development"
+          ],
+          "scientific_significance": "This work establishes design principles for therapeutic protein circuits that overcome limitations of traditional cancer therapies by enabling selective targeting of RAS-mutant cells without resistance development."
+        },
+        "elapsed_seconds": 21.7862,
+        "input_tokens": 584,
+        "output_tokens": 181,
+        "thoughts_tokens": null,
+        "total_tokens": 765,
+        "model_eval_seconds": 16.8963,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43112838",
+        "title": "Systematic discovery of TIR-based immune signaling systems in bacteria.",
+        "abstract": "NA: Toll/interleukin-1 receptor (TIR) domains are important for immune signaling across bacteria, plants, and humans. In bacteria, these domains produce immune signaling molecules in a family of defense systems called Thoeris. Here, we systematically scanned bacterial defense islands to identify antiphage Thoeris systems. We detected numerous such systems in bacterial genomes, involving ∼30 different protein effectors predicted to respond to TIR-produced immune signals. We experimentally verified 15 systems, showing that they defend against phages through effector protein domains not previously known as associated with immunity. Further biochemical analyses revealed bacterial Thoeris systems that generate 2'cADPR, an immune signaling molecule central to plant immunity. We also discover multiple systems that drive antiphage defense via canonical cADPR, a molecule known to mediate human innate immunity. Our studies show that Thoeris systems exist in at least 8% of bacterial genomes and suggest conservation of TIR-derived immune signals across the tree of life.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.001",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.001",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43112838/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study systematically identified antiphage Thoeris immune systems in bacterial genomes by scanning defense islands. It detected ∼30 protein effectors responding to TIR-produced signals and experimentally verified 15 systems. Key findings include novel effector domains mediating phage defense, bacterial production of 2'cADPR (a plant immunity signal), and canonical cADPR (involved in human innate immunity). The systems exist in at least 8% of bacterial genomes, indicating conserved TIR-based immune signaling across life.\",\n  \"key_findings\": [\n    \"Identification of ∼30 protein effectors responding to TIR-produced immune signals in bacterial Thoeris systems\",\n    \"Experimental verification of 15 antiphage defense systems using novel effector domains\",\n    \"Bacterial Thoeris systems produce 2'cADPR, a molecule central to plant immunity, and canonical cADPR for human innate immunity\"\n  ],\n  \"scientific_significance\": \"The study demonstrates conserved TIR-based immune signaling mechanisms across bacteria, plants, and humans, revealing fundamental evolutionary links in immune system evolution.\"\n}",
+        "parsed": {
+          "summary": "This study systematically identified antiphage Thoeris immune systems in bacterial genomes by scanning defense islands. It detected ∼30 protein effectors responding to TIR-produced signals and experimentally verified 15 systems. Key findings include novel effector domains mediating phage defense, bacterial production of 2'cADPR (a plant immunity signal), and canonical cADPR (involved in human innate immunity). The systems exist in at least 8% of bacterial genomes, indicating conserved TIR-based immune signaling across life.",
+          "key_findings": [
+            "Identification of ∼30 protein effectors responding to TIR-produced immune signals in bacterial Thoeris systems",
+            "Experimental verification of 15 antiphage defense systems using novel effector domains",
+            "Bacterial Thoeris systems produce 2'cADPR, a molecule central to plant immunity, and canonical cADPR for human innate immunity"
+          ],
+          "scientific_significance": "The study demonstrates conserved TIR-based immune signaling mechanisms across bacteria, plants, and humans, revealing fundamental evolutionary links in immune system evolution."
+        },
+        "elapsed_seconds": 29.9192,
+        "input_tokens": 646,
+        "output_tokens": 241,
+        "thoughts_tokens": null,
+        "total_tokens": 887,
+        "model_eval_seconds": 23.5616,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43186477",
+        "title": "Type I interferon responses in the pathogenesis and progression of human papillomavirus associated cancers: A double-edged sword.",
+        "abstract": "NA: Type I interferons (IFN-I) are central to the host response against human papillomavirus (HPV) infection, influencing whether the virus is cleared or persists. Early activation of the Cyclic GMP-AMP synthase (cGAS)-stimulator of interferon genes (STING) pathway and the Janus kinase (JAK)-signal transducer and activator of transcription (STAT) signaling cascade induces antiviral interferon-stimulated genes (ISGs) that restrict viral replication, enhance antigen presentation, and support cytotoxic immunity. However, HPV effectively suppresses these pathways through the actions of the viral proteins E6, E7, and E5, enabling immune evasion and long-term infection. During persistence, IFN-I shifts from protective to pathogenic, promoting T cell exhaustion, programmed death-ligand 1 (PD-L1) upregulation, regulatory T cell (Treg) accumulation, chronic inflammation, and tumor-supportive stromal remodeling. HPV-transformed cells further adapt by exploiting ISGs that confer treatment resistance and invasive potential. This review discusses the dual roles of IFN-I in the pathogenesis of HPV-linked cancers and highlights translational opportunities and challenges for IFN-targeted or STING-based therapies in HPV-associated cancers.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.molimm.2026.12.007",
+        "doi_url": "https://doi.org/10.1016/j.molimm.2026.12.007",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43186477/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Molecular immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines the dual role of Type I interferons in human papillomavirus (HPV)-associated cancers. It investigates how early IFN-I activation restricts viral replication via the cGAS-STING and JAK-STAT pathways, but HPV proteins E6, E.7, and E5 suppress these mechanisms to enable immune evasion. During persistent infection, IFN-I shifts to promote tumor progression through T cell exhaustion, PD-L1 upregulation, Treg accumulation, and chronic inflammation. The study highlights IFN-I's double-edged nature in HPV cancer pathogenesis and potential therapeutic targets.\",\n  \"key_findings\": [\n    \"HPV proteins E6, E7, and E5 suppress Type I interferon pathways to facilitate immune evasion\",\n    \"Sustained Type I interferon signaling promotes T cell exhaustion and PD-L1 upregulation in HPV-associated cancers\",\n    \"Type I interferons drive chronic inflammation and tumor-supportive stromal remodeling in persistent HPV infections\"\n  ],\n  \"scientific_significance\": \"This study clarifies the dual role of Type I interferons in HPV cancer progression, providing critical insights for developing targeted immunotherapies that balance antiviral and pro-tumorigenic effects.\"\n}",
+        "parsed": {
+          "summary": "This review examines the dual role of Type I interferons in human papillomavirus (HPV)-associated cancers. It investigates how early IFN-I activation restricts viral replication via the cGAS-STING and JAK-STAT pathways, but HPV proteins E6, E.7, and E5 suppress these mechanisms to enable immune evasion. During persistent infection, IFN-I shifts to promote tumor progression through T cell exhaustion, PD-L1 upregulation, Treg accumulation, and chronic inflammation. The study highlights IFN-I's double-edged nature in HPV cancer pathogenesis and potential therapeutic targets.",
+          "key_findings": [
+            "HPV proteins E6, E7, and E5 suppress Type I interferon pathways to facilitate immune evasion",
+            "Sustained Type I interferon signaling promotes T cell exhaustion and PD-L1 upregulation in HPV-associated cancers",
+            "Type I interferons drive chronic inflammation and tumor-supportive stromal remodeling in persistent HPV infections"
+          ],
+          "scientific_significance": "This study clarifies the dual role of Type I interferons in HPV cancer progression, providing critical insights for developing targeted immunotherapies that balance antiviral and pro-tumorigenic effects."
+        },
+        "elapsed_seconds": 33.9453,
+        "input_tokens": 709,
+        "output_tokens": 261,
+        "thoughts_tokens": null,
+        "total_tokens": 970,
+        "model_eval_seconds": 25.8257,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131314",
+        "title": "About time: Observation of time reflection at optical frequencies.",
+        "abstract": "NA: Time-reflection occurs when a wave is propagating in a medium undergoing a large abrupt change in its properties: the wave splits into a time-refracted wave and a time-reflected wave. The time-refracted wave continues along its original course whereas the time-reflected wave is propagating backwards in space with a reversed phase, while both experience frequency shift. These phenomena are fundamental to any wave system, but the most interesting are electromagnetic (EM) waves, specifically at optical frequencies, where they can couple to strong light-matter interactions mediated by electronic transitions. Here, we present the observation of time-reflection at optical frequencies. We induce an order-unity refractive-index change with sub-cycle duration, observe the time-reflection, and study its fundamental properties. These results provide a route for generating photonic time-crystals and exploring exotic phenomena associated with light-matter interaction in time-varying media.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aek6411",
+        "doi_url": "https://doi.org/10.1126/science.aek6411",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131314/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates time-reflection phenomena at optical frequencies using a medium with a rapid, large refractive-index change. The researchers observed time-reflected waves propagating backward with reversed phase and frequency shift, while the time-refracted wave continued forward. The findings demonstrate a pathway for photonic time-crystals and exploring light-matter interactions in dynamically changing media.\",\n  \"key_findings\": [\n    \"Observation of time-reflected waves propagating backward with reversed phase and frequency shift\",\n    \"Time-refracted waves continuing forward without phase reversal\",\n    \"Induction of order-unity refr. index change with sub-cycle duration\"\n  ],\n  \"scientific_significance\": \"This work provides the first direct observation of time-reflection at optical frequencies, enabling new studies of photonic time-crystals and light-matter interactions in rapidly varying media.\"\n}",
+        "parsed": {
+          "summary": "This study investigates time-reflection phenomena at optical frequencies using a medium with a rapid, large refractive-index change. The researchers observed time-reflected waves propagating backward with reversed phase and frequency shift, while the time-refracted wave continued forward. The findings demonstrate a pathway for photonic time-crystals and exploring light-matter interactions in dynamically changing media.",
+          "key_findings": [
+            "Observation of time-reflected waves propagating backward with reversed phase and frequency shift",
+            "Time-refracted waves continuing forward without phase reversal",
+            "Induction of order-unity refr. index change with sub-cycle duration"
+          ],
+          "scientific_significance": "This work provides the first direct observation of time-reflection at optical frequencies, enabling new studies of photonic time-crystals and light-matter interactions in rapidly varying media."
+        },
+        "elapsed_seconds": 22.2138,
+        "input_tokens": 614,
+        "output_tokens": 179,
+        "thoughts_tokens": null,
+        "total_tokens": 793,
+        "model_eval_seconds": 16.6486,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43112839",
+        "title": "An engineered probiotic synthesizes stercobilinogen for MASH therapy.",
+        "abstract": "NA: Stercobilinogen production represents a core function of the gut microbiota, yet its biosynthetic pathways remain unclear. Here, we identified a prevalent gut bacterium, proposed as Fastidiosymbionella stercobilinogena, that produces stercobilinogen and characterized I-urobilinogen reductase (I-uroR), an enzyme mediating its production. Cohort analyses linked lower F. stercobilinogena and I-uroR gene abundances to greater metabolic dysfunction-associated steatotic liver disease severity, with animal experiments confirming stercobilinogen's ability to ameliorate metabolic dysfunction-associated steatohepatitis (MASH). However, given its instability in vitro, we developed a gut-colonizing probiotic for sustained in situ stercobilinogen production. To achieve this goal, we combined activity-guided protein purification, protein function prediction, and biochemical assays to delineate cross-phyletic bacterial cooperation in a four-step bilirubin-to-stercobilinogen pathway involving four enzymes. Guided by this pathway, we engineered the stercobilinogen-producing probiotic MEc30-SBG, which ameliorated MASH after a single-dose gavage in two mouse models. Together, these findings elucidate stercobilinogen biosynthesis and provide a preclinical proof of concept for MASH interventions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.007",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.007",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43112839/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the gut microbiota's role in metabolic dysfunction-associated steatotic liver disease (MASH) by identifying a bacterium, Fastidiosymbionella stercobilinogena, that produces stercobilinogen. The researchers characterized the enzyme I-urobilinogen reductase (I-uroR) and engineered a probiotic strain (MEc30-SBG) to sustain stercobilinogen production. In mouse models, the probiotic ameliorated MASH after a single dose, demonstrating stercobilinogen's therapeutic potential while clarifying the bilirubin-to-stercobilinogen pathway.\",\n  \"key_findings\": [\n    \"Fastidiosymbionella stercobilinogena produces stercobilinogen via I-urobilinogen reductase (I-uroR).\",\n    \"Lower bacterial abundance of F. stercobilinogena and I-uroR correlates with increased MASH severity.\",\n    \"Engineered probiotic MEc30-SBG ameliorated MASH in two mouse models after a single dose.\"\n  ],\n  \"scientific_significance\": \"This work elucidates the biosynthetic pathway for stercobilinogen and provides preclinical evidence for a probiotic-based MASH therapy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the gut microbiota's role in metabolic dysfunction-associated steatotic liver disease (MASH) by identifying a bacterium, Fastidiosymbionella stercobilinogena, that produces stercobilinogen. The researchers characterized the enzyme I-urobilinogen reductase (I-uroR) and engineered a probiotic strain (MEc30-SBG) to sustain stercobilinogen production. In mouse models, the probiotic ameliorated MASH after a single dose, demonstrating stercobilinogen's therapeutic potential while clarifying the bilirubin-to-stercobilinogen pathway.",
+          "key_findings": [
+            "Fastidiosymbionella stercobilinogena produces stercobilinogen via I-urobilinogen reductase (I-uroR).",
+            "Lower bacterial abundance of F. stercobilinogena and I-uroR correlates with increased MASH severity.",
+            "Engineered probiotic MEc30-SBG ameliorated MASH in two mouse models after a single dose."
+          ],
+          "scientific_significance": "This work elucidates the biosynthetic pathway for stercobilinogen and provides preclinical evidence for a probiotic-based MASH therapy."
+        },
+        "elapsed_seconds": 35.993,
+        "input_tokens": 723,
+        "output_tokens": 278,
+        "thoughts_tokens": null,
+        "total_tokens": 1001,
+        "model_eval_seconds": 27.685,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43186487",
+        "title": "Beyond cytotoxicity: tumor microenvironment remodeling by natural products for precision cancer therapy.",
+        "abstract": "BACKGROUND: The capacity to kill malignant cells has long been the benchmark for evaluating cancer therapy, yet cytotoxic potency alone seldom translates into durable benefit. The tumor microenvironment (TME), which comprises immune, stromal, vascular, and metabolic components, frequently determines whether treatment succeeds or fails.\nPURPOSE: This review re-contextualizes plant-derived natural products not as weak single-target cytotoxins but as agents whose intrinsic polypharmacology can systematically remodel the TME. In line with the scope of this journal, the analysis is restricted to compounds of plant origin.\nSTUDY DESIGN: A conceptually structured narrative synthesis linking molecular engagement to cellular reprogramming, functional network remodeling, and restored therapeutic sensitivity.\nMETHODS: Preclinical and early clinical literature was reviewed with respect to TME cell populations (macrophages, T cells, natural killer cells, myeloid suppressor cells, dendritic cells, fibroblasts, endothelium and stem-cell niches), integrated functions (immunity, stroma, metabolism, angiogenesis, matrix and hypoxia), resistance mechanisms, and translational barriers including delivery and biomarkers. Literature was identified by structured searches of PubMed/MEDLINE, Scopus, and Web of Science (January 2015 to June 2026), supplemented by ClinicalTrials.gov, using predefined eligibility criteria; each cited study was assigned an explicit evidence level.\nRESULTS: Across preclinical studies, individual plant-derived natural products reprogrammed, rather than merely destroyed, defined compartments of the TME. Curcumin, quercetin and related polyphenols repolarized tumor-associated macrophages from a pro-tumor (M2) to an antitumor (M1) phenotype; ginsenosides, Astragalus polysaccharide, epigallocatechin gallate, berberine and scutellarin restored CD8+ T-cell and natural killer-cell activity while attenuating regulatory T-cell and myeloid-derived suppressor-cell function; shikonin promoted immunogenic cell death and dendritic-cell maturation; and ginsenoside Rg3 together with curcumin normalized cancer-associated fibroblasts and tumor vasculature and depleted stem-cell niches. These changes were frequently accompanied by resensitization to chemotherapy, immunotherapy or targeted agents. The effects were compound-, formulation-, model- and tumor-type-specific rather than a uniform class property, and in most reports a TME-mediated mechanism was inferred rather than demonstrated independently of tumor-cell killing. In the clinic, patient exposure and tolerability are documented, but essentially no trial has yet measured a prespecified TME endpoint in patient tissue.\nCONCLUSION: Natural products conceived as ecosystem-remodeling agents represent a conceptually coherent but still overwhelmingly preclinical route toward durable, individualized cancer therapy, provided that the challenges of bioavailability, standardization and biomarker-guided stratification can be resolved for clinical translation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.phymed.2026.159013",
+        "doi_url": "https://doi.org/10.1016/j.phymed.2026.159013",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43186487/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates how plant-derived natural products remodel the tumor microenvironment (TME) beyond cytotoxicity. It synthesizes preclinical and early clinical evidence showing compounds like curcumin, quercetin, and ginsenosides reprogram TME components—such as shifting macrophages to antitumor phenotypes, enhancing T-cell activity, and normalizing vasculature. Findings indicate TME remodeling correlates with resensitization to therapies but remain context-dependent. The study highlights the potential for precision cancer therapy through TME modulation, though clinical validation of TME endpoints is limited.\",\n  \"key_findings\": [\n    \"Plant-derived compounds reprogram tumor-associated macrophages from pro-tumor to antitumor phenotypes\",\n    \"Ginsenosides and polyphenols enhance CD8+ T-cell and natural killer cell activity while suppressing regulatory T cells\",\n    \"Natural products normalize tumor vasculature and stem-cell niches, potentially resensitizing tumors to existing therapies\"\n  ],\n  \"scientific_significance\": \"This work establishes plant-derived natural products as versatile modulators of the tumor microenvironment, offering a mechanistic framework for developing precision cancer therapies that target the microenvironment rather than solely tumor cells.\"\n}",
+        "parsed": {
+          "summary": "This review investigates how plant-derived natural products remodel the tumor microenvironment (TME) beyond cytotoxicity. It synthesizes preclinical and early clinical evidence showing compounds like curcumin, quercetin, and ginsenosides reprogram TME components—such as shifting macrophages to antitumor phenotypes, enhancing T-cell activity, and normalizing vasculature. Findings indicate TME remodeling correlates with resensitization to therapies but remain context-dependent. The study highlights the potential for precision cancer therapy through TME modulation, though clinical validation of TME endpoints is limited.",
+          "key_findings": [
+            "Plant-derived compounds reprogram tumor-associated macrophages from pro-tumor to antitumor phenotypes",
+            "Ginsenosides and polyphenols enhance CD8+ T-cell and natural killer cell activity while suppressing regulatory T cells",
+            "Natural products normalize tumor vasculature and stem-cell niches, potentially resensitizing tumors to existing therapies"
+          ],
+          "scientific_significance": "This work establishes plant-derived natural products as versatile modulators of the tumor microenvironment, offering a mechanistic framework for developing precision cancer therapies that target the microenvironment rather than solely tumor cells."
+        },
+        "elapsed_seconds": 46.3922,
+        "input_tokens": 1054,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 1313,
+        "model_eval_seconds": 28.7062,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131315",
+        "title": "Petroseismic evidence for eruptible magma underneath Toba.",
+        "abstract": "NA: The magma plumbing system under the Toba caldera has the potential to produce globally disruptive volcanic eruptions. Typically, geophysical images of such plumbing systems are qualitatively interpreted with petrological constraints. In this work, we combined petrological and seismic data in a new probabilistic inversion to retrieve anisotropic surface wavespeed variations, melt fractions, and chemistry. The results reveal a 13- to 16-kilometer-deep sill system that extends under the northern caldera rim and stores ~180 cubic kilometers of magma, separated from a ~50-cubic-kilometer reservoir underneath Martimbang by the plutonic remnants of the Oldest Toba Tuff eruption. The Northern Toba Sill is currently in an eruptible state and may be mobilized in the future during potentially large eruptions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeg9760",
+        "doi_url": "https://doi.org/10.1126/science.aeg9760",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131315/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the magma plumbing system beneath Toba caldera using integrated petrological and seismic data. A probabilistic inversion approach retrieved anisotropic wave speeds, melt fractions, and chemistry. Results indicate a 13-16 km deep sill system storing ~180 km³ of magma, separated from a smaller reservoir by plutonic remnants. The Northern Toba Sill is currently eruptible and may mobilize during future large eruptions.\",\n  \"key_findings\": [\n    \"A 13-1:16 km deep sill system extends under the northern caldera rim\",\n    \"The system stores ~180 cubic kilometers of magma\",\n    \"The Northern Toba Sill is currently eruptible and may mobilize during future large eruptions\"\n  ],\n  \"scientific_significance\": \"This work provides critical constraints on the potential for future large-scale eruptions from Toba by quantifying magma storage and eruptible state within a specific plumbing system.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the magma plumbing system beneath Toba caldera using integrated petrological and seismic data. A probabilistic inversion approach retrieved anisotropic wave speeds, melt fractions, and chemistry. Results indicate a 13-16 km deep sill system storing ~180 km³ of magma, separated from a smaller reservoir by plutonic remnants. The Northern Toba Sill is currently eruptible and may mobilize during future large eruptions.",
+          "key_findings": [
+            "A 13-1:16 km deep sill system extends under the northern caldera rim",
+            "The system stores ~180 cubic kilometers of magma",
+            "The Northern Toba Sill is currently eruptible and may mobilize during future large eruptions"
+          ],
+          "scientific_significance": "This work provides critical constraints on the potential for future large-scale eruptions from Toba by quantifying magma storage and eruptible state within a specific plumbing system."
+        },
+        "elapsed_seconds": 25.1055,
+        "input_tokens": 603,
+        "output_tokens": 207,
+        "thoughts_tokens": null,
+        "total_tokens": 810,
+        "model_eval_seconds": 19.7285,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43118931",
+        "title": "A BRINP3-derived peptide suppresses food ingestion without taste aversion.",
+        "abstract": "NA: Energy balance is controlled by neural and endocrine pathways, yet the circuits that selectively suppress food ingestion without causing aversive responses remain incompletely defined. Here, we identify BRP3, a 26-mer peptide cleaved from the BMI-associated gene BRINP3 (BMP/retinoic acid inducible neural specific 3). Pharmacological administration of BRP3 to mice induced rapid, dose-dependent suppression of food intake, delayed gastric emptying, and caused weight loss in diet-induced obese and leptin-deficient mice. BRP3 reduced feeding without taste aversion or major locomotor suppression. Brain activity mapping showed activity in the paraventricular hypothalamus, and BRP3 increased firing of neurons in hypothalamic slices. FosTRAP-guided chemogenetic inhibition of BRP3-responsive hypothalamic neurons abolished BRP3-induced feeding suppression while preserving semaglutide-induced suppression, revealing distinct neuronal pathways. BRP3 was detected in mouse and human tissues and circulation, and whole-body Brinp3 deficiency increased susceptibility to hyperphagia and obesity. Together, these findings identify BRP3 as a pharmacological peptide that suppresses feeding through hypothalamic circuits that are independent of GLP-1 signaling.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.004",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.004",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43118931/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study identifies BRP3, a 26-mer peptide derived from BRINP3, as a regulator that suppresses food intake without inducing taste aversion. Administering BRP3 to mice reduced food consumption, delayed gastric emptying, and caused weight loss in obese and leptin-deficient models. Brain mapping revealed hypothalamic activity, and chemogenetic inhibition confirmed distinct pathways from GLP-1 signaling. The findings suggest BRP3 could be a target for metabolic therapies.\",\n  \"key_findings\": [\n    \"BRP3 administration rapidly suppresses food intake in mice without taste aversion\",\n    \"BRP3 reduces food consumption and delays gastric emptying in diet-induced obese and leptin-deficient mice\",\n    \"BRP3 acts via hypothalamic circuits independent of GLP-1 signaling\"\n  ],\n  \"scientific_significance\": \"This work identifies a novel peptide that selectively suppresses food intake through hypothalamic mechanisms, providing a potential target for metabolic therapies without aversive side effects.\"\n}",
+        "parsed": {
+          "summary": "This study identifies BRP3, a 26-mer peptide derived from BRINP3, as a regulator that suppresses food intake without inducing taste aversion. Administering BRP3 to mice reduced food consumption, delayed gastric emptying, and caused weight loss in obese and leptin-deficient models. Brain mapping revealed hypothalamic activity, and chemogenetic inhibition confirmed distinct pathways from GLP-1 signaling. The findings suggest BRP3 could be a target for metabolic therapies.",
+          "key_findings": [
+            "BRP3 administration rapidly suppresses food intake in mice without taste aversion",
+            "BRP3 reduces food consumption and delays gastric emptying in diet-induced obese and leptin-deficient mice",
+            "BRP3 acts via hypothalamic circuits independent of GLP-1 signaling"
+          ],
+          "scientific_significance": "This work identifies a novel peptide that selectively suppresses food intake through hypothalamic mechanisms, providing a potential target for metabolic therapies without aversive side effects."
+        },
+        "elapsed_seconds": 29.2024,
+        "input_tokens": 692,
+        "output_tokens": 218,
+        "thoughts_tokens": null,
+        "total_tokens": 910,
+        "model_eval_seconds": 21.5286,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43186857",
+        "title": "Self-activating ROS-amplifying nanoassemblies for endosomal escape and efficient gene delivery.",
+        "abstract": "NA: Endosomal entrapment is the critical bottleneck in non-viral gene delivery, as the majority of internalized nucleic acids are degraded in lysosomes before reaching the cytosol. While reactive oxygen species (ROS)-mediated endosomal disruption offers a potential solution, current strategies rely on external light-a major barrier to systemic or deep-tissue administration. To address this, we engineer a self-activating polymeric nanoassembly (PESPA@CPPO) that leverages endogenous ROS amplification for light-free endosomal escape. Our system integrates a chemiluminescent substrate (bis[2,4,5-trichloro-6-(pentyloxycarbonyl)-phenyl] oxalate, CPPO) with an aggregation-induced emission (AIE)-active polymer prodrug (PESPA) into a single nanoassembly. Upon cellular uptake, CPPO reacts with endogenous peroxides to generate chemiexcitation energy, which activates the PESPA backbone to produce sustained singlet oxygen (1O₂) in a self-amplifying cascade. The resulting ROS burst disrupts endosomal membranes, enabling cytosolic delivery of mRNA, CpG and siRNA. Beyond serving as an escape trigger, ROS-induced mitochondrial damage releases mtDNA into the cytosol, contributing to STING/TBK1/IRF3 activation and supporting DC maturation and antigen cross-presentation. In B16-OVA models, OVA mRNA-loaded nanoassemblies inhibit tumor growth and increase intratumoral CD8+ T cell infiltration. Combination with PESPA@CPPO/siPD-L1 further remodels the immunosuppressive TME-increasing M1 macrophages and cytotoxic T cells while reducing Tregs-yielding superior antitumor efficacy and reduced lung metastasis in EG7-OVA models, accompanied by tissue-level upregulation of TLR- and antigen presentation-related programs. This work provides a versatile platform that overcomes endosomal entrapment and promotes antitumor immunity, with STING activation contributing to this effect. We term this design SPREED (self-propagating ROS-enhanced endosomal disruption)-a bioactive polymer strategy for next-generation nucleic acid delivery.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.jconrel.2026.115636",
+        "doi_url": "https://doi.org/10.1016/j.jconrel.2026.115636",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43186857/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of controlled release : official journal of the Controlled Release Society",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses endosomal entrapment in non-viral gene delivery by engineering a self-activating nanoassembly (PESPA@CPPO) that uses endogenous ROS amplification for light-free end. The system generates singlet oxygen via a chemiluminescent substrate and AIE-active polymer, disrupting endosomes to enable cytosolic nucleic acid delivery. It also triggers STING pathway activation and antitumor immunity in murine models, showing reduced tumor growth and enhanced T cell infiltration.\",\n  \"key_findings\": [\n    \"PESPA@CPPO nanoassemblies enable light-free endosomal escape through endogenous ROS amplification\",\n    \"ROS burst disrupts endosomes, facilitating cytosolic delivery of mRNA, CpG, and siRNA\",\n    \"SPREED system activates STING pathway, enhancing antitumor immunity and T cell infiltration in B16-OVA models\"\n  ],\n  \"scientific_significance\": \"This work establishes a self-propagating ROS-enhanced endosomal disruption mechanism for efficient nucleic acid delivery without external stimuli, advancing non-viral gene delivery strategies.\"\n}",
+        "parsed": {
+          "summary": "This study addresses endosomal entrapment in non-viral gene delivery by engineering a self-activating nanoassembly (PESPA@CPPO) that uses endogenous ROS amplification for light-free end. The system generates singlet oxygen via a chemiluminescent substrate and AIE-active polymer, disrupting endosomes to enable cytosolic nucleic acid delivery. It also triggers STING pathway activation and antitumor immunity in murine models, showing reduced tumor growth and enhanced T cell infiltration.",
+          "key_findings": [
+            "PESPA@CPPO nanoassemblies enable light-free endosomal escape through endogenous ROS amplification",
+            "ROS burst disrupts endosomes, facilitating cytosolic delivery of mRNA, CpG, and siRNA",
+            "SPREED system activates STING pathway, enhancing antitumor immunity and T cell infiltration in B16-OVA models"
+          ],
+          "scientific_significance": "This work establishes a self-propagating ROS-enhanced endosomal disruption mechanism for efficient nucleic acid delivery without external stimuli, advancing non-viral gene delivery strategies."
+        },
+        "elapsed_seconds": 38.4255,
+        "input_tokens": 908,
+        "output_tokens": 236,
+        "thoughts_tokens": null,
+        "total_tokens": 1144,
+        "model_eval_seconds": 24.8673,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131316",
+        "title": "Cooperative nickel catalysis as a unifying strategy for C(sp2)-C(sp3) cross-electrophile coupling.",
+        "abstract": "NA: Generality in nickel-catalyzed cross-electrophile coupling (XEC) reactions across the major classes of electrophiles is impeded by either mismatched rates of electrophile activation or by unproductive reduction of alkyl partners over catalysts. Here, we apply mechanistic insights to address these two constraints and develop a unified methodology applicable to XEC reactions of (hetero)aryl halides with 1°, 2°, and 3° alkyl halides, redox-active esters, and pyridinium salts under a common catalytic system. The reactions leverage the synergy of two inexpensive Ni catalysts to modulate the rates of activation of C(sp2) versus C(sp3) electrophiles at Ni, selectively reduce reactive Ni species over reductively sensitive electrophiles, and achieve aryl-group exchange to Ni intermediates capable of coupling bulky alkyl radicals. This operationally simple platform expands the scope of possible XEC reactions under consistent conditions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei5400",
+        "doi_url": "https://doi.org/10.1126/science.aei5400",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131316/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses limitations in nickel-cataly: cross-electrophile coupling by developing a unified methodology. It leverages two nickel catalysts to balance activation rates of aryl and alkyl electrophiles, prevent unproductive reduction, and enable coupling of diverse substrates including aryl halides, alkyl halides, redox-active esters, and pyridinium salts. The approach achieves efficient C(sp2)-C(sp3) bond formation under consistent conditions, expanding the scope of cross-electrophile coupling reactions.\",\n  \"key_findings\": [\n    \"Unified catalytic system enables C(sp2)-C(sp3) cross-electrophile coupling with aryl halides and alkyl halides\",\n    \"Synergistic nickel catalysts modulate activation rates of different electrophile classes\",\n    \"The platform supports coupling of redox-active esters and pyridinium salts without additional reagents\"\n  ],\n  \"scientific_significance\": \"This work establishes a general nickel-catalyzed strategy for cross-electrophile coupling that overcomes rate mismatches and reduction issues, significantly broadening the applicability of C(sp2)-C(sp3) bond formation in synthetic chemistry.\"\n}",
+        "parsed": {
+          "summary": "This study addresses limitations in nickel-cataly: cross-electrophile coupling by developing a unified methodology. It leverages two nickel catalysts to balance activation rates of aryl and alkyl electrophiles, prevent unproductive reduction, and enable coupling of diverse substrates including aryl halides, alkyl halides, redox-active esters, and pyridinium salts. The approach achieves efficient C(sp2)-C(sp3) bond formation under consistent conditions, expanding the scope of cross-electrophile coupling reactions.",
+          "key_findings": [
+            "Unified catalytic system enables C(sp2)-C(sp3) cross-electrophile coupling with aryl halides and alkyl halides",
+            "Synergistic nickel catalysts modulate activation rates of different electrophile classes",
+            "The platform supports coupling of redox-active esters and pyridinium salts without additional reagents"
+          ],
+          "scientific_significance": "This work establishes a general nickel-catalyzed strategy for cross-electrophile coupling that overcomes rate mismatches and reduction issues, significantly broadening the applicability of C(sp2)-C(sp3) bond formation in synthetic chemistry."
+        },
+        "elapsed_seconds": 30.8672,
+        "input_tokens": 646,
+        "output_tokens": 250,
+        "thoughts_tokens": null,
+        "total_tokens": 896,
+        "model_eval_seconds": 24.4705,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43118932",
+        "title": "Ultra-rare coding variants implicate 41 genes in educational attainment and broaden insight into psychiatric risk and genic constraint.",
+        "abstract": "NA: Educational attainment (EA) is a quantitative, heritable trait that reflects cognitive and behavioral variation and correlates with neuropsychiatric (NPD) and neurodevelopmental disorders (NDDs). We performed a multi-ancestry meta-analysis of sequence data from 722,803 individuals across biobanks to identify genes in which ultra-rare protein-coding variants (URVs) significantly impact EA. We identified 41 genes at Bonferroni significance and 144 at a false discovery rate (FDR) < 5%, most not previously linked to EA or cognition. 19 of the 41 Bonferroni genes overlap with known NPD/NDD risk genes, and URVs in these genes broadly reduce EA, even in individuals without any diagnosed disorders. EA genes are under moderate evolutionary constraint-significantly more tolerant than severe NDD genes but still subject to purifying selection. Together, URVs associated with EA define a class of constrained genes that shape cognition and psychiatric liability across the population, distinct from those discovered in de novo studies of severe NDDs.",
+        "publication_types": [
+          "Journal Article",
+          "Meta-Analysis"
+        ],
+        "doi": "10.1016/j.cell.2026.11.022",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.022",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43118932/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how ultra-rare protein-coding variants (URVs) influence educational attainment (EA) and their relationship to psychiatric risk. Using multi-ancestry meta-analysis of sequence data from 722,803 individuals, researchers identified 41 genes significantly impacting EA at Bonferroni correction. These genes overlap with neuropsychiatric and neurodevelopmental disorder risk loci, showing reduced EA even without diagnosed disorders. The findings reveal EA genes face moderate evolutionary constraint, distinct from severe disorder genes.\",\n  \"key_findings\": [\n    \"41 genes significantly impact educational attainment at Bonferroni significance\",\n    \"19 of these genes overlap with known neuropsychiatric and neurodevelopmental disorder risk genes\",\n    \"Ultra-rare variants in EA-associated genes reduce educational attainment even in individuals without diagnosed disorders\"\n  ],\n  \"scientific_significance\": \"The study identifies a class of evolutionarily constrained genes that shape cognitive traits and psychiatric liability across populations, providing insights distinct from de novo mutation studies of severe neurodevelopmental disorders.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how ultra-rare protein-coding variants (URVs) influence educational attainment (EA) and their relationship to psychiatric risk. Using multi-ancestry meta-analysis of sequence data from 722,803 individuals, researchers identified 41 genes significantly impacting EA at Bonferroni correction. These genes overlap with neuropsychiatric and neurodevelopmental disorder risk loci, showing reduced EA even without diagnosed disorders. The findings reveal EA genes face moderate evolutionary constraint, distinct from severe disorder genes.",
+          "key_findings": [
+            "41 genes significantly impact educational attainment at Bonferroni significance",
+            "19 of these genes overlap with known neuropsychiatric and neurodevelopmental disorder risk genes",
+            "Ultra-rare variants in EA-associated genes reduce educational attainment even in individuals without diagnosed disorders"
+          ],
+          "scientific_significance": "The study identifies a class of evolutionarily constrained genes that shape cognitive traits and psychiatric liability across populations, providing insights distinct from de novo mutation studies of severe neurodevelopmental disorders."
+        },
+        "elapsed_seconds": 29.2468,
+        "input_tokens": 670,
+        "output_tokens": 221,
+        "thoughts_tokens": null,
+        "total_tokens": 891,
+        "model_eval_seconds": 22.0256,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43186864",
+        "title": "Trichosanthin ameliorates DSS-induced colitis and modulates intestinal immune homeostasis.",
+        "abstract": "ETHNOPHARMACOLOGICAL RELEVANCE: Radix Trichosanthis is traditionally used in Chinese medicine for intestinal abscess associated with damp-heat and blood stasis. Trichosanthin (Tk), a bioactive protein isolated from this herb, has anti-inflammatory and immunomodulatory activities, but its therapeutic potential in inflammatory bowel disease (IBD) remains unclear.\nAIM OF THE STUDY: This study aimed to evaluate the protective and immunomodulatory effects of Tk in dextran sulfate sodium (DSS)-induced colitis.\nMATERIALS AND METHODS: Tk was administered intraperitoneally at three doses in DSS-treated mice, with 5-aminosalicylic acid (5-ASA) given by oral gavage as a positive control. Efficacy was assessed by body weight, disease activity index (DAI), colon length, histopathology, and immunohistochemistry. Flow cytometry and immunofluorescence examined immune-cell populations and tight-junction protein expression. Exploratory microbial and molecular analyses used 16S rRNA sequencing, RNA-seq, qRT-PCR, and Western blotting. Safety was assessed in healthy mice.\nKEY RESULTS: Tk attenuated weight loss, elevated DAI, colon shortening, and histological injury. Among the doses tested, 1 μg/mouse/day provided the greatest protection. Tk reduced colonic T-cell infiltration and cytokine-positive CD4+ T-cell frequencies, restored the Th17/Treg balance, and increased ZO-1 and occludin expression. These effects were accompanied by altered microbial diversity and composition and reduced expression and phosphorylation of selected PI3K/Akt/mTOR-associated proteins in colonic CD45+ leukocytes. No overt toxicity was observed in healthy mice receiving this dose for 30 days.\nCONCLUSIONS AND IMPLICATIONS: Tk ameliorates DSS-induced colitis and modulates intestinal immune homeostasis, supporting further preclinical evaluation of its therapeutic potential in IBD.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.jep.2026.122786",
+        "doi_url": "https://doi.org/10.1016/j.jep.2026.122786",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43186864/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of ethnopharmacology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study evaluated trichosanthin (Tk) in dextran sulfate sodium (DSS)-induced colitis using mice. Tk reduced weight loss, disease activity, colon shortening, and histopathological damage. It decreased T-cell infiltration, restored Th17/Treg balance, enhanced tight-junction proteins, and altered gut microbiota. The 1 μg/mouse/day dose showed optimal protective effects without toxicity, indicating Tk's potential for modulating intestinal immune homeostasis in inflammatory bowel disease.\",\n  \"key_findings\": [\n    \"Tk reduced colonic T-cell infiltration and cytokine-positive CD4+ T-cell frequencies\",\n    \"Tk restored Th1: Treg balance and increased tight-junction protein expression\",\n    \"Tk altered gut microbiota composition and reduced PI3K/Akt/mTOR signaling in colonic leukocytes\"\n  ],\n  \"scientific_significance\": \"Tk demonstrates a protective effect against colitis by modulating immune cell populations and tight-junction proteins, providing mechanistic insights into intestinal immune homeostasis for inflammatory bowel disease treatment.\"\n}",
+        "parsed": {
+          "summary": "This study evaluated trichosanthin (Tk) in dextran sulfate sodium (DSS)-induced colitis using mice. Tk reduced weight loss, disease activity, colon shortening, and histopathological damage. It decreased T-cell infiltration, restored Th17/Treg balance, enhanced tight-junction proteins, and altered gut microbiota. The 1 μg/mouse/day dose showed optimal protective effects without toxicity, indicating Tk's potential for modulating intestinal immune homeostasis in inflammatory bowel disease.",
+          "key_findings": [
+            "Tk reduced colonic T-cell infiltration and cytokine-positive CD4+ T-cell frequencies",
+            "Tk restored Th1: Treg balance and increased tight-junction protein expression",
+            "Tk altered gut microbiota composition and reduced PI3K/Akt/mTOR signaling in colonic leukocytes"
+          ],
+          "scientific_significance": "Tk demonstrates a protective effect against colitis by modulating immune cell populations and tight-junction proteins, providing mechanistic insights into intestinal immune homeostasis for inflammatory bowel disease treatment."
+        },
+        "elapsed_seconds": 36.063,
+        "input_tokens": 867,
+        "output_tokens": 227,
+        "thoughts_tokens": null,
+        "total_tokens": 1094,
+        "model_eval_seconds": 23.6618,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131352",
+        "title": "A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance.",
+        "abstract": "NA: Maternal inheritance of mitochondrial DNA (mtDNA) is nearly universal among eukaryotes, yet the mechanisms that prevent paternal mtDNA inheritance remain unclear. In Drosophila and humans, mtDNA is actively eliminated during spermatogenesis, producing mature sperm whose mitochondria lack their genomes. Here, we identify Hotaru, a previously uncharacterized GIY-YIG endonuclease, as a central player in this process. Hotaru is expressed in elongated spermatids and localizes to the mitochondrial matrix. In hotaru mutants, sperm retain mtDNA and transmit paternal mtDNA to embryos. Hotaru selectively cleaves cruciform structures within the mtDNA control region, revealing that an unexpected structural feature of mtDNA serves as a molecular determinant of its destruction. By recognizing DNA structure rather than sequence motifs, this mechanism is inherently robust to the high mutation rate of mtDNA.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei0263",
+        "doi_url": "https://doi.org/10.1126/science.aei0263",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131352/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the molecular mechanism preventing paternal mitochondrial DNA inheritance in eukaryotes. Using Drosophila, researchers identified Hotaru, a GIY-YIG endonuclease, which cleaves mtDNA cruciform structures in spermatids. Mutant analysis showed sperm retain paternal mtDNA, confirming Hotaru's role in mtDNA elimination. The mechanism's structure-specific action provides robustness against mtDNA mutations.\",\n  \"key_findings\": [\n    \"Hotaru is a GIY-YIG end. that cleaves mtDNA cruciform structures in spermatids\",\n    \"hotaru mutants retain paternal mtDNA in sperm, enabling paternal mtDNA transmission\",\n    \"The mechanism targets mtDNA structure rather than sequence, ensuring robustness against mutations\"\n  ],\n  \"scientific_significance\": \"This discovery reveals a structure-selective mechanism for mtDNA elimination that operates independently of sequence, providing a universal principle for paternal mtDNA exclusion across eukaryotes.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the molecular mechanism preventing paternal mitochondrial DNA inheritance in eukaryotes. Using Drosophila, researchers identified Hotaru, a GIY-YIG endonuclease, which cleaves mtDNA cruciform structures in spermatids. Mutant analysis showed sperm retain paternal mtDNA, confirming Hotaru's role in mtDNA elimination. The mechanism's structure-specific action provides robustness against mtDNA mutations.",
+          "key_findings": [
+            "Hotaru is a GIY-YIG end. that cleaves mtDNA cruciform structures in spermatids",
+            "hotaru mutants retain paternal mtDNA in sperm, enabling paternal mtDNA transmission",
+            "The mechanism targets mtDNA structure rather than sequence, ensuring robustness against mutations"
+          ],
+          "scientific_significance": "This discovery reveals a structure-selective mechanism for mtDNA elimination that operates independently of sequence, providing a universal principle for paternal mtDNA exclusion across eukaryotes."
+        },
+        "elapsed_seconds": 25.5149,
+        "input_tokens": 616,
+        "output_tokens": 203,
+        "thoughts_tokens": null,
+        "total_tokens": 819,
+        "model_eval_seconds": 19.8327,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43126128",
+        "title": "A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk.",
+        "abstract": "NA: Proper intestinal maturation during the transition to solid food is essential for mammalian survival. Although the brain-gut axis governs adult gastrointestinal physiology, its role in coordinating early intestinal development remains unclear. Here, we show that neurons in the dorsal motor nucleus of the vagus (DMV) orchestrate postnatal intestinal maturation by instructing a pro-maturation fibroblast niche essential for epithelial maturation toward adult intestinal function. Ablating DMV neurons or impairing their development via vagal-specific deletion of Kdm6b, a histone demethylase implicated in neurodevelopmental disorders, profoundly disrupted fibroblast differentiation and subsequent epithelial maturation. Mechanistically, this DMV-driven niche remodeling depended on cholinergic signaling. Fibroblast-specific deletion of the acetylcholine receptor Chrnb1 impaired differentiation, whereas restoring acetylcholine signaling rescued fibroblast development in DMV-disrupted mice. Thus, our findings identify a DMV-fibroblast axis governing postnatal intestinal development, extending the brain-gut axis beyond physiological homeostasis to early developmental regulation and providing mechanistic insights into gastrointestinal comorbidities in neurodevelopmental disorders.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.009",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.009",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43126128/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how the brain-gut axis regulates postnatal intestinal maturation. Researchers identified that neurons in the dorsal motor nucleus of the vagus (DMV) coordinate intestinal development by instructing a pro-maturation fibroblast niche. Ablating DM. neurons or disrupting Kdm6b-mediated neurodevelopment impaired fibroblast differentiation and epithelial maturation. Cholinergic signaling was essential for this process, as fibroblast-specific Chrnb1 deletion hindered maturation while acetylcholine restoration rescued development. The findings reveal a DMV-fibroblast axis critical for early intestinal development.\",\n  \"key_findings\": [\n    \"DMV neurons orchestrate postnatal intestinal maturation by instructing a pro-maturation fibroblast niche\",\n    \"Ablating DMV neurons or impairing Kdm6b-mediated neurodevelopment disrupted fibroblast differentiation and epithelial maturation\",\n    \"Cholinergic signaling via Chrnb1 is essential for fibroblast development, with acetylcholine restoration rescuing maturation\"\n  ],\n  \"scientific_significance\": \"This work establishes a brain-gut axis mechanism governing early intestinal development, extending its role beyond adult physiological homeostasis to include neurodevelopmental regulation of gastrointestinal maturation.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how the brain-gut axis regulates postnatal intestinal maturation. Researchers identified that neurons in the dorsal motor nucleus of the vagus (DMV) coordinate intestinal development by instructing a pro-maturation fibroblast niche. Ablating DM. neurons or disrupting Kdm6b-mediated neurodevelopment impaired fibroblast differentiation and epithelial maturation. Cholinergic signaling was essential for this process, as fibroblast-specific Chrnb1 deletion hindered maturation while acetylcholine restoration rescued development. The findings reveal a DMV-fibroblast axis critical for early intestinal development.",
+          "key_findings": [
+            "DMV neurons orchestrate postnatal intestinal maturation by instructing a pro-maturation fibroblast niche",
+            "Ablating DMV neurons or impairing Kdm6b-mediated neurodevelopment disrupted fibroblast differentiation and epithelial maturation",
+            "Cholinergic signaling via Chrnb1 is essential for fibroblast development, with acetylcholine restoration rescuing maturation"
+          ],
+          "scientific_significance": "This work establishes a brain-gut axis mechanism governing early intestinal development, extending its role beyond adult physiological homeostasis to include neurodevelopmental regulation of gastrointestinal maturation."
+        },
+        "elapsed_seconds": 33.6459,
+        "input_tokens": 684,
+        "output_tokens": 265,
+        "thoughts_tokens": null,
+        "total_tokens": 949,
+        "model_eval_seconds": 26.1257,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43187252",
+        "title": "Pregnancy, Microbes, and Immunity: How Maternal Infections Affect the Risk of Atopic Diseases and Fetal Immunomodulation.",
+        "abstract": "NA: Maternal microbial exposures during pregnancy can alter fetal immune development and influence long-term susceptibility to atopic diseases, including asthma, eczema, and food allergy. The effects of bacterial, viral, and parasitic exposures are heterogeneous and appear to depend on the timing, intensity, and nature of the maternal immune response. Maternal infections and microbial dysbiosis may promote fetal immune dysregulation through transplacental cytokine signaling, altered T-helper and regulatory T-cell responses, and microbiome-derived metabolites. While exposures associated with sustained intrauterine inflammation, including urinary tract infections and chorioamnionitis, have been linked to an increased risk of asthma and other atopic disorders in offspring, select microbial exposures and helminth infections may promote immune tolerance and confer protection against allergic disease. The maternal microbiome may further influence fetal immune programming, with specific bacterial taxa and microbial metabolites implicated in the development of regulatory immune phenotypes. Antibiotic exposure during pregnancy adds additional complexity by disrupting maternal microbial communities and potentially modifying immune development in the offspring. This review examines the immunologic mechanisms linking maternal microbial exposures to fetal immune programming and subsequent atopic disease risk. Greater understanding of these maternal-fetal immune interactions may identify modifiable prenatal exposures and inform strategies to reduce the burden of allergic disease across generations.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1111/aji.70352",
+        "doi_url": "https://doi.org/10.1111/aji.70352",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43187252/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "American journal of reproductive immunology (New York, N.Y. : 1989)",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates how maternal infections and microbial exposures during pregnancy impact fetal immune development and atopic disease risk. It examines mechanisms like transplacental cytokine signaling, T-cell modulation, and microbial metabolites. Findings indicate that certain infections and microbial dysbiosis may increase asthma and eczema risk, while others promote immune tolerance. The study highlights the role of maternal microbiome composition and antibiotic use in shaping offspring immune responses.\",\n  \"key_findings\": [\n    \"Maternal infections and microbial dysbiosis can increase offspring risk of asthma and eczema\",\n    \"Specific infections and helminth exposures may induce immune tolerance and reduce allergic disease risk\",\n    \"Maternal microbiome composition and antibiotic use during pregnancy influence fetal immune programming\"\n  ],\n  \"scientific_significance\": \"This review elucidates critical immunologic pathways by which prenatal microbial exposures modulate fetal immune development, providing insights for potential interventions to reduce atopic disease prevalence.\"\n}",
+        "parsed": {
+          "summary": "This review investigates how maternal infections and microbial exposures during pregnancy impact fetal immune development and atopic disease risk. It examines mechanisms like transplacental cytokine signaling, T-cell modulation, and microbial metabolites. Findings indicate that certain infections and microbial dysbiosis may increase asthma and eczema risk, while others promote immune tolerance. The study highlights the role of maternal microbiome composition and antibiotic use in shaping offspring immune responses.",
+          "key_findings": [
+            "Maternal infections and microbial dysbiosis can increase offspring risk of asthma and eczema",
+            "Specific infections and helminth exposures may induce immune tolerance and reduce allergic disease risk",
+            "Maternal microbiome composition and antibiotic use during pregnancy influence fetal immune programming"
+          ],
+          "scientific_significance": "This review elucidates critical immunologic pathways by which prenatal microbial exposures modulate fetal immune development, providing insights for potential interventions to reduce atopic disease prevalence."
+        },
+        "elapsed_seconds": 28.525,
+        "input_tokens": 730,
+        "output_tokens": 199,
+        "thoughts_tokens": null,
+        "total_tokens": 929,
+        "model_eval_seconds": 19.7761,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131354",
+        "title": "Electronic DNA functions in electrochemical transistors.",
+        "abstract": "NA: DNA sequences offer exceptional density and parallelism for data storage and computation. Inspired by biochemical DNA logic, we report a hardware platform monolithically integrating three-dimensional organic electrochemical transistor (OECT) arrays for electronic DNA (eDNA) base encoding, storage, arithmetic, and cryptography. Two polymeric organic mixed ionic-electronic conductors (OMIECs, gDPP-EDOT and gDPP-g2T) embedded in OECT arrays enable precise binary-to-nucleotide mapping across four eDNA bases, achieving 100% encoding accuracy, reproducible readout, environmental stability, mechanical ductility, and record-high integration density. For secure communication, stochastic OMIEC localizations through Gaussian kernels are formed from trilayer stochastic OECT arrays with high uniformity, ideal Hamming distances, National Institute of Standards and Technology-compliant randomness, and resistance to machine learning attacks. As proof of concept, we demonstrated neural signal compression, encryption, and decryption using eDNA language. This scalable, bioinspired platform establishes a new paradigm for secure information interaction.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aef6372",
+        "doi_url": "https://doi.org/10.1126/science.aef6372",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131354/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates electronic DNA (eDNA) for secure information processing using electrochemical transistors. Researchers integrated three-dimensional organic electrochemical transistor (OECT) arrays with two polymeric conductors to encode, store, and process DNA bases with 100% accuracy. The platform achieved environmental stability, mechanical flexibility, and high integration density while enabling encryption and neural signal compression through stochastic localization techniques. The work establishes a bioinspired approach for secure information systems.\",\n  \"key_findings\": [\n    \"100% encoding accuracy of four DNA bases using OECT arrays\",\n    \"Environmental stability and mechanical ductility of eDNA platforms\",\n    \"Secure communication via stochastic OMIEC localization with NIST-compliant randomness\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a scalable bioinspired platform for secure information processing using electronic DNA, advancing the integration of biological principles with electronic systems for high-density, stable data operations.\"\n}",
+        "parsed": {
+          "summary": "This study investigates electronic DNA (eDNA) for secure information processing using electrochemical transistors. Researchers integrated three-dimensional organic electrochemical transistor (OECT) arrays with two polymeric conductors to encode, store, and process DNA bases with 100% accuracy. The platform achieved environmental stability, mechanical flexibility, and high integration density while enabling encryption and neural signal compression through stochastic localization techniques. The work establishes a bioinspired approach for secure information systems.",
+          "key_findings": [
+            "100% encoding accuracy of four DNA bases using OECT arrays",
+            "Environmental stability and mechanical ductility of eDNA platforms",
+            "Secure communication via stochastic OMIEC localization with NIST-compliant randomness"
+          ],
+          "scientific_significance": "This work demonstrates a scalable bioinspired platform for secure information processing using electronic DNA, advancing the integration of biological principles with electronic systems for high-density, stable data operations."
+        },
+        "elapsed_seconds": 25.3177,
+        "input_tokens": 649,
+        "output_tokens": 199,
+        "thoughts_tokens": null,
+        "total_tokens": 848,
+        "model_eval_seconds": 18.7789,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43126129",
+        "title": "Structural basis for broad recognition specificity of an Arabidopsis immune receptor.",
+        "abstract": "NA: Plant nucleotide-binding leucine-rich repeat (NLR) immune receptors recognize specific pathogen effectors and activate defense responses. The Arabidopsis NLR WRR4A (white rust resistance 4) defies this paradigm by recognizing multiple sequence-divergent effectors from Albugo candida, conferring resistance to multiple pathogen races. Despite minimal sequence similarity, these effectors share a conserved N-terminal ferredoxin-like fold. Cryo-electron microscopy (cryo-EM) structures of WRR4A resistosomes assembled with two sequence-distinct effectors, together with AlphaFold modeling and functional analyses, reveal a backbone-based recognition mechanism: WRR4A engages structurally conserved backbone features of the effectors in a mostly side-chain-independent manner, enabling recognition of diverse effectors with similar structures. These insights guided the successful engineering of WRR4A with altered recognition specificity. In addition, analysis of the monomeric WRR4A resting state supports a distinct domain arrangement characteristic of C-terminal jelly roll/Ig-like domain (C-JID)-containing Toll/interleukin-1 receptor/resistance protein (TIR)-NLRs and informs their activation mechanism. This work provides insights into NLR-mediated broad-spectrum recognition and the potential for structure-informed engineering of improved crop resistance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.005",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.005",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43126129/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how the Arabidopsis NLR receptor WRR4A recognizes multiple divergent pathogen effectors from Albugo candida despite minimal sequence similarity. Using cryo-EM structures, AlphaFold modeling, and functional analyses, the research reveals a backbone-centric recognition mechanism that operates largely independently of side chains. The findings demonstrate WRR4A's ability to engage conserved structural features of effectors, enabling broad recognition specificity and informing engineering strategies for enhanced crop resistance.\",\n  \"key_findings\": [\n    \"WRR4A recognizes multiple sequence-divergent effectors from Albugo candida with minimal sequence similarity\",\n    \"Recognition relies on conserved backbone features of effectors rather than side-chain interactions\",\n    \"Structural insights enabled engineering of WRR4A with altered recognition specificity\"\n  ],\n  \"scientific_significance\": \"This work elucidates a backbone-based recognition mechanism in NLR immune receptors, advancing understanding of how broad-spectrum pathogen recognition can be achieved through structural conservation despite sequence divergence.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how the Arabidopsis NLR receptor WRR4A recognizes multiple divergent pathogen effectors from Albugo candida despite minimal sequence similarity. Using cryo-EM structures, AlphaFold modeling, and functional analyses, the research reveals a backbone-centric recognition mechanism that operates largely independently of side chains. The findings demonstrate WRR4A's ability to engage conserved structural features of effectors, enabling broad recognition specificity and informing engineering strategies for enhanced crop resistance.",
+          "key_findings": [
+            "WRR4A recognizes multiple sequence-divergent effectors from Albugo candida with minimal sequence similarity",
+            "Recognition relies on conserved backbone features of effectors rather than side-chain interactions",
+            "Structural insights enabled engineering of WRR4A with altered recognition specificity"
+          ],
+          "scientific_significance": "This work elucidates a backbone-based recognition mechanism in NLR immune receptors, advancing understanding of how broad-spectrum pathogen recognition can be achieved through structural conservation despite sequence divergence."
+        },
+        "elapsed_seconds": 28.705,
+        "input_tokens": 707,
+        "output_tokens": 216,
+        "thoughts_tokens": null,
+        "total_tokens": 923,
+        "model_eval_seconds": 20.7199,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43187267",
+        "title": "Immuno-Engineered Nanoparticles Derived From Phosphorus Dendrimers for Multi-Targeted Anti-Inflammatory Intervention of Type 1 Diabetes.",
+        "abstract": "NA: Excessive inflammation and autoreactive T-cell activation exacerbate immune-mediated attacks on pancreatic β-cells, contributing to type 1 diabetes (T1D). Targeting both inflammatory injury and dysregulated T-cell responses may provide an effective therapeutic strategy. Here, we report an immuno-engineered nanoparticle (NP) system based on phosphorus dendrimers complexed with superoxide dismutase, subsequently loaded with manganese carbonyl (MnCO) and camouflaged with programmed death ligand 1-overexpressing macrophage membranes (PRM). Integrating inflammation-targeting, antioxidant, and anti-inflammatory properties derived from the three active components of dendrimer, enzyme, and MnCO, the engineered NPs (for short, ASM@PRM) scavenge reactive oxygen species, promote M2-like macrophage polarization, and mitigate β-cell mitochondrial dysfunction and apoptosis. PRM-mediated immunomodulation further attenuates excessive T-cell activation. In streptozotocin-induced T1D mice, ASM@PRM NPs alleviate pancreatic injury, increase serum insulin levels, and ameliorate hyperglycemia. In the spontaneous autoimmune nonobese diabetic mouse model, NPs reduce the proportions of IFN-γ+ CD4+ and granzyme B+CD8+ effector T cells while increasing regulatory T cells, consistent with a more tolerogenic immune microenvironment. Glycemic improvements persist after treatment withdrawal, supporting a biomimetic strategy integrating β-cell protection with immune regulation for T1D therapy. The developed immuno-engineered biomimetic NP approach may offer an advanced therapeutic strategy for treating other autoimmune diseases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/adma.202516125",
+        "doi_url": "https://doi.org/10.1002/adma.202516125",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43187267/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Advanced materials (Deerfield Beach, Fla.)",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated immuno-engineered nanoparticles for multi-targeted anti-inflammatory intervention in type 1 diabetes (T1D). The researchers designed phosphorus dendrimer-based nanoparticles complexed with superoxide dismutase, loaded with manganese carbonyl, and camouflaged with programmed death ligand 1-overexpressing macrophage membranes. In T1D mouse models, these nanoparticles reduced pancreatic injury, improved insulin levels, and suppressed pathogenic T-cell responses while promoting regulatory T cells and mitigating β-cell apoptosis.\",\n  \"key_findings\": [\n    \"ASM@PRM nanoparticles reduced pancreatic injury and hyperglycemia in streptozotocin-induced T1D mice\",\n    \"NPs decreased IFN-γ+ CD4+ and granzyme B+ CD8+ effector T cells while increasing regulatory T cells in nonobese diabetic mice\",\n    \"Glycemic improvements persisted after treatment withdrawal, indicating long-term immune regulation\"\n  ],\n  \"scientific_significance\": \"This biomimetic nanoparticle strategy integrates β-cell protection with immune modulation, offering a potential therapeutic approach for autoimmune diseases beyond T1D.\"\n}",
+        "parsed": {
+          "summary": "This study investigated immuno-engineered nanoparticles for multi-targeted anti-inflammatory intervention in type 1 diabetes (T1D). The researchers designed phosphorus dendrimer-based nanoparticles complexed with superoxide dismutase, loaded with manganese carbonyl, and camouflaged with programmed death ligand 1-overexpressing macrophage membranes. In T1D mouse models, these nanoparticles reduced pancreatic injury, improved insulin levels, and suppressed pathogenic T-cell responses while promoting regulatory T cells and mitigating β-cell apoptosis.",
+          "key_findings": [
+            "ASM@PRM nanoparticles reduced pancreatic injury and hyperglycemia in streptozotocin-induced T1D mice",
+            "NPs decreased IFN-γ+ CD4+ and granzyme B+ CD8+ effector T cells while increasing regulatory T cells in nonobese diabetic mice",
+            "Glycemic improvements persisted after treatment withdrawal, indicating long-term immune regulation"
+          ],
+          "scientific_significance": "This biomimetic nanoparticle strategy integrates β-cell protection with immune modulation, offering a potential therapeutic approach for autoimmune diseases beyond T1D."
+        },
+        "elapsed_seconds": 34.6466,
+        "input_tokens": 800,
+        "output_tokens": 242,
+        "thoughts_tokens": null,
+        "total_tokens": 1042,
+        "model_eval_seconds": 23.9196,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
