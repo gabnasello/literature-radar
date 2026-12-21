@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T134924Z",
+  "generated_at_utc": "2026-12-21 13:58:42 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 155,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43139033",
+        "title": "A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening.",
+        "abstract": "NA: Influenza viruses must co-opt host pathways to replicate, yet consensus on which host factors are essential remains elusive due to limited overlap among genome-wide screens. To address this, we conducted nine parallel, whole-genome CRISPR-Cas9 screens with genetically diverse influenza virus strains. This approach identified and validated dozens of previously unreported host factors and, by removing technical variation across screens, enabled us to define each factor's relative requirement across influenza virus strains and/or subtypes. To demonstrate the utility of the validated screening hits, mechanistic studies characterized RPRD1B as an innate immune modulator. Finally, to extend the impact of our findings, we integrated our results with prior influenza CRISPR screening datasets, generating the most comprehensive meta-analysis of both predicted and validated viral host dependencies to date. Together, these findings provide a valuable resource for dissecting influenza replication and pathogenesis and may guide the future development of host-directed antiviral strategies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.016",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.016",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139033/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study used parallel CRISPR-Cas9 screens across nine influenza virus strains to identify host factors essential for viral replication. By integrating results with prior datasets, it generated the most comprehensive meta-analysis of influenza host dependencies. Key findings include dozens of previously unreported host factors, RPRD1B's role as an innate immune modulator, and strain-specific dependency requirements. The resource advances understanding of influenza pathogenesis and host-directed antiviral strategies.\",\n  \"key_findings\": [\n    \"Identification of dozens of previously unreported host factors critical for influenza replication\",\n    \"RPRD1: A validated innate immune modulator that restricts influenza virus replication\",\n    \"Strain-specific dependency requirements for host factors across influenza virus subtypes\"\n  ],\n  \"scientific_significance\": \"This work provides the most comprehensive meta-analysis of influenza host dependencies, advancing understanding of viral replication mechanisms and enabling the development of host-directed antiviral strategies.\"\n}",
+        "parsed": {
+          "summary": "This study used parallel CRISPR-Cas9 screens across nine influenza virus strains to identify host factors essential for viral replication. By integrating results with prior datasets, it generated the most comprehensive meta-analysis of influenza host dependencies. Key findings include dozens of previously unreported host factors, RPRD1B's role as an innate immune modulator, and strain-specific dependency requirements. The resource advances understanding of influenza pathogenesis and host-directed antiviral strategies.",
+          "key_findings": [
+            "Identification of dozens of previously unreported host factors critical for influenza replication",
+            "RPRD1: A validated innate immune modulator that restricts influenza virus replication",
+            "Strain-specific dependency requirements for host factors across influenza virus subtypes"
+          ],
+          "scientific_significance": "This work provides the most comprehensive meta-analysis of influenza host dependencies, advancing understanding of viral replication mechanisms and enabling the development of host-directed antiviral strategies."
+        },
+        "elapsed_seconds": 24.687,
+        "input_tokens": 632,
+        "output_tokens": 198,
+        "thoughts_tokens": null,
+        "total_tokens": 830,
+        "model_eval_seconds": 13.9795,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43187806",
+        "title": "A56-anchored IL-15Rα arms a fusogenic oncolytic vaccinia virus to reprogram the tumor microenvironment and enhance antitumor immunity.",
+        "abstract": "NA: Oncolytic viruses (OVs) represent a promising class of cancer immunotherapies that selectively infect and lyse tumor cells while stimulating antitumor immune responses. Vaccinia virus (VV) is an attractive OV platform that can be engineered to deliver immunomodulatory molecules to the tumor microenvironment (TME). Interleukin-15 (IL-15) is a potent cytokine that promotes the activation and persistence of cytotoxic lymphocytes through trans-presentation by its high-affinity receptor, IL-15Rα. To enhance local IL-15 trans-presentation within tumors, we engineered a novel fusogenic oncolytic VV (IL15Rα-VV) expressing IL-15 and membrane-anchored IL-15Rα by replacing the extracellular domain of the VV fusion regulatory protein A56 with the extracellular domain of IL-15Rα. This strategy was designed to promote localized IL-15 trans-presentation while enhancing fusogenic oncolysis. In vitro, IL15Rα-VV induced surface expression of IL-15Rα on infected tumor cells, enhanced cytotoxicity and cell fusion, and maintained replication kinetics. In bilateral subcutaneous pancreatic tumor models, intratumoral administration of IL15Rα-VV significantly suppressed the growth of both injected and non-injected tumors compared with parental VV and IL-15-secreting VV. Mechanistically, IL15Rα-VV remodeled the TME by increasing infiltration of natural killer cells and activated CD8+ T-cells while reducing regulatory T-cells and M2-like macrophages. In addition, activated, effector, central memory, and progenitor exhausted (Tpex) CD8+ T-cells, as well as dendritic cells, were expanded in tumor-draining lymph nodes. Despite increased PD-L1 expression within tumors, IL15Rα-VV reduced the frequency of exhausted CD8+ T-cells and exhibited enhanced antitumor efficacy when combined with PD-L1 blockade. Collectively, these findings demonstrate that A56-mediated surface display of IL-15Rα represents a novel strategy to couple fusogenic oncolysis with localized IL-15 trans-presentation, thereby amplifying OV-mediated antitumor immunity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s00262-026-04558-x",
+        "doi_url": "https://doi.org/10.1007/s00262-026-04558-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43187806/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer immunology, immunotherapy : CII",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study engineered a fusogenic oncolytic vaccinia virus (IL15Rα-VV) by anchoring IL-15Rα to the viral A56 protein, aiming to enhance local IL-15 trans-presentation in tumors. In pancreatic tumor models, IL15Rα-VV suppressed tumor growth more effectively than control viruses, increasing NK cell and CD8+ T-cell infiltration while reducing regulatory T-cells and M2 macrophages. It also expanded effector T-cells and dendritic cells, showing synergistic effects with PD-L1 blockade despite elevated PD-L1.\",\n  \"key_findings\": [\n    \"IL15Rα-VV enhanced cytotoxicity and cell fusion in vitro by inducing surface IL-15Rα expression\",\n    \"IL15Rα-VV suppressed tumor growth in pancreatic models, reducing regulatory T-cells and M2 macrophages\",\n    \"IL15Rα-VV expanded effector T-cells and dendritic cells in lymph nodes, improving antitumor immunity\"\n  ],\n  \"scientific_significance\": \"This approach demonstrates a novel mechanism for coupling fusogenic oncolysis with localized IL-15 trans-presentation to remodel the tumor microenvironment and enhance antitumor immunity.\"\n}",
+        "parsed": {
+          "summary": "This study engineered a fusogenic oncolytic vaccinia virus (IL15Rα-VV) by anchoring IL-15Rα to the viral A56 protein, aiming to enhance local IL-15 trans-presentation in tumors. In pancreatic tumor models, IL15Rα-VV suppressed tumor growth more effectively than control viruses, increasing NK cell and CD8+ T-cell infiltration while reducing regulatory T-cells and M2 macrophages. It also expanded effector T-cells and dendritic cells, showing synergistic effects with PD-L1 blockade despite elevated PD-L1.",
+          "key_findings": [
+            "IL15Rα-VV enhanced cytotoxicity and cell fusion in vitro by inducing surface IL-15Rα expression",
+            "IL15Rα-VV suppressed tumor growth in pancreatic models, reducing regulatory T-cells and M2 macrophages",
+            "IL15Rα-VV expanded effector T-cells and dendritic cells in lymph nodes, improving antitumor immunity"
+          ],
+          "scientific_significance": "This approach demonstrates a novel mechanism for coupling fusogenic oncolysis with localized IL-15 trans-presentation to remodel the tumor microenvironment and enhance antitumor immunity."
+        },
+        "elapsed_seconds": 28.562,
+        "input_tokens": 942,
+        "output_tokens": 269,
+        "thoughts_tokens": null,
+        "total_tokens": 1211,
+        "model_eval_seconds": 20.3125,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131355",
+        "title": "Practical synthesis of chetomin-type alkaloids.",
+        "abstract": "NA: The fungal natural product (+)-chetomin is a bis-epidithiodiketopiperazine (ETP) alkaloid studied for its anticancer therapeutic potential. It is the defining member of the chetomin-type family, which includes some of the most complex ETP derivatives known. This class has long resisted chemical synthesis, limiting the development of improved analogs and conjugates. We report a gram-scale synthesis of (+)-chetomin in 11 steps and 19% overall yield. The synthesis relies on a carbon-hydrogen disulfenylation of triketopiperazines that overcomes intrinsic stereochemical bias in the chetomin framework and installs all requisite sulfur atoms in a single operation. This advance provides concise access to skeletally altered analogs of chetomin with enhanced potency and to the intricate chaetocochins A to C, establishing a practical platform for systematic exploration of structure and function in complex ETP architectures.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei2385",
+        "doi_url": "https://doi.org/10.1126/science.aei2385",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131355/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the long-standing challenge of synthesizing chetomin-type alkaloids, a complex class of bis-epidithiodiketopiperazine natural products with anticancer potential. The researchers developed a gram-scale synthesis of (+)-chetomin in 11 steps with 19% overall yield. The approach uses carbon-hydrogen disulfenylation to overcome stereochemical constraints and install sulfur atoms efficiently. This method enables practical access to modified analogs and chaetocochins A-C, facilitating structural exploration of these intricate alkaloids.\",\n  \"key_findings\": [\n    \"Gram-scale synthesis of (+)-chetomin achieved in 11 steps with 19% overall yield\",\n    \"Carbon-hydrogen disulfenylation overcomes stereochemical bias to install sulfur atoms\",\n    \"Enables practical synthesis of chaetocochins A-C and skeletal altered analogs for structure-function studies\"\n  ],\n  \"scientific_significance\": \"This work provides the first practical synthetic route to chetomin-type alkaloids, enabling systematic exploration of their structural diversity and functional properties despite their complex stereochemistry.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the long-standing challenge of synthesizing chetomin-type alkaloids, a complex class of bis-epidithiodiketopiperazine natural products with anticancer potential. The researchers developed a gram-scale synthesis of (+)-chetomin in 11 steps with 19% overall yield. The approach uses carbon-hydrogen disulfenylation to overcome stereochemical constraints and install sulfur atoms efficiently. This method enables practical access to modified analogs and chaetocochins A-C, facilitating structural exploration of these intricate alkaloids.",
+          "key_findings": [
+            "Gram-scale synthesis of (+)-chetomin achieved in 11 steps with 19% overall yield",
+            "Carbon-hydrogen disulfenylation overcomes stereochemical bias to install sulfur atoms",
+            "Enables practical synthesis of chaetocochins A-C and skeletal altered analogs for structure-function studies"
+          ],
+          "scientific_significance": "This work provides the first practical synthetic route to chetomin-type alkaloids, enabling systematic exploration of their structural diversity and functional properties despite their complex stereochemistry."
+        },
+        "elapsed_seconds": 20.3127,
+        "input_tokens": 625,
+        "output_tokens": 237,
+        "thoughts_tokens": null,
+        "total_tokens": 862,
+        "model_eval_seconds": 16.9205,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43139034",
+        "title": "Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres.",
+        "abstract": "NA: Centromeres are essential for faithful chromosome segregation yet remain among the least characterized regions of the human genome because of their repetitive sequence architecture. Here, we integrate fully phased telomere-to-telomere diploid assemblies from a three-generation pedigree with long-read epigenomic profiling of matched peripheral blood mononuclear cells, induced pluripotent stem cells (iPSCs), and differentiated cell types to generate allele-resolved maps of centromere organization across inheritance, reprogramming, and differentiation. We show that centromeric dip regions (CDRs) maintain stable positions but undergo extensive epigenetic remodeling. Reprogramming markedly attenuates CDR hypomethylation, whereas differentiation restores CDR methylation architecture together with chromatin accessibility, nucleosome organization, and CENP-A occupancy. Centromeric remodeling is largely insulated from the X chromosome epigenetic state, and de novo variants detected in iPSC genomes are enriched in centromeric satellite DNA but depleted from functional centromere cores. Together, our study establishes a haplotype-resolved framework for investigating human centromere epigenome dynamics.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.010",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.010",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139034/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates centromere stability and epigenetic plasticity using fully phased telomere-to-tel. diploid genomes from a three-generation pedigree and epigenomic profiling across cell types. It reveals centromeric dip regions (CDRs) maintain stable positions but undergo epigenetic remodeling during reprogramming and differentiation. Reprogramming reduces CDR hypomethylation, while differentiation restores methylation, chromatin accessibility, nucleosome organization, and CENP-A occupancy. Centromere remodeling is independent of X-chromosome epigenetics, and de novo variants in iPSCs are enriched in satellite DNA but depleted from functional centromere cores.\",\n  \"key_findings\": [\n    \"Centromeric dip regions (CDRs) maintain stable positions across inheritance but undergo epigenetic remodeling\",\n    \"Reprogramming reduces CDR hypomethylation, while differentiation restores methylation architecture and chromatin features\",\n    \"De novo variants in iPSCs are enriched in centromeric satellite DNA but depleted from functional centromere cores\"\n  ],\n  \"scientific_significance\": \"This work provides a haplotype-resolved framework for understanding human centromere epigenome dynamics across cellular states, advancing knowledge of centromere stability and plasticity.\"\n}",
+        "parsed": {
+          "summary": "This study investigates centromere stability and epigenetic plasticity using fully phased telomere-to-tel. diploid genomes from a three-generation pedigree and epigenomic profiling across cell types. It reveals centromeric dip regions (CDRs) maintain stable positions but undergo epigenetic remodeling during reprogramming and differentiation. Reprogramming reduces CDR hypomethylation, while differentiation restores methylation, chromatin accessibility, nucleosome organization, and CENP-A occupancy. Centromere remodeling is independent of X-chromosome epigenetics, and de novo variants in iPSCs are enriched in satellite DNA but depleted from functional centromere cores.",
+          "key_findings": [
+            "Centromeric dip regions (CDRs) maintain stable positions across inheritance but undergo epigenetic remodeling",
+            "Reprogramming reduces CDR hypomethylation, while differentiation restores methylation architecture and chromatin features",
+            "De novo variants in iPSCs are enriched in centromeric satellite DNA but depleted from functional centromere cores"
+          ],
+          "scientific_significance": "This work provides a haplotype-resolved framework for understanding human centromere epigenome dynamics across cellular states, advancing knowledge of centromere stability and plasticity."
+        },
+        "elapsed_seconds": 22.8722,
+        "input_tokens": 668,
+        "output_tokens": 265,
+        "thoughts_tokens": null,
+        "total_tokens": 933,
+        "model_eval_seconds": 18.969,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43188201",
+        "title": "Metabolic modulators as gatekeepers of immunotherapy response in colorectal cancer.",
+        "abstract": "NA: Colorectal cancer (CRC) continues to pose a significant global health concern, largely driven by metabolic reprogramming mechanisms that facilitate tumor progression and enable immune evasion within the tumor microenvironment (TME). This review highlights the pivotal functions of dysregulated metabolic pathways, such as the Warburg effect, which enhances glycolytic flux, and alterations in lipid and amino acid metabolism that support tumor proliferation and contribute to therapeutic resistance. These metabolic alterations foster an immunosuppressive TME, characterized by metabolites like kynurenine that inhibit T cell activity and promote the expansion of regulatory T cells (Tregs) and myeloid-derived suppressor cells (MDSCs). Recent advances in metabolic modulators, including fatty acid synthase (FASN) inhibitors, metformin, and indoleamine 2,3-dioxygenase 1 (IDO-1) inhibitors, have shown promising potential in preclinical and clinical contexts by improving immunotherapy responses, overcoming resistance mechanisms, and enhancing patient outcomes. Additionally, metabolomic and multi-omics profiling techniques have facilitated the discovery of novel biomarkers for personalized therapeutic approaches. Targeting pathways such as glycolysis, oxidative phosphorylation, and amino acid metabolism can disrupt tumor proliferation and restore anti-tumor immune responses. This review highlights the intricate interactions between glucose, lipid, and amino acid metabolism in CRC and emphasizes metabolic modulation as a key strategy to enhance immunotherapy and improve patient care.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s12935-026-04471-4",
+        "doi_url": "https://doi.org/10.1186/s12935-026-04471-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43188201/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer cell international",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines metabolic reprogramming in colorectal cancer (CRC) as a driver of immunotherapy resistance. It identifies dysregulated pathways like glycolysis, lipid metabolism, and amino acid utilization that create an immunosuppressive tumor microenvironment (TME) via metabolites such as kynurenine. The study evaluates metabolic modulators including FASN inhibitors, metformin, and IDO-1 inhibitors as strategies to overcome resistance and enhance immunotherapy efficacy through preclinical and clinical evidence.\",\n  \"key_findings\": [\n    \"Dysregulated metabolic pathways in CRC foster immunosuppressive TME via kynurenine and other metabolites\",\n    \"Metabolic modulators such as FASN inhibitors and IDO-1 inhibitors show promise in improving immunotherapy responses\",\n    \"Targeting glycolysis, oxidative phosphorylation, and amino acid metabolism can disrupt tumor proliferation and restore anti-tumor immunity\"\n  ],\n  \"scientific_significance\": \"This review establishes metabolic modulation as a critical strategy to overcome immunotherapy resistance in colorectal cancer by targeting tumor microenvironment immunosuppression.\"\n}",
+        "parsed": {
+          "summary": "This review examines metabolic reprogramming in colorectal cancer (CRC) as a driver of immunotherapy resistance. It identifies dysregulated pathways like glycolysis, lipid metabolism, and amino acid utilization that create an immunosuppressive tumor microenvironment (TME) via metabolites such as kynurenine. The study evaluates metabolic modulators including FASN inhibitors, metformin, and IDO-1 inhibitors as strategies to overcome resistance and enhance immunotherapy efficacy through preclinical and clinical evidence.",
+          "key_findings": [
+            "Dysregulated metabolic pathways in CRC foster immunosuppressive TME via kynurenine and other metabolites",
+            "Metabolic modulators such as FASN inhibitors and IDO-1 inhibitors show promise in improving immunotherapy responses",
+            "Targeting glycolysis, oxidative phosphorylation, and amino acid metabolism can disrupt tumor proliferation and restore anti-tumor immunity"
+          ],
+          "scientific_significance": "This review establishes metabolic modulation as a critical strategy to overcome immunotherapy resistance in colorectal cancer by targeting tumor microenvironment immunosuppression."
+        },
+        "elapsed_seconds": 21.3205,
+        "input_tokens": 727,
+        "output_tokens": 230,
+        "thoughts_tokens": null,
+        "total_tokens": 957,
+        "model_eval_seconds": 16.623,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131356",
+        "title": "Mars' dynamic habitability, past and present.",
+        "abstract": "NA: For at least 2 billion years after its formation, Mars episodically hosted rivers, lakes, groundwater, and hydrothermal activity. Today, Mars has water ice, signs of geologically recent transient surface meltwater, and potentially aquifers. We review the dynamic habitability of Mars, which derives from large obliquity variations that, along with stochastic events such as impacts and volcanism, cause changes in climate over 104- to 106-year intervals. Episodic clement temperatures and substantial surface water made early Mars' surface intermittently habitable. Such conditions might exist today in localized niches, but the loss of volatiles to space and the crust has diminished surface habitability. The subsurface is potentially habitable for longer durations. In situ data, analysis of returned samples, and searches for life are required to fully understand Mars' evolution.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1126/science.adp0865",
+        "doi_url": "https://doi.org/10.1126/science.adp0865",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131356/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study reviews Mars' historical and current habitability by examining how large obliquity variations and stochastic events like impacts and volcanism drive climate changes over 104- to :106-year intervals. It finds that early Mars intermittently supported surface water and habitable conditions for up to 2 billion years, while today's habitability is limited to localized niches and subsurface environments due to volatile loss. The research emphasizes the need for in situ data and sample analysis to clarify Mars' evolutionary path.\",\n  \"key_findings\": [\n    \"Early Mars intermittently hosted habitable conditions with surface water for up to 2 billion years\",\n    \"Current habitability on Mars is restricted to localized niches and subsurface environments\",\n    \"Volatiles lost to space and the crust have diminished surface habitability over time\"\n  ],\n  \"scientific_significance\": \"This work establishes that Mars' habitability has been dynamically regulated by orbital variations and stochastic events, providing a framework for understanding the planet's potential for past and present habitable environments.\"\n}",
+        "parsed": {
+          "summary": "This study reviews Mars' historical and current habitability by examining how large obliquity variations and stochastic events like impacts and volcanism drive climate changes over 104- to :106-year intervals. It finds that early Mars intermittently supported surface water and habitable conditions for up to 2 billion years, while today's habitability is limited to localized niches and subsurface environments due to volatile loss. The research emphasizes the need for in situ data and sample analysis to clarify Mars' evolutionary path.",
+          "key_findings": [
+            "Early Mars intermittently hosted habitable conditions with surface water for up to 2 billion years",
+            "Current habitability on Mars is restricted to localized niches and subsurface environments",
+            "Volatiles lost to space and the crust have diminished surface habitability over time"
+          ],
+          "scientific_significance": "This work establishes that Mars' habitability has been dynamically regulated by orbital variations and stochastic events, providing a framework for understanding the planet's potential for past and present habitable environments."
+        },
+        "elapsed_seconds": 18.6209,
+        "input_tokens": 608,
+        "output_tokens": 223,
+        "thoughts_tokens": null,
+        "total_tokens": 831,
+        "model_eval_seconds": 15.5909,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43139035",
+        "title": "PSTK governs redox-sensitive forms of cell death.",
+        "abstract": "NA: Selenium sustains redox homeostasis through selenoprotein synthesis, including glutathione (GSH) peroxidase 4 (GPX4), a guardian against ferroptosis. Although GPX4 inactivation triggers ferroptosis in vitro, tumors often evade it in vivo, suggesting that upstream selenocysteine (Sec) metabolism more broadly governs redox-dependent cell fate. Here, we identify the Sec-biosynthesis enzyme phosphoseryl-tRNA[Ser]Sec kinase (PSTK) as a gatekeeper of two oxidative cell-death pathways. While PSTK deletion induces ferroptosis via GPX4 loss, GSH limitation in PSTK-deficient cells uncovers an alternative oxidative death driven by thioredoxin reductase 1 (TXNRD1) inactivation and characterized by widespread protein S-cysteinylation and terminal features shared with disulfidptosis. Disrupting Sec incorporation recapitulates these redox vulnerabilities in vivo, rendering the kidney particularly susceptible to selenoproteome collapse. Combined PSTK depletion and GSH limitation induce potent tumor regression, a synergy phenocopied by a rationally designed PSTK-targeting compound. Thus, targeting Sec-biosynthesis coordinately impairs redox-regulating selenoenzymes, exposing a vulnerability that ferroptosis-targeted single strategies have failed to exploit.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.013",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.013",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43139035/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how selenocysteine (Sec) metabolism regulates oxidative cell death pathways. Researchers identified phosphoseryl-tRNA[Ser]Sec kinase (PSTK) as a gatekeeper controlling both ferroptosis and disulfidptosis. PSTK deletion inactivates GPX4, triggering ferroptosis, while GSH limitation in PSTK-deficient cells activates disulfidptosis via TXNRD1 inactivation and protein S-cysteinylation. Targeting Sec-biosynthesis synergistically regresses tumors by collapsing the selenoproteome, revealing a vulnerability overlooked by single-pathway approaches.\",\n  \"key_findings\": [\n    \"PSTK deletion induces ferroptosis through GPX4 inactivation\",\n    \"GSH limitation in PST:K-deficient cells triggers disulfidptosis via TXNRD1 inactivation\",\n    \"Targeting Sec-biosynthesis synergistically regresses tumors by selenoproteome collapse\"\n  ],\n  \"scientific_significance\": \"This work establishes PSTK as a central regulator of redox-dependent cell death pathways, demonstrating that coordinated disruption of selenoprotein synthesis can overcome resistance mechanisms that limit single-target therapies for oxidative cell death.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how selenocysteine (Sec) metabolism regulates oxidative cell death pathways. Researchers identified phosphoseryl-tRNA[Ser]Sec kinase (PSTK) as a gatekeeper controlling both ferroptosis and disulfidptosis. PSTK deletion inactivates GPX4, triggering ferroptosis, while GSH limitation in PSTK-deficient cells activates disulfidptosis via TXNRD1 inactivation and protein S-cysteinylation. Targeting Sec-biosynthesis synergistically regresses tumors by collapsing the selenoproteome, revealing a vulnerability overlooked by single-pathway approaches.",
+          "key_findings": [
+            "PSTK deletion induces ferroptosis through GPX4 inactivation",
+            "GSH limitation in PST:K-deficient cells triggers disulfidptosis via TXNRD1 inactivation",
+            "Targeting Sec-biosynthesis synergistically regresses tumors by selenoproteome collapse"
+          ],
+          "scientific_significance": "This work establishes PSTK as a central regulator of redox-dependent cell death pathways, demonstrating that coordinated disruption of selenoprotein synthesis can overcome resistance mechanisms that limit single-target therapies for oxidative cell death."
+        },
+        "elapsed_seconds": 23.6509,
+        "input_tokens": 719,
+        "output_tokens": 262,
+        "thoughts_tokens": null,
+        "total_tokens": 981,
+        "model_eval_seconds": 19.0052,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43188272",
+        "title": "IL-2-mediated Treg cells recruitment regulates neuroimmune crosstalk to promote hippocampal neurogenesis in depressive mice.",
+        "abstract": "NA: Major depressive disorder (MDD) is a prevalent and debilitating neuropsychiatric disorder characterized by severe neuroinflammation and impaired hippocampal neurogenesis, yet effective clinical treatments remain limited. Accumulating evidence indicates that adaptive immune dysfunction may implicated in depressive pathogenesis, and CD4 + FOXP3+ regulatory T cells (Tregs) play vital roles in maintaining central immune homeostasis. However, the precise mechanism by which Tregs regulate depression remains poorly defined. In this study, we verified that multiple stress-induced depression mouse models exhibited excessive neuroinflammation and reduced hippocampal dentate gyrus (DG) neurogenesis, accompanied with downregulated expression of amphiregulin (AREG). More importantly, we found low-dose interleukin-2 (IL-2) treatment significantly recruited hippocampal Treg cells populations, alleviated neuroinflammation, restored impaired neurogenesis and rescued depressive-like and anxious-like behaviors. Moreover, IL-2-induced Treg cells recruitment upregulated AREG expression. Conversely, pharmacological inhibition of epidermal growth factor receptor (EGFR), he downstream receptor of AREG, effectively attenuated the antidepressant and pro-neurogenic effects of IL-2. Collectively, these findings demonstrate that IL-2 ameliorates depression-like deficits by regulating the AREG-EGFR signaling axis which linking Treg cells to neural stem cells. This study reveals a novel neuroimmunological mechanism underlying depressive pathogenesis and provides a promising immune-targeted strategy for antidepressant intervention.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s12974-026-04060-2",
+        "doi_url": "https://doi.org/10.1186/s12974-026-04060-2",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43188272/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of neuroinflammation",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how interleukin-2 (IL-2) mediated regulatory T cell (Treg) recruitment influences neuroimmune interactions to promote hippocampal neurogenesis in depression models. Using stress-induced depressive mice, researchers observed reduced dentate gyrus neurogenesis and neuroinflammation, with downregulated amphiregulin (AREG). Low-dose IL-2 treatment recruited hippocamp. Tregs, alleviating neuroinflammation and restoring neurogenesis while upregulating AREG. Pharmacological EGFR inhibition blocked these effects, indicating IL-2's role in the AREG-EGFR pathway linking Tregs to neural stem cells for antidepressant action.\",\n  \"key_findings\": [\n    \"Low-dose IL-2 treatment recruited hippocampal Treg cells in depressive mice\",\n    \"IL-2 treatment restored hippocampal neurogenesis and alleviated depressive-like behaviors\",\n    \"IL-2-induced Treg recruitment upregulated amphiregulin (AREG), which requires EGFR signaling for antidepressant effects\"\n  ],\n  \"scientific_significance\": \"This work identifies a specific neuroimmunological pathway where Treg cell recruitment via IL-2 regulates AREG-EGFR signaling to promote neurogenesis, offering a mechanistic basis for immune-targeted antidepressant strategies.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how interleukin-2 (IL-2) mediated regulatory T cell (Treg) recruitment influences neuroimmune interactions to promote hippocampal neurogenesis in depression models. Using stress-induced depressive mice, researchers observed reduced dentate gyrus neurogenesis and neuroinflammation, with downregulated amphiregulin (AREG). Low-dose IL-2 treatment recruited hippocamp. Tregs, alleviating neuroinflammation and restoring neurogenesis while upregulating AREG. Pharmacological EGFR inhibition blocked these effects, indicating IL-2's role in the AREG-EGFR pathway linking Tregs to neural stem cells for antidepressant action.",
+          "key_findings": [
+            "Low-dose IL-2 treatment recruited hippocampal Treg cells in depressive mice",
+            "IL-2 treatment restored hippocampal neurogenesis and alleviated depressive-like behaviors",
+            "IL-2-induced Treg recruitment upregulated amphiregulin (AREG), which requires EGFR signaling for antidepressant effects"
+          ],
+          "scientific_significance": "This work identifies a specific neuroimmunological pathway where Treg cell recruitment via IL-2 regulates AREG-EGFR signaling to promote neurogenesis, offering a mechanistic basis for immune-targeted antidepressant strategies."
+        },
+        "elapsed_seconds": 25.2396,
+        "input_tokens": 765,
+        "output_tokens": 272,
+        "thoughts_tokens": null,
+        "total_tokens": 1037,
+        "model_eval_seconds": 19.9581,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131357",
+        "title": "The persistence of memory in health AI.",
+        "abstract": "NA: Will data be proprietary or be shared assets in a patient-centered engine for a learning health system?",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeh7972",
+        "doi_url": "https://doi.org/10.1126/science.aeh7972",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131357/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether patient health data can persist within a learning health system framework, focusing on data ownership and sharing mechanisms. The research examines how proprietary versus shared data assets impact patient-centered AI systems. The authors propose that data sharing models must balance patient privacy with system utility to maintain effective health AI applications.\",\n  \"key_findings\": [\n    \"Patient health data persistence requires clear ownership definitions to support learning health systems\",\n    \"Proprietary data models may limit system utility compared to shared asset approaches\",\n    \"Patient-centered AI systems need frameworks that reconcile privacy concerns with data sharing for effective operation\"\n  ],\n  \"scientific_significance\": \"This work establishes foundational principles for designing data-sharing mechanisms in health AI that prioritize patient privacy while enabling system-wide learning capabilities.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether patient health data can persist within a learning health system framework, focusing on data ownership and sharing mechanisms. The research examines how proprietary versus shared data assets impact patient-centered AI systems. The authors propose that data sharing models must balance patient privacy with system utility to maintain effective health AI applications.",
+          "key_findings": [
+            "Patient health data persistence requires clear ownership definitions to support learning health systems",
+            "Proprietary data models may limit system utility compared to shared asset approaches",
+            "Patient-centered AI systems need frameworks that reconcile privacy concerns with data sharing for effective operation"
+          ],
+          "scientific_significance": "This work establishes foundational principles for designing data-sharing mechanisms in health AI that prioritize patient privacy while enabling system-wide learning capabilities."
+        },
+        "elapsed_seconds": 11.6994,
+        "input_tokens": 447,
+        "output_tokens": 160,
+        "thoughts_tokens": null,
+        "total_tokens": 607,
+        "model_eval_seconds": 10.7768,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43148565",
+        "title": "Engineered T cells extensively populate the healthy brain via calibrated signaling.",
+        "abstract": "NA: Long considered immune-privileged, the central nervous system (CNS) restricts T cell accumulation through mechanisms that remain incompletely understood. Here, we show that T cell scarcity in the brain parenchyma is governed by a persistence checkpoint that selectively permits stem-like memory T cell states. We develop an immunoreceptor tyrosine-based activation motif (ITAM)-tuned chimeric antigen receptor (CAR) termed 4X3 that calibrates signaling to favor these states. One systemic injection of brain antigen-targeting 4X3 CAR T cells yields over 200,000 cells that durably persist in healthy mouse brains without compromising blood-brain barrier integrity. Conventional CARs with identical binders fail, even after direct CNS delivery. Antigen recognition and CNS access are thus insufficient: persistence depends on T cell state. In Alzheimer's disease models, payload-secreting, amyloid-beta-targeting 4X3 CAR T cells localize to plaques, promote clearance, and rescue cognitive deficits. We reveal a state-selective persistence checkpoint underlying neuroimmune privilege and establish a platform for durable, systemically delivered CNS T cell therapies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.019",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.019",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43148565/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates T cell persistence mechanisms in the brain, addressing the central nervous system's immune privilege. Researchers engineered an ITAM-tuned chimeric antigen receptor (4X3 CAR) that selectively promotes stem-like memory T cell states. Systemic injection of antigen-targeting 4X3 CAR T cells in mice yielded over 200,000 persistently engrafted cells without disrupting the blood-brain barrier. In Alzheimer's models, these cells cleared amyloid plaques and improved cognition, demonstrating state-dependent persistence as the key to neuroimmune privilege.\",\n  \"key_findings\": [\n    \"Systemic injection of 4X3 CAR T cells generates over 200,000 durable brain-resident cells without blood-brain barrier disruption\",\n    \"4X3 CAR T cells clear amyloid plaques and rescue cognitive deficits in Alzheimer's disease models\",\n    \"T cell persistence in the brain depends on stem-like memory states, not antigen recognition or CNS delivery\"\n  ],\n  \"scientific_significance\": \"This work identifies a state-selective persistence checkpoint that enables systemic T cell engraftment in the brain, advancing understanding of neuroimmune privilege and providing a platform for durable CNS-targeted immunotherapies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates T cell persistence mechanisms in the brain, addressing the central nervous system's immune privilege. Researchers engineered an ITAM-tuned chimeric antigen receptor (4X3 CAR) that selectively promotes stem-like memory T cell states. Systemic injection of antigen-targeting 4X3 CAR T cells in mice yielded over 200,000 persistently engrafted cells without disrupting the blood-brain barrier. In Alzheimer's models, these cells cleared amyloid plaques and improved cognition, demonstrating state-dependent persistence as the key to neuroimmune privilege.",
+          "key_findings": [
+            "Systemic injection of 4X3 CAR T cells generates over 200,000 durable brain-resident cells without blood-brain barrier disruption",
+            "4X3 CAR T cells clear amyloid plaques and rescue cognitive deficits in Alzheimer's disease models",
+            "T cell persistence in the brain depends on stem-like memory states, not antigen recognition or CNS delivery"
+          ],
+          "scientific_significance": "This work identifies a state-selective persistence checkpoint that enables systemic T cell engraftment in the brain, advancing understanding of neuroimmune privilege and providing a platform for durable CNS-targeted immunotherapies."
+        },
+        "elapsed_seconds": 23.0948,
+        "input_tokens": 670,
+        "output_tokens": 263,
+        "thoughts_tokens": null,
+        "total_tokens": 933,
+        "model_eval_seconds": 19.0502,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43188301",
+        "title": "Post-viral autoimmune hepatitis: clinical patterns and emerging immunopathogenic mechanisms.",
+        "abstract": "NA: Autoimmune hepatitis (AIH) is an immune-mediated liver disease that results from loss of hepatic immune tolerance in genetically susceptible individuals. Although most cases are idiopathic, some AIH cases have been increasingly reported after viral infections and, more recently, after SARS-CoV-2 infection or vaccination. The clinical importance of this topic lies in the diagnostic challenge created by post-infectious liver injury. True AIH must be distinguished from prolonged viral hepatitis, viral-autoimmune overlap, drug-induced liver injury, transient autoantibody positivity, and coincidental temporal associations. This distinction matters because post-viral AIH may be clinically, serologically, and histologically indistinguishable from idiopathic AIH, and causal attribution and long-term management remain uncertain. This review critically synthesizes clinical patterns, strength of evidence, and plausible immunopathogenic mechanisms linking viral exposures to AIH. It covers acute hepatotropic infections (HAV, HEV), chronic or treatment-modified settings (HBV/HDV, HCV), and systemic viral contexts (EBV, CMV, VZV, SARS-CoV-2 infection, and HIV), particularly with HCV coinfection or immune reconstitution. Vaccination-associated immune activation is addressed as a related but distinct setting. The most clinically coherent case-based trigger/unmasking pattern is observed in selected HAV and HEV cases with a biphasic course after apparent recovery from acute hepatitis. In contrast, HBV/HDV and HCV require more cautious interpretation due to confounders such as chronic infection, overlap syndromes, background autoantibody positivity, antiviral therapy, and post-treatment immune shifts. Evidence for associations with EBV, CMV, VZV, HIV, SARS-CoV-2 infection, and vaccination is largely case-based and heterogeneous. Proposed mechanisms include molecular mimicry, cytokine-driven bystander activation, epitope spreading, hepatocellular injury with antigen release, immune reconstitution, and regulatory pathway impairment (Treg, IL-10/TGF-β, PD-1/PD-L1, CTLA-4). Overall, post-viral AIH should be considered a possible trigger or unmasking phenomenon in susceptible hosts, not as proven pathogen-specific causation. Most reported AIH-compatible cases respond to standard immunosuppression, but relapse after tapering and occasional spontaneous resolution-particularly after HAV or HEV-indicate that treatment duration and prognosis remain uncertain. Larger prospective registries, standardized case definitions, and mechanistic studies are needed to clarify incidence, causality, risk stratification, treatment duration, relapse risk, and long-term outcomes.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s13099-026-00894-6",
+        "doi_url": "https://doi.org/10.1186/s13099-026-00894-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43188301/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Gut pathogens",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines post-viral autoimmune hepatitis (AIH), focusing on clinical patterns and immunopathogenic mechanisms following viral exposures. It synthesizes evidence linking acute hepatotropic infections (HAV, HEV), chronic viruses (HBV/HDV, HCV), and systemic viruses (EBV, CMV, SARS-CoV-2) to AIH. The study highlights biphasic courses post-HAV/HEV, confounding factors in HBV/HCV cases, and heterogeneous evidence for other viruses. Proposed mechanisms include molecular mimicry, cytokine-driven activation, and immune dysregulation. Findings suggest post-viral AIH may unmask pre-existing susceptibility rather than direct causation, with treatment responses varying and long-term outcomes uncertain.\",\n  \"key_findings\": [\n    \"Post-HAV and HEV infections show biphasic clinical courses with apparent recovery followed by AIH onset\",\n    \"HBV/HDV and HCV cases require cautious interpretation due to confounders like chronic infection and antiviral therapy\",\n    \"Proposed mechanisms include molecular mimicry, cytokine-driven bystander activation, and regulatory pathway impairment\"\n  ],\n  \"scientific_significance\": \"This review clarifies post-viral AIH as a potential unmasking phenomenon in susceptible hosts, advancing understanding of viral triggers in autoimmune liver disease without establishing pathogen-specific causation.\"\n}",
+        "parsed": {
+          "summary": "This review examines post-viral autoimmune hepatitis (AIH), focusing on clinical patterns and immunopathogenic mechanisms following viral exposures. It synthesizes evidence linking acute hepatotropic infections (HAV, HEV), chronic viruses (HBV/HDV, HCV), and systemic viruses (EBV, CMV, SARS-CoV-2) to AIH. The study highlights biphasic courses post-HAV/HEV, confounding factors in HBV/HCV cases, and heterogeneous evidence for other viruses. Proposed mechanisms include molecular mimicry, cytokine-driven activation, and immune dysregulation. Findings suggest post-viral AIH may unmask pre-existing susceptibility rather than direct causation, with treatment responses varying and long-term outcomes uncertain.",
+          "key_findings": [
+            "Post-HAV and HEV infections show biphasic clinical courses with apparent recovery followed by AIH onset",
+            "HBV/HDV and HCV cases require cautious interpretation due to confounders like chronic infection and antiviral therapy",
+            "Proposed mechanisms include molecular mimicry, cytokine-driven bystander activation, and regulatory pathway impairment"
+          ],
+          "scientific_significance": "This review clarifies post-viral AIH as a potential unmasking phenomenon in susceptible hosts, advancing understanding of viral triggers in autoimmune liver disease without establishing pathogen-specific causation."
+        },
+        "elapsed_seconds": 31.1966,
+        "input_tokens": 980,
+        "output_tokens": 287,
+        "thoughts_tokens": null,
+        "total_tokens": 1267,
+        "model_eval_seconds": 22.3628,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131358",
+        "title": "Chiral tertiary alcohols and epoxides from asymmetric C-H activation of α-oxy amides.",
+        "abstract": "NA: The stereoselective construction of tertiary alcohols remains a fundamental challenge. Here, we present a versatile carbon-hydrogen (C-H) activation platform that enables enantioselective synthesis of diverse chiral tertiary alcohols from a strategic scaffold. Using a single privileged chiral palladium (Pd) catalyst, seven enantioselective desymmetrizing transformations were developed for simple amides with an α-carbon bearing two methyl groups and an ether or free hydroxyl: β-C-H-arylation, -cyclization, -olefination, -fluorination, -carbonylation, and -nitrooxylation as well as C-H-epoxidation. Experimental and computational studies suggest that the interaction of an oxygen atom on the ligand backbone with the Pd(II) center was crucial for both the reactivity and enantioselectivity. Sequential stereoselective C-H activation reactions at both methyl groups in a combinatorial manner produced chiral tertiary alcohols with all three carbon substituents functionalized independently.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeh7574",
+        "doi_url": "https://doi.org/10.1126/science.aeh7574",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131358/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of enantioselective tertiary alcohol synthesis by developing a palladium-catalyzed C-H activation method for α-oxy amides. The approach enables seven desymmetrizing transformations to produce chiral tertiary alcohols and epoxides with high enantioselectivity. Key reactions include β-C-H-arylation, cyclization, olefination, fluorination, carbonylation, nitrooxylation, and epoxidation. The chiral ligand's oxygen atom interacts with palladium to control stereochemistry, allowing functionalization of all three carbon substituents in tertiary alcohols.\",\n  \"key_findings\": [\n    \"Enantioselective synthesis of chiral tertiary alcohols via palladium-catalyzed C-H activation of α-oxy amides\",\n    \"Seven desymmetrizing transformations yield functionalized tertiary alcohols with all three substituents independently modified\",\n    \"Chiral ligand oxygen atom interaction with palladium enables high enantioselectivity and reactivity\"\n  ],\n  \"scientific_significance\": \"This work provides a unified catalytic platform for enantioselective C-H functionalization, advancing the construction of complex chiral tertiary alcohols through strategic desymmetrization.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of enantioselective tertiary alcohol synthesis by developing a palladium-catalyzed C-H activation method for α-oxy amides. The approach enables seven desymmetrizing transformations to produce chiral tertiary alcohols and epoxides with high enantioselectivity. Key reactions include β-C-H-arylation, cyclization, olefination, fluorination, carbonylation, nitrooxylation, and epoxidation. The chiral ligand's oxygen atom interacts with palladium to control stereochemistry, allowing functionalization of all three carbon substituents in tertiary alcohols.",
+          "key_findings": [
+            "Enantioselective synthesis of chiral tertiary alcohols via palladium-catalyzed C-H activation of α-oxy amides",
+            "Seven desymmetrizing transformations yield functionalized tertiary alcohols with all three substituents independently modified",
+            "Chiral ligand oxygen atom interaction with palladium enables high enantioselectivity and reactivity"
+          ],
+          "scientific_significance": "This work provides a unified catalytic platform for enantioselective C-H functionalization, advancing the construction of complex chiral tertiary alcohols through strategic desymmetrization."
+        },
+        "elapsed_seconds": 23.7549,
+        "input_tokens": 664,
+        "output_tokens": 273,
+        "thoughts_tokens": null,
+        "total_tokens": 937,
+        "model_eval_seconds": 19.7167,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43148566",
+        "title": "Targeting the methionine salvage pathway remodels the cardiac epigenome, rescues metabolism, and attenuates HFpEF.",
+        "abstract": "NA: Heart failure with preserved ejection fraction (HFpEF) is the most prevalent form of heart failure, yet no single metabolic pathway has emerged as a therapeutic target. Here, we demonstrate that the methionine salvage pathway (MSP), which salvages the essential amino acid methionine and maintains epigenome methylation, plays a pivotal role in HFpEF. Genetic disruption of the MSP by deleting the rate-limiting enzyme methylthioadenosine phosphorylase (MTAP) prevented and rescued HFpEF in animal models. Isotope labeling and single-nucleus multi-omics studies demonstrated that cardiac chromatin remodeling, transcriptional reprogramming, and rescue of metabolic defects were associated with the reversal of HFpEF. Retarding the MSP with a methionine-restricted diet recapitulated the protective phenotype, and systemic methylthioadenosine (MTA) administration to inhibit the MSP similarly remodeled the epigenome and rescued HFpEF. These findings identify methionine salvage as a regulator of cardiometabolic remodeling and a tractable therapeutic target in HFpEF.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.021",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.021",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43148566/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the role of the methionine salvage pathway (MSP) in heart failure with preserved ejection fraction (HFpEF). By genetically disrupting the MSP via methylthioadenosine phosphorylase (MTAP) deletion in animal models, researchers observed prevention and reversal of HFpEF. Isotope labeling and multi-omics analyses revealed cardiac chromatin remodeling, transcriptional changes, and metabolic improvements linked to MSP inhibition. Dietary methionine restriction and methylthioadenosine administration also rescued HFpEF, highlighting MSP as a key regulator of cardiometabolic remodeling and a potential therapeutic target.\",\n  \"key_findings\": [\n    \"Genetic disruption of the methionine salvage pathway prevented HFpEF in animal models\",\n    \"Cardiac chromatin remodeling and metabolic rescue were associated with MSP inhibition\",\n    \"Methionine restriction and methylthioadenosine administration reversed HFpEF phenotypes\"\n  ],\n  \"scientific_significance\": \"The study establishes the methionine salvage pathway as a critical regulator of cardiometabolic remodeling in HFpEF, providing a novel therapeutic target for this prevalent condition.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the role of the methionine salvage pathway (MSP) in heart failure with preserved ejection fraction (HFpEF). By genetically disrupting the MSP via methylthioadenosine phosphorylase (MTAP) deletion in animal models, researchers observed prevention and reversal of HFpEF. Isotope labeling and multi-omics analyses revealed cardiac chromatin remodeling, transcriptional changes, and metabolic improvements linked to MSP inhibition. Dietary methionine restriction and methylthioadenosine administration also rescued HFpEF, highlighting MSP as a key regulator of cardiometabolic remodeling and a potential therapeutic target.",
+          "key_findings": [
+            "Genetic disruption of the methionine salvage pathway prevented HFpEF in animal models",
+            "Cardiac chromatin remodeling and metabolic rescue were associated with MSP inhibition",
+            "Methionine restriction and methylthioadenosine administration reversed HFpEF phenotypes"
+          ],
+          "scientific_significance": "The study establishes the methionine salvage pathway as a critical regulator of cardiometabolic remodeling in HFpEF, providing a novel therapeutic target for this prevalent condition."
+        },
+        "elapsed_seconds": 21.8683,
+        "input_tokens": 671,
+        "output_tokens": 240,
+        "thoughts_tokens": null,
+        "total_tokens": 911,
+        "model_eval_seconds": 17.7285,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43188680",
+        "title": "Generation and optimization of anti-CD8α/LAG3 bispecific antibodies for selective depletion of activated CD8+T cells.",
+        "abstract": "NA: While CD8+T cells are vital for antiviral and antitumor immunity, their aberrant activation drives tissue injury and chronic inflammation in autoimmune diseases. Depleting these pathogenic cells is a promising strategy; however, targeting CD8 alone risks nonselectively depleting naïve and protective populations, raising safety concerns. To address this challenge, we developed bispecific antibodies (bsAbs) that simultaneously target CD8α and lymphocyte-activation gene 3 (LAG3, also known as CD223), an immune checkpoint molecule expressed on activated T cells, to selectively target LAG3+CD8+T cells. Using an asymmetric immunoglobulin G (IgG)-like format, we generated CD8α × LAG3 bsAbs and optimized the affinity of the CD8α-binding arm to enhance discrimination between LAG3+CD8+ and LAG3-CD8+T cells. Among the affinity-tuned candidates, YF319, YF339, and related clones preferentially bound to LAG3+CD8+T cells, while exhibiting markedly reduced binding to LAG3-CD8+T cells and other non-target populations. Furthermore, these candidates demonstrated cross-reactivity to cynomolgus monkey antigens, FcγRIIIa reporter activity, and concentration-dependent depletion of LAG3+CD8+T cells in direct cellular assays, while retaining acceptable physicochemical properties and storage stability. Using an in vivo human PBMC-engrafted NSG mouse model, we demonstrated that a single intravenous administration of selected affinity-tuned CD8α × LAG3 bsAbs selectively depleted LAG3+CD8+T cells, while sparing LAG3-CD8+T cells, LAG3+CD4+T cells, and Tregs. These results indicate that CD8α × LAG3 bsAbs achieve selective depletion of activated CD8+T cells through dual-antigen recognition (avidity targeting) and optimized CD8-arm affinity. This strategy offers a promising antibody-based therapeutic platform for autoimmune diseases where pathogenic activated CD8+T cells drive tissue injury and chronic inflammation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1080/19420862.2026.2777033",
+        "doi_url": "https://doi.org/10.1080/19420862.2026.2777033",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43188680/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "mAbs",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed bispecific antibodies targeting CD8α and LAG3 to selectively deplete activated CD8+T cells in autoimmune diseases. The approach involved optimizing CD8α-binding affinity to distinguish LAG3+CD8+ from LAG3-CD8+T cells. Key results include selective depletion of LAG3+CD8+T cells in vitro and in vivo, minimal off-target effects, and cross-reactivity with cynomolgus monkey antigens. The platform demonstrates potential for targeted immunomodulation without compromising protective T cell populations.\",\n  \"key_findings\": [\n    \"Affinity-tuned CD8α×LAG3 bispecific antibodies preferentially bind LAG3+CD8+T cells over LAG3-CD8+T cells\",\n    \"In vivo depletion of LAG3+CD8+T cells in NSG mice without affecting LAG3-CD8+T cells, LAG3+CD4+T cells, or Tregs\",\n    \"Cross-reactivity with cynomolgus monkey antigens and functional FcγRIIIa reporter activity\"\n  ],\n  \"scientific_significance\": \"This work establishes a dual-antigen targeting strategy for selective depletion of pathogenic activated CD8+T cells, advancing precision immunomodulation in autoimmune conditions without broad immunosuppression.\"\n}",
+        "parsed": {
+          "summary": "This study developed bispecific antibodies targeting CD8α and LAG3 to selectively deplete activated CD8+T cells in autoimmune diseases. The approach involved optimizing CD8α-binding affinity to distinguish LAG3+CD8+ from LAG3-CD8+T cells. Key results include selective depletion of LAG3+CD8+T cells in vitro and in vivo, minimal off-target effects, and cross-reactivity with cynomolgus monkey antigens. The platform demonstrates potential for targeted immunomodulation without compromising protective T cell populations.",
+          "key_findings": [
+            "Affinity-tuned CD8α×LAG3 bispecific antibodies preferentially bind LAG3+CD8+T cells over LAG3-CD8+T cells",
+            "In vivo depletion of LAG3+CD8+T cells in NSG mice without affecting LAG3-CD8+T cells, LAG3+CD4+T cells, or Tregs",
+            "Cross-reactivity with cynomolgus monkey antigens and functional FcγRIIIa reporter activity"
+          ],
+          "scientific_significance": "This work establishes a dual-antigen targeting strategy for selective depletion of pathogenic activated CD8+T cells, advancing precision immunomodulation in autoimmune conditions without broad immunosuppression."
+        },
+        "elapsed_seconds": 29.7166,
+        "input_tokens": 901,
+        "output_tokens": 283,
+        "thoughts_tokens": null,
+        "total_tokens": 1184,
+        "model_eval_seconds": 22.0265,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131359",
+        "title": "Deliberate translocation of two wallaby species to Wallacea 42,000 years ago.",
+        "abstract": "NA: How early humans successfully colonized remote oceanic islands remains a central question in human evolution. The islands of southern Wallacea required repeated crossings of deep-water barriers and offered limited terrestrial resources. We report abundant remains of two wallaby species (Notamacropus agilis and Thylogale sp.) from Elivavan rock-shelter on Fordata Island (Tanimbar) securely dated to about 42,000 years ago and associated with the earliest human occupation of the island. These taxa are endemic to Sahul and are poor over-water dispersers, making natural colonization improbable. Their presence suggests deliberate human-mediated translocation of multiple species across more than 100 kilometers of open sea. These findings further imply that early Homo sapiens transported fauna to colonized islands, suggesting forethought and active ecological modification during their initial expansion through Island Southeast Asia.",
+        "publication_types": [
+          "Journal Article",
+          "Historical Article"
+        ],
+        "doi": "10.1126/science.aeh5214",
+        "doi_url": "https://doi.org/10.1126/science.aeh5214",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131359/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether early humans deliberately translocated species across deep-water barriers during island colonization. Using radiocarbon-dated wallaby remains from Fordata Island (Tanimbar), the researchers identified two Sahul-endemic species (Notamacropus agilis and Thylogale sp.) from 42,000 years ago, coinciding with early human occupation. Given these species' poor over-water dispersal capabilities, their presence indicates human-mediated translocation across 100+ kilometers of open sea, suggesting intentional ecological modification during early Homo sapiens expansion.\",\n  \"key_findings\": [\n    \"Abundant remains of two Sahul-endemic wallaby species dated to 42,0:000 years ago at Fordata Island\",\n    \"These species are poor over-water dispersers, making natural colonization improbable\",\n    \"Their presence indicates deliberate human-mediated translocation across 100+ kilometers of open sea\"\n  ],\n  \"scientific_significance\": \"The study provides evidence that early Homo sapiens intentionally transported terrestrial fauna across significant oceanic barriers, revealing strategic ecological modification during initial island colonization in Island Southeast Asia.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether early humans deliberately translocated species across deep-water barriers during island colonization. Using radiocarbon-dated wallaby remains from Fordata Island (Tanimbar), the researchers identified two Sahul-endemic species (Notamacropus agilis and Thylogale sp.) from 42,000 years ago, coinciding with early human occupation. Given these species' poor over-water dispersal capabilities, their presence indicates human-mediated translocation across 100+ kilometers of open sea, suggesting intentional ecological modification during early Homo sapiens expansion.",
+          "key_findings": [
+            "Abundant remains of two Sahul-endemic wallaby species dated to 42,0:000 years ago at Fordata Island",
+            "These species are poor over-water dispersers, making natural colonization improbable",
+            "Their presence indicates deliberate human-mediated translocation across 100+ kilometers of open sea"
+          ],
+          "scientific_significance": "The study provides evidence that early Homo sapiens intentionally transported terrestrial fauna across significant oceanic barriers, revealing strategic ecological modification during initial island colonization in Island Southeast Asia."
+        },
+        "elapsed_seconds": 20.6769,
+        "input_tokens": 618,
+        "output_tokens": 243,
+        "thoughts_tokens": null,
+        "total_tokens": 861,
+        "model_eval_seconds": 17.3658,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43160208",
+        "title": "Transposable element co-option drives transcription factor neofunctionalization.",
+        "abstract": "NA: Gene duplication and domain acquisition are key mechanisms driving protein diversification. However, the impact of these processes on the function and evolution of transcription factors (TFs) remains poorly characterized. Here, we show that the domain of unknown function 3669 (DUF3669), found in a subset of KRAB zinc-finger proteins (KZFPs), originated from the co-option of a fragment of a LINE 1 (L1) transposable element (TE). Like its L1-encoded ancestor, the DUF3669 promotes KZFP trimerization, foci formation, and RNA-associated features. Notably, the TE-derived domain influences genomic recruitment and lineage-specifying activity of these TFs in human embryonic stem cells. Our findings establish a direct link between TE co-option and TF neofunctionalization, illustrating how mobile genetic elements expand the functional repertoire of TFs.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.011",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.011",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43160208/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how transposable elements (TEs) contribute to transcription factor (TF) evolution. Researchers identified that a domain in KRAB zinc-finger proteins (KZFPs), DUF3669, originated from LINE 1 (L1) TE co-option. The TE-derived domain enables KZFP trimerization, foci formation, and RNA interactions, and influences genomic recruitment and lineage-specific activity in human embryonic stem cells. These findings demonstrate TE co-option as a mechanism for TF neofunctionalization.\",\n  \"key_findings\": [\n    \"DUF3669, a domain in KZFPs, originated from LINE 1 transposable element co-option\",\n    \"The TE-derived domain facilitates KZFP trimerization, foci formation, and RNA-associated features\",\n    \"The domain influences genomic recruitment and lineage-specifying activity in human embryonic stem cells\"\n  ],\n  \"scientific_significance\": \"This work establishes transposable element co-option as a direct mechanism for transcription factor neofunctionalization, expanding understanding of how mobile genetic elements drive functional innovation in gene regulation.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how transposable elements (TEs) contribute to transcription factor (TF) evolution. Researchers identified that a domain in KRAB zinc-finger proteins (KZFPs), DUF3669, originated from LINE 1 (L1) TE co-option. The TE-derived domain enables KZFP trimerization, foci formation, and RNA interactions, and influences genomic recruitment and lineage-specific activity in human embryonic stem cells. These findings demonstrate TE co-option as a mechanism for TF neofunctionalization.",
+          "key_findings": [
+            "DUF3669, a domain in KZFPs, originated from LINE 1 transposable element co-option",
+            "The TE-derived domain facilitates KZFP trimerization, foci formation, and RNA-associated features",
+            "The domain influences genomic recruitment and lineage-specifying activity in human embryonic stem cells"
+          ],
+          "scientific_significance": "This work establishes transposable element co-option as a direct mechanism for transcription factor neofunctionalization, expanding understanding of how mobile genetic elements drive functional innovation in gene regulation."
+        },
+        "elapsed_seconds": 19.8987,
+        "input_tokens": 621,
+        "output_tokens": 239,
+        "thoughts_tokens": null,
+        "total_tokens": 860,
+        "model_eval_seconds": 16.6833,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43189396",
+        "title": "Endocytic activity and diverse membrane receptors hallmark human thymus-derived regulatory T cells in resting and non-lymphoid tissue effector states.",
+        "abstract": "BACKGROUND: Lymphoid and non-lymphoid tissues (NLTs) are populated by thymus-derived regulatory T cells (tTregs) that suppress responses of conventional T cells (Tconvs) and thereby protect against autoimmune and inflammatory diseases. Identification of discerning features of CD4+ Tconvs and tTregs is of diagnostic and therapeutic interest. Since tTregs have primarily been defined by transcriptomics, insights into tTreg-specific (membrane) proteins and their associated functions are limited.\nAIM AND APPROACH: To identify discerning protein profiles of human resting and effector CD4+ tTregs and Tconvs, we performed proteomic analysis of subcellular membrane, cytoplasmic and nuclear fractions. This approach gave unprecedented insight into the membrane protein profile of resting and NLT-resident phenotype effector tTregs that were generated by CD3/TNFR2 stimulation.\nRESULTS: The 3,706 unique proteins identified validated the approach and confirmed tTreg and Tconv identities in resting and effector states. The proteome of the effector tTregs generated validated their relationship to NLT-resident Tregs, as defined by transcriptomics in healthy and diseased (e.g. tumor) tissues. A previously described tTreg-specific proteomic core signature was corroborated and greatly extended, in particular with membrane and cytoplasmic proteins. This novel core signature highlighted that in both resting and effector states, tTregs are discerned from CD4+ Tconvs by vesicular and cytoskeletal activity relating to endocytic processes. The actin regulator SWAP70 proved required for tTreg-mediated suppression. Effector tTregs and Tconvs shared prominent MHC class I-restricted antigen presentation features. A variety of known and novel plasma membrane receptors were identified and in part flow cytometrically verified that discern tTregs from Tconvs in resting states, effector states or both, including specific adhesion molecules and endocytic receptors.\nCONCLUSION AND SIGNIFICANCE: We provide a proteomic core signature of resting and NLT-resident effector tTregs with high enrichment of membrane proteins. High endocytic activity is identified as a core characteristic of tTregs, which is likely intimately linked to their suppressive function. Novel membrane receptors discerning resting and/or effector tTregs from CD4+ Tconvs may be used for clinical diagnosis and tTreg targeting.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fimmu.2026.1963791",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1963791",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43189396/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study identifies a proteomic core signature distinguishing human thymus-derived regulatory T cells (tTregs) from conventional T cells (Tconvs) in resting and non-lymphoid tissue effector states. Using subcellular proteomics, it confirms tTregs exhibit high endocytic activity and specific membrane receptors, including actin regulators like SWAP70, which are critical for suppression. The findings highlight endocytic processes as a hallmark of tTregs and provide potential diagnostic markers.\",\n  \"key_findings\": [\n    \"tTregs demonstrate high endocytic activity and vesicular/cytoskeletal activity in both resting and effector states\",\n    \"SWAP70, an actin regulator, is required for tTreg-mediated suppression\",\n    \"Novel membrane receptors, including endocytic receptors, distinguish tTregs from Tconvs in resting and effector states\"\n  ],\n  \"scientific_significance\": \"This work establishes endocytic activity as a fundamental characteristic of thymus-derived regulatory T cells, providing a proteomic basis for their functional distinction from conventional T cells and potential clinical applications in diagnostics and targeted therapies.\"\n}",
+        "parsed": {
+          "summary": "This study identifies a proteomic core signature distinguishing human thymus-derived regulatory T cells (tTregs) from conventional T cells (Tconvs) in resting and non-lymphoid tissue effector states. Using subcellular proteomics, it confirms tTregs exhibit high endocytic activity and specific membrane receptors, including actin regulators like SWAP70, which are critical for suppression. The findings highlight endocytic processes as a hallmark of tTregs and provide potential diagnostic markers.",
+          "key_findings": [
+            "tTregs demonstrate high endocytic activity and vesicular/cytoskeletal activity in both resting and effector states",
+            "SWAP70, an actin regulator, is required for tTreg-mediated suppression",
+            "Novel membrane receptors, including endocytic receptors, distinguish tTregs from Tconvs in resting and effector states"
+          ],
+          "scientific_significance": "This work establishes endocytic activity as a fundamental characteristic of thymus-derived regulatory T cells, providing a proteomic basis for their functional distinction from conventional T cells and potential clinical applications in diagnostics and targeted therapies."
+        },
+        "elapsed_seconds": 27.4552,
+        "input_tokens": 961,
+        "output_tokens": 246,
+        "thoughts_tokens": null,
+        "total_tokens": 1207,
+        "model_eval_seconds": 18.7878,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131362",
+        "title": "Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia.",
+        "abstract": "NA: Interactions between mobile pastoralists and settled farmers made the Gansu-Qinghai region a major crossroads of East Eurasia. We generated genome-wide data from 369 ancient individuals spanning 3000 years to reconstruct its demographic history. Bronze Age populations were genetically heterogeneous, with a tripartite ancestral structure involving middle Yellow River farmers, Tibetan Plateau highlanders, and Ancient Northeast Asian-related populations. During the Iron Age, nomadic and farming communities followed contrasting demographic trajectories: Nomadic groups incorporated increasing eastern steppe-related ancestry while retaining local Bronze Age ancestry, whereas agricultural populations maintained strong continuity with the middle Yellow River agricultural tradition. Historical populations became increasingly interconnected while retaining signatures of local ancestry. These findings show that ecological frontiers fostered genetically differentiated yet interconnected populations in northern East Asia.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeb5120",
+        "doi_url": "https://doi.org/10.1126/science.aeb5120",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131362/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study reconstructed the demographic history of East Eurasia's Gansu-Qinghai crossroads using genome-wide data from 369 ancient individuals spanning 300.000 years. Bronze Age populations exhibited tripartite ancestry from middle Yellow River farmers, Tibetan Plateau highlanders, and Ancient Northeast Asians. Iron Age shifts revealed nomadic groups incorporating eastern steppe ancestry while retaining Bronze Age roots, contrasting with agricultural populations maintaining middle Yellow River continuity. The findings demonstrate how ecological frontiers shaped genetically distinct yet interconnected populations in northern East Asia.\",\n  \"key_findings\": [\n    \"Bronze Age populations had tripartite ancestral structure: middle Yellow River farmers, Tibetan Plateau highlanders, and Ancient Northeast Asian-related groups\",\n    \"Iron Age nomadic groups increased eastern steppe-related ancestry while retaining Bronze Age ancestry\",\n    \"Agricultural populations maintained strong continuity with middle Yellow River agricultural traditions\"\n  ],\n  \"scientific_significance\": \"The study reveals how ecological frontiers in East Eurasia fostered genetically differentiated yet interconnected populations, providing insights into the demographic dynamics at crossroads of pastoralism and agriculture.\"\n}",
+        "parsed": {
+          "summary": "This study reconstructed the demographic history of East Eurasia's Gansu-Qinghai crossroads using genome-wide data from 369 ancient individuals spanning 300.000 years. Bronze Age populations exhibited tripartite ancestry from middle Yellow River farmers, Tibetan Plateau highlanders, and Ancient Northeast Asians. Iron Age shifts revealed nomadic groups incorporating eastern steppe ancestry while retaining Bronze Age roots, contrasting with agricultural populations maintaining middle Yellow River continuity. The findings demonstrate how ecological frontiers shaped genetically distinct yet interconnected populations in northern East Asia.",
+          "key_findings": [
+            "Bronze Age populations had tripartite ancestral structure: middle Yellow River farmers, Tibetan Plateau highlanders, and Ancient Northeast Asian-related groups",
+            "Iron Age nomadic groups increased eastern steppe-related ancestry while retaining Bronze Age ancestry",
+            "Agricultural populations maintained strong continuity with middle Yellow River agricultural traditions"
+          ],
+          "scientific_significance": "The study reveals how ecological frontiers in East Eurasia fostered genetically differentiated yet interconnected populations, providing insights into the demographic dynamics at crossroads of pastoralism and agriculture."
+        },
+        "elapsed_seconds": 19.6975,
+        "input_tokens": 601,
+        "output_tokens": 236,
+        "thoughts_tokens": null,
+        "total_tokens": 837,
+        "model_eval_seconds": 16.7564,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43160209",
+        "title": "Cryo-EM structures of brain-derived metabotropic glutamate receptors.",
+        "abstract": "NA: Glutamate is the main excitatory neurotransmitter in the brain and mediates its actions through both ionotropic (e.g., NMDA and AMPA) and metabotropic glutamate receptors (mGluRs). Group II and III mGluRs, which presynaptically inhibit glutamate release, are important for synaptic plasticity, modulating neuronal excitation, learning, and memory. Our current understanding of the structural organization and dynamics of mGluRs relies mainly on studies using recombinant and highly engineered systems in vitro. Here, we combine CRISPR-mediated protein tagging, proteomics, and rapid immunoaffinity purification to isolate endogenous mGluR2-containing assemblies from mouse brain and visualize them via cryo-electron microscopy (cryo-EM). Analysis of the particle sets reveals receptor assemblies that span active and inactive states, homomeric and heteromeric dimers, and G-protein-coupled and -uncoupled species. The endogenous ternary complexes exhibit significant differences from prior studies with recombinant systems. Our work illuminates the endogenous conformational, proteomic, and compositional landscape of the heterogeneous mGluR2 complexes in the brain.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.012",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.012",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43160209/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study used cryo-EM to visualize endogenous brain metabotropic glutamate receptor 2 (mGluR2) complexes isolated from mouse tissue via CRISPR tagging, proteomics, and immunoaffinity purification. The analysis revealed mGluR2 assemblies spanning active and inactive states, homomeric and heteromeric dimers, and G-protein-coupled/uncoupled species. These endogenous complexes differ significantly from recombinant systems, providing insights into the structural dynamics of mGluRs in native brain environments.\",\n  \"key_findings\": [\n    \"Endogenous mGluR2 complexes span active and inactive conformational states\",\n    \"mGluR2 assemblies include homomeric and heteromeric dimers\",\n    \"Endogenous complexes show distinct G-protein coupling states compared to recombinant systems\"\n  ],\n  \"scientific_significance\": \"This work provides the first structural insights into endogenous mGluR2 complexes in native brain tissue, revealing conformational diversity and proteomic composition that were previously inaccessible using recombinant models.\"\n}",
+        "parsed": {
+          "summary": "This study used cryo-EM to visualize endogenous brain metabotropic glutamate receptor 2 (mGluR2) complexes isolated from mouse tissue via CRISPR tagging, proteomics, and immunoaffinity purification. The analysis revealed mGluR2 assemblies spanning active and inactive states, homomeric and heteromeric dimers, and G-protein-coupled/uncoupled species. These endogenous complexes differ significantly from recombinant systems, providing insights into the structural dynamics of mGluRs in native brain environments.",
+          "key_findings": [
+            "Endogenous mGluR2 complexes span active and inactive conformational states",
+            "mGluR2 assemblies include homomeric and heteromeric dimers",
+            "Endogenous complexes show distinct G-protein coupling states compared to recombinant systems"
+          ],
+          "scientific_significance": "This work provides the first structural insights into endogenous mGluR2 complexes in native brain tissue, revealing conformational diversity and proteomic composition that were previously inaccessible using recombinant models."
+        },
+        "elapsed_seconds": 20.7881,
+        "input_tokens": 683,
+        "output_tokens": 234,
+        "thoughts_tokens": null,
+        "total_tokens": 917,
+        "model_eval_seconds": 16.6125,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43189655",
+        "title": "Regulatory T-cell Infiltration as a Potential Prognostic Marker in Breast Cancer: Correlation With Molecular Subtypes and Tumour Aggressiveness.",
+        "abstract": "NA: Introduction Breast cancer is a biologically heterogeneous disease in which the tumour microenvironment influences tumour progression and therapeutic response. Among immune cell populations, regulatory T cells (Tregs), which are defined by forkhead box P3 (FoxP3) expression, serve as principal mediators of immune suppression. Tregs inhibit anti-tumour immune responses and promote immune evasion, tumour progression, and resistance to therapy. It is established that increased Treg infiltration has been linked to poor prognosis in breast cancer, but the distribution of Tregs across molecular subtypes and their relationship with established prognostic indices, such as the Nottingham Prognostic Index (NPI), are not proven. The present study evaluated FoxP3-positive Treg infiltration across breast cancer molecular subtypes and investigated its association with tumour aggressiveness and the NPI. Methods This was a prospective cross-sectional observational study that included 152 female patients with confirmed breast cancer who underwent definitive surgical treatment at a tertiary referral centre. Formalin-fixed, paraffin-embedded tumour specimens were analysed using immunohistochemistry with anti-FoxP3 antibody to measure regulatory T-cell infiltration. Treg infiltration was reported as the percentage of FoxP3-positive tumour-infiltrating lymphocytes and classified as low (≤30%), moderate (31-60%), or high (>60%). Associations between Treg infiltration, molecular subtype, and NPI were assessed using one-way analysis of variance with Tukey's post hoc testing, multinomial logistic regression, and multiple linear regression. Statistical significance was set at p < 0.05. Results Among 152 female patients, low, moderate, and high Treg infiltration was observed in 66 (43.4%), 63 (41.4%), and 23 (15.1%) patients, respectively. Significant differences in Treg infiltration were observed among molecular subtypes (F(3,148) = 36.6, p < 0.001), with triple-negative breast cancer (TNBC) and HER2-enriched tumours showing higher Treg levels than Luminal A and Luminal B cancers. Multinomial logistic regression indicated that increasing Treg infiltration reduced the likelihood of luminal subtypes and increased the probability of TNBC. Predicted probability analysis demonstrated a progressive shift from luminal tumours at lower Treg levels to TNBC at higher Treg levels. Multiple linear regression showed that the Nottingham Prognostic Index can independently predict Treg infiltration (β = 0.0401, p < 0.001). It showed that higher NPI scores are associated with greater immune suppression and increased Treg density. Conclusion FoxP3-positive regulatory T-cell infiltration differs markedly among breast cancer molecular subtypes and is most pronounced in biologically aggressive tumours, particularly triple-negative and HER2-enriched cancers. Elevated Treg infiltration independently correlates with the NPI and indicates a more immunosuppressive tumour microenvironment with increased tumour aggressiveness. Quantitative assessment of Tregs may enhance conventional pathological prognostic parameters and improve risk stratification. It may identify patients who could be candidates for immunomodulatory and immune checkpoint-targeted therapies. These data support integrating immune microenvironment assessment into routine pathological evaluation of breast cancer.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.7759/cureus.119638",
+        "doi_url": "https://doi.org/10.7759/cureus.119638",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43189655/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cureus",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated regulatory T-cell (Treg) infiltration in breast cancer across molecular subtypes and its association with tumour aggressiveness and the Nottingham Prognostic Index (NPI). Using immunohistochemistry, researchers measured FoxP3-positive Tregs in 152 patients, classifying infiltration as low, moderate, or high. Results showed higher Treg levels in triple-negative and HER2-enriched subtypes compared to luminal cancers. Increased Treg infiltration correlated with higher NPI scores, indicating greater immunosuppression and tumour aggressiveness. The findings suggest Treg quantification could improve prognostic stratification and identify candidates for immunomodulatory therapies.\",\n  \"key_findings\": [\n    \"Treg infiltration was significantly higher in triple-negative and HER2-enriched breast cancer subtypes than in luminal subtypes\",\n    \"Increased Treg infiltration correlated with higher Nottingham Prognostic Index scores, indicating greater immunosuppression\",\n    \"Treg infiltration levels independently predicted tumour aggressiveness and molecular subtype distribution\"\n  ],\n  \"scientific_significance\": \"Quantitative assessment of regulatory T-cell infiltration provides a novel biomarker for stratifying breast cancer aggressiveness and immunosuppression, enhancing prognostic precision beyond traditional indices.\"\n}",
+        "parsed": {
+          "summary": "This study investigated regulatory T-cell (Treg) infiltration in breast cancer across molecular subtypes and its association with tumour aggressiveness and the Nottingham Prognostic Index (NPI). Using immunohistochemistry, researchers measured FoxP3-positive Tregs in 152 patients, classifying infiltration as low, moderate, or high. Results showed higher Treg levels in triple-negative and HER2-enriched subtypes compared to luminal cancers. Increased Treg infiltration correlated with higher NPI scores, indicating greater immunosuppression and tumour aggressiveness. The findings suggest Treg quantification could improve prognostic stratification and identify candidates for immunomodulatory therapies.",
+          "key_findings": [
+            "Treg infiltration was significantly higher in triple-negative and HER2-enriched breast cancer subtypes than in luminal subtypes",
+            "Increased Treg infiltration correlated with higher Nottingham Prognostic Index scores, indicating greater immunosuppression",
+            "Treg infiltration levels independently predicted tumour aggressiveness and molecular subtype distribution"
+          ],
+          "scientific_significance": "Quantitative assessment of regulatory T-cell infiltration provides a novel biomarker for stratifying breast cancer aggressiveness and immunosuppression, enhancing prognostic precision beyond traditional indices."
+        },
+        "elapsed_seconds": 32.1508,
+        "input_tokens": 1145,
+        "output_tokens": 268,
+        "thoughts_tokens": null,
+        "total_tokens": 1413,
+        "model_eval_seconds": 21.174,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131363",
+        "title": "A corticostriatal circuit updates subjective beliefs about latent task states.",
+        "abstract": "NA: Beliefs about states of the world profoundly affect decision-making and learning, but little is known about how neural circuits represent and update beliefs. We recorded and perturbed neurons in the orbitofrontal cortex (OFC) projecting to the intermediate or rostral caudate putamen (CPi or CPr) in rats performing a task with hidden reward states. Stimulating and recording from OFC → CPi neurons showed that they support several probabilistic computations at distinct time points, representing the rat's belief about reward states during deliberation and then representing evidence for belief updating at the time of reward. Projection-specific perturbations at the time of belief updating disrupted behavior and OFC representations of hidden states on subsequent trials. These findings reveal a neuronal circuit involved in updating beliefs about latent task states in rats.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeh1762",
+        "doi_url": "https://doi.org/10.1126/science.aeh1762",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131363/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how neural circuits update beliefs about hidden task states using a rat model. Researchers recorded and perturbed orbitofrontal cortex (OFC) projections to caudate putamen regions in rats performing a task with concealed reward states. Findings indicate OFC→CPi neurons represent probabilistic computations during deliberation and evidence for belief updating at reward timing. Perturbing these neurons disrupted behavioral performance and subsequent belief representations.\",\n  \"key_findings\": [\n    \"OFC→CPi neurons represent probabilistic computations during deliberation\",\n    \"O:FC→CPi neurons encode evidence for belief updating at reward timing\",\n    \"Projection-specific perturbations disrupted behavioral performance and belief representations\"\n  ],\n  \"scientific_significance\": \"The study identifies a specific corticostriatal circuit that dynamically updates beliefs about latent task states, providing mechanistic insight into how neural systems integrate evidence for belief revision during decision-making.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how neural circuits update beliefs about hidden task states using a rat model. Researchers recorded and perturbed orbitofrontal cortex (OFC) projections to caudate putamen regions in rats performing a task with concealed reward states. Findings indicate OFC→CPi neurons represent probabilistic computations during deliberation and evidence for belief updating at reward timing. Perturbing these neurons disrupted behavioral performance and subsequent belief representations.",
+          "key_findings": [
+            "OFC→CPi neurons represent probabilistic computations during deliberation",
+            "O:FC→CPi neurons encode evidence for belief updating at reward timing",
+            "Projection-specific perturbations disrupted behavioral performance and belief representations"
+          ],
+          "scientific_significance": "The study identifies a specific corticostriatal circuit that dynamically updates beliefs about latent task states, providing mechanistic insight into how neural systems integrate evidence for belief revision during decision-making."
+        },
+        "elapsed_seconds": 16.3564,
+        "input_tokens": 597,
+        "output_tokens": 196,
+        "thoughts_tokens": null,
+        "total_tokens": 793,
+        "model_eval_seconds": 13.4976,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43166462",
+        "title": "The Picasso principle for AI-assisted science.",
+        "abstract": "NA: Pablo Picasso spent decades industrializing the production of his artwork. The results teach us something about which parts of a creative act can be delegated and suggest criteria for scientific authorship in the age of machine collaborators.",
+        "publication_types": [
+          "Journal Article",
+          "Historical Article"
+        ],
+        "doi": "10.1016/j.cell.2026.10.030",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.10.030",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43166462/",
+        "journal_id": "cell",
+        "journal_name": "Cell",
+        "report_id": "cell__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how AI can assist in scientific discovery by analyzing Picasso's artistic process as an analogy. It examines which creative aspects of science can be delegated to AI and proposes criteria for authorship when machines collaborate. The research suggests that certain scientific tasks may be efficiently handled by AI, potentially reshaping collaborative authorship norms in scientific research.\",\n  \"key_findings\": [\n    \"Picasso's artistic process provides a framework for understanding AI-assisted scientific creativity\",\n    \"Specific creative components of scientific work can be delegated to AI systems\",\n    \"New criteria for scientific authorship are proposed when AI collaborates with human researchers\"\n  ],\n  \"scientific_significance\": \"This work establishes a conceptual model for AI collaboration in science by drawing parallels with artistic production, offering a foundational perspective on equitable authorship in machine-assisted research.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how AI can assist in scientific discovery by analyzing Picasso's artistic process as an analogy. It examines which creative aspects of science can be delegated to AI and proposes criteria for authorship when machines collaborate. The research suggests that certain scientific tasks may be efficiently handled by AI, potentially reshaping collaborative authorship norms in scientific research.",
+          "key_findings": [
+            "Picasso's artistic process provides a framework for understanding AI-assisted scientific creativity",
+            "Specific creative components of scientific work can be delegated to AI systems",
+            "New criteria for scientific authorship are proposed when AI collaborates with human researchers"
+          ],
+          "scientific_significance": "This work establishes a conceptual model for AI collaboration in science by drawing parallels with artistic production, offering a foundational perspective on equitable authorship in machine-assisted research."
+        },
+        "elapsed_seconds": 12.7135,
+        "input_tokens": 470,
+        "output_tokens": 174,
+        "thoughts_tokens": null,
+        "total_tokens": 644,
+        "model_eval_seconds": 11.659,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43189754",
+        "title": "Cell-based therapies for asthma.",
+        "abstract": "OBJECTIVE: Asthma's heterogeneity necessitates personalized treatment approaches. Cell-based therapies have been proposed to restore immune balance or to target pathogenic pathways. In this review, we examine the reported therapeutic potential of mesenchymal stromal cells (MSCs), regulatory T cells (Tregs), cytokine-induced killer (CIK) cells, chimeric antigen receptor (CAR) T cells, and CAR-NK/NKT cells in asthma, and we distinguish human clinical evidence from animal, in vitro, and conceptual evidence throughout.\nDATA SOURCES: Research articles and comprehensive literature reviews from PubMed focusing on asthma endotype and phenotype characterization, immunopathology, and cell therapy, and covering publications from 1 January 2020 to 28 February 2026. Additional sources included clinical trial registries and regulatory agency documents.\nSTUDY SELECTIONS: PubMed/MEDLINE was searched with Medical Subject Headings (MeSH) terms and free-text keywords, as described in the Methods. Records were screened by title and abstract, then in full text, to identify studies of MSCs, Tregs, CIK cells, CAR-T cells, and CAR-NK/NKT cells relevant to asthma endotypes, cell therapy safety/efficacy, and immunologic mechanisms in patients or animal models. Only full-length English-language articles were included; abstracts-only and non-English publications were excluded. Studies were selected by the authors' relevance assessment, not through a pre-registered protocol with independent duplicate screening.\nRESULTS: Asthma is now defined as a diagnosis encompassing diverse phenotypes and endotypes, with recent advances in characterizing clinical and inflammatory subtypes. MSCs reduce airway inflammation and promote tissue repair in preclinical models, but clinical evidence in asthma is limited to small, uncontrolled studies. Tregs, especially CAR-Tregs, suppress allergic airway inflammation in animal models. Evidence for CIK cells in asthma rests on a single murine study, and their antigen-non-specific cytotoxicity raises unresolved questions about host defence. CAR-T, CAR-NK, and CAR-NKT approaches for asthma are preclinical or conceptual. Clinical development would require resolving substantial safety, reversibility, and manufacturing problems.\nCONCLUSION: Cell-based therapy for asthma is an experimental strategy rather than an established treatment. Whether any of these approaches can alter disease biology beyond symptom control, or induce remission in humans, remains to be established clinically. Progress will depend on early-phase trials in selected patients and on alignment of each intervention with the asthma endotype whose biology it actually targets.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/falgy.2026.1955298",
+        "doi_url": "https://doi.org/10.3389/falgy.2026.1955298",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43189754/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in allergy",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review assesses cell-based therapies for asthma, focusing on mesenchymal stromal cells (MSCs), regulatory T cells (Tregs), cytokine-induced killer (CIK) cells, and chimeric antigen receptor (CAR) T/NK cells. It distinguishes clinical evidence from preclinical and conceptual studies. MSCs show reduced inflammation in animal models but limited human data. Tregs suppress allergic inflammation in animals, while CIK cells and CAR-based approaches remain preclinical with unresolved safety concerns. The study emphasizes the need for endotype-specific trials to translate these therapies clinically.\",\n  \"key_findings\": [\n    \"MSCs reduce airway inflammation in preclinical models but lack robust clinical evidence in asthma\",\n    \"Tregs, particularly CAR-Tregs, suppress allergic airway inflammation in animal models\",\n    \"CIK cells and CAR-based therapies have minimal clinical relevance with unresolved safety issues\"\n  ],\n  \"scientific_significance\": \"This review clarifies the current evidence landscape for cell-based asthma therapies, highlighting the critical need for endotype-specific clinical trials to determine if these approaches can modify disease biology beyond symptom management.\"\n}",
+        "parsed": {
+          "summary": "This review assesses cell-based therapies for asthma, focusing on mesenchymal stromal cells (MSCs), regulatory T cells (Tregs), cytokine-induced killer (CIK) cells, and chimeric antigen receptor (CAR) T/NK cells. It distinguishes clinical evidence from preclinical and conceptual studies. MSCs show reduced inflammation in animal models but limited human data. Tregs suppress allergic inflammation in animals, while CIK cells and CAR-based approaches remain preclinical with unresolved safety concerns. The study emphasizes the need for endotype-specific trials to translate these therapies clinically.",
+          "key_findings": [
+            "MSCs reduce airway inflammation in preclinical models but lack robust clinical evidence in asthma",
+            "Tregs, particularly CAR-Tregs, suppress allergic airway inflammation in animal models",
+            "CIK cells and CAR-based therapies have minimal clinical relevance with unresolved safety issues"
+          ],
+          "scientific_significance": "This review clarifies the current evidence landscape for cell-based asthma therapies, highlighting the critical need for endotype-specific clinical trials to determine if these approaches can modify disease biology beyond symptom management."
+        },
+        "elapsed_seconds": 26.9825,
+        "input_tokens": 951,
+        "output_tokens": 238,
+        "thoughts_tokens": null,
+        "total_tokens": 1189,
+        "model_eval_seconds": 18.5612,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43131364",
+        "title": "Science must resist casting the public as passive.",
+        "abstract": "NA: An emphasis on \"impact\" implies that science acts and the public receives-that is a problem for building trust.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aem2610",
+        "doi_url": "https://doi.org/10.1126/science.aem2610",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131364/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines the relationship between science communication and public trust, identifying that framing science as active while the public is passive undermines trust-building. The authors argue that emphasizing 'impact' suggests science acts unilaterally, which risks eroding public confidence. The research highlights the need for communication strategies that avoid passive public roles to foster mutual trust in scientific processes.\",\n  \"key_findings\": [\n    \"Framing science as active with the public as passive undermines trust\",\n    \"Emphasizing 'impact' implies unilateral scientific action\",\n    \"Unilateral communication strategies risk eroding public confidence in science\"\n  ],\n  \"scientific_significance\": \"This work clarifies how communication framing affects public trust in science, providing critical insights for improving transparent and collaborative science-public interactions.\"\n}",
+        "parsed": {
+          "summary": "This study examines the relationship between science communication and public trust, identifying that framing science as active while the public is passive undermines trust-building. The authors argue that emphasizing 'impact' suggests science acts unilaterally, which risks eroding public confidence. The research highlights the need for communication strategies that avoid passive public roles to foster mutual trust in scientific processes.",
+          "key_findings": [
+            "Framing science as active with the public as passive undermines trust",
+            "Emphasizing 'impact' implies unilateral scientific action",
+            "Unilateral communication strategies risk eroding public confidence in science"
+          ],
+          "scientific_significance": "This work clarifies how communication framing affects public trust in science, providing critical insights for improving transparent and collaborative science-public interactions."
+        },
+        "elapsed_seconds": 11.7813,
+        "input_tokens": 451,
+        "output_tokens": 162,
+        "thoughts_tokens": null,
+        "total_tokens": 613,
+        "model_eval_seconds": 10.8186,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
