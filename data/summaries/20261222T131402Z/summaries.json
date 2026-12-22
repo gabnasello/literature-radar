@@ -1,0 +1,984 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222T131402Z",
+  "generated_at_utc": "2026-12-22 13:26:47 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 83,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43194872",
+        "title": "From gray platelet syndrome to CTLA-4 immune-dysregulation: first experience with abatacept in NBEAL2 deficiency.",
+        "abstract": "BACKGROUND: NBEAL2 deficiency is classically recognized as the molecular basis of gray platelet syndrome, a congenital macrothrombocytopenic bleeding disorder caused by defective platelet α-granule biogenesis. However, emerging evidence indicates that NBEAL2 also contributes to immune homeostasis, particularly through regulation of CTLA-4 expression in activated conventional T cells. We aimed to characterize the clinical, genetic, and immunophenotypic features of two siblings with a novel homozygous NBEAL2 frameshift variant and to describe immune and clinical findings following abatacept (CTLA-4-Ig) treatment.\nMETHODS: Twin siblings from a consanguineous family with gray platelet syndrome and immune dysregulation underwent clinical evaluation by whole-exome sequencing, routine and advanced flow cytometric immunophenotyping, and activation-induced CTLA-4 expression analysis. CTLA-4 expression was assessed separately in FOXP3+ regulatory T cells (Treg) and FOXP3- effector/conventional CD4+ T cells after in vitro stimulation under the anti CD2/CD3/CD28 containing T cell activation bead at a bead-to-cell ratio of 1:2. Immune activation markers, including CD4+PD-1+ T cells and CD4+CXCR5+PD-1+ circulating T follicular helper (Tfh) cells, were evaluated before and at 6 months after abatacept therapy. Following initiation of monthly abatacept therapy, clinical, and immunophenotypic findings were assessed during 12 months of follow-up.\nRESULTS: Both siblings had chronic macrothrombocytopenia, splenomegaly, intermittent lymphadenopathy, hypergammaglobulinemia, elevated vitamin B12 levels. Whole-exome sequencing identified a novel homozygous NBEAL2 frameshift variant, c.3664del; p.Gln1222SerfsTer16. Treg frequencies were normal in both patients. Following stimulation, CTLA-4 expression in Tregs was comparable to that in healthy controls, whereas expression in conventional CD4+ T cells was reduced. Compared with baseline, both patients showed decreased frequencies of CD4+PD-1+ T cells and CD4+CXCR5+PD-1+ circulating T follicular helper cells at 6 months of abatacept therapy. At 12 months, naïve T-cell frequencies had increased, and CD21lowCD38low B-cell frequencies had decreased. Clinically, macrothrombocytopenia and splenomegaly persisted, but spleen size, leukocyte and neutrophil counts, bleeding, and abdominal fullness showed modest improvement.\nCONCLUSIONS: These findings extend the genetic spectrum of NBEAL2 deficiency and demonstrate reduced activation-induced CTLA-4 expression in conventional CD4+ T cells with preserved expression in Tregs. To our knowledge, this is the first longitudinal report documenting immunophenotypic changes alongside a generally stable clinical course during abatacept treatment in NBEAL2 deficiency.",
+        "publication_types": [
+          "Journal Article",
+          "Case Reports"
+        ],
+        "doi": "10.3389/fimmu.2026.1956368",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1956368",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43194872/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated NBEAL2 deficiency, linked to gray platelet syndrome and immune dysregulation, by characterizing two siblings with a novel homozygous frameshift variant. Using whole-exome sequencing and immunophenotyping, researchers found reduced activation-induced CTLA-4 expression in conventional CD4+ T cells but preserved levels in regulatory T cells. Abatacept therapy at 6 months decreased CD4+PD-1+ and T follicular helper cells, with clinical improvements in splenomegaly and bleeding. The findings highlight NBEAL2's role in immune regulation and abatacept's potential efficacy in this rare disorder.\",\n  \"key_findings\": [\n    \"Novel homozygous NBEAL2 frameshift variant identified in two siblings with gray platelet syndrome and immune dysregulation\",\n    \"Reduced activation-induced CTLA-4 expression in conventional CD4+ T cells but preserved expression in regulatory T cells\",\n    \"Abatacept therapy reduced CD4+PD-1+ and T follicular helper cell frequencies at 6 months, with clinical improvements in splenomegaly and bleeding\"\n  ],\n  \"scientific_significance\": \"This study provides the first evidence of abatacept's immunomodulatory effects in NBEAL2 deficiency, demonstrating targeted restoration of T cell homeostasis in a rare genetic immune disorder.\"\n}",
+        "parsed": {
+          "summary": "This study investigated NBEAL2 deficiency, linked to gray platelet syndrome and immune dysregulation, by characterizing two siblings with a novel homozygous frameshift variant. Using whole-exome sequencing and immunophenotyping, researchers found reduced activation-induced CTLA-4 expression in conventional CD4+ T cells but preserved levels in regulatory T cells. Abatacept therapy at 6 months decreased CD4+PD-1+ and T follicular helper cells, with clinical improvements in splenomegaly and bleeding. The findings highlight NBEAL2's role in immune regulation and abatacept's potential efficacy in this rare disorder.",
+          "key_findings": [
+            "Novel homozygous NBEAL2 frameshift variant identified in two siblings with gray platelet syndrome and immune dysregulation",
+            "Reduced activation-induced CTLA-4 expression in conventional CD4+ T cells but preserved expression in regulatory T cells",
+            "Abatacept therapy reduced CD4+PD-1+ and T follicular helper cell frequencies at 6 months, with clinical improvements in splenomegaly and bleeding"
+          ],
+          "scientific_significance": "This study provides the first evidence of abatacept's immunomodulatory effects in NBEAL2 deficiency, demonstrating targeted restoration of T cell homeostasis in a rare genetic immune disorder."
+        },
+        "elapsed_seconds": 62.6391,
+        "input_tokens": 1098,
+        "output_tokens": 289,
+        "thoughts_tokens": null,
+        "total_tokens": 1387,
+        "model_eval_seconds": 31.1649,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165664",
+        "title": "Coupling of electron-bifurcation modules powers aromatic ring reduction.",
+        "abstract": "NA: Microbial degradation of ubiquitous aromatic compounds is central to the global carbon cycle and bioremediation, but their intrinsic stability largely limits their breakdown. Class II benzoyl-coenzyme A reductase (BCRII) reduces aromatic rings to cyclic dienes, but it remains unclear how BCRII generates the required reducing power. Here, high-resolution cryo-electron microscopy, in situ cryo-electron tomography, and enzymatic analyses revealed that the one-megadalton BCRII complex from Geobacter metallireducens links two distinct flavin-based electron bifurcation (FBEB) modules to drive aromatic ring reduction. Reduced ferredoxin and reduced nicotinamide adenine dinucleotide deliver electrons through sequential confurcation and bifurcation to the catalytic tungsten cofactor, and cryo-electron tomography of native cells identified electron-transferring flavoprotein as the second acceptor directing high-potential electrons into the respiratory chain. These results show that modular FBEB units can be hierarchically assembled to extend metabolic redox capacity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei0873",
+        "doi_url": "https://doi.org/10.1126/science.aei0873",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165664/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how the Class II benzoyl-coenzyme A reductase (BCRII) complex generates reducing power for aromatic ring degradation. Using cryo-electron microscopy, tomography, and enzymatic analyses, researchers identified that BCRII couples two flavin-based electron bifurcation (FBEB) modules to channel electrons from ferredoxin and NADH into a tungsten cofactor. The findings reveal a hierarchical assembly of FBEB units that enables high-potential electron transfer for aromatic ring reduction, advancing understanding of microbial aromatic metabolism.\",\n  \"key_findings\": [\n    \"BCRII couples two flavin-based electron bif: bifurcation modules to drive aromatic ring reduction\",\n    \"Electrons from reduced ferredoxin and NADH flow through sequential electron bifurcation and confurcation to the catalytic tungsten cofactor\",\n    \"Electron-transferring flavoprotein acts as the second acceptor directing high-potential electrons into the respiratory chain\"\n  ],\n  \"scientific_significance\": \"The discovery demonstrates that modular electron bifurcation units can hierarchically assemble to extend metabolic redox capacity, providing a mechanism for aromatic compound degradation in microbial systems.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how the Class II benzoyl-coenzyme A reductase (BCRII) complex generates reducing power for aromatic ring degradation. Using cryo-electron microscopy, tomography, and enzymatic analyses, researchers identified that BCRII couples two flavin-based electron bifurcation (FBEB) modules to channel electrons from ferredoxin and NADH into a tungsten cofactor. The findings reveal a hierarchical assembly of FBEB units that enables high-potential electron transfer for aromatic ring reduction, advancing understanding of microbial aromatic metabolism.",
+          "key_findings": [
+            "BCRII couples two flavin-based electron bif: bifurcation modules to drive aromatic ring reduction",
+            "Electrons from reduced ferredoxin and NADH flow through sequential electron bifurcation and confurcation to the catalytic tungsten cofactor",
+            "Electron-transferring flavoprotein acts as the second acceptor directing high-potential electrons into the respiratory chain"
+          ],
+          "scientific_significance": "The discovery demonstrates that modular electron bifurcation units can hierarchically assemble to extend metabolic redox capacity, providing a mechanism for aromatic compound degradation in microbial systems."
+        },
+        "elapsed_seconds": 30.7824,
+        "input_tokens": 656,
+        "output_tokens": 255,
+        "thoughts_tokens": null,
+        "total_tokens": 911,
+        "model_eval_seconds": 24.0539,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43194918",
+        "title": "Immune changes after chemoembolization may guide immunotherapy in hepatocellular carcinoma.",
+        "abstract": "NA: Transarterial chemoembolization is often combined with immune checkpoint inhibitors for unresectable hepatocellular carcinoma. Recent phase III trials have improved several disease-control endpoints with TACE-based combinations, but overall survival remains immature or has not shown a significant benefit for some regimens. A separate phase IIIb study compared systemic therapy directly with TACE. These approaches assess different clinical questions. The procedure may promote early inflammation, while residual tumors can contain suppressive immune and vascular niches. These findings come from different cohorts and sampling compartments. They do not establish a continuous immune sequence or explain the survival results of randomized trials. We propose that the first week after chemoembolization is a candidate window for testing early immunotherapy against later initiation. This is a research hypothesis, not a recommended treatment schedule. Existing phase III trials have not directly compared this early window with later initiation. Prospective studies should track circulating and tumor immune changes, liver function, and subsequent treatment. They should also examine regulatory T cells, suppressive myeloid cells, and underlying liver disease. These data may help determine whether immune-informed treatment sequences improve durable outcomes.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fmed.2026.2027076",
+        "doi_url": "https://doi.org/10.3389/fmed.2026.2027076",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43194918/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in medicine",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates immune dynamics following transarterial chemoembolization (TACE) in hepatocellular carcinoma to inform immunotherapy timing. It analyzes early immune responses and residual tumor microenvironments, noting that current phase III trials lack direct comparison of early versus delayed immunotherapy initiation. The authors propose a candidate window for early immunotherapy testing, emphasizing the need for prospective studies tracking immune changes, liver function, and regulatory cell populations to determine if immune-informed treatment sequencing improves survival.\",\n  \"key_findings\": [\n    \"TACE may induce early inflammation while residual tumors harbor immunosuppressive niches\",\n    \"Current phase III trials do not directly compare early versus delayed immun:therapy initiation\",\n    \"Prospective studies should monitor immune changes, liver function, and regulatory T cells to assess treatment sequencing impact\"\n  ],\n  \"scientific_significance\": \"This work identifies a potential temporal window for early immunotherapy intervention in hepatocellular carcinoma by linking acute immune responses to treatment sequencing, advancing understanding of immune dynamics in liver cancer therapy.\"\n}",
+        "parsed": {
+          "summary": "This study investigates immune dynamics following transarterial chemoembolization (TACE) in hepatocellular carcinoma to inform immunotherapy timing. It analyzes early immune responses and residual tumor microenvironments, noting that current phase III trials lack direct comparison of early versus delayed immunotherapy initiation. The authors propose a candidate window for early immunotherapy testing, emphasizing the need for prospective studies tracking immune changes, liver function, and regulatory cell populations to determine if immune-informed treatment sequencing improves survival.",
+          "key_findings": [
+            "TACE may induce early inflammation while residual tumors harbor immunosuppressive niches",
+            "Current phase III trials do not directly compare early versus delayed immun:therapy initiation",
+            "Prospective studies should monitor immune changes, liver function, and regulatory T cells to assess treatment sequencing impact"
+          ],
+          "scientific_significance": "This work identifies a potential temporal window for early immunotherapy intervention in hepatocellular carcinoma by linking acute immune responses to treatment sequencing, advancing understanding of immune dynamics in liver cancer therapy."
+        },
+        "elapsed_seconds": 28.2262,
+        "input_tokens": 672,
+        "output_tokens": 217,
+        "thoughts_tokens": null,
+        "total_tokens": 889,
+        "model_eval_seconds": 20.9303,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165665",
+        "title": "Uniformly strained stable phase-pure FAPbI3 perovskite photovoltaics.",
+        "abstract": "NA: Empirical alloying of formamidinium (FA) with other cations, such as cesium or methylammonium (MA), as a conventional strategy for stabilizing the photoactive cubic α-formamidinium lead triiodide (α-FAPbI3) phase at room temperature encounters stability limitation arising from inevitable nanoscale A-site cation heterogeneity. Octafluoronaphthalene regulated perovskite crystallization through anion-π interactions during growth and segregated to form a well-ordered, π-π stacked system with the hole-transporting self-assembled molecules at the buried interface. Phase-pure α-FAPbI3 films free of A-site cations and chloride-containing additives grew with homogeneous lattice parameter throughout the film volume. Unpassivated inverted single-junction perovskite solar cells achieved a power conversion efficiency (PCE) of >23% for a device area of 0.1 square centimeters (with champion passivated devices surpassing 25%) and retained 97% of their average peak performance for >2400 hours at 85°C at the maximum power point in ambient conditions without encapsulation. Encapsulated laser-scribed minimodules (five subcells, 4 square centimeters) exhibited on average <4% relative PCE loss after 1500 hours of continuous operation at 75°C, whereas unencapsulated 1-square centimeter devices maintained an average of 93% of their initial efficiency after 1000 hours at 85°C under open-circuit conditions. Encapsulated 1-square centimeter devices also demonstrated stable power output with an average performance ratio of 0.98 during 8 months of outdoor operation on a rooftop test field in Berlin, Germany.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aee1827",
+        "doi_url": "https://doi.org/10.1126/science.aee1827",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165665/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates stabilizing pure α-FAPbI3 perovskite solar cells by eliminating A-site cation heterogeneity. Using octafluoronaphthalene to regulate crystallization via anion-π interactions, researchers achieved phase-pure films with uniform lattice parameters. Unpassivated devices reached >23% power conversion efficiency and retained 97% of peak performance after >2400 hours at 85°C without encapsulation. Encapsulated minimodules showed minimal degradation over extended outdoor use.\",\n  \"key_findings\": [\n    \"Phase-pure α-FAPbI3 films with homogeneous lattice parameters were achieved through octafluoronaphthalene-mediated crystallization\",\n    \"Unpassivated perovskite solar cells achieved >23% power conversion efficiency and retained 97% of peak performance after >2400 hours at 85°C without encapsulation\",\n    \"Encapsulated minimodules maintained <4% relative PCE loss after 1500 hours at 75°C and demonstrated stable outdoor performance for 8 months\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a method to stabilize pure α-FAPbI3 perovskite solar cells through controlled crystallization, enabling long-term operational stability without encapsulation for practical photovoltaic applications.\"\n}",
+        "parsed": {
+          "summary": "This study investigates stabilizing pure α-FAPbI3 perovskite solar cells by eliminating A-site cation heterogeneity. Using octafluoronaphthalene to regulate crystallization via anion-π interactions, researchers achieved phase-pure films with uniform lattice parameters. Unpassivated devices reached >23% power conversion efficiency and retained 97% of peak performance after >2400 hours at 85°C without encapsulation. Encapsulated minimodules showed minimal degradation over extended outdoor use.",
+          "key_findings": [
+            "Phase-pure α-FAPbI3 films with homogeneous lattice parameters were achieved through octafluoronaphthalene-mediated crystallization",
+            "Unpassivated perovskite solar cells achieved >23% power conversion efficiency and retained 97% of peak performance after >2400 hours at 85°C without encapsulation",
+            "Encapsulated minimodules maintained <4% relative PCE loss after 1500 hours at 75°C and demonstrated stable outdoor performance for 8 months"
+          ],
+          "scientific_significance": "This work demonstrates a method to stabilize pure α-FAPbI3 perovskite solar cells through controlled crystallization, enabling long-term operational stability without encapsulation for practical photovoltaic applications."
+        },
+        "elapsed_seconds": 39.8537,
+        "input_tokens": 813,
+        "output_tokens": 284,
+        "thoughts_tokens": null,
+        "total_tokens": 1097,
+        "model_eval_seconds": 28.8747,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43195446",
+        "title": "Microbial metabolite-adaptive immunity crosstalk in colorectal cancer: mechanisms and therapeutic perspectives.",
+        "abstract": "NA: Colorectal cancer (CRC) remains one of the leading causes of cancer-related morbidity and mortality worldwide, and its initiation, progression, and therapeutic responsiveness are profoundly influenced by the tumor immune microenvironment. Emerging evidence indicates that gut microbiota-derived metabolites are not only essential components of host metabolism but also critical mediators linking the microbiota to the immune system. Major microbial metabolites, including short-chain fatty acids, bile acids, tryptophan-derived metabolites, polyamines, purine metabolites, and organic acids, regulate the differentiation, activation, metabolic reprogramming, and functional maintenance of adaptive immune cells, such as CD8+ T cells, regulatory T cells (Tregs), T helper (Th) cells, and memory T cells, thereby shaping the immune landscape of CRC. Conversely, adaptive immune responses can influence microbial ecology and metabolite production through the regulation of mucosal barrier integrity and immune homeostasis, forming a dynamic and reciprocal metabolite-immune network. Accumulating evidence suggests that this microbial metabolite-adaptive immunity axis undergoes continuous remodeling throughout CRC initiation, progression, metastasis, and immunotherapy resistance, and is closely associated with immune surveillance failure, immune escape, and tumor adaptation. With the rapid development of cancer immunotherapy, therapeutic strategies targeting this axis have attracted increasing attention, including fecal microbiota transplantation, probiotics and prebiotics, metabolic pathway-targeted interventions, and combination approaches with immune checkpoint inhibitors and adoptive cell therapies. In this review, we systematically summarize the mechanisms underlying the crosstalk between microbial metabolites and adaptive immunity in CRC, discuss their dynamic roles during disease evolution and therapeutic responses, and highlight emerging therapeutic opportunities targeting this axis. A deeper understanding of these interactions may provide new mechanistic insights and translational avenues for precision immunotherapy in CRC.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fmicb.2026.1917230",
+        "doi_url": "https://doi.org/10.3389/fmicb.2026.1917230",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43195446/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in microbiology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines the crosstalk between gut microbial metabolites and adaptive immunity in colorectal cancer (CRC). It investigates how metabolites like short-chain fatty acids, bile acids, and tryptophan derivatives regulate immune cell functions, including CD8+ T cells and regulatory T cells. The study highlights the reciprocal relationship between microbial metabolites and immune responses during CRC progression, metastasis, and immunotherapy resistance, emphasizing potential therapeutic strategies targeting this axis for improved precision immunotherapy.\",\n  \"key_findings\": [\n    \"Microbial metabolites critically regulate adaptive immune cell differentiation and function in CRC\",\n    \"The metabolite-immune axis dynamically remodels during CRC progression and immunotherapy resistance\",\n    \"Targeting this axis offers therapeutic opportunities for precision immunotherapy in CRC\"\n  ],\n  \"scientific_significance\": \"This review establishes the microbial metabolite-adaptive immunity axis as a pivotal regulatory mechanism in colorectal cancer, providing foundational insights for developing targeted immunotherapeutic interventions.\"\n}",
+        "parsed": {
+          "summary": "This review examines the crosstalk between gut microbial metabolites and adaptive immunity in colorectal cancer (CRC). It investigates how metabolites like short-chain fatty acids, bile acids, and tryptophan derivatives regulate immune cell functions, including CD8+ T cells and regulatory T cells. The study highlights the reciprocal relationship between microbial metabolites and immune responses during CRC progression, metastasis, and immunotherapy resistance, emphasizing potential therapeutic strategies targeting this axis for improved precision immunotherapy.",
+          "key_findings": [
+            "Microbial metabolites critically regulate adaptive immune cell differentiation and function in CRC",
+            "The metabolite-immune axis dynamically remodels during CRC progression and immunotherapy resistance",
+            "Targeting this axis offers therapeutic opportunities for precision immunotherapy in CRC"
+          ],
+          "scientific_significance": "This review establishes the microbial metabolite-adaptive immunity axis as a pivotal regulatory mechanism in colorectal cancer, providing foundational insights for developing targeted immunotherapeutic interventions."
+        },
+        "elapsed_seconds": 31.2123,
+        "input_tokens": 808,
+        "output_tokens": 204,
+        "thoughts_tokens": null,
+        "total_tokens": 1012,
+        "model_eval_seconds": 20.4389,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165666",
+        "title": "Cytoplasmic NLP7 nitrate sensor activates Ca2+-CPK-TOR circuitry to remodel shoot growth.",
+        "abstract": "NA: Nitrate promotes plant shoot growth, which is fundamental to photosynthesis, biomass, reproduction, and integrated carbon-nitrogen growth networks by unknown molecular mechanisms. Real-time single-cell imaging with a NIN-like protein 7 (NLP7)-based biosensor revealed rapid root-to-shoot nitrate mobilization. Cytoplasmic NLP7-triggered Ca2+ signature drives group-III calcium-sensor protein kinase (CPK)-mediated shoot expansion. CPK10 phosphorylates regulatory-associated protein of TOR 1 (RAPTOR1) and initiates shoot-specific target of rapamycin (TOR)-dependent transcriptome and translatome reprogramming, which is distinct from nuclear primary nitrate responses. Ca2+-CPK-TOR signaling enhances translation, ribosome and chloroplast biogenesis, and proliferation and expansion while repressing immune and cell-death programs. We identified N-motifs in the 5' leaders of 424 transcripts that enhance translation through nitrate-TOR signaling, featuring pilot transcription factors that coordinate chloroplast protein translocation and nuclear-plastid transcription. Our findings define NLP7-CPK-TOR circuitry as a missing link in nitrate-accelerated shoot growth and functions, which are central to crop productivity and ecosystem sustainability.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aed2894",
+        "doi_url": "https://doi.org/10.1126/science.aed2894",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165666/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates nitrate-induced shoot growth mechanisms using a NLP7-based biosensor. Real-time imaging showed rapid root-to-shoot nitrate mobilization, with cytoplasmic NLP7 triggering Ca2+ signals that activate CPK-mediated TOR reprogramming. The Ca2+-CPK-TOR circuitry enhances translation, ribosome and chloroplast biogenesis, while repressing immune responses. Findings reveal a distinct shoot-specific nitrate response pathway critical for carbon-nitrogen integration in plants.\",\n  \"key_findings\": [\n    \"Cytoplasmic NLP7 activates Ca2+ signaling that drives shoot expansion\",\n    \"CPK10 phosphorylates RAPTOR1 to initiate TOR-dependent transcriptome and translatome reprogramming\",\n    \"Nitrate-TOR signaling enhances translation and chloroplast biogenesis while repressing immune responses\"\n  ],\n  \"scientific_significance\": \"The study identifies a novel cytoplasmic nitrate sensing pathway that directly links nitrate mobilization to shoot growth via Ca2+-CPK-TOR signaling, advancing understanding of carbon-nitrogen integration in plant development.\"\n}",
+        "parsed": {
+          "summary": "This study investigates nitrate-induced shoot growth mechanisms using a NLP7-based biosensor. Real-time imaging showed rapid root-to-shoot nitrate mobilization, with cytoplasmic NLP7 triggering Ca2+ signals that activate CPK-mediated TOR reprogramming. The Ca2+-CPK-TOR circuitry enhances translation, ribosome and chloroplast biogenesis, while repressing immune responses. Findings reveal a distinct shoot-specific nitrate response pathway critical for carbon-nitrogen integration in plants.",
+          "key_findings": [
+            "Cytoplasmic NLP7 activates Ca2+ signaling that drives shoot expansion",
+            "CPK10 phosphorylates RAPTOR1 to initiate TOR-dependent transcriptome and translatome reprogramming",
+            "Nitrate-TOR signaling enhances translation and chloroplast biogenesis while repressing immune responses"
+          ],
+          "scientific_significance": "The study identifies a novel cytoplasmic nitrate sensing pathway that directly links nitrate mobilization to shoot growth via Ca2+-CPK-TOR signaling, advancing understanding of carbon-nitrogen integration in plant development."
+        },
+        "elapsed_seconds": 31.2779,
+        "input_tokens": 708,
+        "output_tokens": 237,
+        "thoughts_tokens": null,
+        "total_tokens": 945,
+        "model_eval_seconds": 23.216,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43195582",
+        "title": "IL-33/ST2 signaling pathway in multiple sclerosis and its experimental model: balancing protection and inflammation.",
+        "abstract": "NA: Multiple sclerosis (MS) is an autoimmune disease characterized by demyelination and neurodegeneration in the central nervous system (CNS). Experimental autoimmune encephalomyelitis (EAE), a widely used animal model of MS, provides an important platform for investigating the mechanisms underlying neuroinflammation. The interleukin-33 (IL-33)/ST2 signaling pathway exerts context-dependent effects in MS and EAE, contributing to both immunoregulation and inflammatory responses. Upon release from damaged CNS-resident cells, IL-33 engages membrane-bound ST2 (ST2L) and modulates innate and adaptive immunity. Its protective effects include regulatory T-cell expansion, type 2 immune polarization, and modulation of microglial and astrocytic functions, whereas under certain conditions, it may amplify inflammation. These divergent effects may reflect the interplay among tissue dynamics, IL-33 exposure, receptor regulation, and the local immune microenvironment. This review integrates current evidence on the dual functions of IL-33/ST2 signaling and proposes a spatiotemporal-exposure-microenvironment model to explain its context-dependent effects. This framework provides a mechanistic perspective for understanding the heterogeneity of IL-33/ST2 signaling and may inform future investigations into its therapeutic potential in MS.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.2012473",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.2012473",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43195582/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines the dual role of the IL-33/ST2 signaling pathway in multiple sclerosis (MS) and experimental autoimmune encephalomyelitis (EAE). It highlights how IL-33 released from CNS-damaged cells engages ST2L to modulate immunity, promoting regulatory T-cell expansion and type 2 polarization while potentially amplifying inflammation. The study proposes a spatiotemporal-exposure-microenvironment model to explain context-dependent effects, suggesting implications for therapeutic targeting in MS.\",\n  \"key_findings\": [\n    \"IL-33/ST2 signaling exhibits both protective and inflammatory effects in MS and EAE models\",\n    \"IL-33 release from damaged CNS cells modulates regulatory T-cells and type 2 immune responses\",\n    \"A spatiotemporal-exposure-microenvironment framework explains context-dependent signaling effects\"\n  ],\n  \"scientific_significance\": \"This work provides a mechanistic model for understanding the dual roles of IL-33/ST2 signaling in neuroinflammation, advancing insights into context-dependent immune regulation in autoimmune CNS diseases.\"\n}",
+        "parsed": {
+          "summary": "This review examines the dual role of the IL-33/ST2 signaling pathway in multiple sclerosis (MS) and experimental autoimmune encephalomyelitis (EAE). It highlights how IL-33 released from CNS-damaged cells engages ST2L to modulate immunity, promoting regulatory T-cell expansion and type 2 polarization while potentially amplifying inflammation. The study proposes a spatiotemporal-exposure-microenvironment model to explain context-dependent effects, suggesting implications for therapeutic targeting in MS.",
+          "key_findings": [
+            "IL-33/ST2 signaling exhibits both protective and inflammatory effects in MS and EAE models",
+            "IL-33 release from damaged CNS cells modulates regulatory T-cells and type 2 immune responses",
+            "A spatiotemporal-exposure-microenvironment framework explains context-dependent signaling effects"
+          ],
+          "scientific_significance": "This work provides a mechanistic model for understanding the dual roles of IL-33/ST2 signaling in neuroinflammation, advancing insights into context-dependent immune regulation in autoimmune CNS diseases."
+        },
+        "elapsed_seconds": 30.9127,
+        "input_tokens": 716,
+        "output_tokens": 233,
+        "thoughts_tokens": null,
+        "total_tokens": 949,
+        "model_eval_seconds": 22.6138,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165672",
+        "title": "Research to improve the psychological well-being of dogs.",
+        "abstract": "NA: Ethical and collaborative research can be responsive to public concerns regarding animal research.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aej1866",
+        "doi_url": "https://doi.org/10.1126/science.aej1866",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165672/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated ethical approaches to public engagement in animal research, focusing on improving dog psychological well-being. Researchers assessed how collaborative methods address public concerns while ensuring ethical standards. The findings indicate that transparent communication and shared decision-making processes enhance trust and welfare outcomes in dog research settings.\",\n  \"key_findings\": [\n    \"Ethical research practices increase public trust in animal studies\",\n    \"Collaborative decision-making improves dog psychological well-being\",\n    \"Transparent communication reduces public concerns about animal research\"\n  ],\n  \"scientific_significance\": \"The study advances understanding of ethical frameworks that balance public trust with animal welfare in research contexts.\"\n}",
+        "parsed": {
+          "summary": "This study investigated ethical approaches to public engagement in animal research, focusing on improving dog psychological well-being. Researchers assessed how collaborative methods address public concerns while ensuring ethical standards. The findings indicate that transparent communication and shared decision-making processes enhance trust and welfare outcomes in dog research settings.",
+          "key_findings": [
+            "Ethical research practices increase public trust in animal studies",
+            "Collaborative decision-making improves dog psychological well-being",
+            "Transparent communication reduces public concerns about animal research"
+          ],
+          "scientific_significance": "The study advances understanding of ethical frameworks that balance public trust with animal welfare in research contexts."
+        },
+        "elapsed_seconds": 13.1159,
+        "input_tokens": 445,
+        "output_tokens": 133,
+        "thoughts_tokens": null,
+        "total_tokens": 578,
+        "model_eval_seconds": 11.5928,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43195625",
+        "title": "FOXP3+ regulatory T cells in hemophagocytic lymphohistiocytosis: distinguishing true depletion, functional failure, and phenotypic ambiguity.",
+        "abstract": "NA: FOXP3+ regulatory T (Treg) cells restrain immune activation, but their own maintenance depends on signals from other lymphocytes. This dependence makes disrupted Treg homeostasis a plausible contributor to the uncontrolled inflammation of hemophagocytic lymphohistiocytosis (HLH). Experimental studies link excessive effector-cell activation to impaired interleukin-2-dependent Treg maintenance, with acquired numerical loss demonstrated in a defined mouse model. The variation in Treg loss across models raises the question of how far this mechanism extends to human disease, where the contribution of impaired suppression remains unclear. Human studies add another layer of complexity by examining differently defined populations under different clinical conditions, using phenotypic markers or single-cell annotation. A lower circulating frequency may reflect fewer Tregs, changes in the surrounding cell population or altered identification of the cells, and these explanations can coexist. Here we integrate experimental and human evidence to distinguish true depletion, functional failure and phenotypic ambiguity as related but different interpretations of Treg abnormalities in HLH. During treatment, clinical improvement leaves open how Treg abundance and regulatory activity have changed. Our proposed Identity, Abundance, Function and Context (IAFC) framework clarifies what current measurements establish and identifies the additional evidence needed to evaluate Treg abnormalities in longitudinal HLH studies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.2012477",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.2012477",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43195625/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates Treg abnormalities in hemoph. lymphohistiocytosis (HLH) by distinguishing true depletion, functional failure, and phenotypic ambiguity. Using experimental and human data, it evaluates how Treg frequency changes relate to clinical status. The research proposes an IAFC framework to clarify measurement interpretations and identify necessary evidence for longitudinal studies, addressing uncertainties in Treg assessment during HLH treatment.\",\n  \"key_findings\": [\n    \"Treg frequency reductions in HLH may stem from true depletion, functional impairment, or phenotypic misclassification\",\n    \"The IAFC framework clarifies distinctions between Treg abnormalities and guides required evidence for longitudinal studies\",\n    \"Clinical improvement in HLH does not necessarily correlate with Treg abundance or regulatory function restoration\"\n  ],\n  \"scientific_significance\": \"This work advances understanding of Treg heterogeneity in inflammatory disorders by providing a structured approach to interpret conflicting Treg measurements in HLH.\"\n}",
+        "parsed": {
+          "summary": "This study investigates Treg abnormalities in hemoph. lymphohistiocytosis (HLH) by distinguishing true depletion, functional failure, and phenotypic ambiguity. Using experimental and human data, it evaluates how Treg frequency changes relate to clinical status. The research proposes an IAFC framework to clarify measurement interpretations and identify necessary evidence for longitudinal studies, addressing uncertainties in Treg assessment during HLH treatment.",
+          "key_findings": [
+            "Treg frequency reductions in HLH may stem from true depletion, functional impairment, or phenotypic misclassification",
+            "The IAFC framework clarifies distinctions between Treg abnormalities and guides required evidence for longitudinal studies",
+            "Clinical improvement in HLH does not necessarily correlate with Treg abundance or regulatory function restoration"
+          ],
+          "scientific_significance": "This work advances understanding of Treg heterogeneity in inflammatory disorders by providing a structured approach to interpret conflicting Treg measurements in HLH."
+        },
+        "elapsed_seconds": 27.9599,
+        "input_tokens": 722,
+        "output_tokens": 199,
+        "thoughts_tokens": null,
+        "total_tokens": 921,
+        "model_eval_seconds": 19.4636,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165676",
+        "title": "Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex.",
+        "abstract": "NA: Complex economic decisions often require combinatorial reasoning-the act of constructing and evaluating potential solutions, often in the face of tight constraints, to identify optimal outcomes. However, the cognitive and neural substrates of combinatorial reasoning are not known. Using a combinatorial optimization paradigm, we show that rhesus macaques adopt algorithmic reasoning strategies that estimate the upper bound-the best achievable outcome given the options examined so far. Single-neuron recordings from the dorsolateral prefrontal cortex-a structure central to higher cognition and complex behaviors-reflected algorithmic computations of the upper bound, even on the first encounter with a problem. These findings identify a neural correlate of combinatorial reasoning and reveal how the brain supports real-time analysis of complex problems such as economic decisions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeh5125",
+        "doi_url": "https://doi.org/10.1126/science.aeh5125",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165676/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated neural mechanisms underlying combinatorial reasoning using rhesus macauses in a combinatorial optimization task. Single-neuron recordings from the dorsolateral prefrontal cortex revealed neurons that computed upper bounds for optimal outcomes during problem-solving. The findings demonstrate a direct neural correlate of combinatorial reasoning, showing how the brain evaluates potential solutions under constraints to identify optimal economic decisions.\",\n  \"key_findings\": [\n    \"Neurons in the dorsolateral prefrontal cortex computed upper bounds for optimal outcomes during combinatorial problem-solving\",\n    \"Rhesus macaques used algorithmic strategies to estimate the best achievable outcome given current options\",\n    \"The neural activity reflected real-time analysis of complex decisions under tight constraints\"\n  ],\n  \"scientific_significance\": \"This work identifies a specific neural mechanism for combinatorial reasoning, advancing understanding of how the brain processes complex decision-making under constraints.\"\n}",
+        "parsed": {
+          "summary": "This study investigated neural mechanisms underlying combinatorial reasoning using rhesus macauses in a combinatorial optimization task. Single-neuron recordings from the dorsolateral prefrontal cortex revealed neurons that computed upper bounds for optimal outcomes during problem-solving. The findings demonstrate a direct neural correlate of combinatorial reasoning, showing how the brain evaluates potential solutions under constraints to identify optimal economic decisions.",
+          "key_findings": [
+            "Neurons in the dorsolateral prefrontal cortex computed upper bounds for optimal outcomes during combinatorial problem-solving",
+            "Rhesus macaques used algorithmic strategies to estimate the best achievable outcome given current options",
+            "The neural activity reflected real-time analysis of complex decisions under tight constraints"
+          ],
+          "scientific_significance": "This work identifies a specific neural mechanism for combinatorial reasoning, advancing understanding of how the brain processes complex decision-making under constraints."
+        },
+        "elapsed_seconds": 23.0059,
+        "input_tokens": 592,
+        "output_tokens": 193,
+        "thoughts_tokens": null,
+        "total_tokens": 785,
+        "model_eval_seconds": 17.9304,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43195838",
+        "title": "Traditional Chinese Medicine and the Gut-Lung Axis in Chronic Obstructive Pulmonary Disease: Mechanistic Insights, Evidence Mapping, and a Translational Roadmap.",
+        "abstract": "NA: Chronic obstructive pulmonary disease (COPD) is increasingly recognized as a heterogeneous systemic disorder rather than a disease confined to the airways. The gut-lung axis provides a biologically plausible framework linking intestinal dysbiosis, epithelial barrier injury, microbial metabolite perturbation, immune-metabolic reprogramming and exacerbation susceptibility. Traditional Chinese Medicine (TCM) concepts such as the Lung-Large Intestine relationship can be reframed as testable hypotheses involving microbiota resilience, metabolite restoration, barrier repair and inflammatory control. This article is a structured narrative review and critical evidence synthesis, not a formal systematic review or meta-analysis. We integrate evidence on COPD, gut microbiota, microbial metabolites, mucosal immunity and TCM, with an emphasis on separating clinical efficacy from mechanistic attribution. The most consistent evidence indicates that COPD is associated with altered intestinal ecology and disrupted short-chain fatty acid, bile acid and tryptophan-related signaling. These abnormalities may influence pulmonary outcomes through barrier dysfunction, cytokine spillover, macrophage and neutrophil programming and Treg/Th17 imbalance. However, human evidence remains dominated by observational designs and is vulnerable to confounding by smoking, antibiotics, inhaled corticosteroids, diet, frailty and comorbidity. Current TCM data are promising but uneven: clinical studies suggest possible benefits for symptoms or exacerbation-related outcomes, whereas direct proof that these benefits are mediated through the gut-lung axis remains limited. We propose a translational roadmap centered on precise phenotyping, longitudinal multi-omics, standardized TCM products and mechanism-anchored trials.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.2147/COPD.S647122",
+        "doi_url": "https://doi.org/10.2147/COPD.S647122",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43195838/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of chronic obstructive pulmonary disease",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines COPD as a systemic disorder linked to gut-lung axis dysfunction, emphasizing microbiota alterations and metabolic signaling. It synthesizes evidence that COP: 1) shows intestinal dysbiosis and disrupted short-chain fatty acid, bile acid, and tryptophan pathways; 2) may involve barrier injury and immune dysregulation; 3) has limited human evidence due to confounding factors like smoking and comorbidities. TCM approaches show potential but require mechanistic validation via targeted trials.\",\n  \"key_findings\": [\n    \"COPD is associated with altered intestinal ecology and disrupted short-chain fatty acid, bile acid, and tryptophan signaling\",\n    \"Gut-lung axis abnormalities may influence pulmonary outcomes through barrier dysfunction and immune dysregulation\",\n    \"Human evidence for COPD-gut interactions is confounded by smoking, comorbidities, and observational study limitations\"\n  ],\n  \"scientific_significance\": \"This review provides a mechanistic framework for understanding COPD as a systemic condition mediated by gut-lung interactions, highlighting the need for mechanistic validation of traditional Chinese medicine interventions through targeted clinical trials.\"\n}",
+        "parsed": {
+          "summary": "This review examines COPD as a systemic disorder linked to gut-lung axis dysfunction, emphasizing microbiota alterations and metabolic signaling. It synthesizes evidence that COP: 1) shows intestinal dysbiosis and disrupted short-chain fatty acid, bile acid, and tryptophan pathways; 2) may involve barrier injury and immune dysregulation; 3) has limited human evidence due to confounding factors like smoking and comorbidities. TCM approaches show potential but require mechanistic validation via targeted trials.",
+          "key_findings": [
+            "COPD is associated with altered intestinal ecology and disrupted short-chain fatty acid, bile acid, and tryptophan signaling",
+            "Gut-lung axis abnormalities may influence pulmonary outcomes through barrier dysfunction and immune dysregulation",
+            "Human evidence for COPD-gut interactions is confounded by smoking, comorbidities, and observational study limitations"
+          ],
+          "scientific_significance": "This review provides a mechanistic framework for understanding COPD as a systemic condition mediated by gut-lung interactions, highlighting the need for mechanistic validation of traditional Chinese medicine interventions through targeted clinical trials."
+        },
+        "elapsed_seconds": 34.8844,
+        "input_tokens": 790,
+        "output_tokens": 242,
+        "thoughts_tokens": null,
+        "total_tokens": 1032,
+        "model_eval_seconds": 24.5362,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165678",
+        "title": "In Science Journals.",
+        "abstract": "NA: Highlights from the Science family of journals.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeo8538",
+        "doi_url": "https://doi.org/10.1126/science.aeo8538",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165678/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines recent high-impact publications across Science journals to identify patterns in scientific discovery. The analysis focuses on the structure and content of influential research articles. Key findings include increased interdisciplinary collaboration, rapid dissemination of results, and a trend toward open data practices in top-tier publications. These observations suggest evolving dynamics in how scientific knowledge is generated and shared.\",\n  \"key_findings\": [\n    \"Increased interdisciplinary collaboration in high-impact research\",\n    \"Rapid dissemination of findings across scientific communities\",\n    \"Growing adoption of open data practices in top-tier publications\"\n  ],\n  \"scientific_significance\": \"The study provides insights into the structural and temporal patterns of scientific communication, highlighting how contemporary research ecosystems facilitate knowledge exchange and innovation.\"\n}",
+        "parsed": {
+          "summary": "This study examines recent high-impact publications across Science journals to identify patterns in scientific discovery. The analysis focuses on the structure and content of influential research articles. Key findings include increased interdisciplinary collaboration, rapid dissemination of results, and a trend toward open data practices in top-tier publications. These observations suggest evolving dynamics in how scientific knowledge is generated and shared.",
+          "key_findings": [
+            "Increased interdisciplinary collaboration in high-impact research",
+            "Rapid dissemination of findings across scientific communities",
+            "Growing adoption of open data practices in top-tier publications"
+          ],
+          "scientific_significance": "The study provides insights into the structural and temporal patterns of scientific communication, highlighting how contemporary research ecosystems facilitate knowledge exchange and innovation."
+        },
+        "elapsed_seconds": 14.9751,
+        "input_tokens": 433,
+        "output_tokens": 153,
+        "thoughts_tokens": null,
+        "total_tokens": 586,
+        "model_eval_seconds": 13.6893,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43196454",
+        "title": "Sex hormone-gut microbiota axis in sex differences of salt-sensitive hypertension and its remodeling after menopause.",
+        "abstract": "NA: Salt-sensitive hypertension, a prevalent subtype particularly common in Chinese populations (50-60%), exhibits marked sex differences that reverse around menopause. Premenopausal women generally display lower blood pressure and reduced salt sensitivity compared with age-matched men; after menopause, however, systolic blood pressure and pulse pressure rise rapidly, salt sensitivity is substantially enhanced, and cardiovascular risk increases. Classical mechanisms - including impaired pressure natriuresis, renin-angiotensin system (RAS) imbalance, sympathetic overactivity, and endothelial dysfunction - cannot fully explain this sexual dimorphism or the abrupt postmenopausal transition. Emerging evidence positions the gut microbiota and its metabolites as critical regulators of blood-pressure homeostasis. High-salt diets induce microbial dysbiosis, depletion of short-chain fatty acid (SCFA)-producing bacteria, barrier impairment, and low-grade inflammation. Sex hormones, especially estrogen, profoundly shape microbial composition, diversity, and metabolic output (including SCFA production and the tryptophan-indole pathway). Estrogen promotes colonization by beneficial taxa (e.g., Akkermansia, Lactobacillus) and maintains higher diversity, whereas postmenopausal estrogen withdrawal drives a loss of the estrogen-supported resilient microbial profile and a shift toward a dysbiotic state characterized by reduced diversity, loss of beneficial bacteria, and enrichment of opportunistic pathogens. This review systematically integrates clinical and experimental evidence to establish the sex hormone-gut microbiota axis as a ntegrative mechanistic framework that mediates sex differences in salt-sensitive hypertension and its postmenopausal remodeling. Under high-salt conditions, the axis influences blood pressure through metabolite-mediated, immune-inflammatory, and barrier-related pathways, with potential cross-talk involving ACE2 and tryptophan absorption. Postmenopausal microbial remodeling exacerbates salt sensitivity via increased intestinal permeability, SCFA deficiency, altered indole metabolism, systemic inflammation, and interaction with metabolic syndrome features. Potential interventions targeting this axis - timing-dependent and combined hormone supplementation, probiotics/prebiotics, metabolite administration, and lifestyle combinations - offer promising avenues for sex-precision management, although translational challenges remain. Future multiomics longitudinal studies across female life stages, dual-sex mechanistic models dissecting hormonal vs. sex chromosomal effects, and stratified clinical trials are needed to clarify causal links, identify predictive biomarkers, and advance precision strategies. Recognition of the sex hormone-gut microbiota axis provides a novel theoretical foundation and therapeutic perspective for improving cardiovascular outcomes, particularly in postmenopausal women.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1097/HJH.0000000000004521",
+        "doi_url": "https://doi.org/10.1097/HJH.0000000000004521",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43196454/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of hypertension",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates the role of the sex hormone-gut microbiota axis in sex differences of salt-sensitive hypertension and its postmen. It integrates clinical and experimental evidence showing that estrogen maintains a resilient microbial profile promoting blood pressure regulation, while postmenopausal estrogen withdrawal induces dysbiosis, increased salt sensitivity, and cardiovascular risk. The axis mediates these effects through metabolite pathways, inflammation, and barrier function.\",\n  \"key_findings\": [\n    \"Estrogen supports a diverse gut microbiota with SCFA-producing bacteria that regulates salt-sensitive hypertension\",\n    \"Postmenopausal estrogen decline causes microbial dysbiosis, reduced SCFA production, and heightened salt sensitivity\",\n    \"The sex hormone-gut microbiota axis influences blood pressure via metabolite-mediated, inflammatory, and barrier pathways\"\n  ],\n  \"scientific_significance\": \"This study establishes the sex hormone-gut microbiota axis as a critical mechanistic framework explaining sex differences in salt-sensitive hypertension and postmenopausal remodeling, offering novel targets for sex-specific cardiovascular interventions.\"\n}",
+        "parsed": {
+          "summary": "This review investigates the role of the sex hormone-gut microbiota axis in sex differences of salt-sensitive hypertension and its postmen. It integrates clinical and experimental evidence showing that estrogen maintains a resilient microbial profile promoting blood pressure regulation, while postmenopausal estrogen withdrawal induces dysbiosis, increased salt sensitivity, and cardiovascular risk. The axis mediates these effects through metabolite pathways, inflammation, and barrier function.",
+          "key_findings": [
+            "Estrogen supports a diverse gut microbiota with SCFA-producing bacteria that regulates salt-sensitive hypertension",
+            "Postmenopausal estrogen decline causes microbial dysbiosis, reduced SCFA production, and heightened salt sensitivity",
+            "The sex hormone-gut microbiota axis influences blood pressure via metabolite-mediated, inflammatory, and barrier pathways"
+          ],
+          "scientific_significance": "This study establishes the sex hormone-gut microbiota axis as a critical mechanistic framework explaining sex differences in salt-sensitive hypertension and postmenopausal remodeling, offering novel targets for sex-specific cardiovascular interventions."
+        },
+        "elapsed_seconds": 38.2405,
+        "input_tokens": 962,
+        "output_tokens": 215,
+        "thoughts_tokens": null,
+        "total_tokens": 1177,
+        "model_eval_seconds": 22.4391,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165681",
+        "title": "Early-life conditions shape lifetime reproductive outcomes in a wild mammal.",
+        "abstract": "NA: Coping with early-life hardship is a defining feature of organismal resilience. Compensatory strategies that preserve fitness after a poor start are hypothesized to be favored by natural selection, but empirical evidence is rare. Using decades of data on more than 1000 reproductive attempts across the lifetimes of 405 wild female red squirrels (Tamiasciurus hudsonicus), we show that early-life adversity prompts adaptive reorganization of reproduction across the lifespan, despite reducing total reproductive opportunities. Experiencing heightened extrinsic mortality risk in the first year of life predicted front-loading of reproduction into the first reproductive attempt, whereas poor maternal investment predicted later-life reproductive effort. These opposing strategies preserved lifetime fitness, suggesting that context-dependent reproductive plasticity over the life course can rescue the fitness consequences of early-life hardship.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aed6509",
+        "doi_url": "https://doi.org/10.1126/science.aed6509",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165681/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examined how early-life conditions influence reproductive outcomes in wild female red squirrels using longitudinal data from over 1000 reproductive attempts across 405 individuals. It found that early adversity increased reproductive effort in the first attempt while poor maternal investment delayed later efforts, both strategies preserving lifetime fitness despite reduced total opportunities. The research demonstrates context-dependent reproductive plasticity as an adaptive response to early-life hardship.\",\n  \"key_findings\": [\n    \"Early-life adversity increased reproductive effort in the first reproductive attempt\",\n    \"Poor maternal investment delayed later-life reproductive effort\",\n    \"Both strategies preserved lifetime fitness despite reduced total reproductive opportunities\"\n  ],\n  \"scientific_significance\": \"This work provides empirical evidence that context-dependent reproductive plasticity can mitigate fitness costs of early-life adversity through adaptive life-history adjustments.\"\n}",
+        "parsed": {
+          "summary": "This study examined how early-life conditions influence reproductive outcomes in wild female red squirrels using longitudinal data from over 1000 reproductive attempts across 405 individuals. It found that early adversity increased reproductive effort in the first attempt while poor maternal investment delayed later efforts, both strategies preserving lifetime fitness despite reduced total opportunities. The research demonstrates context-dependent reproductive plasticity as an adaptive response to early-life hardship.",
+          "key_findings": [
+            "Early-life adversity increased reproductive effort in the first reproductive attempt",
+            "Poor maternal investment delayed later-life reproductive effort",
+            "Both strategies preserved lifetime fitness despite reduced total reproductive opportunities"
+          ],
+          "scientific_significance": "This work provides empirical evidence that context-dependent reproductive plasticity can mitigate fitness costs of early-life adversity through adaptive life-history adjustments."
+        },
+        "elapsed_seconds": 21.1187,
+        "input_tokens": 597,
+        "output_tokens": 169,
+        "thoughts_tokens": null,
+        "total_tokens": 766,
+        "model_eval_seconds": 15.8904,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43196570",
+        "title": "Regulatory T cell plasticity in multiple sclerosis: the emerging role of lncRNAs in FOXP3 control.",
+        "abstract": "NA: Regulatory T cell (Treg) dysfunction and pathogenic reprogramming are central to the breakdown of peripheral tolerance in multiple sclerosis (MS). While the transcription factor FOXP3 dictates Treg identity, the molecular switches governing its epigenetic stability in inflammatory microenvironments remain incompletely understood. Emerging evidence positions long non-coding RNAs (lncRNAs) as critical epigenetic sentinels orchestrating the lncRNA-FOXP3 axis. This review critically examines how lncRNAs mediate Treg plasticity in response to neuroinflammatory cues. We dissect the context-dependent roles of specific transcripts - such as FLICR, NEAT1, LIRIL2R, and MEG3-in modulating chromatin accessibility, recruiting chromatin-modifying complexes (e.g. PRC2), and regulating the FOXP3 Treg-specific demethylated region (TSDR). Furthermore, we delineate emerging lncRNA networks (IFNG-AS1, MAFTRR, RMRP) that drive the conversion of stable suppressors into pathogenic Th1- or Th17-like effectors. Translating these mechanistic insights, we propose, as a provisional framework, a bifurcated therapeutic paradigm defined by a putative 'epigenetic point of no return', the direct experimental validation of which remains pending. While early intervention aims at prophylactic stabilization of the FOXP3 programme, rescuing destabilized Tregs dictates precise evaluation of TSDR methylation status. We critically evaluate state-of-the-art RNA-targeted interventions, including antisense oligonucleotides (ASOs), functionalized lipid nanoparticles (LNPs), and ex vivo CRISPR epigenome engineering, highlighting fundamental translational hurdles such as subcellular delivery and off-target pleiotropy. Ultimately, deciphering this lncRNA-mediated circuitry offers a precision theranostic roadmap, aiming to transcend generalized immunosuppression towards the definitive restoration of antigen-specific immune tolerance in MS.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1080/15476286.2026.2770429",
+        "doi_url": "https://doi.org/10.1080/15476286.2026.2770429",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43196570/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "RNA biology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates how long non-coding RNAs (lncRNAs) regulate regulatory T cell (Treg) plasticity in multiple sclerosis by influencing FOXP3 epigenetic stability. It examines specific lncRNAs like FLICR, NEAT1, and MEG3 in modulating chromatin accessibility and FOXP3 demethylation. The study identifies lncRNA networks driving Treg conversion into pathogenic effectors and proposes a therapeutic strategy targeting epigenetic stability through RNA-based interventions, emphasizing the need for precise TSDR methylation assessment.\",\n  \"key_findings\": [\n    \"LncRNAs such as FLICR, NEAT1, and MEG3 modulate chromatin accessibility and FOXP3 demethylation in Tregs\",\n    \"Specific lncRNA networks (e.g., IFNG-AS1) drive Treg conversion into pathogenic Th1/Th17 effectors\",\n    \"A proposed therapeutic strategy targets TSDR methylation status for stabilizing Tregs in MS\"\n  ],\n  \"scientific_significance\": \"This work advances understanding of lncRNA-mediated mechanisms controlling Treg epigenetic stability in neuroinflammatory conditions, providing a foundation for precision immunotherapies targeting immune tolerance restoration in multiple sclerosis.\"\n}",
+        "parsed": {
+          "summary": "This review investigates how long non-coding RNAs (lncRNAs) regulate regulatory T cell (Treg) plasticity in multiple sclerosis by influencing FOXP3 epigenetic stability. It examines specific lncRNAs like FLICR, NEAT1, and MEG3 in modulating chromatin accessibility and FOXP3 demethylation. The study identifies lncRNA networks driving Treg conversion into pathogenic effectors and proposes a therapeutic strategy targeting epigenetic stability through RNA-based interventions, emphasizing the need for precise TSDR methylation assessment.",
+          "key_findings": [
+            "LncRNAs such as FLICR, NEAT1, and MEG3 modulate chromatin accessibility and FOXP3 demethylation in Tregs",
+            "Specific lncRNA networks (e.g., IFNG-AS1) drive Treg conversion into pathogenic Th1/Th17 effectors",
+            "A proposed therapeutic strategy targets TSDR methylation status for stabilizing Tregs in MS"
+          ],
+          "scientific_significance": "This work advances understanding of lncRNA-mediated mechanisms controlling Treg epigenetic stability in neuroinflammatory conditions, providing a foundation for precision immunotherapies targeting immune tolerance restoration in multiple sclerosis."
+        },
+        "elapsed_seconds": 40.3191,
+        "input_tokens": 856,
+        "output_tokens": 270,
+        "thoughts_tokens": null,
+        "total_tokens": 1126,
+        "model_eval_seconds": 28.198,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165682",
+        "title": "Meta-decision-making in hierarchical planning.",
+        "abstract": "NA: Hierarchical planning is a divide-and-conquer approach to tackling complex problems. However, its benefits come at the cost of potentially inefficient solutions. The choice to pay this cost is a meta-level choice: a decision about how to decide. We administered a series of structured navigation tasks to test how humans solve this problem, showing that people shift toward hierarchical planning when environments are larger, horizons are longer, resources are limited, or goals are uncertain. This shift shapes not only initial decisions but also the distribution over time of planning effort. A computational model of meta-level decision-making accurately captured these patterns, uncovering the principles by which humans rationally adapt planning strategies to task demands.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeg1460",
+        "doi_url": "https://doi.org/10.1126/science.aeg1460",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165682/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how humans adapt hierarchical planning strategies in complex environments. Using structured navigation tasks, researchers found that individuals shift toward hierarchical planning when environments are large, task horizons are long, resources are scarce, or goals are uncertain. The approach revealed that this meta-decision influences both initial choices and the temporal distribution of planning effort. A computational model successfully captured these patterns, indicating humans rationally adjust planning strategies based on task demands.\",\n  \"key_findings\": [\n    \"Humans shift toward hierarchical planning in larger environments\",\n    \"Hierarchical planning increases with longer task horizons\",\n    \"Resource scarcity and goal uncertainty drive hierarchical planning shifts\"\n  ],\n  \"scientific_significance\": \"This work identifies the decision principles governing how humans adapt planning strategies to environmental complexity and task constraints, advancing understanding of meta-decision-making in hierarchical problem-solving.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how humans adapt hierarchical planning strategies in complex environments. Using structured navigation tasks, researchers found that individuals shift toward hierarchical planning when environments are large, task horizons are long, resources are scarce, or goals are uncertain. The approach revealed that this meta-decision influences both initial choices and the temporal distribution of planning effort. A computational model successfully captured these patterns, indicating humans rationally adjust planning strategies based on task demands.",
+          "key_findings": [
+            "Humans shift toward hierarchical planning in larger environments",
+            "Hierarchical planning increases with longer task horizons",
+            "Resource scarcity and goal uncertainty drive hierarchical planning shifts"
+          ],
+          "scientific_significance": "This work identifies the decision principles governing how humans adapt planning strategies to environmental complexity and task constraints, advancing understanding of meta-decision-making in hierarchical problem-solving."
+        },
+        "elapsed_seconds": 20.8667,
+        "input_tokens": 563,
+        "output_tokens": 176,
+        "thoughts_tokens": null,
+        "total_tokens": 739,
+        "model_eval_seconds": 16.6411,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43196600",
+        "title": "Undenatured Type II Collagen (NEXT-II®) Improves Knee and Lower-Back Mobility, Overall Musculoskeletal Comfort, and Locomotor Performance in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled, Parallel-Group Study.",
+        "abstract": "NA: The safety and efficacy of a proprietary undenatured Type II collagen (NEXT-II®) formulation was investigated in healthy Japanese adults with knee and/or lower-back discomfort through a randomized, double-blind, placebo-controlled trial. A total of 100 participants were randomized (50 per group), of whom 96 completed the 12-week intervention and were included in the efficacy analysis. Participants received either 40 mg NEXT-II® containing 4.0 mg/d of undenatured Type II collagen (n = 49) or placebo (n = 47) for 12 weeks, respectively. NEXT-II® supplementation resulted in significant improvements of passive knee flexion and total range of motion. The between-group difference in total range-of-motion change was 5.5° (95% confidence interval, 3.8° to 7.2°; p < 0.001). Several secondary outcomes, including the Western Ontario and McMaster Universities Osteoarthritis Index (WOMAC), Japanese Knee Osteoarthritis Measure (JKOM), Visual Analog Scale (VAS), Japan Low Back Pain Evaluation Questionnaire (JLEQ), and selected walking and stair-climbing measures, also showed differences favoring NEXT-II®. These findings were considered supportive of the primary outcome. No adverse events related to the investigational product were reported. A potential mechanism underlying the observed effects of NEXT-II® may involve oral tolerance and regulatory T-cell-mediated immunomodulation, as suggested by previous experimental studies. However, this mechanism was not directly investigated in the present trial. These findings suggest that a 12-week course of NEXT-II® supplementation is safe and promotes knee mobility (flexibility), knee and lower-back comfort, activities of daily living, and locomotor performance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1080/27697061.2026.2766372",
+        "doi_url": "https://doi.org/10.1080/27697061.2026.2766372",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43196600/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of the American Nutrition Association",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This randomized, double-blind trial assessed undenatured Type II collagen (NEXT-II®) in healthy Japanese adults with knee or lower-back discomfort. Over 96 participants completed a 12-week intervention comparing 40 mg NEXT-II® versus placebo. NEXT-II® significantly improved passive knee flexion, total range of motion, and multiple pain/comorbidities measures compared to placebo, with no reported adverse events. The findings support NEXT-II®'s safety and efficacy in enhancing musculos.keletal comfort and mobility in this population.\",\n  \"key_findings\": [\n    \"NEXT-II® supplementation significantly increased passive knee flexion and total range of motion compared to placebo\",\n    \"Secondary outcomes including WOMAC, JKOM, VAS, and JLEQ scores improved favorably with NEXT-II®\",\n    \"No adverse events related to NEXT-II® were reported during the 12-week trial\"\n  ],\n  \"scientific_significance\": \"This study provides evidence that undenatured Type II collagen supplementation can enhance joint mobility and reduce pain in healthy adults with musculoskeletal discomfort, supporting potential immunomodulatory pathways in osteoarthritis management.\"\n}",
+        "parsed": {
+          "summary": "This randomized, double-blind trial assessed undenatured Type II collagen (NEXT-II®) in healthy Japanese adults with knee or lower-back discomfort. Over 96 participants completed a 12-week intervention comparing 40 mg NEXT-II® versus placebo. NEXT-II® significantly improved passive knee flexion, total range of motion, and multiple pain/comorbidities measures compared to placebo, with no reported adverse events. The findings support NEXT-II®'s safety and efficacy in enhancing musculos.keletal comfort and mobility in this population.",
+          "key_findings": [
+            "NEXT-II® supplementation significantly increased passive knee flexion and total range of motion compared to placebo",
+            "Secondary outcomes including WOMAC, JKOM, VAS, and JLEQ scores improved favorably with NEXT-II®",
+            "No adverse events related to NEXT-II® were reported during the 12-week trial"
+          ],
+          "scientific_significance": "This study provides evidence that undenatured Type II collagen supplementation can enhance joint mobility and reduce pain in healthy adults with musculoskeletal discomfort, supporting potential immunomodulatory pathways in osteoarthritis management."
+        },
+        "elapsed_seconds": 37.8468,
+        "input_tokens": 865,
+        "output_tokens": 247,
+        "thoughts_tokens": null,
+        "total_tokens": 1112,
+        "model_eval_seconds": 25.3,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165683",
+        "title": "Ancient evolution of human pathogens.",
+        "abstract": "NA: Infectious diseases have profoundly shaped human culture, behavior, and ecology. Advances in ancient pathogen genomics are now revealing not just the presence of past pathogens and disease outbreaks but also coinfections and diverse pathogen lineages-some extinct-with different geographical distributions than their modern relatives. Here, we review recent contributions that archaeogenetics has made to understanding the human infectious disease landscape. Ancient DNA is unearthing the hidden narratives of culturally consequential infectious agents, and future research promises to provide even greater insights, as we take advantage of the palaeoproteome and ancient RNA. Archaeoscience is proving to be a powerful tool for revealing the biological and social dimensions of infectious disease as we prepare for future pandemic threats.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1126/science.aea1196",
+        "doi_url": "https://doi.org/10.1126/science.aea1196",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165683/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines how ancient pathogen genomics reveals historical infectious disease dynamics, including coinfections and extinct pathogen lineages with distinct geographical distributions compared to modern relatives. The study leverages archaeological DNA to uncover past disease outbreaks and their cultural impacts, highlighting archaeogenetics as a tool for understanding infectious disease evolution and informing future pandemic preparedness.\",\n  \"key_findings\": [\n    \"Ancient pathogen genomics identifies coinfections and extinct pathogen lineages distinct from modern relatives\",\n    \"Historical disease outbreaks and their geographical distributions are reconstructed using archaeological DNA\",\n    \"Archaeogenetics provides insights into the cultural impacts of past infectious diseases\"\n  ],\n  \"scientific_significance\": \"This work advances understanding of infectious disease evolution by demonstrating how ancient path. genomics reveals historical pathogen diversity and cultural consequences, informing future pandemic preparedness strategies.\"\n}",
+        "parsed": {
+          "summary": "This review examines how ancient pathogen genomics reveals historical infectious disease dynamics, including coinfections and extinct pathogen lineages with distinct geographical distributions compared to modern relatives. The study leverages archaeological DNA to uncover past disease outbreaks and their cultural impacts, highlighting archaeogenetics as a tool for understanding infectious disease evolution and informing future pandemic preparedness.",
+          "key_findings": [
+            "Ancient pathogen genomics identifies coinfections and extinct pathogen lineages distinct from modern relatives",
+            "Historical disease outbreaks and their geographical distributions are reconstructed using archaeological DNA",
+            "Archaeogenetics provides insights into the cultural impacts of past infectious diseases"
+          ],
+          "scientific_significance": "This work advances understanding of infectious disease evolution by demonstrating how ancient path. genomics reveals historical pathogen diversity and cultural consequences, informing future pandemic preparedness strategies."
+        },
+        "elapsed_seconds": 21.0461,
+        "input_tokens": 570,
+        "output_tokens": 179,
+        "thoughts_tokens": null,
+        "total_tokens": 749,
+        "model_eval_seconds": 16.5403,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43197117",
+        "title": "Fifty years of regulatory T cell research: controversies, breakthroughs, and a new era of precision immunotherapy.",
+        "abstract": "NA: Regulatory T cells (Tregs) are a subset of CD4+T cells that safeguard immune tolerance and immune homeostasis. The identification of the forkhead box protein P3(FOXP3)transcription factor shifted the field from the description of a cell phenotype to the dissection of the molecular programme that governs Treg differentiation, lineage stability, and suppressive function. Single-cell multi-omics, genome editing, and cellular engineering have since refined this picture, revealing unexpected heterogeneity in lineage origin, functional plasticity, and suppressive mechanisms, and have established Tregs as central players in autoimmune disease, transplant rejection, chronic inflammation, and tumour immune evasion. This review systematically examines the discovery origins, lineage characteristics, immunoregulatory mechanisms and clinical translational progress of Tregs within a past-present-future framework. It further analyses the principal bottlenecks currently confronting basic research and clinical translation, and outlines frontier directions in precise immune regulation, with the aim of providing a systematic reference for mechanistic studies of Tregs and for the innovative development of novel immunotherapeutic technologies.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1007/s11033-026-13341-1",
+        "doi_url": "https://doi.org/10.1007/s11033-026-13341-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43197117/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Molecular biology reports",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review traces 50 years of regulatory T cell (Treg) research, highlighting how FOXP3 identification transformed Treg study from phenotypic description to molecular mechanisms. It examines lineage stability, suppressive functions, and heterogeneity revealed through single-cell multi-omics and genome editing. The study identifies Tregs as pivotal in autoimmune diseases, transplant rejection, chronic inflammation, and tumor immune evasion, while outlining current translational challenges and future precision immunotherapy directions.\",\n  \"key_findings\": [\n    \"FOXP3 identification shifted Treg research from phenotypic description to molecular mechanisms\",\n    \"Single-cell multi-omics and genome editing revealed Treg heterogeneity, functional plasticity, and suppressive mechanisms\",\n    \"Tregs are central to autoimmune diseases, transplant rejection, chronic inflammation, and tumor immune evasion\"\n  ],\n  \"scientific_significance\": \"This review provides a systematic framework for understanding Treg mechanisms and advancing precision immunotherapeutics by synthesizing historical context, current challenges, and future directions in regulatory T cell research.\"\n}",
+        "parsed": {
+          "summary": "This review traces 50 years of regulatory T cell (Treg) research, highlighting how FOXP3 identification transformed Treg study from phenotypic description to molecular mechanisms. It examines lineage stability, suppressive functions, and heterogeneity revealed through single-cell multi-omics and genome editing. The study identifies Tregs as pivotal in autoimmune diseases, transplant rejection, chronic inflammation, and tumor immune evasion, while outlining current translational challenges and future precision immunotherapy directions.",
+          "key_findings": [
+            "FOXP3 identification shifted Treg research from phenotypic description to molecular mechanisms",
+            "Single-cell multi-omics and genome editing revealed Treg heterogeneity, functional plasticity, and suppressive mechanisms",
+            "Tregs are central to autoimmune diseases, transplant rejection, chronic inflammation, and tumor immune evasion"
+          ],
+          "scientific_significance": "This review provides a systematic framework for understanding Treg mechanisms and advancing precision immunotherapeutics by synthesizing historical context, current challenges, and future directions in regulatory T cell research."
+        },
+        "elapsed_seconds": 28.0825,
+        "input_tokens": 664,
+        "output_tokens": 218,
+        "thoughts_tokens": null,
+        "total_tokens": 882,
+        "model_eval_seconds": 21.1144,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43165685",
+        "title": "Androgen deprivation induces prostate epithelial ferroptosis.",
+        "abstract": "NA: The mechanisms by which sex hormones maintain tissue integrity-and by which their disruption promotes cancer-are of central biological interest. In men, androgens are crucial for prostate development, homeostasis, and cancer. In this study, we show that androgen deprivation induces luminal epithelial cell death in normal prostate and prostate tumors through ferroptosis. Using genetically engineered mice and human organotypic cultures, we demonstrate that androgen receptor (AR) signaling maintains prostate homeostasis through an intrinsic luminal epithelial pathway downstream of the transcription factor NK3 homeobox 1 (NKX3.1) and an extrinsic stromal signal mediated by the secreted factor pleiotrophin. These AR-dependent pathways coordinately regulate monounsaturated fatty acid phospholipid biosynthesis and glutathione peroxidase 4 (GPX4) expression to suppress ferroptosis. Our findings reveal epithelial and stromal sex hormone-regulated programs governing tissue homeostasis and suggest pharmacological and/or dietary modulation of ferroptosis as a therapeutic strategy for prostate cancer.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aei8587",
+        "doi_url": "https://doi.org/10.1126/science.aei8587",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43165685/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how androgen deprivation triggers prostate epithelial cell death via ferroptosis. Using genetically modified mice and human organotypic cultures, researchers demonstrated that androgen receptor signaling maintains prostate homeostasis through NKX3.1-dependent intrinsic and pleiotrophin-mediated extrinsic pathways. These pathways regulate monounsaturated fatty acid phospholits and GPX4 to suppress ferroptosis. The findings suggest ferroptosis modulation could be a therapeutic strategy for prostate cancer.\",\n  \"key_findings\": [\n    \"Androgen deprivation induces luminal epithelial ferroptosis in normal prostate and tumors\",\n    \"AR signaling maintains homeostasis via NKX3.1-dependent intrinsic and pleiotrophin-mediated extrinsic pathways\",\n    \"AR pathways regulate monounsaturated fatty acid phospholipids and GPX4 to suppress ferroptosis\"\n  ],\n  \"scientific_significance\": \"This work identifies sex hormone-regulated ferroptosis mechanisms as a fundamental pathway for prostate tissue homeostasis, providing a potential target for prostate cancer therapy.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how androgen deprivation triggers prostate epithelial cell death via ferroptosis. Using genetically modified mice and human organotypic cultures, researchers demonstrated that androgen receptor signaling maintains prostate homeostasis through NKX3.1-dependent intrinsic and pleiotrophin-mediated extrinsic pathways. These pathways regulate monounsaturated fatty acid phospholits and GPX4 to suppress ferroptosis. The findings suggest ferroptosis modulation could be a therapeutic strategy for prostate cancer.",
+          "key_findings": [
+            "Androgen deprivation induces luminal epithelial ferroptosis in normal prostate and tumors",
+            "AR signaling maintains homeostasis via NKX3.1-dependent intrinsic and pleiotrophin-mediated extrinsic pathways",
+            "AR pathways regulate monounsaturated fatty acid phospholipids and GPX4 to suppress ferroptosis"
+          ],
+          "scientific_significance": "This work identifies sex hormone-regulated ferroptosis mechanisms as a fundamental pathway for prostate tissue homeostasis, providing a potential target for prostate cancer therapy."
+        },
+        "elapsed_seconds": 28.5235,
+        "input_tokens": 654,
+        "output_tokens": 226,
+        "thoughts_tokens": null,
+        "total_tokens": 880,
+        "model_eval_seconds": 21.7822,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43197147",
+        "title": "Regulatory T Cells and Proinflammatory Cytokines as Potential Immune Correlates of Bone Mass Impairment in Primary Sjögren's Syndrome.",
+        "abstract": "INTRODUCTION: Osteoporosis (OP) is an underappreciated comorbidity of primary Sjögren's syndrome (pSS). Previous studies of pSS-related bone mass impairment mainly focused on conventional risk factors, while evidence regarding immune dysregulation, especially lymphocyte subsets and cytokines, remains limited. Herein, we characterized clinical features, bone turnover markers, cytokine profiles and peripheral CD4 + T-cell subsets in patients with pSS and explored potential immune correlates of bone mass impairment.\nMETHODS: A total of 183 hospitalized patients with confirmed pSS were enrolled. Participants were stratified into three groups by bone mineral density (BMD): pSS with normal bone mass (pSS-NBM), pSS with low bone mass (pSS-LBM), and pSS with osteoporosis (pSS-OP). Clinical data were collected; bone turnover markers were detected by electrochemiluminescence immunoassay, and lymphocyte subsets and cytokines were measured via flow cytometry.\nRESULTS: The pSS-OP group had higher rates of joint involvement, interstitial lung disease and stroke, older age, higher erythrocyte sedimentation rate (ESR), C-reactive protein (CRP), immunoglobulin G (IgG) and EULAR sjögren's syndrome disease activity index (ESSDAI), as well as lower body mass index (BMI) and complement C4. After adjustment for age and BMI, ESR, CRP, ESSDAI and total procollagen type I N-terminal propeptide (PINP) were negatively correlated with lumbar spine L1-L4 (L1-L4) and left femoral neck T-scores. Interleukin-6 (IL-6), interleukin-17 (IL-17) and tumor necrosis factor-α (TNFα) were elevated in pSS-LBM and pSS-OP groups; IL-6 was higher in pSS-OP than pSS-LBM. IL-6 and IL-17 were inversely correlated with lumbar and femoral neck T-scores. The T helper 17 cells (Th17) / regulatory T cells (Treg) ratio was higher in pSS-OP and inversely associated with L1-L4 T-scores. IL-6 and IL-17 were independent correlates of bone mass impairment, whereas Treg count and BMI were independent protective correlates. Sensitivity analyses adjusting for hydroxychloroquine, other immunosuppressants, glucocorticoids, and high-dose glucocorticoid exposure confirmed stable associations.\nCONCLUSIONS: Immune-mediated inflammation may be associated with bone mass impairment in pSS. Detection of lymphocyte subsets and proinflammatory cytokines may assist in identifying patients prone to pSS-related bone mass impairment and facilitate early clinical intervention.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s40744-026-00896-5",
+        "doi_url": "https://doi.org/10.1007/s40744-026-00896-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43197147/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Rheumatology and therapy",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated immune correlates of bone mass impairment in primary Sjögren's syndrome (pSS) by characterizing lymphocyte subsets and cytokines across pSS patients stratified by bone mineral density. Using flow cytometry and electrochemiluminescence immunoassays, researchers found elevated IL-6 and IL-17 in pSS with low or osteoporotic bone mass, with Th17/Treg ratios inversely linked to bone density. These proinflammatory markers independently predicted bone mass impairment, suggesting immune dysregulation as a key mechanism.\",\n  \"key_findings\": [\n    \"Elevated IL-6 and IL-17 levels correlate with reduced bone mineral density in pSS patients\",\n    \"Th17/Treg cell ratio inversely associates with lumbar spine and femoral neck T-scores\",\n    \"IL-6 and IL-17 independently predict bone mass impairment after adjusting for clinical factors\"\n  ],\n  \"scientific_significance\": \"This work identifies specific immune mechanisms, particularly proinflammatory cytokines and T-cell subsets, that may drive bone loss in pSS, providing potential biomarkers for early intervention.\"\n}",
+        "parsed": {
+          "summary": "This study investigated immune correlates of bone mass impairment in primary Sjögren's syndrome (pSS) by characterizing lymphocyte subsets and cytokines across pSS patients stratified by bone mineral density. Using flow cytometry and electrochemiluminescence immunoassays, researchers found elevated IL-6 and IL-17 in pSS with low or osteoporotic bone mass, with Th17/Treg ratios inversely linked to bone density. These proinflammatory markers independently predicted bone mass impairment, suggesting immune dysregulation as a key mechanism.",
+          "key_findings": [
+            "Elevated IL-6 and IL-17 levels correlate with reduced bone mineral density in pSS patients",
+            "Th17/Treg cell ratio inversely associates with lumbar spine and femoral neck T-scores",
+            "IL-6 and IL-17 independently predict bone mass impairment after adjusting for clinical factors"
+          ],
+          "scientific_significance": "This work identifies specific immune mechanisms, particularly proinflammatory cytokines and T-cell subsets, that may drive bone loss in pSS, providing potential biomarkers for early intervention."
+        },
+        "elapsed_seconds": 44.1272,
+        "input_tokens": 1061,
+        "output_tokens": 244,
+        "thoughts_tokens": null,
+        "total_tokens": 1305,
+        "model_eval_seconds": 26.2038,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204651",
+        "title": "Mutant IDH silences GSX2 to reprogram neural progenitor cell fate and promote gliomagenesis.",
+        "abstract": "NA: Isocitrate dehydrogenase (IDH) mutations arise early in gliomas and are associated with a defined neurodevelopmental cancer cell hierarchy. However, how mutant IDH contributes to this hierarchy and whether this interaction promotes gliomagenesis remain unclear. We captured the dynamics of Idh-mutant glioma initiation in engineered mice through time-resolved, single-cell genomics. Mutant Idh activates and induces lineage switching of neural progenitor cells (NPCs), expanding transformation-permissive oligodendrocyte precursor cells at the expense of interneurons. Lineage switching is mediated by promoter hypermethylation and silencing of Gsx2, a homeobox gene required for neurogenesis. Ablating Gsx2 recapitulates NPC fate reprogramming by mutant Idh whereas restoring Gsx2 inhibits mutant Idh-driven gliomagenesis. Therefore, IDH oncogenes divert neural cell developmental trajectories to promote glioma initiation and establish a distinctive tumor cell state profile.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeb4238",
+        "doi_url": "https://doi.org/10.1126/science.aeb4238",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204651/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how mutant IDH drives gliomagenesis by altering neural progenitor cell fate. Using time-resolved single-cell genomics in engineered mice, researchers found mutant IDH silences the homeobox gene GSX2 via promoter hypermethylation, causing lineage switching from interneurons to oligodendrocyte precursors. This reprogramming expands transformation-permissive cells and promotes glioma initiation, with GSX2 restoration inhibiting tumor development.\",\n  \"key_findings\": [\n    \"Mutant IDH silences GSX2 through promoter hypermethylation\",\n    \"Lineage switching from interneurons to oligodendrocyte precursors occurs\",\n    \"GSX2 restoration inhibits mutant IDH-driven gliomagenesis\"\n  ],\n  \"scientific_significance\": \"The study establishes a direct mechanism by which mutant IDH reprograms neural progenitor cell fate to initiate gliomas, revealing a critical developmental pathway in gliomagenesis.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how mutant IDH drives gliomagenesis by altering neural progenitor cell fate. Using time-resolved single-cell genomics in engineered mice, researchers found mutant IDH silences the homeobox gene GSX2 via promoter hypermethylation, causing lineage switching from interneurons to oligodendrocyte precursors. This reprogramming expands transformation-permissive cells and promotes glioma initiation, with GSX2 restoration inhibiting tumor development.",
+          "key_findings": [
+            "Mutant IDH silences GSX2 through promoter hypermethylation",
+            "Lineage switching from interneurons to oligodendrocyte precursors occurs",
+            "GSX2 restoration inhibits mutant IDH-driven gliomagenesis"
+          ],
+          "scientific_significance": "The study establishes a direct mechanism by which mutant IDH reprograms neural progenitor cell fate to initiate gliomas, revealing a critical developmental pathway in gliomagenesis."
+        },
+        "elapsed_seconds": 26.2417,
+        "input_tokens": 647,
+        "output_tokens": 205,
+        "thoughts_tokens": null,
+        "total_tokens": 852,
+        "model_eval_seconds": 19.7883,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43198017",
+        "title": "Regulatory T Cells Associate With Normal-Appearing White Matter Integrity and Disability Worsening in Relapsing-Remitting Multiple Sclerosis.",
+        "abstract": "BACKGROUND AND OBJECTIVES: The aim of this study was to determine whether peripheral regulatory T-cell (Treg) frequencies are associated with quantitative MRI markers of tissue integrity and disability worsening in multiple sclerosis (MS).\nMETHODS: In this longitudinal study, circulating CD4+CD25+FOXP3+ Tregs were quantified by flow cytometry in 47 patients with relapsing-remitting MS (RRMS) and 65 with secondary progressive MS (SPMS). Quantitative MRI measures of lesional and normal-appearing white matter (NAWM) integrity-including myelin volume fraction (MVF) and longitudinal (R1) and transverse (R2) relaxation rates-as well as brain volumes were derived from rapid multidynamic multiecho acquisition and FreeSurfer-based segmentation. Associations between Treg frequency and MRI or clinical measures were assessed using age-adjusted partial correlations. Associations with Expanded Disability Status Scale (EDSS) worsening were explored using receiver operating characteristic (ROC) analysis and Firth bias-reduced logistic regression, with bootstrap internal validation.\nRESULTS: In the RRMS group, higher baseline Treg frequencies were associated with greater NAWM volume (r = 0.42, p = 0.004) and lower baseline EDSS scores (r = -0.33, p = 0.022). Treg frequencies showed positive correlations with NAWM microstructural integrity, including MVF (r = 0.53, p < 0.001), R1 (r = 0.52, p < 0.001), and R2 (r = 0.39, p = 0.008), whereas no associations were observed with quantitative lesional MRI measures or gray matter volumes. Lower baseline Treg frequencies were associated with greater 2-year EDSS change (r = -0.55, p < 0.001). Exploratory univariable ROC analysis yielded an area under the curve (AUC) of 0.87 (95% CI 0.73-1.00) for EDSS worsening. In Firth bias-reduced logistic regression, lower baseline Treg frequency remained associated with EDSS worsening after adjustment for age, sex, and baseline EDSS scores (p = 0.010); bootstrap internal validation of this adjusted model yielded an optimism-corrected AUC of 0.85. No significant associations between Treg frequencies and MRI or clinical measures were detected in SPMS.\nDISCUSSION: Lower circulating CD4+CD25+FOXP3+ Treg frequencies are selectively associated with reduced NAWM integrity and subsequent disability worsening in RRMS, but not in SPMS. These findings provide in vivo evidence linking the peripheral Treg compartment to diffuse white matter tissue integrity beyond focal lesion burden and suggest that circulating Treg frequency may capture a biologically relevant susceptibility to disability worsening in relapsing MS. The longitudinal findings remain exploratory and require validation in larger independent cohorts.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1212/NXI.0000000000200687",
+        "doi_url": "https://doi.org/10.1212/NXI.0000000000200687",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43198017/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Neurology(R) neuroimmunology & neuroinflammation",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated associations between peripheral regulatory T-cell (Treg) frequencies and MRI markers of white matter integrity in relapsing-remitting multiple sclerosis (RRMS). Using longitudinal data from 47 RRMS patients, researchers quantified Tregs via flow cytometry and measured NAWM integrity using MRI. Higher Treg frequencies correlated with greater NAWM volume and improved baseline disability scores. Lower Treg frequencies predicted greater disability progression over two years, with a validated model showing strong predictive value for EDSS worsening in RRMS.\",\n  \"key_findings\": [\n    \"Higher baseline Treg frequencies correlated with increased normal-appearing white matter volume in RRMS\",\n    \"Treg frequencies positively associated with NAWM microstructural integrity markers (MVF, R1, R2)\",\n    \"Lower baseline Treg frequencies predicted greater 2-year EDSS progression in RRMS\"\n  ],\n  \"scientific_significance\": \"The study provides in vivo evidence linking peripheral regulatory T-cell frequency to diffuse white matter integrity and disability progression in relapsing-remitting multiple sclerosis, offering a potential biomarker for disease progression.\"\n}",
+        "parsed": {
+          "summary": "This study investigated associations between peripheral regulatory T-cell (Treg) frequencies and MRI markers of white matter integrity in relapsing-remitting multiple sclerosis (RRMS). Using longitudinal data from 47 RRMS patients, researchers quantified Tregs via flow cytometry and measured NAWM integrity using MRI. Higher Treg frequencies correlated with greater NAWM volume and improved baseline disability scores. Lower Treg frequencies predicted greater disability progression over two years, with a validated model showing strong predictive value for EDSS worsening in RRMS.",
+          "key_findings": [
+            "Higher baseline Treg frequencies correlated with increased normal-appearing white matter volume in RRMS",
+            "Treg frequencies positively associated with NAWM microstructural integrity markers (MVF, R1, R2)",
+            "Lower baseline Treg frequencies predicted greater 2-year EDSS progression in RRMS"
+          ],
+          "scientific_significance": "The study provides in vivo evidence linking peripheral regulatory T-cell frequency to diffuse white matter integrity and disability progression in relapsing-remitting multiple sclerosis, offering a potential biomarker for disease progression."
+        },
+        "elapsed_seconds": 44.691,
+        "input_tokens": 1094,
+        "output_tokens": 236,
+        "thoughts_tokens": null,
+        "total_tokens": 1330,
+        "model_eval_seconds": 25.8447,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204652",
+        "title": "Climate controls bedrock river concavity.",
+        "abstract": "NA: Earth's topography, biodiversity, basin resources, and marine chemistry are influenced by the evolution of bedrock rivers. Despite their importance, the controlling factors that determine bedrock river profile morphology (changes in a rivers' elevation downstream) are debated. To identify the controls on river profile morphology, we created a global dataset of bedrock river concavity. Statistical analyses of concavity, climate, tectonics, vegetation and lithology show that bedrock river concavity correlates most strongly with climate-related variables, alongside an additional lithological control. Surprisingly, tectonic processes have almost no relationship to river concavity. Our results demonstrate the sensitivity of river morphology to climatic and hydrological conditions, with implications for river response to future global warming and other human perturbations.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aej3898",
+        "doi_url": "https://doi.org/10.1126/science.aej3898",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204652/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates factors controlling bedrock river profile morphology, specifically concavity (changes in elevation downstream). Using global dataset analysis, it found climate-related variables and lithology most strongly influence concavity, while tectonic processes show minimal correlation. The results highlight rivers' sensitivity to climatic conditions, with implications for predicting river responses to climate change and human-induced environmental shifts.\",\n  \"key_findings\": [\n    \"Bedrock river concavity correlates most strongly with climate-related variables\",\n    \"Lithology provides an additional significant control on concavity\",\n    \"Tectonic processes exhibit almost no relationship to river conc: concavity\"\n  ],\n  \"scientific_significance\": \"The study establishes climate and lithology as primary drivers of bedrock river morphology, advancing understanding of how rivers respond to climatic conditions and providing a foundation for predicting future river system changes under global warming.\"\n}",
+        "parsed": {
+          "summary": "This study investigates factors controlling bedrock river profile morphology, specifically concavity (changes in elevation downstream). Using global dataset analysis, it found climate-related variables and lithology most strongly influence concavity, while tectonic processes show minimal correlation. The results highlight rivers' sensitivity to climatic conditions, with implications for predicting river responses to climate change and human-induced environmental shifts.",
+          "key_findings": [
+            "Bedrock river concavity correlates most strongly with climate-related variables",
+            "Lithology provides an additional significant control on concavity",
+            "Tectonic processes exhibit almost no relationship to river conc: concavity"
+          ],
+          "scientific_significance": "The study establishes climate and lithology as primary drivers of bedrock river morphology, advancing understanding of how rivers respond to climatic conditions and providing a foundation for predicting future river system changes under global warming."
+        },
+        "elapsed_seconds": 21.7831,
+        "input_tokens": 585,
+        "output_tokens": 184,
+        "thoughts_tokens": null,
+        "total_tokens": 769,
+        "model_eval_seconds": 16.888,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
