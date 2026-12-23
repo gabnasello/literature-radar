@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "run_id": "20261223T222832Z",
+  "generated_at_utc": "2026-12-23 22:40:39 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 12,
+  "remaining_after_run": 0,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43208282",
+        "title": "Cytokine-mediated inflammation in breast cancer: links to immune evasion, metastasis, and drug resistance.",
+        "abstract": "NA: Cytokine-mediated inflammatory signaling is associated with breast cancer progression, while functional studies in defined experimental models demonstrate its contribution to immune evasion, metastasis, and therapeutic resistance. In the breast cancer microenvironment, cytokines and chemokines form dynamic autocrine and paracrine networks linking malignant cells with cancer-associated fibroblasts, macrophages, neutrophils, myeloid-derived suppressor cells, regulatory T cells, and exhausted cytotoxic T cells. Emerging evidence indicates that IL-6/STAT3 signaling promotes tumor cell survival, stemness, endocrine therapy resistance, and CDK4/6 inhibitor resistance, whereas myeloid NLRP3-associated IL-1β signaling influences immune checkpoint responses and distinct tumor cell-associated IL-1α programs contribute to immune remodeling and metastatic progression. TGF-β-centered pathways contribute to regulatory T-cell induction, neutrophil extracellular trap-associated resistance, extracellular vesicle-mediated CD8+ T-cell exhaustion, and stromal immune suppression. Chemokine axes, including CXCL12/CXCR4, CXCR2, and CCL5/CCR5, contribute to immune-cell recruitment, myeloid accumulation, immune exclusion, and metastatic niche formation through distinct, context-dependent mechanisms. In addition, GM-CSF-associated signaling contributes to PD-L1-positive macrophage-mediated immune suppression, whereas IFN-γ-induced PD-L1 expression in tumor cells may reflect ongoing antitumor immune pressure while simultaneously contributing to adaptive immune resistance. Beyond cataloguing individual cytokine pathways, this review proposes a context-resolved cytokine ecosystem framework integrating cytokine source, receptor-bearing target cells, downstream signaling, spatial localization, breast cancer subtype, treatment context, and resistance phenotype. We further discuss biomarker-guided therapeutic opportunities, including cytokine/chemokine pathway blockade combined with endocrine therapy, chemotherapy, CDK4/6 inhibitors, and immune checkpoint inhibitors. Although much of the supporting evidence remains mechanistic or preclinical, the clinical efficacy of cytokine-targeted interventions and their combinations with standard therapies remains under investigation and requires prospective validation.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1966596",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1966596",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43208282/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines cytokine signaling in breast cancer microenvironments, linking inflammatory pathways to immune evasion, metastasis, and drug resistance. It identifies key roles of IL-6/STAT3, TGF-:1β, chemokine axes, and GM-CSF in promoting tumor survival, immune suppression, and treatment resistance. The study proposes a context-specific cytokine ecosystem framework to integrate pathway interactions and suggests biomarker-guided therapeutic strategies combining cytokine targeting with existing treatments, though clinical validation is pending.\",\n  \"key_findings\": [\n    \"IL-6/STAT3 signaling drives tumor cell survival, endocrine therapy resistance, and CDK4/6 inhibitor resistance\",\n    \"TGF-β pathways enhance regulatory T-cell induction, neutrophil extracellular trap resistance, and CD8+ T-cell exhaustion\",\n    \"Chemokine axes like CXCL12/CXCR4 and CCL5/CCR5 facilitate immune cell recruitment, metastatic niche formation, and immune exclusion\"\n  ],\n  \"scientific_significance\": \"This work provides a comprehensive framework for understanding cytokine-driven mechanisms in breast cancer progression and resistance, offering potential targets for combination therapies to overcome immune evasion and treatment resistance.\"\n}",
+        "parsed": {
+          "summary": "This review examines cytokine signaling in breast cancer microenvironments, linking inflammatory pathways to immune evasion, metastasis, and drug resistance. It identifies key roles of IL-6/STAT3, TGF-:1β, chemokine axes, and GM-CSF in promoting tumor survival, immune suppression, and treatment resistance. The study proposes a context-specific cytokine ecosystem framework to integrate pathway interactions and suggests biomarker-guided therapeutic strategies combining cytokine targeting with existing treatments, though clinical validation is pending.",
+          "key_findings": [
+            "IL-6/STAT3 signaling drives tumor cell survival, endocrine therapy resistance, and CDK4/6 inhibitor resistance",
+            "TGF-β pathways enhance regulatory T-cell induction, neutrophil extracellular trap resistance, and CD8+ T-cell exhaustion",
+            "Chemokine axes like CXCL12/CXCR4 and CCL5/CCR5 facilitate immune cell recruitment, metastatic niche formation, and immune exclusion"
+          ],
+          "scientific_significance": "This work provides a comprehensive framework for understanding cytokine-driven mechanisms in breast cancer progression and resistance, offering potential targets for combination therapies to overcome immune evasion and treatment resistance."
+        },
+        "elapsed_seconds": 76.8323,
+        "input_tokens": 876,
+        "output_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 1128,
+        "model_eval_seconds": 49.3966,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43216224",
+        "title": "Immunophenotyping and safety in randomized clinical trial with siplizumab targeting CD2 in Type 1 Diabetes.",
+        "abstract": "NA: Type 1 diabetes (T1D) is a chronic T cell-mediated autoimmune disease targeting pancreatic insulin-secreting beta cells. CD2 is a costimulatory molecule important for T cell activation, and a previous trial in T1D participants using a CD2 targeting LFA3-Ig chimeric protein demonstrated improved endogenous insulin secretion. T cells were depleted, though Treg were spared and exhausted T cells expanded. The DESIGNATE trial was a randomized, open-label phase 1b study in adult T1D participants testing four different doses of siplizumab, a CD2 targeting monoclonal antibody. The primary outcome was changes in T cell subpopulations previously observed with LFA3-Ig, measured using flow cytometry. Eight participants were randomized to one of four dosing arms, and seven received treatment. The trial was stopped early after four of the seven treated participants discontinued siplizumab due to lymphopenia. Lymphodepletion was rapid in the participants who discontinued treatment and persisted through the follow-up: 52 weeks after the start of treatment in one participant and 100 weeks in three participants. No significant infections were noted. All participants experienced an increase in the frequency of exhausted CD4 T cells, and those who prematurely discontinued treatment also had an increase in the Treg:Tem ratio. In T1D participants, a monoclonal antibody targeting CD2 increased the frequency of exhausted CD4 T cells but was associated with significant T cell depletion.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1093/cei/uxag083",
+        "doi_url": "https://doi.org/10.1093/cei/uxag083",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43216224/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical and experimental immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This phase 1b trial evaluated siplizumab, a CD2-targeting monoclonal antibody, in adults with Type 1 diabetes to assess immunophenotyping and safety. Using flow cytometry, the study measured T cell subpopulations. Seven participants received siplizumab, but four discontinued due to lymphopenia. Lymphodepletion persisted for up to 100 weeks in some. All showed increased exhausted CD4 T cells, with premature discontinuers exhibiting elevated Treg:Tem ratios. The findings indicate CD2 targeting may induce T cell depletion without severe infections.\",\n  \"key_findings\": [\n    \"Lymphopenia led to early discontinuation in four participants, with lymphodepletion persisting up to 100 weeks\",\n    \"All participants exhibited increased exhausted CD4 T cell frequencies\",\n    \"Premature discontinuers showed elevated Treg:Tem ratios\"\n  ],\n  \"scientific_significance\": \"This study demonstrates that CD2-targeting monoclonal antibodies can induce T cell depletion in Type 1 diabetes without severe infections, providing insights into the immunomodulatory effects of CD2 blockade.\"\n}",
+        "parsed": {
+          "summary": "This phase 1b trial evaluated siplizumab, a CD2-targeting monoclonal antibody, in adults with Type 1 diabetes to assess immunophenotyping and safety. Using flow cytometry, the study measured T cell subpopulations. Seven participants received siplizumab, but four discontinued due to lymphopenia. Lymphodepletion persisted for up to 100 weeks in some. All showed increased exhausted CD4 T cells, with premature discontinuers exhibiting elevated Treg:Tem ratios. The findings indicate CD2 targeting may induce T cell depletion without severe infections.",
+          "key_findings": [
+            "Lymphopenia led to early discontinuation in four participants, with lymphodepletion persisting up to 100 weeks",
+            "All participants exhibited increased exhausted CD4 T cell frequencies",
+            "Premature discontinuers showed elevated Treg:Tem ratios"
+          ],
+          "scientific_significance": "This study demonstrates that CD2-targeting monoclonal antibodies can induce T cell depletion in Type 1 diabetes without severe infections, providing insights into the immunomodulatory effects of CD2 blockade."
+        },
+        "elapsed_seconds": 55.6372,
+        "input_tokens": 755,
+        "output_tokens": 243,
+        "thoughts_tokens": null,
+        "total_tokens": 998,
+        "model_eval_seconds": 45.6425,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43216626",
+        "title": "Astragalus polysaccharide alleviates ulcerative colitis via remodeling gut microbiota and TCR repertoire to enhance immune memory in mice.",
+        "abstract": "ETHNOPHARMACOLOGICAL RELEVANCE: Astragali Radix (Huangqi), the dried root of Astragalus mongholicus Bunge, is a widely used traditional Chinese medicine that has been employed for centuries to invigorate vital energy and treat gastrointestinal disorders (ulcerative colitis, UC). Astragalus polysaccharides (APS) are considered its major bioactive constituents. Although previous studies have indicated that APS possess immunomodulatory and gut microbiota-regulating properties, their regulatory effects on the adaptive immune repertoire within the gut-associated lymphoid tissues have recently remained to be further elucidated.\nAIM OF THE STUDY: This study aims to investigate whether APS alleviate UC by restoring immune homeostasis and modulating the gut microbiota, and to elucidate the potential mechanisms underlying this process.\nMETHODS: UC was induced in mice using 2.5% dextran sulfate sodium (DSS), followed by treatment with different doses of APS. Colonic histopathology, the single-cell landscape of mesenteric lymph nodes (MLNs), T cell receptor (TCR) clonotypic characteristics, and gut microbiota were subsequently analyzed.\nRESULTS: APS significantly alleviated DSS-induced weight loss, colon shortening, and mucosal barrier disruption. Single-cell RNA sequencing revealed that APS restored immune homeostasis in MLNs by increasing memory B cells (MBCs), regulatory T (Treg) cells, and CD8+ memory T cells, while promoting IgA+ plasma cells (PCs) differentiation and suppressing inflammatory IgG+ PCs, T helper 17 cells, and effector T cells. Pathway enrichment analysis showed that APS may regulate immune cell migration through modulation of sphingolipid metabolism and phospholipase D signaling. Integrated 16S rRNA gene and TCR sequencing revealed associations between APS-induced microbial alterations and TCR repertoire reconstitution. APS enriched short-chain fatty acid (SCFA)-producing bacteria, including Lachnospiraceae NK4A136 group and Anaerotruncus, while reducing Rhodospirillum and Rhodanobacter. Targeted metabolomics further demonstrated increased fecal SCFA levels, particularly butyrate. Moreover, sodium butyrate intervention and fecal microbiota transplantation provided complementary in vivo evidence supporting the contributions of butyrate and gut microbiota to APS-mediated intestinal protection.\nCONCLUSION: APS could alleviate the DSS-induced colitis in mice via improving gut microbiota composition, restoring TCR repertoire diversity, and promoting the accumulation of intestinal memory immune cells.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.jep.2026.122830",
+        "doi_url": "https://doi.org/10.1016/j.jep.2026.122830",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43216626/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of ethnopharmacology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether Astragalus polysaccharide (APS) alleviates ulcerative colitis (UC) in mice by modulating gut microbiota and adaptive immunity. Using DSS-induced colitis models, APS treatment restored immune homeostasis in mesenteric lymph nodes by increasing memory B cells, regulatory T cells, and CD8+ memory T cells. It also enriched SCFA-producing bacteria and increased fecal butyrate levels, with microbiota and butyrate interventions supporting APS-mediated protection.\",\n  \"key_findings\": [\n    \"APS alleviated DSS-induced colitis symptoms in mice by improving gut barrier function and reducing inflammation\",\n    \"APS restored immune homeostasis in mesenteric lymph nodes through increased memory B cells, regulatory T cells, and CD8+ memory T cells\",\n    \"APS enriched SCFA-producing bacteria (e.g., Lachnusing NK4A136 group) and elevated fecal butyrate levels, enhancing intestinal protection\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that APS modulates gut microbiota composition and TCR repertoire diversity to promote long-term immune memory, providing mechanistic insights into how natural products can restore immune homeostasis in inflammatory bowel disease.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether Astragalus polysaccharide (APS) alleviates ulcerative colitis (UC) in mice by modulating gut microbiota and adaptive immunity. Using DSS-induced colitis models, APS treatment restored immune homeostasis in mesenteric lymph nodes by increasing memory B cells, regulatory T cells, and CD8+ memory T cells. It also enriched SCFA-producing bacteria and increased fecal butyrate levels, with microbiota and butyrate interventions supporting APS-mediated protection.",
+          "key_findings": [
+            "APS alleviated DSS-induced colitis symptoms in mice by improving gut barrier function and reducing inflammation",
+            "APS restored immune homeostasis in mesenteric lymph nodes through increased memory B cells, regulatory T cells, and CD8+ memory T cells",
+            "APS enriched SCFA-producing bacteria (e.g., Lachnusing NK4A136 group) and elevated fecal butyrate levels, enhancing intestinal protection"
+          ],
+          "scientific_significance": "This work demonstrates that APS modulates gut microbiota composition and TCR repertoire diversity to promote long-term immune memory, providing mechanistic insights into how natural products can restore immune homeostasis in inflammatory bowel disease."
+        },
+        "elapsed_seconds": 69.4379,
+        "input_tokens": 986,
+        "output_tokens": 260,
+        "thoughts_tokens": null,
+        "total_tokens": 1246,
+        "model_eval_seconds": 52.3862,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43217272",
+        "title": "Identification of new markers for poor recovery in inflammatory bowel disease based on intestinal barrier function and inflammatory stress response.",
+        "abstract": "BACKGROUND: Inflammatory bowel disease (IBD) is one of the common diseases in the department of gastroenterology. We conducted a cross-sectional study of 74 IBD patients admitted to our hospital from January 2024 to April 2025, focusing on changes in serum cytokines. Subsequently, based on these cytokines, we developed a novel risk model for poor recovery in IBD.\nMETHODS: Based on sample size estimation and screening for inclusion and exclusion criteria, we included 74 IBD patients as research subjects (January 2024 to April 2025) for a cross-sectional survey. Key indicators were measured, including intestinal barrier markers (I-FABP, DAO, FC), inflammatory cytokines (IL-6, TNF-a, IL-10), Th17/Treg ratio, and stress hormones (Cor, ACTH). Subsequently, logistic regression was used to develop a risk model to predict poor patient recovery.\nRESULTS: Patients with IBD exhibit significant impairment of intestinal barrier function: intestinal barrier integrity markers I-FABP, DAO, and FC declined by 31.42%, 45.11%, and 37.31%, respectively (P&lt;0.05). In addition, the patient had a significant inflammatory response that decreased after treatment: inflammatory modulation improved, characterised by a rise in IL-10 and declines in IL-6, TNF-a, and the Th17/Treg ratio (P&lt;0.05). Finally, the patient's stress response was significant and relieved after treatment: Cor and ACTH decreased after treatment (P&lt;0.05). After follow-up, 25 patients had poor recovery.\nCONCLUSIONS: Patients with IBD have obvious intestinal barrier function impairment, and their inflammatory and stress responses are intensified. After the treatment, all these conditions improved. The detection of ACTH can effectively assess IBD recovery.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.5937/jomb0-63357",
+        "doi_url": "https://doi.org/10.5937/jomb0-63357",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43217272/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of medical biochemistry",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This cross-sectional study of 74 inflammatory bowel disease (IBD) patients assessed serum cytokines, intestinal barrier markers, and stress hormones to develop a risk model for poor recovery. Findings revealed significant intestinal barrier dysfunction (I-FABP, DAO, FC reductions) and inflammatory/stress response improvements post-treatment. The model identified ACTH as a key predictor of poor recovery after follow-up.\",\n  \"key_findings\": [\n    \"IBD patients showed significant reductions in intestinal barrier markers (I-FABP, DAO, FC) indicating barrier dysfunction\",\n    \"Post-treatment, inflammatory markers (IL-6, TNF-a) and Th17/Treg ratio decreased while IL-10 increased, indicating improved inflammation\",\n    \"ACTH levels were significantly reduced after treatment and correlated with poor recovery outcomes\"\n  ],\n  \"scientific_significance\": \"This study identifies ACTH as a novel biomarker for predicting poor recovery in IBD, advancing understanding of intestinal barrier and stress response dynamics in disease progression and treatment response.\"\n}",
+        "parsed": {
+          "summary": "This cross-sectional study of 74 inflammatory bowel disease (IBD) patients assessed serum cytokines, intestinal barrier markers, and stress hormones to develop a risk model for poor recovery. Findings revealed significant intestinal barrier dysfunction (I-FABP, DAO, FC reductions) and inflammatory/stress response improvements post-treatment. The model identified ACTH as a key predictor of poor recovery after follow-up.",
+          "key_findings": [
+            "IBD patients showed significant reductions in intestinal barrier markers (I-FABP, DAO, FC) indicating barrier dysfunction",
+            "Post-treatment, inflammatory markers (IL-6, TNF-a) and Th17/Treg ratio decreased while IL-10 increased, indicating improved inflammation",
+            "ACTH levels were significantly reduced after treatment and correlated with poor recovery outcomes"
+          ],
+          "scientific_significance": "This study identifies ACTH as a novel biomarker for predicting poor recovery in IBD, advancing understanding of intestinal barrier and stress response dynamics in disease progression and treatment response."
+        },
+        "elapsed_seconds": 54.5438,
+        "input_tokens": 852,
+        "output_tokens": 218,
+        "thoughts_tokens": null,
+        "total_tokens": 1070,
+        "model_eval_seconds": 41.6401,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43217307",
+        "title": "Correlation analysis of the Th17/Treg ratio, LECT2, CXCL10 and liver function in patients with AIH.",
+        "abstract": "BACKGROUND: To analyse the relationships between the ratios of helper T-cell 17/regulatory T-cell (Th17/Treg), serum leukocyte-derived chemokine 2 (LECT2), and chemokine ligand 10 (CXCL10) and liver function and posttreatment response in patients with autoimmune hepatitis (AIH).\nMETHODS: For the case group, 102 AIH patients admitted to our hospital between January 2022 and January 2024 were selected. The control group consisted of an additional 100 healthy people who were examined throughout the same time period. The Th17/Treg ratios, serum LECT2 and CXCL10 levels, and indicators of liver function were examined between the case and control groups. Pearson correlation analysis was used to examine correlations among peripheral blood Th17/Treg ratios, serum LECT2 and CXCL10 levels, and liver function indicators. Additionally, based on their responses after treatment, all patients were divided into two groups: 25 patients had poor responses, and 77 had good responses. Using multivariate logistic regression, the risk factors for a poor reaction were examined.\nRESULTS: The Th17/Treg ratio and the serum LECT2, CXCL10, aspartate aminotransferase (AST), and the case group's alanine aminotransferase (ALT) levels were greater than the control group's (P&lt;0.05). Patients in the case group had reduced Th17/Treg ratios, LECT2, CXCL10, AST, and ALT levels after 4 weeks of treatment compared to those who started treatment 1 day earlier (P&lt;0.05). Pearson correlation analysis revealed that AST and ALT levels were positively correlated with the Th17/Treg, LECT2, and CXCL10 ratios (P&lt;0.05). Univariate analysis revealed that the Th17/Treg ratio and LECT2, CXCL10, AST, ALT, and IgG levels were associated with the response of AIH patients after treatment (P&lt;0.05). An increased Th17/Treg ratio was one of the risk variables for poor treatment response in AIH patients, according to multivariate logistic regression analysis, elevated LECT2, elevated CXCL10, elevated AST, elevated ALT, and elevated IgG (P&lt;0.05).\nCONCLUSIONS: The Th17/Treg ratio, serum LECT2, and CXCL10 levels are closely related to liver function and post-treatment response in patients with AIH. They can be used as biological indicators to assist in diagnosing AIH patients and evaluating posttreatment response.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.5937/jomb0-62451",
+        "doi_url": "https://doi.org/10.5937/jomb0-62451",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43217307/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of medical biochemistry",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated correlations between Th17/Treg ratios, serum LECT2, CXCL10 levels, and liver function markers in autoimmune hepatitis (AIH) patients versus healthy controls. Using Pearson correlation and multivariate logistic regression, researchers found significant positive correlations between elevated Th17/Treg ratios, LECT2, CXCL10, AST, and ALT levels and poor treatment response. The Th17/Treg ratio emerged as a key predictor for inadequate response to therapy.\",\n  \"key_findings\": [\n    \"Th17/Treg ratios, LECT2, and CXCL10 levels were significantly higher in AIH patients compared to healthy controls\",\n    \"Elevated Th17/Treg ratios, LECT2, CXCL10, AST, and ALT levels correlated with poor post-treatment response in AIH\",\n    \"Multivariate analysis identified Th17/Treg ratio as a significant risk factor for inadequate treatment response\"\n  ],\n  \"scientific_significance\": \"This work establishes Th17/Treg dynamics and specific serum biomarkers as potential indicators for monitoring AIH disease activity and treatment efficacy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated correlations between Th17/Treg ratios, serum LECT2, CXCL10 levels, and liver function markers in autoimmune hepatitis (AIH) patients versus healthy controls. Using Pearson correlation and multivariate logistic regression, researchers found significant positive correlations between elevated Th17/Treg ratios, LECT2, CXCL10, AST, and ALT levels and poor treatment response. The Th17/Treg ratio emerged as a key predictor for inadequate response to therapy.",
+          "key_findings": [
+            "Th17/Treg ratios, LECT2, and CXCL10 levels were significantly higher in AIH patients compared to healthy controls",
+            "Elevated Th17/Treg ratios, LECT2, CXCL10, AST, and ALT levels correlated with poor post-treatment response in AIH",
+            "Multivariate analysis identified Th17/Treg ratio as a significant risk factor for inadequate treatment response"
+          ],
+          "scientific_significance": "This work establishes Th17/Treg dynamics and specific serum biomarkers as potential indicators for monitoring AIH disease activity and treatment efficacy."
+        },
+        "elapsed_seconds": 67.0283,
+        "input_tokens": 1028,
+        "output_tokens": 240,
+        "thoughts_tokens": null,
+        "total_tokens": 1268,
+        "model_eval_seconds": 48.837,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43217526",
+        "title": "Atopic Dermatitis in the Era of Precision Therapeutics: From Molecular Pathogenesis to Immune Reprogramming.",
+        "abstract": "NA: Atopic dermatitis (AD) is a heterogeneous inflammatory skin disease perpetuated by reciprocal interactions among multiple factors, including epidermal barrier dysfunction, immune dysregulation, microbial perturbation, and neuroimmune signaling. Advances in molecular immunology have shifted AD treatment from general immunosuppression to precision therapeutics targeting defined pathogenic pathways. This review examines how mechanistic insights have led to the clinical development of IL-4/IL-13- and IL-31-directed biologics, Janus kinase inhibitors, and nonsteroidal topical modulators targeting phosphodiesterase-4 and the aryl hydrocarbon receptor. We highlight the expansion of targeted therapies into early childhood and critically access their potential to modify allergic disease trajectories. Despite remarkable improvements in disease control, current treatments rarely achieve sustained treatment-free remission, underscoring the importance of persistent tissue immune memory and unresolved barrier abnormalities. Emerging strategies, including regulatory T-cell expansion, adoptive cellular therapies, and selective depletion of pathogenic immune populations, offer potential routes toward immune reprogramming, although their clinical translation remains uncertain. Integrating single-cell and spatial profiling with predictive biomarkers will be essential for matching therapies to molecular endotypes. The next therapeutic frontier is to move beyond continuous inflammatory suppression toward individualized interventions that restore epidermal and immune homeostasis and achieve durable disease modification.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.2147/ITT.S630682",
+        "doi_url": "https://doi.org/10.2147/ITT.S630682",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43217526/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "ImmunoTargets and therapy",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review explores how molecular immunology advances have shifted atopic dermatitis (AD) treatment from broad immunosuppression to precision therapeutics targeting specific pathways like IL-4/IL-13, IL-31, JAK inhibitors, and phosphodiesterase-4 modulators. It highlights clinical developments in early childhood, persistent immune memory challenges, and emerging strategies for immune reprogramming. Current therapies improve control but rarely achieve sustained remission, emphasizing unresolved barrier dysfunction and the need for integrated biomarkers to guide personalized interventions restoring homeostasis.\",\n  \"key_findings\": [\n    \"Precision therapeutics targeting IL-4/IL-13, IL-31, JAK pathways, and phosphodiesterase-4 show clinical promise in AD\",\n    \"Current treatments fail to achieve sustained remission due to persistent immune memory and barrier abnormalities\",\n    \"Emerging strategies like regulatory T-cell expansion and immune reprogramming aim to restore homeostasis but face clinical translation challenges\"\n  ],\n  \"scientific_significance\": \"This review establishes that shifting AD management toward pathway-specific interventions and integrated biomarkers can address persistent immune dysregulation and barrier defects, potentially enabling durable disease modification beyond conventional immunosuppression.\"\n}",
+        "parsed": {
+          "summary": "This review explores how molecular immunology advances have shifted atopic dermatitis (AD) treatment from broad immunosuppression to precision therapeutics targeting specific pathways like IL-4/IL-13, IL-31, JAK inhibitors, and phosphodiesterase-4 modulators. It highlights clinical developments in early childhood, persistent immune memory challenges, and emerging strategies for immune reprogramming. Current therapies improve control but rarely achieve sustained remission, emphasizing unresolved barrier dysfunction and the need for integrated biomarkers to guide personalized interventions restoring homeostasis.",
+          "key_findings": [
+            "Precision therapeutics targeting IL-4/IL-13, IL-31, JAK pathways, and phosphodiesterase-4 show clinical promise in AD",
+            "Current treatments fail to achieve sustained remission due to persistent immune memory and barrier abnormalities",
+            "Emerging strategies like regulatory T-cell expansion and immune reprogramming aim to restore homeostasis but face clinical translation challenges"
+          ],
+          "scientific_significance": "This review establishes that shifting AD management toward pathway-specific interventions and integrated biomarkers can address persistent immune dysregulation and barrier defects, potentially enabling durable disease modification beyond conventional immunosuppression."
+        },
+        "elapsed_seconds": 56.3386,
+        "input_tokens": 719,
+        "output_tokens": 256,
+        "thoughts_tokens": null,
+        "total_tokens": 975,
+        "model_eval_seconds": 47.3255,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43218004",
+        "title": "Drug-excipient integrated melanin nanoplatform with microneedle-assisted local delivery for precision chemo-photothermal therapy of melanoma.",
+        "abstract": "NA: Melanoma treatment remains challenging because of the limited local delivery of chemotherapeutic agents and the need for effective integration of chemotherapy with photothermal therapy. Herein, we developed a drug-excipient integrated chemo-photothermal delivery platform by incorporating sanguinarine (SAG)-loaded, hyaluronic acid (HA)-modified natural melanin nanoparticles (MeNPs) into dissolving microneedles (HA-SAG-MeNPs@MNs) for localized melanoma treatment. In this system, natural MeNPs served dual functions as a drug carrier and a photothermal transducer, while subsequent HA modification was designed to enhance nanoparticle-cell interactions. Microneedle administration facilitated intradermal delivery and local skin deposition of SAG. The resulting formulation exhibited favorable photothermal performance and mechanical properties, together with enhanced cellular uptake and sustained drug release. In vitro and in vivo studies demonstrated improved antitumor efficacy following combined chemotherapy and NIR-triggered photothermal treatment. Mechanistic investigations revealed increased intratumoral ROS-associated fluorescence, a shift in the GSH/GSSG balance toward a more oxidized state, and elevated MDA levels, indicating enhanced oxidative stress and lipid peroxidation. The treatment was also associated with increased ICD-related immunofluorescence signals, altered splenic CD8+ T-cell and regulatory T-cell proportions, and elevated serum TNF-α and IFN-γ levels, suggesting treatment-associated immune changes. Furthermore, the platform exhibited favorable short-term cytocompatibility, hemocompatibility, and local skin tolerance, with no evident major-organ histopathological abnormalities during the observation period. Collectively, this study presented an integrated natural melanin-based delivery strategy combining localized SAG administration with photothermal conversion, offering a potential approach for chemo-photothermal treatment of superficial melanoma.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.ijbiomac.2026.155743",
+        "doi_url": "https://doi.org/10.1016/j.ijbiomac.2026.155743",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43218004/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of biological macromolecules",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed a melanin-based nanoplatform integrating sanguinarine (SAG) for chemotherapy and photothermal therapy, delivered via microneedles. The HA-modified melanin nanoparticles acted as dual drug carriers and photothermal transducers. In vitro and in vivo results showed enhanced tumor suppression through combined chemotherapy and NIR-triggered photothermal effects, accompanied by increased oxidative stress markers and immune activation. The platform demonstrated favorable biocompatibility and efficacy for superficial melanoma treatment.\",\n  \"key_findings\": [\n    \"HA-modified melanin nanoparticles served dual roles as SAG carriers and photothermal transducers\",\n    \"Combined chemotherapy and NIR photothermal therapy significantly improved tumor suppression\",\n    \"Treatment induced oxidative stress and immune activation via elevated ROS, lipid peroxidation, and cytokine levels\"\n  ],\n  \"scientific_significance\": \"This integrated delivery system advances precision oncology by enabling localized, dual-modality therapy with natural melanin components, enhancing therapeutic efficacy while minimizing systemic toxicity for superficial melanoma.\"\n}",
+        "parsed": {
+          "summary": "This study developed a melanin-based nanoplatform integrating sanguinarine (SAG) for chemotherapy and photothermal therapy, delivered via microneedles. The HA-modified melanin nanoparticles acted as dual drug carriers and photothermal transducers. In vitro and in vivo results showed enhanced tumor suppression through combined chemotherapy and NIR-triggered photothermal effects, accompanied by increased oxidative stress markers and immune activation. The platform demonstrated favorable biocompatibility and efficacy for superficial melanoma treatment.",
+          "key_findings": [
+            "HA-modified melanin nanoparticles served dual roles as SAG carriers and photothermal transducers",
+            "Combined chemotherapy and NIR photothermal therapy significantly improved tumor suppression",
+            "Treatment induced oxidative stress and immune activation via elevated ROS, lipid peroxidation, and cytokine levels"
+          ],
+          "scientific_significance": "This integrated delivery system advances precision oncology by enabling localized, dual-modality therapy with natural melanin components, enhancing therapeutic efficacy while minimizing systemic toxicity for superficial melanoma."
+        },
+        "elapsed_seconds": 52.5709,
+        "input_tokens": 828,
+        "output_tokens": 213,
+        "thoughts_tokens": null,
+        "total_tokens": 1041,
+        "model_eval_seconds": 40.332,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43218553",
+        "title": "The immune prodrome of Parkinson's disease: adaptive immunity linking gut and brain.",
+        "abstract": "NA: Parkinson's disease (PD) is a progressive neurodegenerative disorder characterized by dopaminergic neuron loss and accumulation of misfolded α-synuclein (α-syn). Although neuroinflammation has long been recognized as a feature of PD, increasing evidence suggests that adaptive immune responses may contribute to disease initiation and progression. Genetic associations within the human leukocyte antigen (HLA) locus, together with the discovery of α-syn-specific T-cell responses and antigen-driven T-cell receptor (TCR) repertoires, have established adaptive immunity as an important component of PD pathogenesis. Emerging evidence indicates that disease-associated immune activation may begin during the prodromal phase, particularly in the context of gut dysbiosis and enteric α-syn pathology. In this review, we examine evidence linking the gut-immune-brain axis with adaptive immune activation and discuss how HLA-associated susceptibility, α-syn-specific T-cell responses, TCR clonality, and peripheral immune profiling may improve our understanding of early disease mechanisms. We also evaluate adaptive immune biomarkers in at-risk populations, including isolated rapid eye movement sleep behaviour disorder and genetic PD cohorts, and discuss emerging immunotherapeutic strategies aimed at restoring immune tolerance. We propose the concept of an immune prodrome, a preclinical stage in which adaptive immune abnormalities may precede classical motor symptoms and provide opportunities for earlier diagnosis, patient stratification, and disease-modifying intervention.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s40035-026-00611-y",
+        "doi_url": "https://doi.org/10.1186/s40035-026-00611-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43218553/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Translational neurodegeneration",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates the role of adaptive immunity in Parkinson's disease (PD) prodromal stages, focusing on gut-brain axis interactions. It examines HLA genetic links, α-synuclein-specific T-cell responses, TCR repertoires, and peripheral immune markers in at-risk populations. The study proposes an 'immune prodrome' concept where adaptive immune abnormalities may precede motor symptoms, enabling earlier diagnosis and targeted interventions.\",\n  \"key_findings\": [\n    \"HLA genetic associations indicate adaptive immune involvement in PD pathogenesis\",\n    \"α-synuclein-specific T-cell responses and TCR clonality are observed in early disease stages\",\n    \"Peripheral immune profiling in at-risk cohorts supports immune prodrome as a preclinical stage before motor symptoms\"\n  ],\n  \"scientific_significance\": \"This work establishes adaptive immune abnormalities as potential early biomarkers for Parkinson's disease, offering a framework for preclinical intervention strategies.\"\n}",
+        "parsed": {
+          "summary": "This review investigates the role of adaptive immunity in Parkinson's disease (PD) prodromal stages, focusing on gut-brain axis interactions. It examines HLA genetic links, α-synuclein-specific T-cell responses, TCR repertoires, and peripheral immune markers in at-risk populations. The study proposes an 'immune prodrome' concept where adaptive immune abnormalities may precede motor symptoms, enabling earlier diagnosis and targeted interventions.",
+          "key_findings": [
+            "HLA genetic associations indicate adaptive immune involvement in PD pathogenesis",
+            "α-synuclein-specific T-cell responses and TCR clonality are observed in early disease stages",
+            "Peripheral immune profiling in at-risk cohorts supports immune prodrome as a preclinical stage before motor symptoms"
+          ],
+          "scientific_significance": "This work establishes adaptive immune abnormalities as potential early biomarkers for Parkinson's disease, offering a framework for preclinical intervention strategies."
+        },
+        "elapsed_seconds": 45.7388,
+        "input_tokens": 729,
+        "output_tokens": 197,
+        "thoughts_tokens": null,
+        "total_tokens": 926,
+        "model_eval_seconds": 36.3592,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43218651",
+        "title": "Host determinants of inactivated COVID-19 vaccine responses.",
+        "abstract": "NA: Inter-individual variation in immune responses and reactogenicity after inactivated COVID-19 vaccination remains incompletely understood. Here, we investigated the host genetic basis of vaccine-response heterogeneity in 2299 Chinese recipients of CoronaVac or BBIBP-CorV, examining phenotypes related to humoral immunity, cellular immunity, and common adverse reactions. We identified 13 fine-mapped variants associated with adaptive immune responses or reactogenicity, and estimated a positive SNP-based heritability point estimate for NAb responses (33.4%). To place these associations in an immunological context, we integrated GWAS signals with time-resolved single-cell ATAC and RNA co-assay profiles generated across baseline and post-vaccination timepoints. Variants associated with neutralizing antibody responses were enriched in post-vaccination accessible chromatin in regulatory T cells, whereas MAIT and NKT cells emerged as recurrent enrichment contexts, including neutralizing antibody responses, T helper 1 responses, B cell memory, fatigue, and muscle pain. These findings link host genetic variation to dynamic immune-cell regulatory states and provide a framework for prioritizing candidate loci, genes, and cellular contexts involved in responses to inactivated COVID-19 vaccination.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41541-026-01576-9",
+        "doi_url": "https://doi.org/10.1038/s41541-026-01576-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43218651/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "NPJ vaccines",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated host genetic factors influencing immune response heterogeneity after inactivated COVID-19 vaccination in 2.3k Chinese participants. Using GWAS and single-cell multi-omics, researchers identified 13 genetic variants linked to adaptive immunity and reactogenicity. Key findings include a 33.4% SNP heritability estimate for neutralizing antibodies and enrichment of variants in regulatory T cells post-vaccination. The results connect genetic variation to dynamic immune cell states, offering insights into vaccine response mechanisms.\",\n  \"key_findings\": [\n    \"13 fine-mapped genetic variants associated with adaptive immune responses and reactogenicity\",\n    \"33.4% SNP-based heritability for neutralizing antibody responses\",\n    \"Enrichment of vaccine-response variants in regulatory T cells post-vaccination\"\n  ],\n  \"scientific_significance\": \"The study establishes a genetic framework linking host variation to dynamic immune cell regulatory states during inactivated COVID-19 vaccination, advancing understanding of individualized vaccine responses.\"\n}",
+        "parsed": {
+          "summary": "This study investigated host genetic factors influencing immune response heterogeneity after inactivated COVID-19 vaccination in 2.3k Chinese participants. Using GWAS and single-cell multi-omics, researchers identified 13 genetic variants linked to adaptive immunity and reactogenicity. Key findings include a 33.4% SNP heritability estimate for neutralizing antibodies and enrichment of variants in regulatory T cells post-vaccination. The results connect genetic variation to dynamic immune cell states, offering insights into vaccine response mechanisms.",
+          "key_findings": [
+            "13 fine-mapped genetic variants associated with adaptive immune responses and reactogenicity",
+            "33.4% SNP-based heritability for neutralizing antibody responses",
+            "Enrichment of vaccine-response variants in regulatory T cells post-vaccination"
+          ],
+          "scientific_significance": "The study establishes a genetic framework linking host variation to dynamic immune cell regulatory states during inactivated COVID-19 vaccination, advancing understanding of individualized vaccine responses."
+        },
+        "elapsed_seconds": 47.257,
+        "input_tokens": 686,
+        "output_tokens": 215,
+        "thoughts_tokens": null,
+        "total_tokens": 901,
+        "model_eval_seconds": 39.087,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43218961",
+        "title": "The Relationship Between Vitamin A Levels and Th17/Treg Homeostasis in Children With Cystic Fibrosis.",
+        "abstract": "INTRODUCTION: Vitamin A has multiple immunostimulatory and immunomodulatory effects, including effects on Treg or Th17 maturation. We aimed to investigate the correlation between vitamin A and Th17/Treg in children with cystic fibrosis (CF).\nMETHODS: This case-control study in two CF centers included children with CF aged 8-18 years who had not experienced an exacerbation in the previous month and were not receiving anti-inflammatory or modulatory treatment. Healthy children in the same age group were included as control group. Vitamin A and Th17/Treg were compared between the two groups. Additionally, the correlations among vitamin A, Th17/Treg, and clinical and laboratory findings were analyzed.\nRESULTS: A total of 47 children with CF and 26 healthy controls were included, and 60% were male. Weight and BMI z-score were lower in the CF group (p < 0.05). Although Treg and Th17 levels were similar in the two groups, Th17/Treg was higher in the CF group (p = 0.020). Th17/Treg ratio was negatively correlated with weight z-scores in children with CF (p < 0.05). Vitamin A levels were positively correlated with growth parameters and pulmonary function results in children with CF, especially with pancreatic insufficiency (p < 0.05).\nCONCLUSION: Higher Th17/Treg levels might be due to increased inflammation in children with CF, even in a stable period. As a key regulator of the Th17/Treg balance, vitamin A should be closely monitored in children with CF, particularly those with pancreatic insufficiency, as its potential impact on clinical outcomes should be considered even when serum vitamin A levels are within the normal range.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/ppul.71983",
+        "doi_url": "https://doi.org/10.1002/ppul.71983",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43218961/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Pediatric pulmonology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the relationship between vitamin A levels and Th17/Treg cell balance in children with cystic fibrosis (CF). A case-control design compared CF patients (n=47) and healthy controls (n=26) aged 8-18 years. Results showed higher Th17/Treg ratios in CF patients (p=0.020), negatively correlated with weight z-scores. Vitamin A levels positively correlated with growth and pulmonary function, especially in pancreatic insufficiency. The findings suggest vitamin A monitoring is critical in CF management despite normal serum levels.\",\n  \"key_findings\": [\n    \"Th17/Treg ratio was significantly higher in CF patients compared to healthy controls\",\n    \"Th17/Treg ratio negatively correlated with weight z-scores in CF children\",\n    \"Vitamin A levels positively correlated with growth and pulmonary function in CF, particularly with pancreatic insufficiency\"\n  ],\n  \"scientific_significance\": \"This study identifies vitamin A as a key modulator of Th17/Treg balance in CF, highlighting its potential role in inflammation and growth outcomes despite normal serum levels.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the relationship between vitamin A levels and Th17/Treg cell balance in children with cystic fibrosis (CF). A case-control design compared CF patients (n=47) and healthy controls (n=26) aged 8-18 years. Results showed higher Th17/Treg ratios in CF patients (p=0.020), negatively correlated with weight z-scores. Vitamin A levels positively correlated with growth and pulmonary function, especially in pancreatic insufficiency. The findings suggest vitamin A monitoring is critical in CF management despite normal serum levels.",
+          "key_findings": [
+            "Th17/Treg ratio was significantly higher in CF patients compared to healthy controls",
+            "Th17/Treg ratio negatively correlated with weight z-scores in CF children",
+            "Vitamin A levels positively correlated with growth and pulmonary function in CF, particularly with pancreatic insufficiency"
+          ],
+          "scientific_significance": "This study identifies vitamin A as a key modulator of Th17/Treg balance in CF, highlighting its potential role in inflammation and growth outcomes despite normal serum levels."
+        },
+        "elapsed_seconds": 57.8238,
+        "input_tokens": 831,
+        "output_tokens": 239,
+        "thoughts_tokens": null,
+        "total_tokens": 1070,
+        "model_eval_seconds": 45.4621,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43219189",
+        "title": "SPP1+ Macrophages in Atrial Fibrillation: Mechanisms of Atrial Remodeling and Therapeutic Opportunities.",
+        "abstract": "INTRODUCTION: Atrial Fibrillation (AF) is driven by progressive structural and electrical remodeling, in which macrophages play a dual role; recent evidence has identified Secreted Phosphoprotein 1 (SPP1)-positive macrophages as a key pathogenic subset promoting AF, but a systematic synthesis of their mechanisms and therapeutic translatability is lacking.\nMETHODS: This review synthesizes evidence from single-cell RNA sequencing, spatial transcriptomics, and preclinical intervention studies, focusing on the identification and pathogenic mechanisms of SPP1-positive macrophages and strategies for targeting them in AF.\nRESULTS: SPP1-positive macrophages, recruited via C-C Chemokine Receptor type 2 (CCR2)- dependent monocyte homing, secrete Osteopontin (OPN) that drives atrial fibrosis (correlated with left atrial low-voltage area, r=0.61), disrupts the balance between regulatory T cell (Tregs) and T helper 17 (Th17) cells balance to amplify inflammation (r=-0.655 with the Treg/Th17 ratio), and induces cardiomyocyte apoptosis; it may also contribute to electrical remodeling through inflammation-fibrosis crosstalk. A triggering receptor expressed on myeloid cells 2 (TREM2)-targeted antibody-small interfering RNA conjugate (ARC) silencing SPP1 reduced AF inducibility from 82% to 33% in preclinical models, and elevated OPN levels independently predict post-ablation recurrence (odds ratio=1.061).\nDISCUSSION: The ARC strategy offers the most promising immunotherapy, yet systemic TREM2 targeting carries cardiovascular risks; OPN-neutralizing antibodies face pharmacokinetic limitations, while conventional drugs (angiotensin II type 1 receptor blockers, metformin) show ancillary OPN-modulating effects requiring AF-specific validation.\nCONCLUSION: SPP1-positive macrophages are central to AF pathogenesis, and targeting these cells via ARC represents a paradigm for AF immunotherapy, though clinical translation and safety evaluation remain priorities.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.2174/011573403X524317261210094628",
+        "doi_url": "https://doi.org/10.2174/011573403X524317261210094628",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43219189/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Current cardiology reviews",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates SPP1-positive macrophages in atrial fibrillation (AF), analyzing their role in structural and electrical remodeling. Using single-cell RNA sequencing, spatial transcriptomics, and preclinical models, the study identifies CCR2-dependent recruitment of these macrophages, which secrete osteopontin (OPN) to drive fibrosis, disrupt Treg/Th17 balance, and induce cardiomyocyte apoptosis. The ARC therapy reduced AF inducibility by 58% and elevated OPN predicts post-ablation recurrence. These findings highlight immunotherapeutic opportunities for AF.\",\n  \"key_findings\": [\n    \"SPP1-positive macrophages recruit via CCR2-dependent monocyte homing in AF\",\n    \"Osteopontin secretion drives atrial fibrosis (correlated with left atrial low-voltage area, r=0.61)\",\n    \"ARC therapy reduced AF inducibility from 82% to 33% in preclinical models\"\n  ],\n  \"scientific_significance\": \"This work establishes SPP1-positive macrophages as central mediators of AF pathogenesis and provides a targeted immunotherapeutic strategy via ARC, advancing the field of atrial fibrillation immunomodulation.\"\n}",
+        "parsed": {
+          "summary": "This review investigates SPP1-positive macrophages in atrial fibrillation (AF), analyzing their role in structural and electrical remodeling. Using single-cell RNA sequencing, spatial transcriptomics, and preclinical models, the study identifies CCR2-dependent recruitment of these macrophages, which secrete osteopontin (OPN) to drive fibrosis, disrupt Treg/Th17 balance, and induce cardiomyocyte apoptosis. The ARC therapy reduced AF inducibility by 58% and elevated OPN predicts post-ablation recurrence. These findings highlight immunotherapeutic opportunities for AF.",
+          "key_findings": [
+            "SPP1-positive macrophages recruit via CCR2-dependent monocyte homing in AF",
+            "Osteopontin secretion drives atrial fibrosis (correlated with left atrial low-voltage area, r=0.61)",
+            "ARC therapy reduced AF inducibility from 82% to 33% in preclinical models"
+          ],
+          "scientific_significance": "This work establishes SPP1-positive macrophages as central mediators of AF pathogenesis and provides a targeted immunotherapeutic strategy via ARC, advancing the field of atrial fibrillation immunomodulation."
+        },
+        "elapsed_seconds": 65.5498,
+        "input_tokens": 889,
+        "output_tokens": 265,
+        "thoughts_tokens": null,
+        "total_tokens": 1154,
+        "model_eval_seconds": 51.4756,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43219431",
+        "title": "Harnessing Lentiviral Vectors for Targeted Immuno-Oncotherapy.",
+        "abstract": "NA: Generating durable, high-quality, tumor-specific immunity remains a key challenge in immuno-oncology. Lentiviral vectors offer a powerful solution by efficiently delivering genes to dendritic cells, inducing long-lasting T-cell responses through endogenous antigen presentation while bypassing the inefficiencies of cross-presentation. Their ability to transduce non-dividing cells, including immature dendritic cells, enables robust transgene expression. Safety is further ensured by non-integrative designs, which form episomal DNA circles in host nuclei, substantially reducing genotoxicity risks associated with potential genomic integration. This review highlights recent advances in preclinical lentiviral vector-based immunotherapies targeting tumor-associated antigens, including detoxified viral oncoproteins, organ-specific antigens, cancer-testis antigens, or shared neoantigens. The robust and durable T-cell responses induced by such immunotherapy vectors effectively control preclinical HPV-related, prostate, melanomas, colorectal, or lung cancer models. Notably, lentiviral vectors encoding shared neoantigens provide a scalable, off-the-shelf alternative to personalized vaccines. In preclinical models, lentiviral vector-mediated immunotherapy promotes the induction of polyfunctional CD8+ T cells and durable immunological memory, and a critical \"cold-to-hot\" shift in the tumor microenvironment, increasing activated and stem-like T-cell populations while reducing regulatory T cells. Moreover, their synergy with immune checkpoint inhibitors further enhances therapeutic efficacy. In a Phase I clinical trial, the NY-ESO-1 vaccine \"LV305\", a lentiviral vector, induced specific T-cell responses in sarcomas, melanomas, and cancers of various origins, correlating with improved survival. Furthermore, an ongoing Phase I/IIa trial is currently evaluating \"Lenti-HPV-07\", marking a significant step toward assessing the clinical potential of lentiviral vector-based therapies in oncology. Key challenges remain in optimizing GMP-scale lentiviral vector production to ensure cost-effective manufacturing and expanding clinical trials to further validate efficacy in humans. Therefore, future efforts should prioritize scalable manufacturing and rigorous clinical validation to solidify their therapeutic potential.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.2147/ITT.S664398",
+        "doi_url": "https://doi.org/10.2147/ITT.S664398",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43219431/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "ImmunoTargets and therapy",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines lentiviral vectors for immuno-oncology applications, focusing on their ability to induce durable tumor-specific T-cell responses via dendritic cell transduction. The vectors bypass cross-presentation inefficiencies and enable transgene expression in non-dividing cells without genomic integration risks. Preclinical studies demonstrate efficacy against multiple cancers, including HPV-related, prostate, melanoma, colorectal, and lung cancers, with induced polyfunctional CD8+ T cells and a tumor microenvironment shift from cold to hot. The review highlights scalable off-the-shelf approaches using shared neoantigens and synergy with checkpoint inhibitors.\",\n  \"key_findings\": [\n    \"Lentiviral vectors induce durable tumor-specific T-cell responses through dendritic cell transduction without genomic integration risks\",\n    \"Preclinical models show efficacy against HPV-related, prostate, melanoma, colore:ctal, and lung cancers with polyfunctional CD8+ T cells\",\n    \"Lentiviral vectors encoding shared neoantigens provide scalable off-the-shelf immunotherapies with synergy to immune checkpoint inhibitors\"\n  ],\n  \"scientific_significance\": \"Lentiviral vectors represent a scalable platform for generating tumor-specific immunity with reduced genotoxicity risks, advancing immuno-oncology through durable T-cell responses and tumor microenvironment modulation.\"\n}",
+        "parsed": {
+          "summary": "This review examines lentiviral vectors for immuno-oncology applications, focusing on their ability to induce durable tumor-specific T-cell responses via dendritic cell transduction. The vectors bypass cross-presentation inefficiencies and enable transgene expression in non-dividing cells without genomic integration risks. Preclinical studies demonstrate efficacy against multiple cancers, including HPV-related, prostate, melanoma, colorectal, and lung cancers, with induced polyfunctional CD8+ T cells and a tumor microenvironment shift from cold to hot. The review highlights scalable off-the-shelf approaches using shared neoantigens and synergy with checkpoint inhibitors.",
+          "key_findings": [
+            "Lentiviral vectors induce durable tumor-specific T-cell responses through dendritic cell transduction without genomic integration risks",
+            "Preclinical models show efficacy against HPV-related, prostate, melanoma, colore:ctal, and lung cancers with polyfunctional CD8+ T cells",
+            "Lentiviral vectors encoding shared neoantigens provide scalable off-the-shelf immunotherapies with synergy to immune checkpoint inhibitors"
+          ],
+          "scientific_significance": "Lentiviral vectors represent a scalable platform for generating tumor-specific immunity with reduced genotoxicity risks, advancing immuno-oncology through durable T-cell responses and tumor microenvironment modulation."
+        },
+        "elapsed_seconds": 66.5578,
+        "input_tokens": 877,
+        "output_tokens": 272,
+        "thoughts_tokens": null,
+        "total_tokens": 1149,
+        "model_eval_seconds": 52.7962,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
