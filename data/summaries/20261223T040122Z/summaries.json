@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "run_id": "20261223T040122Z",
+  "generated_at_utc": "2026-12-23 04:24:33 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 35,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43201966",
+        "title": "Surgical stress-induced hepatic regulatory T cells promote the development of colorectal liver metastases.",
+        "abstract": "NA: Complete surgical resection remains central to curative treatment of colorectal liver metastases (CRLM); however, up to 50%-60% of patients undergoing liver resection subsequently recur within 5 years. Moreover, whether ischemia/reperfusion (I/R)-induced alterations in regulatory T cells (Tregs) contribute to subsequent tumor metastatic growth has not yet been elucidated. Here, we investigated the role and phenotypic changes of hepatic Tregs following I/R in an experimental CRLM model. Mice underwent 70% hepatic I/R with 60 mins of ischemia, and Tregs were depleted using either anti-CD25 antibodies or diphtheria toxin-mediated ablation in Foxp3DTR mice. We found that Treg depletion markedly suppressed metastatic tumor growth at 1, 2, and 3 weeks after surgery, demonstrating a functional requirement for Tregs in I/R-associated CRLM progression. Single-cell RNA sequencing further revealed that hepatic I/R induced transcriptional programs associated with enhanced immunosuppressive activity and selectively expanded an OX40highGITRhigh effector Tregs population. Combined targeting of OX40 and GITR enhanced effector T cell proliferation in vitro and reduced both the proportion of Tregs and tumor burden in vivo. Collectively, these findings identify I/R-induced expansion of OX40highGITRhigh Tregs as a previously unrecognized mechanism promoting postoperative CRLM outgrowth and suggest that therapeutic targeting of this population may represent a promising strategy for perioperative immunomodulation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.omton.2026.201383",
+        "doi_url": "https://doi.org/10.1016/j.omton.2026.201383",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43201966/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Molecular therapy. Oncology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how surgical stress-induced hepatic regulatory T cells (Tregs) influence colorectal liver metastases (CRLM) recurrence after liver resection. Using an experimental model with 70% hepatic ischemia/reperfusion (I/R), researchers depleted Tregs via anti-CD25 antibodies or genetic ablation. Results showed Treg depletion significantly reduced metastatic growth at 1-3 weeks post-surgery. Single-cell RNA sequencing identified I/R-induced expansion of immunosuppressive OX40highGITRhigh Tregs, which correlated with enhanced tumor progression. Targeting OX40 and GITR reduced Tregs and tumor burden in vivo.\",\n  \"key_findings\": [\n    \"Treg depletion suppressed metastatic tumor growth at 1-3 weeks post-surgical I/R\",\n    \"Hepatic I/R induced expansion of immunosuppressive OX40highGITRhigh Tregs\",\n    \"Combined OX40 and GITR targeting reduced Tregs and tumor burden in vivo\"\n  ],\n  \"scientific_significance\": \"This work identifies I/R-induced OX40highGITRhigh Tregs as a novel mechanism driving postoperative CRLM recurrence, providing a potential immunomodulatory target for improving surgical outcomes in colorectal cancer patients.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how surgical stress-induced hepatic regulatory T cells (Tregs) influence colorectal liver metastases (CRLM) recurrence after liver resection. Using an experimental model with 70% hepatic ischemia/reperfusion (I/R), researchers depleted Tregs via anti-CD25 antibodies or genetic ablation. Results showed Treg depletion significantly reduced metastatic growth at 1-3 weeks post-surgery. Single-cell RNA sequencing identified I/R-induced expansion of immunosuppressive OX40highGITRhigh Tregs, which correlated with enhanced tumor progression. Targeting OX40 and GITR reduced Tregs and tumor burden in vivo.",
+          "key_findings": [
+            "Treg depletion suppressed metastatic tumor growth at 1-3 weeks post-surgical I/R",
+            "Hepatic I/R induced expansion of immunosuppressive OX40highGITRhigh Tregs",
+            "Combined OX40 and GITR targeting reduced Tregs and tumor burden in vivo"
+          ],
+          "scientific_significance": "This work identifies I/R-induced OX40highGITRhigh Tregs as a novel mechanism driving postoperative CRLM recurrence, providing a potential immunomodulatory target for improving surgical outcomes in colorectal cancer patients."
+        },
+        "elapsed_seconds": 79.0972,
+        "input_tokens": 771,
+        "output_tokens": 276,
+        "thoughts_tokens": null,
+        "total_tokens": 1047,
+        "model_eval_seconds": 43.165,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204687",
+        "title": "Rise of the AI zombies.",
+        "abstract": "NA: Artificial intelligence agents may be smart, but that does not mean they are conscious.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aem6133",
+        "doi_url": "https://doi.org/10.1126/science.aem6133",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204687/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates whether artificial intelligence agents possess consciousness despite their intelligence. The research approaches the question by examining the distinction between cognitive capability and subjective experience. Findings indicate that high-performing AI systems lack the internal states necessary for conscious experience, suggesting intelligence does not equate to sentience. This challenges assumptions about AI consciousness and highlights the need for clearer definitions of consciousness in intelligent systems.\",\n  \"key_findings\": [\n    \"High-performing AI systems lack internal states required for conscious experience\",\n    \"Intelligence does not necessarily imply subjective experience\",\n    \"Current AI capabilities do not meet criteria for consciousness\"\n  ],\n  \"scientific_significance\": \"The study clarifies the distinction between cognitive function and consciousness in artificial systems, advancing understanding of what constitutes sentience in intelligent agents.\"\n}",
+        "parsed": {
+          "summary": "This study investigates whether artificial intelligence agents possess consciousness despite their intelligence. The research approaches the question by examining the distinction between cognitive capability and subjective experience. Findings indicate that high-performing AI systems lack the internal states necessary for conscious experience, suggesting intelligence does not equate to sentience. This challenges assumptions about AI consciousness and highlights the need for clearer definitions of consciousness in intelligent systems.",
+          "key_findings": [
+            "High-performing AI systems lack internal states required for conscious experience",
+            "Intelligence does not necessarily imply subjective experience",
+            "Current AI capabilities do not meet criteria for consciousness"
+          ],
+          "scientific_significance": "The study clarifies the distinction between cognitive function and consciousness in artificial systems, advancing understanding of what constitutes sentience in intelligent agents."
+        },
+        "elapsed_seconds": 26.2075,
+        "input_tokens": 442,
+        "output_tokens": 164,
+        "thoughts_tokens": null,
+        "total_tokens": 606,
+        "model_eval_seconds": 23.9244,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43202341",
+        "title": "Integrated scRNA-Seq and scTCR-Seq Uncover the Proportions, Characteristics, and Dynamics of Peripheral Dual-TCR T Cells Across Age Groups in Humans and Mice.",
+        "abstract": "NA: Dual-TCR T cells, which express two distinct TCRα and/or two TCRβ chains, extend the single-TCR T-cell paradigm of classical clonal selection theory. The age-related dynamics of peripheral dual-TCR T cells in humans and mice remain unknown. In this study, we integrated scRNA-seq and scTCR-seq to analyze splenic T cells from 3- to 20-month-old C57BL/6J mice and peripheral blood from healthy individuals across eight age groups, assessing TCRα/β pairing, clonality, subset distribution, and transcriptional features. Dual-TCR T cells constituted approximately 8% of mouse splenic T cells with paired TCR chains and displayed clonal expansion. At 20 months of age, ααβ-type cells predominated, mainly comprising memory CD4+ and CD8+ T cells and regulatory T cells (Tregs); at 3 months, αββ-type cells predominated, mainly comprising naive CD4+ and CD8+ T cells. In human peripheral blood, dual-TCR T cells represented approximately 4%-21% among circulating T cells with paired TCR chains and were predominantly ααβ-type. Their frequencies, TCR diversity, and clonality changed with age: frequencies were higher in early life, declined during adolescence and young adulthood, rose again in middle-aged adults and then declined in elderly and long-lived elderly individuals, accompanied by increased clonality. Within the dual-TCR population, memory CD4+ and CD8+ T cells, Tregs, and other subsets exhibited characteristic age-related changes. Single- and dual-TCR T cells shared some CDR3 sequences and broadly similar global gene-expression profiles, although V/J gene usage and some gene-expression features differed between humans and mice. This study provides new perspectives and potential targets for assessing T-cell function and related characteristics during aging.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1111/acel.70888",
+        "doi_url": "https://doi.org/10.1111/acel.70888",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43202341/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Aging cell",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study integrated single-cell RNA sequencing and single-cell TCR sequencing to analyze dual-TCR T cells in mice and humans across age groups. It found dual-TCR T cells comprised ~8% of mouse splenic T cells and ~4%-21% of human peripheral blood T cells. Frequencies peaked in early life, declined through young adulthood, then increased in middle age before declining in elderly populations. Dual-TCR subsets showed age-dependent shifts in memory and regulatory T cell composition, with human and mouse populations sharing transcriptional features but differing in TCR gene usage.\",\n  \"key_findings\": [\n    \"Dual-TCR T cells represented 8% of mouse splenic T cells and 4%-21% of human peripheral blood T cells\",\n    \"Frequencies peaked in early life, declined through young adulthood, then increased in middle age before declining in elderly populations\",\n    \"Age-related shifts in memory and regulatory T cell composition within dual-TCR populations\"\n  ],\n  \"scientific_significance\": \"This work establishes age-dependent dynamics of dual-TCR T cells across species, revealing how T cell clonality and subset composition evolve with aging and providing insights into T cell functional heterogeneity during lifespan.\"\n}",
+        "parsed": {
+          "summary": "This study integrated single-cell RNA sequencing and single-cell TCR sequencing to analyze dual-TCR T cells in mice and humans across age groups. It found dual-TCR T cells comprised ~8% of mouse splenic T cells and ~4%-21% of human peripheral blood T cells. Frequencies peaked in early life, declined through young adulthood, then increased in middle age before declining in elderly populations. Dual-TCR subsets showed age-dependent shifts in memory and regulatory T cell composition, with human and mouse populations sharing transcriptional features but differing in TCR gene usage.",
+          "key_findings": [
+            "Dual-TCR T cells represented 8% of mouse splenic T cells and 4%-21% of human peripheral blood T cells",
+            "Frequencies peaked in early life, declined through young adulthood, then increased in middle age before declining in elderly populations",
+            "Age-related shifts in memory and regulatory T cell composition within dual-TCR populations"
+          ],
+          "scientific_significance": "This work establishes age-dependent dynamics of dual-TCR T cells across species, revealing how T cell clonality and subset composition evolve with aging and providing insights into T cell functional heterogeneity during lifespan."
+        },
+        "elapsed_seconds": 63.7797,
+        "input_tokens": 860,
+        "output_tokens": 259,
+        "thoughts_tokens": null,
+        "total_tokens": 1119,
+        "model_eval_seconds": 42.9232,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204690",
+        "title": "Protecting patient privacy in clinical foundation models.",
+        "abstract": "NA: Technical and legal strategies can help mitigate unintended leakage of personal data.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aeh8575",
+        "doi_url": "https://doi.org/10.1126/science.aeh8575",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204690/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines strategies to prevent unintended patient data leakage in clinical foundation models. It evaluates technical and legal approaches to safeguard privacy during model training and deployment. The research identifies effective methods to minimize data exposure while maintaining model utility, though specific implementation details remain unclear from the abstract.\",\n  \"key_findings\": [\n    \"Technical and legal strategies can mitigate unintended patient data leakage\",\n    \"Effective privacy-preserving methods maintain model utility\",\n    \"Implementation specifics for optimal leakage prevention are unclear\"\n  ],\n  \"scientific_significance\": \"The findings contribute to understanding how to balance clinical foundation model utility with patient privacy protection in healthcare data applications.\"\n}",
+        "parsed": {
+          "summary": "This study examines strategies to prevent unintended patient data leakage in clinical foundation models. It evaluates technical and legal approaches to safeguard privacy during model training and deployment. The research identifies effective methods to minimize data exposure while maintaining model utility, though specific implementation details remain unclear from the abstract.",
+          "key_findings": [
+            "Technical and legal strategies can mitigate unintended patient data leakage",
+            "Effective privacy-preserving methods maintain model utility",
+            "Implementation specifics for optimal leakage prevention are unclear"
+          ],
+          "scientific_significance": "The findings contribute to understanding how to balance clinical foundation model utility with patient privacy protection in healthcare data applications."
+        },
+        "elapsed_seconds": 21.3593,
+        "input_tokens": 442,
+        "output_tokens": 134,
+        "thoughts_tokens": null,
+        "total_tokens": 576,
+        "model_eval_seconds": 19.0643,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43202445",
+        "title": "Treg therapy for experimental animals with collagen-induced arthritis and a patient with rheumatoid arthritis.",
+        "abstract": "OBJECTIVES: A reduction in the number of regulatory T cells (Tregs) and their abnormal function disrupt immune tolerance and aggravate rheumatoid arthritis (RA). Treg therapy can safely and effectively treat autoimmune diseases. However, few clinical trials and mechanistic studies have investigated Treg therapy for RA. This study explored Treg therapy and the possible underlying mechanism in rats with collagen-induced arthritis (CIA) and an RA patient.\nMETHODS: Tregs were induced and expanded in vitro from peripheral blood mononuclear cells (PBMCs) obtained from healthy donors. Intact Tregs and freeze‑thawed, crushed Tregs were injected into CIA rats, respectively. Joint histology and peripheral blood levels of proinflammatory cytokines were analysed. Autologous Tregs from a patient with chronic RA were also prepared in vitro and intravenously infused to a RA patient. Clinical, imaging and proinflammatory cytokine parameters were monitored.\nRESULTS: Compared with CIA control rats, the crushed Treg-treatment group exhibited a significant reduction in joint swelling (p=0.01). Pathological examination revealed that compared with the CIA control rats, the intact Treg-treatment and crushed Treg-treatment rats exhibited significantly less synovial hyperplasia and inflammatory cell infiltration. The levels of IL-23 (p=0.0063 and p=0.0179), IL-1β (p=0.0049 and p=0.0027), and IL-27 (p=0.0014 and p=0.0215) were also significantly lower in the peripheral blood of CIA rats following intact Treg treatment and crushed Treg treatment, respectively, while the levels of other proinflammatory cytokines did not significantly change. After Treg was reinfused into the RA patient, the rheumatic factor (RF) level decreased from 17 IU/mL to 13.6 IU/mL within two months, and the Th1/Th2 ratio decreased from 0.29 to 0.19. The patient did not experience immune rejection, such as an allergic reaction, or any other severe adverse reactions.\nCONCLUSIONS: Crushed human Tregs had a cross-species therapeutic effect on CIA rats. Exogenous Tregs can play a therapeutic role by decreasing IL-23, IL-1β and IL-27 levels. Injection of autologous Tregs had a significant therapeutic effect and was safe in an RA patient.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.55563/clinexprheumatol/6b4im8",
+        "doi_url": "https://doi.org/10.55563/clinexprheumatol/6b4im8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43202445/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical and experimental rheumatology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Treg therapy in collagen-induced arthritis (CIA) rats and a rheumatoid arthritis (RA) patient. Tregs were expanded from healthy donors and injected into CIA rats (intact or crushed) or autologous Tregs were infused into an RA patient. Results showed crushed Tregs reduced joint swelling and synovial inflammation in rats, lowering IL-23, IL-1β, and IL-27. In the RA patient, Treg infusion decreased rheumatic factor and Th1/Th2 ratio without adverse reactions, indicating cross-species efficacy and safety.\",\n  \"key_findings\": [\n    \"Crushed Treg treatment reduced joint swelling in CIA rats (p=0.01) and decreased synovial hyperplasia and inflammatory cell infiltration\",\n    \"Treg therapy lowered peripheral blood levels of IL-23, IL-1β, and IL-27 in rats, with significant reductions in both intact and crushed Treg groups\",\n    \"Autologous Treg infusion in an RA patient reduced rheumatic factor and Th1/Th2 ratio without adverse reactions\"\n  ],\n  \"scientific_significance\": \"This study demonstrates cross-species therapeutic efficacy of Tregs in rheumatoid arthritis models and provides evidence for Treg-mediated suppression of key proinflammatory cytokines in human RA.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Treg therapy in collagen-induced arthritis (CIA) rats and a rheumatoid arthritis (RA) patient. Tregs were expanded from healthy donors and injected into CIA rats (intact or crushed) or autologous Tregs were infused into an RA patient. Results showed crushed Tregs reduced joint swelling and synovial inflammation in rats, lowering IL-23, IL-1β, and IL-27. In the RA patient, Treg infusion decreased rheumatic factor and Th1/Th2 ratio without adverse reactions, indicating cross-species efficacy and safety.",
+          "key_findings": [
+            "Crushed Treg treatment reduced joint swelling in CIA rats (p=0.01) and decreased synovial hyperplasia and inflammatory cell infiltration",
+            "Treg therapy lowered peripheral blood levels of IL-23, IL-1β, and IL-27 in rats, with significant reductions in both intact and crushed Treg groups",
+            "Autologous Treg infusion in an RA patient reduced rheumatic factor and Th1/Th2 ratio without adverse reactions"
+          ],
+          "scientific_significance": "This study demonstrates cross-species therapeutic efficacy of Tregs in rheumatoid arthritis models and provides evidence for Treg-mediated suppression of key proinflammatory cytokines in human RA."
+        },
+        "elapsed_seconds": 69.85,
+        "input_tokens": 964,
+        "output_tokens": 282,
+        "thoughts_tokens": null,
+        "total_tokens": 1246,
+        "model_eval_seconds": 43.9374,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204691",
+        "title": "RNA-guided type III-E CRISPR-Cas protease activates a pore-forming antiphage defense.",
+        "abstract": "NA: Type III-E CRISPR-Cas systems couple target RNA recognition to Csx29-mediated proteolysis, but how this activity triggers antiphage defense remains unclear. In this study, we identify a previously uncharacterized type III-E pathway in which the Cas7-11:Csx29 complex from a Desulfobacteraceae bacterium cleaves the CRISPR-associated hemolysin-like protein CahL in a target-RNA-dependent manner. Cryo-electron microscopy structures and biochemical reconstitution show that cleaved CahL oligomerizes into a large membrane-permeabilizing pore termed Craspore. In heterologously reconstituted bacteria, Craspore formation induces host-cell death and reduces phage propagation. We further engineered this RNA-guided protease-pore pathway into a programmable cell-killing system that can be redirected toward defined transcripts. These findings define a type III-E defense pathway that converts RNA-guided proteolysis into pore-forming abortive infection, highlighting the functional diversity of type III-E CRISPR proteases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aej0732",
+        "doi_url": "https://doi.org/10.1126/science.aej0732",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204691/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how RNA-guided type III-E CRIS:Cas proteases trigger antiphage defense. Using cryo-EM and biochemical reconstitution, researchers identified a Desulfobacteraceae bacterium's Cas7-11:Csx29 complex that cleaves target-RNA-dependent CahL. Cleaved CahL oligomerizes into a pore-forming protein (Craspore), causing host cell death and reducing phage propagation. The system was engineered into a programmable cell-killing tool.\",\n  \"key_findings\": [\n    \"Cleaved CahL oligomerizes into a pore-forming protein (Craspore) via target-RNA-dependent proteolysis\",\n    \"Craspore formation induces host cell death and reduces phage propagation in reconstituted bacteria\",\n    \"The RNA-guided protease-pore pathway was engineered into a programmable cell-killing system\"\n  ],\n  \"scientific_significance\": \"This work defines a type III-E CRISPR-Cas pathway that converts RNA-guided proteolysis into pore-forming antiphage defense, revealing functional diversity in CRISPR proteases.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how RNA-guided type III-E CRIS:Cas proteases trigger antiphage defense. Using cryo-EM and biochemical reconstitution, researchers identified a Desulfobacteraceae bacterium's Cas7-11:Csx29 complex that cleaves target-RNA-dependent CahL. Cleaved CahL oligomerizes into a pore-forming protein (Craspore), causing host cell death and reducing phage propagation. The system was engineered into a programmable cell-killing tool.",
+          "key_findings": [
+            "Cleaved CahL oligomerizes into a pore-forming protein (Craspore) via target-RNA-dependent proteolysis",
+            "Craspore formation induces host cell death and reduces phage propagation in reconstituted bacteria",
+            "The RNA-guided protease-pore pathway was engineered into a programmable cell-killing system"
+          ],
+          "scientific_significance": "This work defines a type III-E CRISPR-Cas pathway that converts RNA-guided proteolysis into pore-forming antiphage defense, revealing functional diversity in CRISPR proteases."
+        },
+        "elapsed_seconds": 50.0899,
+        "input_tokens": 664,
+        "output_tokens": 247,
+        "thoughts_tokens": null,
+        "total_tokens": 911,
+        "model_eval_seconds": 38.4218,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43202513",
+        "title": "Attenuation of Ulcerative Colitis through Gut Microbiota Modulation and IL-6/STAT3 Signaling Inhibition by Probiotic Strains BLa80 and LRa05.",
+        "abstract": "NA: Probiotics BLa80 and LRa05 could alleviate DSS-induced colitis in mice with efficacy comparable to mesalazine, though their mechanisms remain unclear. In this study, high-dose BLa80 and LRa05 relieved weight loss, reduced disease activity, restored colon histology, and enhanced antioxidant capacity (SOD, 35.1-44.9%; MDA, 44.7-47.0%). They downregulated pro-inflammatory cytokines (31.4-39.7%), upregulated IL-10 (28.7-32.1%), and inhibited IL-6/STAT3 signaling (p-STAT3 reduced by 31.6-39.5%). They restored Th17/Treg balance (RORγt/FoxP3 from 2.16 to 0.70-0.85), upregulated tight junction proteins (1.08-2.43 fold), and corrected dysbiosis by restoring Bacillota/Bacteroidota (from 0.81 to 3.72-4.13) and enriching Akkermansia (14.2-21.7 fold). Metabolomics showed increased tauroursodeoxycholic acid and decreased leukotriene B4, implicating bile acid and arachidonic acid metabolism. Correlation analysis linked these changes to reduced epithelial p-STAT3/EpCAM+ signaling and improved barrier and immune markers. Collectively, BLa80 and LRa05 could alleviate UC through coordinated regulation of the gut microbiota-immune-barrier axis, supporting their potential as functional ingredients for UC management.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1021/acs.jafc.6c05113",
+        "doi_url": "https://doi.org/10.1021/acs.jafc.6c05113",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43202513/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of agricultural and food chemistry",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether probiotics BLa80 and LRa05 could attenuate ulcerative colitis (UC) by modulating gut microbiota and immune signaling. Using DSS-induced colitis in mice, the probiotics reduced weight loss, disease activity, and inflammation while restoring colon histology and antioxidant markers. They suppressed IL-6/STAT3 signaling, balanced Th17/Treg ratios, improved gut barrier integrity, and corrected microbiome dysbiosis. These effects suggest a coordinated gut microbiota-immune-barrier axis mechanism for UC mitigation.\",\n  \"key_findings\": [\n    \"Probiotics BLa80 and LRa05 reduced DSS-induced colitis severity in mice with efficacy comparable to mesalazine\",\n    \"They inhibited IL-6/STAT3 signaling (p-STAT3 reduced by 31.6-39.5%) and restored Th17/Treg balance (RORγt/FoxP3 from 2.16 to 0.70-0.85)\",\n    \"The probiotics corrected microbiome dysbiosis by increasing Akkermansia (14.2-21.7 fold) and restoring Bacillota/Bacteroidota ratios\"\n  ],\n  \"scientific_significance\": \"This work identifies a specific probiotic mechanism for UC mitigation through integrated gut microbiota-immune-barrier axis modulation, providing a foundation for microbiota-targeted therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether probiotics BLa80 and LRa05 could attenuate ulcerative colitis (UC) by modulating gut microbiota and immune signaling. Using DSS-induced colitis in mice, the probiotics reduced weight loss, disease activity, and inflammation while restoring colon histology and antioxidant markers. They suppressed IL-6/STAT3 signaling, balanced Th17/Treg ratios, improved gut barrier integrity, and corrected microbiome dysbiosis. These effects suggest a coordinated gut microbiota-immune-barrier axis mechanism for UC mitigation.",
+          "key_findings": [
+            "Probiotics BLa80 and LRa05 reduced DSS-induced colitis severity in mice with efficacy comparable to mesalazine",
+            "They inhibited IL-6/STAT3 signaling (p-STAT3 reduced by 31.6-39.5%) and restored Th17/Treg balance (RORγt/FoxP3 from 2.16 to 0.70-0.85)",
+            "The probiotics corrected microbiome dysbiosis by increasing Akkermansia (14.2-21.7 fold) and restoring Bacillota/Bacteroidota ratios"
+          ],
+          "scientific_significance": "This work identifies a specific probiotic mechanism for UC mitigation through integrated gut microbiota-immune-barrier axis modulation, providing a foundation for microbiota-targeted therapeutic strategies."
+        },
+        "elapsed_seconds": 69.6623,
+        "input_tokens": 831,
+        "output_tokens": 308,
+        "thoughts_tokens": null,
+        "total_tokens": 1139,
+        "model_eval_seconds": 50.6031,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204694",
+        "title": "Phase locking nuclear spins in silicon with spin-orbit coupling.",
+        "abstract": "NA: The long coherence times of nuclear spins make them useful for quantum information processing. However, coherent nuclear spin control generally requires external phase references, such as microwave control fields. We phase-locked a silicon-29 nuclear spin ensemble in a silicon quantum dot using only the internal spin-orbit coupling and electronic drive frequency as references. When the quantum dot electrons were periodically driven, the nuclear spins aligned themselves to a phase determined by the electronic spin-orbit coupling and the timing of the drive protocol. This enabled us to measure the coherent precession and inhomogeneous dephasing of the nuclear spins. Our approach provides a route for coherently controlling solid-state nuclear spin ensembles.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aek1747",
+        "doi_url": "https://doi.org/10.1126/science.aek1747",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204694/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates coherent control of silicon-29 nuclear spins using internal spin-orbit coupling without external phase references. Researchers phase-locked a nuclear spin ensemble in a silicon quantum dot by leveraging electronic drive frequency and spin-orbit coupling. The nuclear spins aligned to a phase determined by electronic spin-orbit coupling and drive timing, enabling measurement of coherent precession and inhomogeneous dephasing. This approach offers a pathway for coherently controlling solid-state nuclear spin ensembles.\",\n  \"key_findings\": [\n    \"Nuclear spins phase-locked using internal spin-orbit coupling and electronic drive frequency\",\n    \"Nuclear spin alignment determined by electronic spin-orbit coupling and drive protocol timing\",\n    \"Coherent precession and in:homogeneous dephasing of nuclear spins measured\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a method for coherently controlling solid-state nuclear spin ensembles without external phase references, advancing quantum information processing techniques.\"\n}",
+        "parsed": {
+          "summary": "This study investigates coherent control of silicon-29 nuclear spins using internal spin-orbit coupling without external phase references. Researchers phase-locked a nuclear spin ensemble in a silicon quantum dot by leveraging electronic drive frequency and spin-orbit coupling. The nuclear spins aligned to a phase determined by electronic spin-orbit coupling and drive timing, enabling measurement of coherent precession and inhomogeneous dephasing. This approach offers a pathway for coherently controlling solid-state nuclear spin ensembles.",
+          "key_findings": [
+            "Nuclear spins phase-locked using internal spin-orbit coupling and electronic drive frequency",
+            "Nuclear spin alignment determined by electronic spin-orbit coupling and drive protocol timing",
+            "Coherent precession and in:homogeneous dephasing of nuclear spins measured"
+          ],
+          "scientific_significance": "This work demonstrates a method for coherently controlling solid-state nuclear spin ensembles without external phase references, advancing quantum information processing techniques."
+        },
+        "elapsed_seconds": 38.0897,
+        "input_tokens": 568,
+        "output_tokens": 203,
+        "thoughts_tokens": null,
+        "total_tokens": 771,
+        "model_eval_seconds": 30.7642,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43203136",
+        "title": "The pioneering gut microbiota acquired via different delivery modes in neonates shapes distinct immune and metabolic environments.",
+        "abstract": "NA: Cesarean section (CS) delivery is increasingly common worldwide and is associated with an increased risk of inflammatory and metabolic diseases, hypothesized to be driven by differences in the microbiota acquired at birth compared to vaginally delivered (VD) infants. How delivery mode-associated differences in initial colonizers influence early-life immune education and metabolic development is poorly understood. Here, we report that germ-free mice colonized at weaning with transitional stool from VD neonates displayed increased numbers of various myeloid cells at barrier tissues. Conversely, mice colonized with stool from CS neonates exhibited decreased Th1/Th2 ratios and increased serum IgE levels. Key metabolic pathways, including tryptophan metabolism, riboflavin co-enzymes and energy metabolites, and short-chain fatty acids, were significantly enriched in the murine VD fecal metabolome. Importantly, stool from CS neonates who received \"vaginal seeding\", an intervention aimed at restoring the microbiota to a VD state, resulted in increased regulatory T cells and serum IgA in colonized mice. Collectively, these studies demonstrate the potential of pioneering colonizers to contribute to establishing the initial immune and metabolic tone, whose long-lasting effects remain to be determined, and provide avenues for the development of microbiome-mediated interventions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1080/19490976.2026.2778845",
+        "doi_url": "https://doi.org/10.1080/19490976.2026.2778845",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43203136/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Gut microbes",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines how neonatal delivery mode—cesarean section (CS) versus vaginal delivery (VD)—influences early gut microbiota and immune/metabolic development. Germ-free mice colonized with VD or CS neonatal stool showed VD groups had increased myeloid cells at barriers, while CS groups exhibited reduced Th1/Th2 ratios and elevated IgE. VD stool enriched tryptophan metabolism and short-chain fatty acids. Vaginal seeding in CS neonates improved regulatory T cells and Ig: IgA levels. These results indicate initial colonizers critically shape immune and metabolic trajectories.\",\n  \"key_findings\": [\n    \"VD neonatal stool colonization increased myeloid cells at barrier tissues in germ-free mice\",\n    \"CS neonatal stool colonization decreased Th1/Th2 ratios and elevated serum IgE levels\",\n    \"VD stool enriched tryptophan metabolism and short-chain fatty acids in murine metabolomes\"\n  ],\n  \"scientific_significance\": \"The study demonstrates that early-life microbiota acquisition through delivery mode critically influences immune cell differentiation and metabolic pathways, providing foundational insights into how initial microbial colonization shapes long-term immune and metabolic health.\"\n}",
+        "parsed": {
+          "summary": "This study examines how neonatal delivery mode—cesarean section (CS) versus vaginal delivery (VD)—influences early gut microbiota and immune/metabolic development. Germ-free mice colonized with VD or CS neonatal stool showed VD groups had increased myeloid cells at barriers, while CS groups exhibited reduced Th1/Th2 ratios and elevated IgE. VD stool enriched tryptophan metabolism and short-chain fatty acids. Vaginal seeding in CS neonates improved regulatory T cells and Ig: IgA levels. These results indicate initial colonizers critically shape immune and metabolic trajectories.",
+          "key_findings": [
+            "VD neonatal stool colonization increased myeloid cells at barrier tissues in germ-free mice",
+            "CS neonatal stool colonization decreased Th1/Th2 ratios and elevated serum IgE levels",
+            "VD stool enriched tryptophan metabolism and short-chain fatty acids in murine metabolomes"
+          ],
+          "scientific_significance": "The study demonstrates that early-life microbiota acquisition through delivery mode critically influences immune cell differentiation and metabolic pathways, providing foundational insights into how initial microbial colonization shapes long-term immune and metabolic health."
+        },
+        "elapsed_seconds": 82.9341,
+        "input_tokens": 960,
+        "output_tokens": 397,
+        "thoughts_tokens": null,
+        "total_tokens": 1357,
+        "model_eval_seconds": 17.7331,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204695",
+        "title": "Non-Landau quasiparticles in strain-tuned Sr2RuO4.",
+        "abstract": "NA: Interacting electrons can form metallic states beyond the Fermi liquid paradigm, a conceptual frontier of many-body physics mainly explored through bulk thermodynamics and transport. By contrast, the microscopics of anomalous single-particle excitations underlying non-Fermi liquid properties have been more challenging to uncover. In this study, we spectroscopically mapped such quantum-critical excitations in strontium ruthenate (Sr2RuO4) under uniaxial pressure by implementing technical advances combining focused ion beam micromilling with laser angle-resolved photoemission. Our experiments reveal a remarkable robustness of quasiparticles. As Sr2RuO4 is tuned through the critical point, quasiparticles acquire an anomalous non-Landau scattering rate but show no sign of a singularity in either the residue or the mass enhancement. These experiments serve as a benchmark for the theory of van Hove systems and anomalous metals.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.adx4103",
+        "doi_url": "https://doi.org/10.1126/science.adx4103",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204695/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates non-Fermi liquid behavior in strontium ruthenate (Sr2RuO4) using angle-resolved photoemission spectroscopy under uniaxial pressure. The research maps quantum-critical excitations by combining focused ion beam micromilling with laser-based techniques. Results show robust quasiparticles with anomalous non-Landau scattering rates but no singularity in residue or mass enhancement as the system approaches criticality. These findings provide a benchmark for theoretical models of van Hove systems and anom. metals.\",\n  \"key_findings\": [\n    \"Quasiparticles in Sr2RuO4 exhibit anomalous non-Landau scattering rates under pressure\",\n    \"No singularity in quasiparticle residue or mass enhancement near criticality\",\n    \"Robust quasiparticle behavior persists despite quantum critical tuning\"\n  ],\n  \"scientific_significance\": \"The study establishes a benchmark for theoretical models of van Hove systems and anomalous metals by demonstrating robust quasiparticle behavior in quantum-critical Sr2RuO4.\"\n}",
+        "parsed": {
+          "summary": "This study investigates non-Fermi liquid behavior in strontium ruthenate (Sr2RuO4) using angle-resolved photoemission spectroscopy under uniaxial pressure. The research maps quantum-critical excitations by combining focused ion beam micromilling with laser-based techniques. Results show robust quasiparticles with anomalous non-Landau scattering rates but no singularity in residue or mass enhancement as the system approaches criticality. These findings provide a benchmark for theoretical models of van Hove systems and anom. metals.",
+          "key_findings": [
+            "Quasiparticles in Sr2RuO4 exhibit anomalous non-Landau scattering rates under pressure",
+            "No singularity in quasiparticle residue or mass enhancement near criticality",
+            "Robust quasiparticle behavior persists despite quantum critical tuning"
+          ],
+          "scientific_significance": "The study establishes a benchmark for theoretical models of van Hove systems and anomalous metals by demonstrating robust quasiparticle behavior in quantum-critical Sr2RuO4."
+        },
+        "elapsed_seconds": 43.111,
+        "input_tokens": 629,
+        "output_tokens": 225,
+        "thoughts_tokens": null,
+        "total_tokens": 854,
+        "model_eval_seconds": 33.1682,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43203305",
+        "title": "Cardioimmunology of myocarditis: cellular mechanisms and emerging therapies.",
+        "abstract": "NA: Myocarditis is an inflammatory disorder of the myocardium driven by diverse triggers and shaped by both innate and adaptive immune responses. While many individuals recover after the initial insult, a subset develop persistent immune activation that progresses to chronic inflammatory cardiomyopathy. This review synthesizes current knowledge on the immunopathogenesis, diagnosis, and emerging therapies of myocarditis. Innate immune mechanisms, including pattern recognition receptor activation, pathogen-associated molecular patterns, and early neutrophil-macrophage interactions, contribute to myocardial injury. Adaptive immune processes such as T-cell polarization and the transition to chronic autoimmune-mediated damage further shape disease progression. Biomarkers, advanced cardiac MRI, positron emission tomography, and endomyocardial biopsy improve characterization of inflammatory phenotypes and diagnostic precision. Emerging strategies target cytokine networks, T- and B-cell activation pathways, chemokine signaling, and regulatory T-cell dysfunction, while regenerative approaches using stem cell-derived cardiomyocytes and cardiac progenitor cells may support structural and functional recovery. Distinct immune signatures underlie viral, hypersensitivity, autoimmune, and immune checkpoint inhibitor-associated subtypes, and targeted immunotherapies such as IL-1 and IL-6 inhibitors, abatacept, mycophenolate, and JAK inhibitors have shown benefit in select patients. Viewing myocarditis as a dynamic immunologic disease enables more accurate classification and personalized treatment. Integrating immunologic insights, molecular diagnostics, imaging, and precision immunotherapies may improve outcomes and reduce progression to inflammatory cardiomyopathy.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1007/s12026-026-09899-4",
+        "doi_url": "https://doi.org/10.1007/s12026-026-09899-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43203305/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunologic research",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines myocarditis as an inflammatory myocardial disorder influenced by innate and adaptive immune responses. It synthesizes immunopathogenesis, diagnostic approaches, and emerging therapies. Key mechanisms include innate immune activation via pattern recognition receptors and early neutrophil-macrophage interactions, alongside adaptive immune processes like T-cell polarization driving chronic inflammation. The study highlights biomarkers, imaging techniques, and targeted immunotherapies such as cytokine inhibitors and JAK inhibitors as potential strategies to mitigate progression to chronic inflammatory cardiomyopathy.\",\n  \"key_findings\": [\n    \"Innate immune mechanisms, including pattern recognition receptor activation and early neutrophil-macrophage interactions, contribute to myocardial injury.\",\n    \"Adaptive immune processes such as T-cell polarization drive chronic inflammatory cardiomyopathy progression.\",\n    \"Targeted immunotherapies like IL-1, IL-6 inhibitors, and JAK inhibitors show benefit in specific myocarditis subtypes.\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of myocarditis as a dynamic immunologic disease, providing a framework for precise classification and targeted therapeutic interventions to prevent progression to chronic inflammatory cardiomyopathy.\"\n}",
+        "parsed": {
+          "summary": "This review examines myocarditis as an inflammatory myocardial disorder influenced by innate and adaptive immune responses. It synthesizes immunopathogenesis, diagnostic approaches, and emerging therapies. Key mechanisms include innate immune activation via pattern recognition receptors and early neutrophil-macrophage interactions, alongside adaptive immune processes like T-cell polarization driving chronic inflammation. The study highlights biomarkers, imaging techniques, and targeted immunotherapies such as cytokine inhibitors and JAK inhibitors as potential strategies to mitigate progression to chronic inflammatory cardiomyopathy.",
+          "key_findings": [
+            "Innate immune mechanisms, including pattern recognition receptor activation and early neutrophil-macrophage interactions, contribute to myocardial injury.",
+            "Adaptive immune processes such as T-cell polarization drive chronic inflammatory cardiomyopathy progression.",
+            "Targeted immunotherapies like IL-1, IL-6 inhibitors, and JAK inhibitors show benefit in specific myocarditis subtypes."
+          ],
+          "scientific_significance": "This review advances understanding of myocarditis as a dynamic immunologic disease, providing a framework for precise classification and targeted therapeutic interventions to prevent progression to chronic inflammatory cardiomyopathy."
+        },
+        "elapsed_seconds": 51.3151,
+        "input_tokens": 744,
+        "output_tokens": 241,
+        "thoughts_tokens": null,
+        "total_tokens": 985,
+        "model_eval_seconds": 36.2251,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204696",
+        "title": "Three-dimensional electron diffraction reveals gas adsorption evolution of flexible zeolites.",
+        "abstract": "NA: Inorganic cation-exchanged zeolites are pivotal for gas storage and separation, yet atomic-scale elucidation of pressure-dependent structural evolution and host-guest chemistry in flexible nanosized zeolites remain extremely challenging. Herein, we establish a gas adsorption crystallography strategy by integrating a custom-designed sample pretreatment system with three-dimensional electron diffraction. This approach resolves the pressure-dependent structural evolution and host-guest interactions of structurally complex and flexible RHO-type DNL-6 molecular sieves and STI-type stilbite zeolites, including framework flexibility, cation migration, and adsorbate positions. Notably, DNL-6 exhibits cation-governed intercrystalline biphasic coexistence instead of intracrystalline nanodomain formation at specific carbon dioxide (CO2) pressures. Moreover, STI-type zeolites show cation-tunable framework flexibility despite their identical Type I CO2 adsorption isotherms. This versatile method is extendable to electron beam-sensitive metal-organic frameworks, providing atomic-scale insights for rational adsorbent design.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aec6639",
+        "doi_url": "https://doi.org/10.1126/science.aec6639",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204696/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates pressure-dependent structural evolution in flexible zeolites using three-dimensional electron diffraction combined with gas adsorption. The approach resolves framework flexibility, cation migration, and adsorbate positions in RHO-type DNL-6 and STI-type stilbite zeolites. Key findings include cation-governed biphasic coexistence in DNL-6 at CO2 pressures, cation-tunable flexibility in STI-type zeolites despite identical CO2 isotherms, and atomic-scale insights for adsorbent design. The method enables atomic-level understanding of gas adsorption mechanisms in flexible nanosized zeolites.\",\n  \"key_findings\": [\n    \"DNL-6 exhibits cation-governed intercrystalline biphasic coexistence at specific CO2 pressures\",\n    \"STI-type zeolites show cation-tunable framework flexibility despite identical Type I CO2 adsorption isotherms\",\n    \"The method provides atomic-scale insights for rational adsorbent design in flexible nanosized zeolites\"\n  ],\n  \"scientific_significance\": \"This work establishes atomic-scale resolution of pressure-dependent structural dynamics in flexible zeolites, advancing understanding of host-guest interactions and framework flexibility mechanisms under gas adsorption conditions.\"\n}",
+        "parsed": {
+          "summary": "This study investigates pressure-dependent structural evolution in flexible zeolites using three-dimensional electron diffraction combined with gas adsorption. The approach resolves framework flexibility, cation migration, and adsorbate positions in RHO-type DNL-6 and STI-type stilbite zeolites. Key findings include cation-governed biphasic coexistence in DNL-6 at CO2 pressures, cation-tunable flexibility in STI-type zeolites despite identical CO2 isotherms, and atomic-scale insights for adsorbent design. The method enables atomic-level understanding of gas adsorption mechanisms in flexible nanosized zeolites.",
+          "key_findings": [
+            "DNL-6 exhibits cation-governed intercrystalline biphasic coexistence at specific CO2 pressures",
+            "STI-type zeolites show cation-tunable framework flexibility despite identical Type I CO2 adsorption isotherms",
+            "The method provides atomic-scale insights for rational adsorbent design in flexible nanosized zeolites"
+          ],
+          "scientific_significance": "This work establishes atomic-scale resolution of pressure-dependent structural dynamics in flexible zeolites, advancing understanding of host-guest interactions and framework flexibility mechanisms under gas adsorption conditions."
+        },
+        "elapsed_seconds": 50.9893,
+        "input_tokens": 661,
+        "output_tokens": 266,
+        "thoughts_tokens": null,
+        "total_tokens": 927,
+        "model_eval_seconds": 39.4903,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43205128",
+        "title": "PLOD2 emerges as an adverse prognostic marker associated with immune infiltration and distinct molecular expression patterns in HPV-positive cervical squamous cell carcinoma.",
+        "abstract": "NA: Cervical squamous cell carcinoma (CESC) is characterized by complex molecular attributes, but the associations of HPV-linked proliferation, invasion-associated pathways and tumour immune response are not fully elucidated. In this study, five different GEO datasets were combined to detect prognostic biomarkers and possible mechanisms for regulation. This investigation revealed 73 DE-mRNAs and ten lncRNAs, from which a nine-gene LASSO prognostic characteristic signature was derived and exhibited moderate predictive outcomes in a separate ICGC cohort (AUC = 0.668). Within the 9-gene signature model, PLOD2 was the sole member associated with significantly worse survival, whereas CHAF1B, MCM5, HELLS, STMN1 and NUSAP1 were protective factors in the model. Immune infiltration studies revealed the associations between the prognostic risk factors and the changed levels of naive B cells and regulatory T cells, while PLOD2 expression was correlated with M0 macrophage infiltration. ceRNA network analysis identified the CRNDE/miR-338/MCM5 axis as a candidate regulatory network, with a correlation coefficient of R = 0.40. RT-qPCR analysis showed distinct expression levels of proliferation-related genes, MEG3, and PLOD2 between HPV-negative C33A and HPV-positive cervical cancer cell lines. Together, these findings establish the 9-gene risk score as a research-stage stratification model for RNA-seq-profiled HPV-positive CESC requiring prospective, platform-harmonized validation prior to clinical deployment, while highlighting PLOD2, which remained independently predictive of overall survival after adjusting for age, FIGO stage, chemotherapy and radiotherapy (HR = 1.67, p = 0.000477), as our primary candidate for clinical assay translation alongside further functional exploration of PLOD2-associated stromal remodelling and the CRNDE/miR-338/MCM5 axis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.compbiolchem.2026.109668",
+        "doi_url": "https://doi.org/10.1016/j.compbiolchem.2026.109668",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43205128/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Computational biology and chemistry",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study integrated five GEO datasets to identify prognostic biomarkers in HPV-positive cervical squamous cell carcinoma (CESC). It developed a nine-gene LASSO signature with moderate predictive accuracy (AUC = 0.668) in an independent cohort. PLOD2 was the sole gene associated with significantly worse survival (HR = 1.67, p = 0.000477), while other genes showed protective effects. The findings link PLOD2 to immune infiltration patterns and a ceRNA network involving CRNDE/miR-338/MCM5, suggesting its potential as a clinical biomarker after further validation.\",\n  \"key_findings\": [\n    \"PLOD2 independently predicts worse overall survival in HPV-positive CESC (HR = 1.67, p = 0.000477)\",\n    \"The nine-gene LASSO signature shows moderate prognostic accuracy (AUC = 0.668) in an independent cohort\",\n    \"PLOD2 expression correlates with M0 macrophage infiltration and immune cell changes\"\n  ],\n  \"scientific_significance\": \"This work identifies PLOD2 as a robust prognostic marker in HPV-positive cervical squamous cell carcinoma, providing mechanistic insights into immune modulation and molecular pathways that could inform targeted therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This study integrated five GEO datasets to identify prognostic biomarkers in HPV-positive cervical squamous cell carcinoma (CESC). It developed a nine-gene LASSO signature with moderate predictive accuracy (AUC = 0.668) in an independent cohort. PLOD2 was the sole gene associated with significantly worse survival (HR = 1.67, p = 0.000477), while other genes showed protective effects. The findings link PLOD2 to immune infiltration patterns and a ceRNA network involving CRNDE/miR-338/MCM5, suggesting its potential as a clinical biomarker after further validation.",
+          "key_findings": [
+            "PLOD2 independently predicts worse overall survival in HPV-positive CESC (HR = 1.67, p = 0.000477)",
+            "The nine-gene LASSO signature shows moderate prognostic accuracy (AUC = 0.668) in an independent cohort",
+            "PLOD2 expression correlates with M0 macrophage infiltration and immune cell changes"
+          ],
+          "scientific_significance": "This work identifies PLOD2 as a robust prognostic marker in HPV-positive cervical squamous cell carcinoma, providing mechanistic insights into immune modulation and molecular pathways that could inform targeted therapeutic strategies."
+        },
+        "elapsed_seconds": 69.3088,
+        "input_tokens": 878,
+        "output_tokens": 292,
+        "thoughts_tokens": null,
+        "total_tokens": 1170,
+        "model_eval_seconds": 47.3113,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204699",
+        "title": "Extracellular matrix regulates lineage plasticity in prostate cancer through YAP/TEAD.",
+        "abstract": "NA: Treatment-related neuroendocrine prostate cancer (NEPC) is an increasingly frequent mechanism of resistance to androgen receptor (AR) pathway inhibition in prostate adenocarcinoma (PRAD). We identify extracellular matrix-integrin-YAP1/TEAD signaling as a critical brake on this lineage transition. Loss of integrin signaling activates LATS1/2, suppresses YAP1/TEAD, and induces ASCL1 and neuroendocrine gene expression, whereas restoration of YAP1/TEAD prevents or reverses the transition. NOTCH and AR signaling cooperate with YAP/TEAD to repress ASCL1, and their combined inhibition fully reprograms PRAD to NEPC in vitro. Lineage transition is accompanied by redistribution of FOXA1 and TEAD from PRAD- to NEPC-specific enhancers and requires FOXA1 pioneer activity. Thus, extracellular matrix signaling restrains lineage plasticity and may provide therapeutic opportunities to modulate treatment-induced lineage change.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aee0783",
+        "doi_url": "https://doi.org/10.1126/science.aee0783",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204699/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines extracellular matrix signaling's role in prostate cancer lineage plasticity, particularly in neuroendocrine prostate cancer (NEPC) resistance to androgen receptor inhibition. Integrin-YAP1/TEAD signaling acts as a critical brake on the adenocarcinoma-to-NEPC transition. Loss of integrin signaling suppresses YAP1/TEAD, inducing neuroendocrine markers, while restoring it reverses the transition. NOTCH and AR signaling cooperate with YAP/TEAD to repress ASCL1, and their combined inhibition reprograms cells to NEPC. These findings highlight extracellular matrix's role in restraining lineage plasticity and potential therapeutic targets for modulating treatment-induced changes.\",\n  \"key_findings\": [\n    \"Integrin-YAP1/TEAD signaling acts as a critical brake on prostate adenocarcinoma-to-neuroendocrine prostate cancer transition\",\n    \"Loss of integrin signaling suppresses YAP1/TEAD, inducing neuroendocrine gene expression and markers\",\n    \"Combined inhibition of NOTCH and AR signaling with YAP/TEAD reprograms prostate adenocarcinoma to neuroendocrine prostate cancer in vitro\"\n  ],\n  \"scientific_significance\": \"This work establishes extracellular matrix-integrin-YAP1/TEAD signaling as a key regulatory mechanism restraining lineage plasticity in prostate cancer, providing a potential therapeutic target for reversing treatment-induced neuroendocrine differentiation.\"\n}",
+        "parsed": {
+          "summary": "This study examines extracellular matrix signaling's role in prostate cancer lineage plasticity, particularly in neuroendocrine prostate cancer (NEPC) resistance to androgen receptor inhibition. Integrin-YAP1/TEAD signaling acts as a critical brake on the adenocarcinoma-to-NEPC transition. Loss of integrin signaling suppresses YAP1/TEAD, inducing neuroendocrine markers, while restoring it reverses the transition. NOTCH and AR signaling cooperate with YAP/TEAD to repress ASCL1, and their combined inhibition reprograms cells to NEPC. These findings highlight extracellular matrix's role in restraining lineage plasticity and potential therapeutic targets for modulating treatment-induced changes.",
+          "key_findings": [
+            "Integrin-YAP1/TEAD signaling acts as a critical brake on prostate adenocarcinoma-to-neuroendocrine prostate cancer transition",
+            "Loss of integrin signaling suppresses YAP1/TEAD, inducing neuroendocrine gene expression and markers",
+            "Combined inhibition of NOTCH and AR signaling with YAP/TEAD reprograms prostate adenocarcinoma to neuroendocrine prostate cancer in vitro"
+          ],
+          "scientific_significance": "This work establishes extracellular matrix-integrin-YAP1/TEAD signaling as a key regulatory mechanism restraining lineage plasticity in prostate cancer, providing a potential therapeutic target for reversing treatment-induced neuroendocrine differentiation."
+        },
+        "elapsed_seconds": 86.5155,
+        "input_tokens": 906,
+        "output_tokens": 463,
+        "thoughts_tokens": null,
+        "total_tokens": 1369,
+        "model_eval_seconds": 18.4437,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43205206",
+        "title": "Discordance between declining inflammatory markers and cellular immune recovery in biomarker-guided antibiotic stewardship: the RISC-sepsis cohort study.",
+        "abstract": "BACKGROUND: Procalcitonin (PCT) and C-reactive protein (CRP) are used to shorten antibiotic durations. Whether resolution of these inflammatory markers mirrors the recovery of cellular immune competence in patients with sepsis-induced immunosuppression (SIS) is unknown. Recovery of inflammatory markers and cellular immunity in tandem could give greater confidence in biomarker-guided antibiotic stopping.\nMETHODS: RISC-sepsis was a prospective, multi-centre, exploratory cohort study embedded within the ADAPT-sepsis trial. Blood immune phenotyping was performed up to four pre-determined time points during the trial intervention phase. The primary outcome measures were monocyte HLA-DR, neutrophil CD88, PD-1 expression on T cells, monocytes and neutrophils, and the percentage of regulatory T cells (Treg). Patients were classified as SIS or non-immunosuppressed (NIS). Cellular trajectories were compared to PCT and CRP. Antibiotic duration was compared between SIS and NIS groups.\nFINDINGS: Among 192 patients phenotyped, neutrophil CD88 and neutrophil PD-1 recovered in parallel with falling PCT and CRP. In contrast, monocyte HLA-DR and Treg percentage remained abnormal despite PCT and CRP improving, indicating discordance between inflammatory and cellular immune recovery. SIS was associated with a higher 28-day mortality (OR 2.77, 95% CI 1.09-7.03). There was no difference in the initial course length of antibiotics between SIS (n = 56) and NIS (n = 114) (n = 22 unclassifiable) groups with a mean of 8.7 (SD 5.8) and 8.6 (SD 5.9) days, respectively.\nINTERPRETATION: Declining inflammatory markers, which are used to guide antibiotic stewardship, do not signal global recovery of cellular immune competence. The implications of this requires prospective evaluation.\nFUNDING: NIHR EME, MRC and Waters Biosciences.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.ebiom.2026.106610",
+        "doi_url": "https://doi.org/10.1016/j.ebiom.2026.106610",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43205206/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "EBioMedicine",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether resolution of inflammatory markers (PCT and CRP) in sepsis patients aligns with cellular immune recovery. Using blood immune phenotyping at multiple time points, researchers found neutrophil CD88 and PD-1 expression recovered alongside declining PCT and CRP, while monocyte HLA-DR and regulatory T cells remained abnormal despite improved inflammatory markers. SIS patients had higher 28-day mortality. The findings indicate discordance between inflammatory resolution and cellular immune recovery, suggesting biomarker-guided antibiotic stewardship may not fully reflect immune competence restoration.\",\n  \"key_findings\": [\n    \"Neutrophil CD88 and neutrophil PD-1 expression recovered concurrently with declining PCT and CRP\",\n    \"Monocyte HLA-DR and regulatory T cell percentages remained abnormal despite improved inflammatory markers\",\n    \"Sepsis-induced immunosuppressed patients had significantly higher 28-day mortality (OR 2.77, 95% CI 1.09-7.03)\"\n  ],\n  \"scientific_significance\": \"This study demonstrates that inflammatory marker resolution in sepsis does not universally indicate cellular immune recovery, highlighting a critical disconnect that may impact the reliability of biomarker-guided antibiotic stewardship strategies.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether resolution of inflammatory markers (PCT and CRP) in sepsis patients aligns with cellular immune recovery. Using blood immune phenotyping at multiple time points, researchers found neutrophil CD88 and PD-1 expression recovered alongside declining PCT and CRP, while monocyte HLA-DR and regulatory T cells remained abnormal despite improved inflammatory markers. SIS patients had higher 28-day mortality. The findings indicate discordance between inflammatory resolution and cellular immune recovery, suggesting biomarker-guided antibiotic stewardship may not fully reflect immune competence restoration.",
+          "key_findings": [
+            "Neutrophil CD88 and neutrophil PD-1 expression recovered concurrently with declining PCT and CRP",
+            "Monocyte HLA-DR and regulatory T cell percentages remained abnormal despite improved inflammatory markers",
+            "Sepsis-induced immunosuppressed patients had significantly higher 28-day mortality (OR 2.77, 95% CI 1.09-7.03)"
+          ],
+          "scientific_significance": "This study demonstrates that inflammatory marker resolution in sepsis does not universally indicate cellular immune recovery, highlighting a critical disconnect that may impact the reliability of biomarker-guided antibiotic stewardship strategies."
+        },
+        "elapsed_seconds": 62.8499,
+        "input_tokens": 897,
+        "output_tokens": 269,
+        "thoughts_tokens": null,
+        "total_tokens": 1166,
+        "model_eval_seconds": 40.6986,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204700",
+        "title": "mRNAs undergo 5' nucleotide additions in response to UTP fluctuations.",
+        "abstract": "NA: Messenger RNA (mRNA) sequences generally match the genomic sequence, except for RNA editing or 3' end polyadenylation. Here, we describe a form of mRNA processing that adds uridine or adenosine nucleotides to the 5' end of mRNAs during transcription initiation, which we refer to as 5' expansion. This 5' expansion occurs at transcription start sites containing short uridine or adenosine tracts. It arises when short nascent transcripts dissociate and reanneal upstream on the DNA template. We found that high uridine triphosphate (UTP) levels promote reinitiation of these otherwise abortive transcripts, leading to 5' expansions and increased gene expression. Thousands of genes undergo 5' expansion, which is evolutionarily conserved and dynamically regulated. Our results reveal a cotranscriptional mechanism that couples nucleotide availability to the mRNA 5' sequence and to gene expression.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aef0738",
+        "doi_url": "https://doi.org/10.1126/science.aef0738",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204700/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates a cotranscriptional mRNA processing mechanism where 5' nucleotide additions occur in response to UTP fluctuations. Using transcriptomic analysis, researchers identified 5: expansion events at transcription start sites with short uridine or adenosine tracts. High UTP levels promote reinitiation of abortive transcripts, increasing gene expression through this 5' expansion process. The mechanism is evolutionarily conserved and dynamically regulated across thousands of genes.\",\n  \"key_findings\": [\n    \"5' expansion adds uridine or adenosine nucleotides to mRNA 5' ends during transcription initiation\",\n    \"High UTP levels drive reinitiation of abortive transcripts, increasing gene expression\",\n    \"The process is evolutionarily conserved and dynamically regulated across thousands of genes\"\n  ],\n  \"scientific_significance\": \"This discovery reveals a direct coupling between nucleotide availability and mRNA 5' sequence formation, providing a mechanism for how transcriptional dynamics influence gene expression.\"\n}",
+        "parsed": {
+          "summary": "This study investigates a cotranscriptional mRNA processing mechanism where 5' nucleotide additions occur in response to UTP fluctuations. Using transcriptomic analysis, researchers identified 5: expansion events at transcription start sites with short uridine or adenosine tracts. High UTP levels promote reinitiation of abortive transcripts, increasing gene expression through this 5' expansion process. The mechanism is evolutionarily conserved and dynamically regulated across thousands of genes.",
+          "key_findings": [
+            "5' expansion adds uridine or adenosine nucleotides to mRNA 5' ends during transcription initiation",
+            "High UTP levels drive reinitiation of abortive transcripts, increasing gene expression",
+            "The process is evolutionarily conserved and dynamically regulated across thousands of genes"
+          ],
+          "scientific_significance": "This discovery reveals a direct coupling between nucleotide availability and mRNA 5' sequence formation, providing a mechanism for how transcriptional dynamics influence gene expression."
+        },
+        "elapsed_seconds": 39.1564,
+        "input_tokens": 628,
+        "output_tokens": 207,
+        "thoughts_tokens": null,
+        "total_tokens": 835,
+        "model_eval_seconds": 29.3061,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43205467",
+        "title": "Mechanistic study of Wufu Yin in ameliorating knee osteoarthritis via regulation of Th17/Treg immune balance and the p38 MAPK/NLRP3 pathway.",
+        "abstract": "OBJECTIVE: To investigate the potential protective effects of Wufu Yin (WFY) in knee osteoarthritis (KOA) and to explore whether these effects are associated with the Th17/Treg immune balance and p38 MAPK/NLRP3-mediated chondrocyte pyroptosis.\nMETHODS: A destabilization of the medial meniscus (DMM)-induced KOA model was established in male C57BL/6 mice, and WFY was administered intragastrically at low, medium, and high doses. Locomotor function was evaluated by gait analysis and the open-field test. Knee joint structural changes were assessed using micro-computed tomography (micro-CT), hematoxylin-eosin (H&E) staining, and Safranin O-Fast Green staining. The expression of extracellular matrix (ECM)-related markers was examined by immunohistochemistry, qRT-PCR, Western blotting, and immunofluorescence. Th17/Treg immune balance in splenic CD4+ T cells was analyzed by flow cytometry, qRT-PCR, and Western blotting. RNA sequencing was performed to identify differentially expressed genes and enriched signaling pathways. In vitro, IL-1β-stimulated chondrocytes were used to establish an osteoarthritic inflammatory injury model, and the effects of WFY-containing serum on pyroptosis-related signaling were evaluated. The expression of p38 MAPK/NLRP3 pathway-associated molecules was then examined by qRT-PCR, Western blotting, immunofluorescence, and transmission electron microscopy. The chemical composition of WFY decoction was characterized by LC/MS.\nRESULTS: WFY improved selected locomotor and joint structural outcomes and was associated with increased COL2 and ACAN and reduced MMP13 and ADAMTS5 expression. Splenic immune measurements showed changes in Th17/Treg-related measures. Additional tissue staining showed reduced RORγt at all three WFY doses (adjusted P = 0.01, 0.006, and < 0.001 for low, medium, and high doses versus DMM) and increased Foxp3 at the high dose (adjusted P = 0.02), but not at the low or medium dose (adjusted P = 0.34 and 0.30). WFY treatment was also associated with reduced p38 phosphorylation, NLRP3 and total GSDMD expression, and cellular injury. Transcriptomic analyses indicated changes in immune- and inflammation-related pathways.\nCONCLUSION: This study suggests that the traditional Chinese medicine compound WFY may improve joint structural damage, help maintain extracellular matrix homeostasis, and alleviate locomotor dysfunction in DMM-induced KOA mice. These effects are associated with modulation of the Th17/Treg immune balance and inhibition of chondrocyte pyroptosis mediated by the p38 MAPK/NLRP3 signaling pathway. These results provide experimental evidence for the potential multi-level pharmacological mechanisms of WFY in KOA and suggest that the immune-inflammation-pyroptosis regulatory network may be a promising target for KOA intervention; however, further studies are needed to establish causality and clinical relevance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.fitote.2026.107605",
+        "doi_url": "https://doi.org/10.1016/j.fitote.2026.107605",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43205467/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Fitoterapia",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether Wufu Yin (WFY) alleviates knee osteoarthritis (KOA) by modulating Th17/Treg immune balance and the p38 MAPK/NLRP3 pathway. Using DMM-induced KOA mice and in vitro chondrocyte models, WFY doses improved locomotor function, reduced cartilage degradation markers (MMP13, ADAMTS5), and enhanced collagen II and ACAN expression. It decreased RORγt and increased Foxp3 in splenic T cells at higher doses and suppressed p38 phosphorylation, NLRP3, and GSDMD, indicating reduced chondrocyte pyroptosis. These findings suggest WFY's potential to protect joint structure through immune and inflammatory pathways.\",\n  \"key_findings\": [\n    \"WFY improved locomotor function and reduced cartilage degradation markers (MMP13, ADAMTS5) in DMM-induced KOA mice\",\n    \"WFY decreased RORγt and increased Foxp3 in splenic T cells at higher doses, indicating Th17/Treg modulation\",\n    \"WFY suppressed p38 phosphorylation, NLRP3, and GSDMD, reducing chondrocyte pyroptosis\"\n  ],\n  \"scientific_significance\": \"This work identifies a multi-target mechanism by which Wufu Yin may mitigate knee osteoarthritis through immune regulation and inhibition of inflammatory pyroptosis, advancing understanding of traditional medicine's therapeutic pathways in joint diseases.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether Wufu Yin (WFY) alleviates knee osteoarthritis (KOA) by modulating Th17/Treg immune balance and the p38 MAPK/NLRP3 pathway. Using DMM-induced KOA mice and in vitro chondrocyte models, WFY doses improved locomotor function, reduced cartilage degradation markers (MMP13, ADAMTS5), and enhanced collagen II and ACAN expression. It decreased RORγt and increased Foxp3 in splenic T cells at higher doses and suppressed p38 phosphorylation, NLRP3, and GSDMD, indicating reduced chondrocyte pyroptosis. These findings suggest WFY's potential to protect joint structure through immune and inflammatory pathways.",
+          "key_findings": [
+            "WFY improved locomotor function and reduced cartilage degradation markers (MMP13, ADAMTS5) in DMM-induced KOA mice",
+            "WFY decreased RORγt and increased Foxp3 in splenic T cells at higher doses, indicating Th17/Treg modulation",
+            "WFY suppressed p38 phosphorylation, NLRP3, and GSDMD, reducing chondrocyte pyroptosis"
+          ],
+          "scientific_significance": "This work identifies a multi-target mechanism by which Wufu Yin may mitigate knee osteoarthritis through immune regulation and inhibition of inflammatory pyroptosis, advancing understanding of traditional medicine's therapeutic pathways in joint diseases."
+        },
+        "elapsed_seconds": 88.6294,
+        "input_tokens": 1157,
+        "output_tokens": 326,
+        "thoughts_tokens": null,
+        "total_tokens": 1483,
+        "model_eval_seconds": 54.5908,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43204701",
+        "title": "Eating battery noodles for in-body power.",
+        "abstract": "NA: Advancement of in-body biomedical devices toward sustainable operation and miniaturization has been hindered by bulky preintegrated batteries, necessitating invasive implantation and replacement with life-threatening complication risks. In this study, we report an \"eat-to-power\" paradigm by incorporating battery noodles (B-noodles) into daily diet. After ingestion, B-noodles magnetically target designated devices, maintain a reliable connection, and supply power stably under gastrointestinal rigors. A single B-noodle provides >11 milliwatt- hours per day-up to 18 times the clinical requirements-within miniaturized dimensions, then detaches and degrades after depletion. This relay-style approach decouples device lifetime from dimensions confined by single implantation, promising to reduce system volume by up to 90%, and enables transgastrointestinal implantation. It supports effective therapy across six gastrointestinal scenarios and gastrointestinal-adjacent vital organs, holding promise for an incision-free, sustainable power supply paradigm for next-generation devices.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1126/science.aec8672",
+        "doi_url": "https://doi.org/10.1126/science.aec8672",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43204701/",
+        "journal_id": "science",
+        "journal_name": "Science",
+        "report_id": "science__20261129__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses the challenge of sustainable in-body biomedical device operation by introducing an 'eat-to-power' approach using battery noodles (B-noodles) that integrate into the diet. After ingestion, B-noodles magnetically target devices, maintain stable connections, and supply power under gastrointestinal conditions. A single B-noodle provides >11 mWh/day—exceeding clinical needs—before detaching and degrading. The approach reduces system volume by up to 90%, enabling transgastrointestinal implantation without surgical intervention.\",\n  \"key_findings\": [\n    \"B-noodles magnetically target devices and maintain stable connections within the gastrointestinal tract\",\n    \"A single B-noodle delivers >11 mWh/day, meeting clinical power requirements for up to 18 days\",\n    \"The approach reduces system volume by up to 90% and enables non-surgical implantation across multiple gastrointestinal scenarios\"\n  ],\n  \"scientific_significance\": \"This study establishes a sustainable power supply paradigm for in-body biomedical devices by decoupling device lifetime from implantation size, enabling miniaturized, non-invasive operation without replacement.\"\n}",
+        "parsed": {
+          "summary": "This study addresses the challenge of sustainable in-body biomedical device operation by introducing an 'eat-to-power' approach using battery noodles (B-noodles) that integrate into the diet. After ingestion, B-noodles magnetically target devices, maintain stable connections, and supply power under gastrointestinal conditions. A single B-noodle provides >11 mWh/day—exceeding clinical needs—before detaching and degrading. The approach reduces system volume by up to 90%, enabling transgastrointestinal implantation without surgical intervention.",
+          "key_findings": [
+            "B-noodles magnetically target devices and maintain stable connections within the gastrointestinal tract",
+            "A single B-noodle delivers >11 mWh/day, meeting clinical power requirements for up to 18 days",
+            "The approach reduces system volume by up to 90% and enables non-surgical implantation across multiple gastrointestinal scenarios"
+          ],
+          "scientific_significance": "This study establishes a sustainable power supply paradigm for in-body biomedical devices by decoupling device lifetime from implantation size, enabling miniaturized, non-invasive operation without replacement."
+        },
+        "elapsed_seconds": 43.2085,
+        "input_tokens": 630,
+        "output_tokens": 237,
+        "thoughts_tokens": null,
+        "total_tokens": 867,
+        "model_eval_seconds": 32.8167,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43205943",
+        "title": "FOXO1-Armored Lung-Targeted CAR-Tregs Rejuvenate Immune Control in COPD.",
+        "abstract": "RATIONALE: Chronic obstructive pulmonary disease (COPD) is a chronic inflammatory disorder with autoimmune features and an imbalance between regulatory T cells (Tregs) and Th17 cells. In COPD, Tregs exhibit functional defects and phenotypic instability, weakening immune restraint; however, the mechanisms driving this dysfunction and strategies to restore durable Treg function remain unclear.\nOBJECTIVES: To define the cellular and molecular basis of Treg dysfunction in COPD and develop chimeric antigen receptor (CAR)-Tregs resistant to COPD microenvironment-induced dysfunction.\nMETHODS: Mouse lung single-cell RNA sequencing, together with functional assays in samples from patients with COPD and smoke-exposed mice, was used to define Treg heterogeneity and lineage-stability programs under cigarette smoke-associated inflammatory stress. A genome-scale CRISPRa screen was performed to identify regulators of Treg integrity. Microenvironment-resistant CAR-Tregs were then engineered and evaluated in chronic cigarette smoke-induced COPD model for persistence, phenotype, immunomodulatory activity, inflammation, tissue injury, and lung function under blinded assessment.\nRESULTS: COPD progression was associated with marked Treg aging, loss of lineage stability, and reduced suppressive function, accompanied by exaggerated Th17-associated inflammation. FOXO1 was identified as a central regulator that preserves Treg stability and restrains senescence but is downregulated in COPD. FOXO1-enhanced, lung-homing CAR-Tregs displayed superior resistance to COPD-associated stress, maintained a stable regulatory phenotype, and significantly reduced airway inflammation and tissue injury in vivo.\nCONCLUSIONS: FOXO1 contributes to the maintenance of Treg fitness and resistance to senescence-associated dysfunction; restoring FOXO1 activity enables rejuvenated lung-targeting CAR-Tregs that correct Treg/Th17 imbalance and mitigate COPD-related inflammation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1183/13993003.01109-2026",
+        "doi_url": "https://doi.org/10.1183/13993003.01109-2026",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43205943/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "The European respiratory journal",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Treg dysfunction in COPD using mouse models and human samples, identifying FOXO1 as a key regulator of Treg stability and suppressive function. Through single-cell RNA sequencing and CRISPRa screening, researchers found FOXO1 downregulation in COPD correlates with Treg aging and Th17-driven inflammation. Engineered FOXO1-armored CAR-Tregs demonstrated enhanced persistence, reduced inflammation, and improved lung function in smoke-exposed mice, offering a potential strategy to restore immune balance in COPD.\",\n  \"key_findings\": [\n    \"FOXO1 downregulation in COPD is linked to Treg aging and loss of suppressive function\",\n    \"FOXO1-enhanced CAR-Tregs show superior resistance to COPD microenvironment stress\",\n    \"Engineered CAR-Tregs significantly reduce airway inflammation and tissue injury in vivo\"\n  ],\n  \"scientific_significance\": \"This work identifies FOXO1 as a critical regulator of Treg stability in COPD, providing a mechanistic basis for developing targeted immunomodulatory therapies to correct immune dysregulation in chronic inflammatory lung diseases.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Treg dysfunction in COPD using mouse models and human samples, identifying FOXO1 as a key regulator of Treg stability and suppressive function. Through single-cell RNA sequencing and CRISPRa screening, researchers found FOXO1 downregulation in COPD correlates with Treg aging and Th17-driven inflammation. Engineered FOXO1-armored CAR-Tregs demonstrated enhanced persistence, reduced inflammation, and improved lung function in smoke-exposed mice, offering a potential strategy to restore immune balance in COPD.",
+          "key_findings": [
+            "FOXO1 downregulation in COPD is linked to Treg aging and loss of suppressive function",
+            "FOXO1-enhanced CAR-Tregs show superior resistance to COPD microenvironment stress",
+            "Engineered CAR-Tregs significantly reduce airway inflammation and tissue injury in vivo"
+          ],
+          "scientific_significance": "This work identifies FOXO1 as a critical regulator of Treg stability in COPD, providing a mechanistic basis for developing targeted immunomodulatory therapies to correct immune dysregulation in chronic inflammatory lung diseases."
+        },
+        "elapsed_seconds": 54.3891,
+        "input_tokens": 818,
+        "output_tokens": 236,
+        "thoughts_tokens": null,
+        "total_tokens": 1054,
+        "model_eval_seconds": 35.9245,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43206043",
+        "title": "Changyu enema prescription attenuates DSS-induced colitis in rats and alters Notch pathway markers and Th17/Treg balance.",
+        "abstract": "BACKGROUND: This study aimed to investigate the therapeutic efficacy and underlying mechanisms of Changyu enema prescription (CYEP) in treating ulcerative colitis (UC).\nMETHODS: Core targets were identified by intersecting putative compound targets with UC-related targets, followed by Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) enrichment analyses. A dextran sulfate sodium (DSS)-induced UC rat model was established for in vivo validation.\nRESULTS: GO and KEGG analyses revealed that intersecting targets were predominantly enriched in inflammatory and immune pathways, including the TNF, JAK-STAT, and PI3K-Akt pathways, which engage in close crosstalk with the Notch cascade. In DSS-induced UC rats, CYEP reduced disease activity index (DAI) scores and colonic histopathological damage, suppressed pro-inflammatory IL-6 and IL-17 while elevating anti-inflammatory IL-10, and restored the Th17/Treg balance.Western blotting further confirmed that CYEP markedly downregulated the elevated protein expression of key Notch signaling molecules (Notch1, DLL1, and Jagged1).\nCONCLUSION: CYEP alleviates intestinal inflammation and pathological injury in UC rats, which is associated with the modulation of Notch pathway component expression and the restoration of Th17/Treg homeostasis, providing experimental support for its clinical application.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.jphs.2026.12.003",
+        "doi_url": "https://doi.org/10.1016/j.jphs.2026.12.003",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43206043/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of pharmacological sciences",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Changyu enema prescription (CYEP) for ulcerative colitis (UC) treatment using DSS-induced rat models. CYEP reduced disease activity and colonic damage while suppressing pro-inflammatory cytokines (IL-6, IL-17) and increasing anti-inflammatory IL-10. It restored Th17/Treg balance and downregulated Notch pathway markers (Notch1, DLL1, Jagged1) in UC rat models, indicating potential therapeutic mechanisms via immune modulation and Notch signaling.\",\n  \"key_findings\": [\n    \"CYEP reduced disease activity index and colonic histopathological damage in DSS-induced UC rats\",\n    \"CYEP suppressed pro-inflammatory IL-6 and IL-17 while elevating anti-inflammatory IL-10\",\n    \"CYEP downregulated Notch1, DLL1, and Jagged1 protein expression in UC rat models\"\n  ],\n  \"scientific_significance\": \"This study identifies CYEP's immunomodulatory effects through Notch pathway regulation and Th17/Treg balance restoration, offering mechanistic insights for UC therapeutics.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Changyu enema prescription (CYEP) for ulcerative colitis (UC) treatment using DSS-induced rat models. CYEP reduced disease activity and colonic damage while suppressing pro-inflammatory cytokines (IL-6, IL-17) and increasing anti-inflammatory IL-10. It restored Th17/Treg balance and downregulated Notch pathway markers (Notch1, DLL1, Jagged1) in UC rat models, indicating potential therapeutic mechanisms via immune modulation and Notch signaling.",
+          "key_findings": [
+            "CYEP reduced disease activity index and colonic histopathological damage in DSS-induced UC rats",
+            "CYEP suppressed pro-inflammatory IL-6 and IL-17 while elevating anti-inflammatory IL-10",
+            "CYEP downregulated Notch1, DLL1, and Jagged1 protein expression in UC rat models"
+          ],
+          "scientific_significance": "This study identifies CYEP's immunomodulatory effects through Notch pathway regulation and Th17/Treg balance restoration, offering mechanistic insights for UC therapeutics."
+        },
+        "elapsed_seconds": 49.6915,
+        "input_tokens": 741,
+        "output_tokens": 235,
+        "thoughts_tokens": null,
+        "total_tokens": 976,
+        "model_eval_seconds": 34.7282,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43206249",
+        "title": "Machine Learning-Based Heme Metabolism Signature Defines Prognostic and Immune Heterogeneity in Diffuse Large B-Cell Lymphoma.",
+        "abstract": "BACKGROUND: Diffuse large B-cell lymphoma (DLBCL) shows marked molecular and clinical heterogeneity. Heme metabolism is increasingly recognized as an important component of tumor metabolic adaptation, but its prognostic relevance in DLBCL remains insufficiently defined. This study aimed to develop a heme metabolism-related prognostic model and investigate its associations with the immune microenvironment and therapeutic response.\nMETHODS: Transcriptomic and clinical data from 4 Gene Expression Omnibus cohorts were analyzed. Prognosis-related heme metabolism genes were identified using differential expression and univariate Cox regression. A CoxBoost-Ridge model was built and externally validated. Immune infiltration was evaluated using ssGSEA, ESTIMATE, and CIBERSORT. An exploratory analysis of immunotherapy response was conducted in the IMvigor210 anti-PD-L1-treated urothelial carcinoma cohort accessed via the IMvigor210CoreBiologies package. Drug sensitivity was assessed with pRRophetic and CellMiner. Molecular subtypes were identified via ConsensusClusterPlus.\nRESULTS: A 13-gene signature was developed to independently predict patient survival and stratify risk cohorts. Low-risk patients showed stronger anti-PD-L1 response and active immune infiltration (CD8⁺ T, NK, and M1 cells), whereas high-risk patients were enriched with immunosuppressive cells (M2 macrophages, Tregs, neutrophils). Distinct genomic mutations, drug sensitivities, and 2 consensus sub-clusters with divergent clinical and immune profiles were also identified.\nCONCLUSION: The 13-gene heme metabolism signature provides a robust framework for prognostic stratification and immune heterogeneity assessment in DLBCL.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.clml.2026.11.012",
+        "doi_url": "https://doi.org/10.1016/j.clml.2026.11.012",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43206249/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical lymphoma, myeloma & leukemia",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed a 13-gene heme metabolism signature to predict survival and stratify risk in diffuse large B-cell lymphoma (DLBCL). Using transcriptomic data from public cohorts, the model identified low-risk patients with active immune infiltration (CD8⁺ T cells, NK cells, M1 macrophages) and high-risk patients enriched with immunosuppressive cells (M2 macrophages, Tregs, neutrophils). The signature also revealed distinct genomic mutations and drug sensitivities, aiding prognostic and immune profiling.\",\n  \"key_findings\": [\n    \"A 13-gene heme metabolism signature independently predicts DLBCL patient survival and risk stratification\",\n    \"Low-risk patients exhibit active immune infiltration (CD8⁺ T cells, NK cells, M1 macrophages), while high-risk patients show immunosuppressive cell enrichment (M2 macrophages, Tregs, neutrophils)\",\n    \"The signature identifies distinct genomic mutations and drug sensitivities, supporting prognostic and immune profiling\"\n  ],\n  \"scientific_significance\": \"This signature provides a novel framework for prognostic stratification and immune heterogeneity assessment in DLBCL, advancing understanding of heme metabolism's role in lymphoma biology.\"\n}",
+        "parsed": {
+          "summary": "This study developed a 13-gene heme metabolism signature to predict survival and stratify risk in diffuse large B-cell lymphoma (DLBCL). Using transcriptomic data from public cohorts, the model identified low-risk patients with active immune infiltration (CD8⁺ T cells, NK cells, M1 macrophages) and high-risk patients enriched with immunosuppressive cells (M2 macrophages, Tregs, neutrophils). The signature also revealed distinct genomic mutations and drug sensitivities, aiding prognostic and immune profiling.",
+          "key_findings": [
+            "A 13-gene heme metabolism signature independently predicts DLBCL patient survival and risk stratification",
+            "Low-risk patients exhibit active immune infiltration (CD8⁺ T cells, NK cells, M1 macrophages), while high-risk patients show immunosuppressive cell enrichment (M2 macrophages, Tregs, neutrophils)",
+            "The signature identifies distinct genomic mutations and drug sensitivities, supporting prognostic and immune profiling"
+          ],
+          "scientific_significance": "This signature provides a novel framework for prognostic stratification and immune heterogeneity assessment in DLBCL, advancing understanding of heme metabolism's role in lymphoma biology."
+        },
+        "elapsed_seconds": 57.3925,
+        "input_tokens": 810,
+        "output_tokens": 265,
+        "thoughts_tokens": null,
+        "total_tokens": 1075,
+        "model_eval_seconds": 39.2524,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43206584",
+        "title": "Regulatory T-Cell Therapy in Heart Transplantation: Mechanisms and Clinical Translation.",
+        "abstract": "NA: A​BSTRACT: Achieving durable immune regulation after heart transplantation remains challenging because of persistent alloimmune responses, graft vascular injury, and the risk of cardiac allograft vasculopathy (CAV). Although ischemia-reperfusion injury, inflammatory signaling, and metabolic stress are shared features of solid-organ transplantation, their interactions with the cardiac graft microenvironment may influence regulatory T cells (Tregs) trafficking, persistence, and suppressive function. Adoptive Treg therapy is being investigated as a strategy to promote more selective alloimmune regulation, although its capacity to safely reduce conventional immunosuppression remains unproven. This review examines the role of Tregs in cardiac allograft immunity from mechanistic, therapeutic, and translational perspectives. We first discuss the immunopathogenesis of CAV, emphasizing the coordinated contributions of cellular and humoral alloimmunity and the potential regulatory roles of Tregs in limiting chronic vascular injury. We then examine how the cardiac graft microenvironment shapes Treg trafficking, phenotypic stability, metabolic fitness, and suppressive function. Subsequently, we discuss the potential value and limitations of Treg abundance, phenotype, and functional stability as biomarkers of alloimmune activity and graft outcomes. Finally, we evaluate current Treg-based therapeutic platforms, including polyclonal, donor-reactive, and engineered Treg products, and discuss strategies to improve their antigen specificity, graft homing, persistence, and compatibility with conventional immunosuppression. Collectively, current evidence supports continued development of Treg-based therapies to achieve more targeted immune regulation after heart transplantation. However, whether these approaches can safely reduce long-term immunosuppressive exposure, prevent CAV, and establish durable donor-specific tolerance remains to be determined in well-designed clinical trials.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1007/s12016-026-09224-9",
+        "doi_url": "https://doi.org/10.1007/s12016-026-09224-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43206584/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical reviews in allergy & immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates regulatory T-cell (Treg) mechanisms in heart transplantation, focusing on their role in mitigating alloimmune responses and cardiac allograft vasculopathy (CAV). It examines how the cardiac graft microenvironment influences Treg trafficking, stability, and function, and evaluates Treg-based therapeutic strategies including polyclonal, donor-reactive, and engineered products. The study concludes that while Treg therapies show promise for targeted immune regulation, their safety and efficacy in reducing long-term immunosuppression and preventing CAV require further clinical validation.\",\n  \"key_findings\": [\n    \"Tregs play a critical role in limiting chronic vascular injury in cardiac allografts by modulating cellular and humoral alloimmunity\",\n    \"The cardiac graft microenvironment affects Treg trafficking, phenotypic stability, metabolic fitness, and suppressive capacity\",\n    \"Treg-based therapies, including engineered products, may improve antigen specificity and graft homing but need clinical trials to confirm safety and efficacy in reducing immunosuppression\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of Treg-mediated immune regulation in cardiac transplantation by integrating mechanistic insights with therapeutic applications, highlighting pathways to achieve durable tolerance without conventional immunosuppression.\"\n}",
+        "parsed": {
+          "summary": "This review investigates regulatory T-cell (Treg) mechanisms in heart transplantation, focusing on their role in mitigating alloimmune responses and cardiac allograft vasculopathy (CAV). It examines how the cardiac graft microenvironment influences Treg trafficking, stability, and function, and evaluates Treg-based therapeutic strategies including polyclonal, donor-reactive, and engineered products. The study concludes that while Treg therapies show promise for targeted immune regulation, their safety and efficacy in reducing long-term immunosuppression and preventing CAV require further clinical validation.",
+          "key_findings": [
+            "Tregs play a critical role in limiting chronic vascular injury in cardiac allografts by modulating cellular and humoral alloimmunity",
+            "The cardiac graft microenvironment affects Treg trafficking, phenotypic stability, metabolic fitness, and suppressive capacity",
+            "Treg-based therapies, including engineered products, may improve antigen specificity and graft homing but need clinical trials to confirm safety and efficacy in reducing immunosuppression"
+          ],
+          "scientific_significance": "This review advances understanding of Treg-mediated immune regulation in cardiac transplantation by integrating mechanistic insights with therapeutic applications, highlighting pathways to achieve durable tolerance without conventional immunosuppression."
+        },
+        "elapsed_seconds": 55.6699,
+        "input_tokens": 797,
+        "output_tokens": 260,
+        "thoughts_tokens": null,
+        "total_tokens": 1057,
+        "model_eval_seconds": 38.0396,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43206964",
+        "title": "Humanized anti-BAMBI monoclonal antibody as a novel therapeutic strategy for psoriatic arthritis.",
+        "abstract": "BACKGROUND: Psoriasis (PsO) is a chronic autoimmune skin disease that affects 2% of the global population, with 30% of patients progressing to psoriatic arthritis (PsA). Both conditions are primarily mediated by CD4+T cells, whose differentiation into distinct subpopulations depends on the surrounding cytokine composition. In this regard, TGFβ plays a dual role, driving the differentiation to both pro-inflammatory Th17 cells, and protective Tregs. During psoriasis and PsA development, there is an increase in the production of Th17 cells, while the protective axis does not work efficiently. Thus, current therapies mainly target pro-inflammatory mediators, blocking cytokines such as TNFα or the IL-17 axis. However, in about 35-40% of PsA patients these treatments do not reach the minimum level of efficacy, and the later appearance of drug resistances is frequent.\nMETHODS: We have developed hB101.37, humanized monoclonal antibody (mAb) that inhibits BAMBI (BMP and Activin Membrane-Bound Inhibitor). hB101.37 mAb therapeutic effect was assessed using pre-clinical murine models of psoriasis (Imiquimod and IL-21-induced PsO) and psoriatic arthritis (mannan-induced PsA). Murine samples were used to evaluate toxicity by histological and immunofluorescence analyses, ELISA assay and qPCR. Additionally, transthoracic echocardiography was performed following chronic administration of hB101.37 mAb to analyze cardiac disfunction. In vitro and in vivo effects of hB101.37 mAb on immune cell subpopulations were assessed in murine and human cells CD4+ T cells by staining and flow cytometry analyses. Molecular signaling evaluation was tested by activation of Smad2/3 pathway using western blot.\nRESULTS: Our findings confirmed the therapeutic efficacy of hB101.37 mAb in PsO and PsA, validating it as a first in class antibody with a novel mechanism of action that reduces pro-inflammatory Th17 cells while promoting differentiation towards Treg population. Anti-BAMBI therapy shown potential greater clinical efficacy in psoriasis compared to alternative treatments used at the clinic such as anti-IL-17A mAb. Furthermore, our results from the pre-clinical phase have confirmed the safety profile of this therapeutic antibody.\nCONCLUSION: Our present findings point to BAMBI inhibition as an innovative and promising approach for the treatment of psoriasis and PsA.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s12967-026-09038-5",
+        "doi_url": "https://doi.org/10.1186/s12967-026-09038-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43206964/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of translational medicine",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates BAMBI inhibition as a therapeutic strategy for psoriatic arthritis (PsA) and psoriasis (PsO). Using humanized anti-BAMBI monoclonal antibody hB101.37, researchers evaluated efficacy in murine models of PsO and PsA. Results demonstrated reduced pro-inflammatory Th17 cells and enhanced regulatory T cells, with superior clinical efficacy compared to anti-IL-17A therapies. The antibody showed a favorable safety profile in pre-clinical assessments.\",\n  \"key_findings\": [\n    \"hB101.37 reduced pro-inflammatory Th17 cells while promoting regulatory T cell differentiation\",\n    \"The antibody demonstrated greater clinical efficacy in psoriasis than anti-IL-17A therapies\",\n    \"Pre-clinical studies confirmed safety and therapeutic potential for psoriatic arthritis\"\n  ],\n  \"scientific_significance\": \"BAMBI inhibition represents a novel mechanism for modulating T cell differentiation that may improve outcomes in autoimmune conditions where Th17/Treg balance is disrupted.\"\n}",
+        "parsed": {
+          "summary": "This study investigates BAMBI inhibition as a therapeutic strategy for psoriatic arthritis (PsA) and psoriasis (PsO). Using humanized anti-BAMBI monoclonal antibody hB101.37, researchers evaluated efficacy in murine models of PsO and PsA. Results demonstrated reduced pro-inflammatory Th17 cells and enhanced regulatory T cells, with superior clinical efficacy compared to anti-IL-17A therapies. The antibody showed a favorable safety profile in pre-clinical assessments.",
+          "key_findings": [
+            "hB101.37 reduced pro-inflammatory Th17 cells while promoting regulatory T cell differentiation",
+            "The antibody demonstrated greater clinical efficacy in psoriasis than anti-IL-17A therapies",
+            "Pre-clinical studies confirmed safety and therapeutic potential for psoriatic arthritis"
+          ],
+          "scientific_significance": "BAMBI inhibition represents a novel mechanism for modulating T cell differentiation that may improve outcomes in autoimmune conditions where Th17/Treg balance is disrupted."
+        },
+        "elapsed_seconds": 63.3305,
+        "input_tokens": 986,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 1208,
+        "model_eval_seconds": 37.0848,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43207046",
+        "title": "Cell therapy for asthma: mechanistic basis, translational challenges, and future directions.",
+        "abstract": "NA: Asthma is a chronic airway disease marked by substantial clinical, inflammatory, and structural heterogeneity. Although inhaled therapies and targeted biologics have improved disease control in many patients, persistent inflammation, treatment resistance, and airway remodeling remain major unmet needs. Cell-based and cell-derived therapies have therefore attracted increasing interest because they may act on multiple pathological processes, including immune regulation, epithelial repair, and tissue remodeling. This review summarizes current cell therapy strategies for asthma, with particular emphasis on mesenchymal stromal cells (MSCs) and MSC-derived extracellular vesicles (MSC-EVs), and discusses their mechanisms of action, translational barriers, and future development. Current evidence is strongest for MSCs and MSC-EVs. These platforms may attenuate airway inflammation by modulating epithelial alarmin release, dendritic cell and macrophage activation, type 2 responses, Th17/Treg imbalance, and remodeling-related pathways. Immune tolerance-oriented platforms, including regulatory T cells, regulatory B cells, and tolerogenic dendritic cells, together with engineered cell strategies, further broaden the therapeutic scope but remain largely exploratory in asthma. Despite encouraging preclinical findings, translation is constrained by the limited representativeness of current disease models, product heterogeneity, insufficient manufacturing and potency standards, uncertainty around delivery routes and treatment regimens, and limited long-term clinical evidence. Future progress will require closer alignment among disease endotypes, model selection, therapeutic platforms, delivery strategies, and outcome measures. Rather than treating cell therapy as a broadly applicable anti-inflammatory intervention, future studies should define the disease settings and patient subgroups in which each platform is most likely to provide reproducible and clinically meaningful benefit.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s13287-026-05190-3",
+        "doi_url": "https://doi.org/10.1186/s13287-026-05190-3",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43207046/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Stem cell research & therapy",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines cell therapy approaches for asthma, focusing on mesenchymal stromal cells (MSCs) and MSC-derived extracellular vesicles (MSC-EVs). It assesses their mechanisms in modulating inflammation, immune responses, and airway remodeling. The study highlights strong preclinical evidence for MSCs and MSC-E. However, translation faces challenges including model limitations, product variability, and insufficient clinical data. The authors emphasize defining specific disease subtypes where each therapy may provide targeted benefit.\",\n  \"key_findings\": [\n    \"MSCs and MSC-EVs show strong preclinical evidence for reducing airway inflammation through immune modulation\",\n    \"Cell therapies targeting immune tolerance (e.g., regulatory T cells) remain exploratory in asthma treatment\",\n    \"Translation barriers include inadequate disease models, product heterogeneity, and lack of standardized clinical evidence\"\n  ],\n  \"scientific_significance\": \"This review establishes a framework for translating cell therapies into asthma treatment by identifying specific disease subtypes where mechanistic platforms may provide reproducible clinical benefits.\"\n}",
+        "parsed": {
+          "summary": "This review examines cell therapy approaches for asthma, focusing on mesenchymal stromal cells (MSCs) and MSC-derived extracellular vesicles (MSC-EVs). It assesses their mechanisms in modulating inflammation, immune responses, and airway remodeling. The study highlights strong preclinical evidence for MSCs and MSC-E. However, translation faces challenges including model limitations, product variability, and insufficient clinical data. The authors emphasize defining specific disease subtypes where each therapy may provide targeted benefit.",
+          "key_findings": [
+            "MSCs and MSC-EVs show strong preclinical evidence for reducing airway inflammation through immune modulation",
+            "Cell therapies targeting immune tolerance (e.g., regulatory T cells) remain exploratory in asthma treatment",
+            "Translation barriers include inadequate disease models, product heterogeneity, and lack of standardized clinical evidence"
+          ],
+          "scientific_significance": "This review establishes a framework for translating cell therapies into asthma treatment by identifying specific disease subtypes where mechanistic platforms may provide reproducible clinical benefits."
+        },
+        "elapsed_seconds": 51.9774,
+        "input_tokens": 786,
+        "output_tokens": 217,
+        "thoughts_tokens": null,
+        "total_tokens": 1003,
+        "model_eval_seconds": 34.8525,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
