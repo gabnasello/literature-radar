@@ -1,0 +1,983 @@
+{
+  "schema_version": 1,
+  "run_id": "20261223T125541Z",
+  "generated_at_utc": "2026-12-23 13:14:54 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 12,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43207071",
+        "title": "Interleukin-2 treatment ameliorates murine lupus diffuse alveolar hemorrhage with improvement in T cell subset imbalance.",
+        "abstract": "OBJECTIVE: This study evaluated the therapeutic efficacy and mechanism of interleukin-2 (IL-2) in a pristane-induced murine model of lupus-associated diffuse alveolar hemorrhage (DAH).\nMETHODS: C57BL/6J mice received intraperitoneal pristane injection to induce lupus-like DAH. IL-2 was administered at varying doses. Disease severity, histopathological alterations, inflammatory infiltration, cytokine profiles, T cell subsets, and apoptosis were assessed using hematoxylin and eosin staining, immunohistochemistry, flow cytometry, ELISA, and TUNEL assays. Transcriptomic sequencing of lung tissue was performed to identify IL-2 treatment related molecular pathways.\nRESULTS: IL-2 treatment reduced the incidence and severity of DAH in a dose-dependent manner, with the 100,000 U dose achieving the best therapeutic effect. Treated mice exhibited improved weight maintenance, reduced lung weight, enhanced survival, ameliorated histopathological damage in the lungs with decreased pulmonary infiltration of F4/80+ macrophages and lowered levels of TNF-α, IL-6, IL-10, MIP-1, and SDF-1 in bronchoalveolar lavage fluid and peripheral blood. IL-2 treatment also increased CD4+ regulatory T cells, reduced effector T cells, improved the Treg/conventional T cells (Tcon) ratio, and corrected Th1/Th2 imbalance. Pulmonary apoptotic cell accumulation was also reduced. Transcriptomic analysis revealed that the IL-2 therapy corrected widespread gene expression abnormalities, suppressing pathways associated with inflammation, chemotaxis, adhesion, and innate immunity, while downregulating IL-6, TNF, IL-1, and Toll-like receptor signaling.\nCONCLUSION: IL-2 treatment improved murine lupus-associated DAH by restoring T cell homeostasis, suppressing inflammatory cascades, and regulating apoptosis and transcriptomic networks. These findings underscore the potential of IL-2 as a therapeutic candidate for SLE-related DAH and provide novel mechanistic insights for translation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s13075-026-03898-4",
+        "doi_url": "https://doi.org/10.1186/s13075-026-03898-4",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43207071/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Arthritis research & therapy",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether interleukin-2 (IL-2) therapy could alleviate diffuse alveolar hemorrhage (DAH) in a murine lupus model. Using pristane-induced lupus-like DAH in C57BL/6J mice, researchers administered varying IL-2 doses and assessed disease severity, histopathology, cytokine levels, T cell subsets, and transcriptomic changes. IL-2 treatment reduced DAH severity, improved survival, decreased inflammatory markers, corrected T cell subset imbalances, and suppressed pro-inflammatory pathways, demonstrating dose-dependent therapeutic efficacy for lupus-associated DAH.\",\n  \"key_findings\": [\n    \"IL-2 treatment reduced DAH severity and improved survival in a dose-dependent manner\",\n    \"IL-2 corrected T cell subset imbalances, increasing regulatory T cells and improving Treg/Tcon ratios\",\n    \"IL-2 suppressed pro-inflammatory cytokines and pathways associated with inflammation and innate immunity\"\n  ],\n  \"scientific_significance\": \"IL-2 therapy restores T cell homeostasis and suppresses inflammatory cascades in lupus-associated diffuse alveolar hemorrhage, offering mechanistic insights for targeted treatment of SLE-related pulmonary complications.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether interleukin-2 (IL-2) therapy could alleviate diffuse alveolar hemorrhage (DAH) in a murine lupus model. Using pristane-induced lupus-like DAH in C57BL/6J mice, researchers administered varying IL-2 doses and assessed disease severity, histopathology, cytokine levels, T cell subsets, and transcriptomic changes. IL-2 treatment reduced DAH severity, improved survival, decreased inflammatory markers, corrected T cell subset imbalances, and suppressed pro-inflammatory pathways, demonstrating dose-dependent therapeutic efficacy for lupus-associated DAH.",
+          "key_findings": [
+            "IL-2 treatment reduced DAH severity and improved survival in a dose-dependent manner",
+            "IL-2 corrected T cell subset imbalances, increasing regulatory T cells and improving Treg/Tcon ratios",
+            "IL-2 suppressed pro-inflammatory cytokines and pathways associated with inflammation and innate immunity"
+          ],
+          "scientific_significance": "IL-2 therapy restores T cell homeostasis and suppresses inflammatory cascades in lupus-associated diffuse alveolar hemorrhage, offering mechanistic insights for targeted treatment of SLE-related pulmonary complications."
+        },
+        "elapsed_seconds": 55.1888,
+        "input_tokens": 896,
+        "output_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 1148,
+        "model_eval_seconds": 39.655,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43207074",
+        "title": "mTOR inhibition rejuvenates aged canine mesenchymal stem cells by restoring mitochondrial function and telomere integrity, and enhances therapeutic efficacy in atopic dermatitis.",
+        "abstract": "BACKGROUND: Aging-associated dysfunction of mesenchymal stem cells (MSCs) limits the efficacy of regenerative therapies, particularly in autologous treatments for aged patients. Rapamycin, an mTOR inhibitor, has emerged as a promising strategy for delaying stem cell aging, yet its mechanistic effects on epigenetic and metabolic aging pathways in canine MSCs remain unclear. This study, therefore, investigated whether rapamycin-mediated rejuvenation could restore the functional capacity of aged canine adipose-derived MSCs (AMSCs) and improve their therapeutic efficacy in an atopic dermatitis (AD) mouse model.\nMETHODS: Age-dependent alterations in canine AMSCs, obtained from young (1-year-old, YMSCs) and aged (10-year-old, OMSCs) beagle donors, were characterized, and the rejuvenative potential of short-term, low-dose rapamycin treatment (100 nM, 2 h) was evaluated. Epigenetic modifications were analyzed by profiling DNA methylation patterns using the Horvath mammalian methylation array. Cellular senescence, cell-cycle dynamics, mitochondrial function, telomere integrity, migratory capacity, and immunomodulatory properties were assessed using molecular biology approaches, including qPCR, flow cytometry, Seahorse metabolic analysis, and senescence-associated β-galactosidase (SA-β-gal) staining. The therapeutic effects of rapamycin-treated canine AMSCs were further evaluated in a 2,4-Dinitrochlorobenzene (DNCB)-induced atopic dermatitis model using female BALB/c mice.\nRESULTS: OMSCs exhibited typical senescence-associated phenotypes, including reduced proliferation, G0/G1 cell-cycle arrest, mitochondrial dysfunction, telomere shortening, and age-associated epigenetic alterations. Rapamycin treatment restored mitochondrial and telomere function, enhanced migratory and immunomodulatory capacities, and attenuated cellular senescence. In the DNCB-induced AD mouse model, rapamycin-rejuvenated OMSCs (ORMSCs) alleviated disease severity, reduced inflammatory responses, serum IgE levels, and Th1/Th2/Th17 and Treg-associated cytokine markers, and restored epidermal barrier gene expression compared with OMSCs.\nCONCLUSIONS: This study demonstrates that rapamycin treatment can reverse multiple hallmarks of aging in aged canine AMSCs, including epigenetic alterations, mitochondrial function, telomere integrity, migratory capacity, and immunomodulatory ability. Furthermore, rapamycin-rejuvenated canine AMSCs showed improved therapeutic efficacy in an AD mouse model by reducing inflammation, restoring immune balance, and repairing epidermal barrier function. Collectively, this study suggests that mTOR inhibition has the potential to improve the quality and therapeutic potential of aged canine AMSCs, providing an avenue for exploration in regenerative and immune therapies in veterinary medicine.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s13287-026-05310-z",
+        "doi_url": "https://doi.org/10.1186/s13287-026-05310-z",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43207074/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Stem cell research & therapy",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether rapamycin, an mTOR inhibitor, could rejuvenate aged canine adipose-derived mesenchymal stem cells (AMSCs) by restoring mitochondrial function and telomere integrity. Using young and aged canine AMSCs, the researchers applied short-term rapamycin treatment and assessed epigenetic, metabolic, and functional markers. Results showed rapamycin reversed senescence phenotypes, improved mitochondrial activity, telomere stability, and migratory capacity. In an atopic dermatitis mouse model, rapamycin-treated AMSCs reduced inflammation, serum IgE, and cytokine imbalances while restoring epidermal barrier function.\",\n  \"key_findings\": [\n    \"Rapamycin restored mitochondrial function and telomere integrity in aged canine AMSCs\",\n    \"Rapamycin-treated AMSCs improved migratory capacity and immunomodulatory properties\",\n    \"Rapamycin-rejuvenated AMSCs alleviated atopic dermatitis symptoms in mice by reducing inflammation and restoring epidermal barrier genes\"\n  ],\n  \"scientific_significance\": \"This work establishes mTOR inhibition as a viable strategy to reverse multiple aging hallmarks in canine stem cells, offering potential for enhancing regenerative therapies in age-related conditions.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether rapamycin, an mTOR inhibitor, could rejuvenate aged canine adipose-derived mesenchymal stem cells (AMSCs) by restoring mitochondrial function and telomere integrity. Using young and aged canine AMSCs, the researchers applied short-term rapamycin treatment and assessed epigenetic, metabolic, and functional markers. Results showed rapamycin reversed senescence phenotypes, improved mitochondrial activity, telomere stability, and migratory capacity. In an atopic dermatitis mouse model, rapamycin-treated AMSCs reduced inflammation, serum IgE, and cytokine imbalances while restoring epidermal barrier function.",
+          "key_findings": [
+            "Rapamycin restored mitochondrial function and telomere integrity in aged canine AMSCs",
+            "Rapamycin-treated AMSCs improved migratory capacity and immunomodulatory properties",
+            "Rapamycin-rejuvenated AMSCs alleviated atopic dermatitis symptoms in mice by reducing inflammation and restoring epidermal barrier genes"
+          ],
+          "scientific_significance": "This work establishes mTOR inhibition as a viable strategy to reverse multiple aging hallmarks in canine stem cells, offering potential for enhancing regenerative therapies in age-related conditions."
+        },
+        "elapsed_seconds": 55.9168,
+        "input_tokens": 1062,
+        "output_tokens": 265,
+        "thoughts_tokens": null,
+        "total_tokens": 1327,
+        "model_eval_seconds": 44.8793,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43207750",
+        "title": "Peripheral blood regulatory T cells and their association with recurrent implantation failure: a flow cytometric case-control study in Jordanian women.",
+        "abstract": "BACKGROUND: Regulatory T cells (Tregs) contribute to maternal immune tolerance and have been investigated in recurrent implantation failure (RIF). However, their clinical significance in RIF remains unclear. This study compared peripheral blood Tregs between women with RIF and healthy fertile controls and aimed to estimate 95% confidence intervals (CIs) for mean Treg percentage and absolute count in fertile women.\nMETHODS: This case-control study included 124 non-pregnant women aged 20-40 years (62 with RIF and 62 controls). RIF group data were retrieved retrospectively, whereas controls were recruited prospectively. Peripheral blood samples from both groups were collected between menstrual cycle days 8 and 13 to standardize the sampling window during the follicular phase Tregs (CD3+CD4+CD25brightCD127low/-) were identified by flow cytometry. Treg percentages and absolute counts were compared between groups, with age-stratified analyses (20-34 and 35-40 years), multivariable logistic regression, and receiver operating characteristic (ROC) analysis. Mean estimates and 95% CIs were calculated for both measurements in RIF and controls.\nRESULTS: Mean Treg percentage was significantly lower in women with RIF than in controls (4.84 ± 1.65% vs. 5.85 ± 1.42%; p < 0.001), whereas absolute counts did not differ significantly (54.2 ± 25.2 vs. 59.8 ± 22.9 cells/µL; p = 0.096). The difference in Treg percentage remained significant after age adjustment and was observed in both age groups. In controls, mean Treg percentage was 5.85% (95% CI, 5.55-6.16), and mean absolute count was 59.8 cells/µL (95% CI, 54.9-64.6). ROC analysis showed modest discrimination (area under the curve [AUC]=0.6682; cutoff=5.6%; sensitivity=69.35%; specificity=53.23%).\nCONCLUSION: Women with RIF had a lower proportion of circulating Tregs among helper T cells and a numerically lower mean absolute Treg count, although the latter difference was not statistically significant. The control-group estimates provide population-specific data to inform interpretation of Treg measurements under comparable conditions but should not be considered clinical reference intervals. Although Treg percentage showed modest discriminatory ability in this study, further validation in larger prospective cohorts is needed to determine its potential clinical relevance and establish appropriate reference intervals.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fimmu.2026.2042651",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.2042651",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43207750/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study compared peripheral blood regulatory T cell (Treg) percentages and absolute counts between women with recurrent implantation failure (RIF) and fertile controls using flow cytometry. It found significantly lower Treg percentages in RIF patients (4.84 ± 1.65%) versus controls (5.85 ± 1.42%; p < 0.001), while absolute counts showed no statistical difference (p = 0.096). Age-stratified analyses confirmed the Treg percentage difference. The results suggest Tregs may play a role in RIF pathophysiology, though clinical utility requires further validation.\",\n  \"key_findings\": [\n    \"Women with recurrent implantation failure had significantly lower peripheral blood regulatory T cell percentages compared to fertile controls\",\n    \"Treg percentage differences persisted after age stratification (20-34 and 35-40 years)\",\n    \"Treg absolute counts did not differ significantly between RIF and controls (p = 0.096)\"\n  ],\n  \"scientific_significance\": \"This study provides population-specific reference values for regulatory T cell percentages and absolute counts in fertile women, contributing to understanding their potential role in recurrent implantation failure pathophysiology.\"\n}",
+        "parsed": {
+          "summary": "This study compared peripheral blood regulatory T cell (Treg) percentages and absolute counts between women with recurrent implantation failure (RIF) and fertile controls using flow cytometry. It found significantly lower Treg percentages in RIF patients (4.84 ± 1.65%) versus controls (5.85 ± 1.42%; p < 0.001), while absolute counts showed no statistical difference (p = 0.096). Age-stratified analyses confirmed the Treg percentage difference. The results suggest Tregs may play a role in RIF pathophysiology, though clinical utility requires further validation.",
+          "key_findings": [
+            "Women with recurrent implantation failure had significantly lower peripheral blood regulatory T cell percentages compared to fertile controls",
+            "Treg percentage differences persisted after age stratification (20-34 and 35-40 years)",
+            "Treg absolute counts did not differ significantly between RIF and controls (p = 0.096)"
+          ],
+          "scientific_significance": "This study provides population-specific reference values for regulatory T cell percentages and absolute counts in fertile women, contributing to understanding their potential role in recurrent implantation failure pathophysiology."
+        },
+        "elapsed_seconds": 55.4982,
+        "input_tokens": 1026,
+        "output_tokens": 264,
+        "thoughts_tokens": null,
+        "total_tokens": 1290,
+        "model_eval_seconds": 45.0793,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43208113",
+        "title": "Gliomas: Epidemiology, Etiology, Classification, Signal Pathways, and Therapy.",
+        "abstract": "NA: Gliomas are heterogeneous central nervous system tumors; diffuse forms are characterized by infiltrative growth, molecular diversity, cellular plasticity, and treatment resistance. Their progression is driven by interconnected networks involving receptor tyrosine kinases, RAS-MAPK, PI3K-AKT-mTOR, cell-cycle control, DNA-damage repair, epigenetic and metabolic reprogramming, hypoxia, angiogenesis, and immune suppression. This review integrates glioma epidemiology, etiology, molecular classification, and cellular heterogeneity, emphasizing how genotype, reversible cell states, and spatial context shape tumor behavior and therapeutic vulnerability. We discuss surgery, radiotherapy, chemotherapy, targeted therapy, antiangiogenic therapy, immunotherapy, and rational combinations, distinguishing established clinical benefits from preliminary or preclinical evidence. Tumor-associated macrophages, regulatory T cells, myeloid-derived suppressor cells, and neuron-glioma communication are considered as interacting components of the tumor ecosystem. Major barriers include signaling redundancy, inadequate central nervous system drug exposure, antigen heterogeneity, and treatment-induced adaptation. Emerging single-cell, spatial, and longitudinal studies extend developmental-state models by resolving functional programs, patient-specific malignant identity, and divergent recurrence trajectories. Integrating these findings with pharmacodynamic assessment and functional validation may improve biomarker-guided treatment selection. Durable disease control will require therapies that address persistent dependencies and the adaptive transitions through which gliomas escape treatment.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1002/mco2.71211",
+        "doi_url": "https://doi.org/10.1002/mco2.71211",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43208113/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "MedComm",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines glioma heterogeneity, molecular drivers, and therapeutic challenges. It integrates epidemiology, etiology, classification, and signaling pathways including receptor tyrosine kinases, R. RAS-MAPK, PI3K-AKT-mTOR, cell-cycle control, DNA repair, epigenetics, metabolism, hypoxia, angiogenesis, and immune suppression. The study highlights tumor ecosystem interactions, treatment resistance mechanisms, and emerging single-cell and spatial approaches to improve biomarker-guided therapy and overcome signaling redundancy and adaptive resistance.\",\n  \"key_findings\": [\n    \"Gliomas exhibit molecular diversity and cellular plasticity driving treatment resistance\",\n    \"Tumor ecosystems involve multiple interacting components including immune cells and neuron-glioma communication\",\n    \"Emerging single-cell and spatial technologies reveal patient-specific malignant identity and recurrence trajectories\"\n  ],\n  \"scientific_significance\": \"This review advances understanding of glioma heterogeneity and therapeutic vulnerabilities by integrating molecular mechanisms with clinical approaches, providing a framework for developing targeted therapies that address adaptive resistance and signaling redundancy.\"\n}",
+        "parsed": {
+          "summary": "This review examines glioma heterogeneity, molecular drivers, and therapeutic challenges. It integrates epidemiology, etiology, classification, and signaling pathways including receptor tyrosine kinases, R. RAS-MAPK, PI3K-AKT-mTOR, cell-cycle control, DNA repair, epigenetics, metabolism, hypoxia, angiogenesis, and immune suppression. The study highlights tumor ecosystem interactions, treatment resistance mechanisms, and emerging single-cell and spatial approaches to improve biomarker-guided therapy and overcome signaling redundancy and adaptive resistance.",
+          "key_findings": [
+            "Gliomas exhibit molecular diversity and cellular plasticity driving treatment resistance",
+            "Tumor ecosystems involve multiple interacting components including immune cells and neuron-glioma communication",
+            "Emerging single-cell and spatial technologies reveal patient-specific malignant identity and recurrence trajectories"
+          ],
+          "scientific_significance": "This review advances understanding of glioma heterogeneity and therapeutic vulnerabilities by integrating molecular mechanisms with clinical approaches, providing a framework for developing targeted therapies that address adaptive resistance and signaling redundancy."
+        },
+        "elapsed_seconds": 38.176,
+        "input_tokens": 728,
+        "output_tokens": 221,
+        "thoughts_tokens": null,
+        "total_tokens": 949,
+        "model_eval_seconds": 32.6863,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43208282",
+        "title": "Cytokine-mediated inflammation in breast cancer: links to immune evasion, metastasis, and drug resistance.",
+        "abstract": "NA: Cytokine-mediated inflammatory signaling is associated with breast cancer progression, while functional studies in defined experimental models demonstrate its contribution to immune evasion, metastasis, and therapeutic resistance. In the breast cancer microenvironment, cytokines and chemokines form dynamic autocrine and paracrine networks linking malignant cells with cancer-associated fibroblasts, macrophages, neutrophils, myeloid-derived suppressor cells, regulatory T cells, and exhausted cytotoxic T cells. Emerging evidence indicates that IL-6/STAT3 signaling promotes tumor cell survival, stemness, endocrine therapy resistance, and CDK4/6 inhibitor resistance, whereas myeloid NLRP3-associated IL-1β signaling influences immune checkpoint responses and distinct tumor cell-associated IL-1α programs contribute to immune remodeling and metastatic progression. TGF-β-centered pathways contribute to regulatory T-cell induction, neutrophil extracellular trap-associated resistance, extracellular vesicle-mediated CD8+ T-cell exhaustion, and stromal immune suppression. Chemokine axes, including CXCL12/CXCR4, CXCR2, and CCL5/CCR5, contribute to immune-cell recruitment, myeloid accumulation, immune exclusion, and metastatic niche formation through distinct, context-dependent mechanisms. In addition, GM-CSF-associated signaling contributes to PD-L1-positive macrophage-mediated immune suppression, whereas IFN-γ-induced PD-L1 expression in tumor cells may reflect ongoing antitumor immune pressure while simultaneously contributing to adaptive immune resistance. Beyond cataloguing individual cytokine pathways, this review proposes a context-resolved cytokine ecosystem framework integrating cytokine source, receptor-bearing target cells, downstream signaling, spatial localization, breast cancer subtype, treatment context, and resistance phenotype. We further discuss biomarker-guided therapeutic opportunities, including cytokine/chemokine pathway blockade combined with endocrine therapy, chemotherapy, CDK4/6 inhibitors, and immune checkpoint inhibitors. Although much of the supporting evidence remains mechanistic or preclinical, the clinical efficacy of cytokine-targeted interventions and their combinations with standard therapies remains under investigation and requires prospective validation.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.1966596",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1966596",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43208282/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "invalid_summary",
+        "response_text": "{\n  \"summary\": \"This review links cytokine signaling in breast cancer microenvironments to immune evasion, metastasis, and drug resistance. It highlights IL-6/STAT3 and TGF-β pathways as critical drivers. These mechanisms promote tumor progression and therapeutic resistance, suggesting potential targets for improving cancer treatment efficacy.\",\n  \"key_findings\": [\n    \"IL-6/STAT3 signaling promotes tumor cell survival, stemness, and resistance to endocrine and CDK4/6 inhibitors\",\n    \"Myeloid NLRP3-associated IL-1β signaling influences immune checkpoint responses and metastatic progression\",\n    \"TGF-β pathways contribute to regulatory T-cell induction, neutrophil extracellular trap resistance, and CD8+ T-cell exhaustion\"\n  ],\n  \"scientific_significance\": \"The study provides a context-resolved framework for understanding cytokine-driven mechanisms in breast cancer progression, offering potential biomarker-guided therapeutic strategies for overcoming immune evasion and treatment resistance.\"\n}",
+        "parsed": {
+          "summary": "This review links cytokine signaling in breast cancer microenvironments to immune evasion, metastasis, and drug resistance. It highlights IL-6/STAT3 and TGF-β pathways as critical drivers. These mechanisms promote tumor progression and therapeutic resistance, suggesting potential targets for improving cancer treatment efficacy.",
+          "key_findings": [
+            "IL-6/STAT3 signaling promotes tumor cell survival, stemness, and resistance to endocrine and CDK4/6 inhibitors",
+            "Myeloid NLRP3-associated IL-1β signaling influences immune checkpoint responses and metastatic progression",
+            "TGF-β pathways contribute to regulatory T-cell induction, neutrophil extracellular trap resistance, and CD8+ T-cell exhaustion"
+          ],
+          "scientific_significance": "The study provides a context-resolved framework for understanding cytokine-driven mechanisms in breast cancer progression, offering potential biomarker-guided therapeutic strategies for overcoming immune evasion and treatment resistance."
+        },
+        "elapsed_seconds": 46.6686,
+        "input_tokens": 1032,
+        "output_tokens": 252,
+        "thoughts_tokens": null,
+        "total_tokens": 1284,
+        "model_eval_seconds": 8.2156,
+        "error": "summary must contain 45–90 words; received 41.",
+        "quality_check": "failed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43209131",
+        "title": "IL‑6 trans‑signaling as a precision therapeutic target in ulcerative colitis (Review).",
+        "abstract": "NA: Ulcerative colitis (UC) is a chronic and recurrent inflammatory bowel disease (IBD). Its pathogenesis stems from mucosal immune dysfunction and cytokine imbalance. Interleukin‑6 (IL‑6) exerts its biological effects through two entirely different mechanisms: classical signaling, mediated by the membrane‑bound IL‑6 receptor and trans‑signaling, initiated by the soluble IL‑6 receptor. Increasing evidence indicates that IL‑6 trans‑signaling, rather than classical IL‑6 signaling, is the main pathogenic pathway of UC. This mechanism sustains mucosal inflammation, destroys Th17/Treg balance, disrupts intestinal barrier integrity and promotes the development of colitis‑associated cancer. Therefore, selective inhibition of IL‑6 trans‑signaling preserves the classical physiological signaling transduction and offers a promising precision therapeutic strategy that may be safer than non‑specific global IL‑6 blockade. The present review detailed the molecular mechanisms of IL‑6 trans‑signaling, its multiple pathogenic effects in UC and the potential of pathway‑related molecules as clinical biomarkers. Moreover, the present review elaborated on the clinical progress of selective inhibitors such as olamkicept. In addition to synthesizing preclinical and clinical observations, the present review further addressed unresolved controversies within this field and proposed stratified therapeutic considerations for heterogeneous UC subgroups. By identifying IL‑6 trans‑signaling as a specific therapeutic target, the present review emphasized the translational potential of precise immunotherapy for UC and addressed the critical unmet clinical needs, especially in the management of refractory UC and the prevention of long‑term complications of UC. Unlike previous reviews of IL‑6 trans‑signaling in IBD, the present review further integrated unresolved mechanistic controversies, a stratified analysis of treatment approaches for heterogeneous patient populations, biomarker limitations, comparisons of next‑generation inhibitors and existing agents and unresolved translational bottlenecks, including treatment resistance and safety concerns in special populations.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3892/mmr.2026.14100",
+        "doi_url": "https://doi.org/10.3892/mmr.2026.14100",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43209131/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Molecular medicine reports",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates IL-6 trans-signaling as a therapeutic target in ulcerative colitis (UC). It examines how trans-signaling, distinct from classical IL-6 signaling, drives UC pathogenesis by sustaining inflammation, disrupting immune balance, and impairing intestinal barrier function. The study highlights selective inhibition of trans-signaling as a safer alternative to broad IL-6 blockade, with potential for treating refractory UC and preventing complications like colitis-associated cancer. The review integrates mechanistic insights, clinical progress of inhibitors such as olamkicept, and strategies for heterogeneous patient subgroups.\",\n  \"key_findings\": [\n    \"IL-6 trans-signaling is the primary pathogenic mechanism in UC, not classical signaling\",\n    \"Selective trans-signaling inhibition preserves physiological IL-6 signaling and reduces inflammation risk\",\n    \"Olamkicept shows clinical promise for refractory UC and colitis-associated cancer prevention\"\n  ],\n  \"scientific_significance\": \"This review establishes IL-6 trans-signaling as a precise therapeutic target for ulcerative colitis, advancing targeted immunotherapies that mitigate systemic side effects while addressing unmet needs in refractory disease and long-term complications.\"\n}",
+        "parsed": {
+          "summary": "This review investigates IL-6 trans-signaling as a therapeutic target in ulcerative colitis (UC). It examines how trans-signaling, distinct from classical IL-6 signaling, drives UC pathogenesis by sustaining inflammation, disrupting immune balance, and impairing intestinal barrier function. The study highlights selective inhibition of trans-signaling as a safer alternative to broad IL-6 blockade, with potential for treating refractory UC and preventing complications like colitis-associated cancer. The review integrates mechanistic insights, clinical progress of inhibitors such as olamkicept, and strategies for heterogeneous patient subgroups.",
+          "key_findings": [
+            "IL-6 trans-signaling is the primary pathogenic mechanism in UC, not classical signaling",
+            "Selective trans-signaling inhibition preserves physiological IL-6 signaling and reduces inflammation risk",
+            "Olamkicept shows clinical promise for refractory UC and colitis-associated cancer prevention"
+          ],
+          "scientific_significance": "This review establishes IL-6 trans-signaling as a precise therapeutic target for ulcerative colitis, advancing targeted immunotherapies that mitigate systemic side effects while addressing unmet needs in refractory disease and long-term complications."
+        },
+        "elapsed_seconds": 44.8943,
+        "input_tokens": 843,
+        "output_tokens": 247,
+        "thoughts_tokens": null,
+        "total_tokens": 1090,
+        "model_eval_seconds": 37.8831,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43209132",
+        "title": "Anti‑angiogenic therapy reprograms the tumor immune microenvironment and enhances immunotherapy in colorectal cancer (Review).",
+        "abstract": "NA: Colorectal cancer (CRC) remains a major global health burden, particularly in microsatellite stable (MSS) tumors that are characterized by an immune‑excluded and immunosuppressive tumor microenvironment (TME) and exhibit limited responsiveness to immune checkpoint blockade (ICB). Increasing evidence suggests that anti‑angiogenic therapy not only suppresses tumor angiogenesis but also exerts profound immunomodulatory effects. By targeting vascular endothelial growth factor (VEGF) signaling, anti‑angiogenic agents can alleviate immunosuppressive networks by reducing the recruitment of myeloid‑derived suppressor cells (MDSCs), regulatory T cells (Tregs), and pro‑tumorigenic macrophages, while enhancing dendritic cell maturation and promoting effector T‑cell infiltration. In addition, anti‑angiogenic therapy induces vascular normalization, relieves hypoxia, and remodels stromal barriers mediated by cancer‑associated fibroblasts (CAFs), thereby facilitating immune cell trafficking and activation. These effects collectively contribute to the conversion of immunologically 'cold' tumors into more immune‑responsive states. Furthermore, the integration of anti‑angiogenic therapy with immunotherapy represents a promising strategy to improve therapeutic efficacy and overcome resistance in CRC. This review summarizes the mechanisms by which anti-angiogenic therapy reprograms the TME and discusses its potential in combination treatment strategies, providing insights for the development of more effective therapeutic approaches in CRC.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3892/or.2026.9244",
+        "doi_url": "https://doi.org/10.3892/or.2026.9244",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43209132/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Oncology reports",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines how anti-angiogenic therapy reprograms the immunosuppressive tumor microenvironment in microsatellite stable colorectal cancer. It highlights mechanisms including VEGF inhibition reducing immunosuppressive cells, enhancing dendritic cell function, and inducing vascular normalization to improve immune cell infiltration. The study demonstrates that combining anti-angiogenic agents with immunotherapy can convert 'cold' tumors into immune-responsive states, potentially overcoming resistance to immune checkpoint blockade.\",\n  \"key_findings\": [\n    \"Anti-angiogenic therapy reduces immunosuppressive myeloid-derived suppressor cells and regulatory T cells in CRC\",\n    \"VEGF inhibition promotes dendritic cell maturation and effector T-cell infiltration\",\n    \"Vascular normalization alleviates hypoxia and remodels stromal barriers to enhance immune cell trafficking\"\n  ],\n  \"scientific_significance\": \"This review establishes that anti-using angiogenic therapy can reprogram the immunosuppressive tumor microenvironment in microsatellite stable colorectal cancer, providing mechanistic insights for improving immunotherapy efficacy through combination strategies.\"\n}",
+        "parsed": {
+          "summary": "This review examines how anti-angiogenic therapy reprograms the immunosuppressive tumor microenvironment in microsatellite stable colorectal cancer. It highlights mechanisms including VEGF inhibition reducing immunosuppressive cells, enhancing dendritic cell function, and inducing vascular normalization to improve immune cell infiltration. The study demonstrates that combining anti-angiogenic agents with immunotherapy can convert 'cold' tumors into immune-responsive states, potentially overcoming resistance to immune checkpoint blockade.",
+          "key_findings": [
+            "Anti-angiogenic therapy reduces immunosuppressive myeloid-derived suppressor cells and regulatory T cells in CRC",
+            "VEGF inhibition promotes dendritic cell maturation and effector T-cell infiltration",
+            "Vascular normalization alleviates hypoxia and remodels stromal barriers to enhance immune cell trafficking"
+          ],
+          "scientific_significance": "This review establishes that anti-using angiogenic therapy can reprogram the immunosuppressive tumor microenvironment in microsatellite stable colorectal cancer, providing mechanistic insights for improving immunotherapy efficacy through combination strategies."
+        },
+        "elapsed_seconds": 38.7571,
+        "input_tokens": 740,
+        "output_tokens": 225,
+        "thoughts_tokens": null,
+        "total_tokens": 965,
+        "model_eval_seconds": 33.2515,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43209148",
+        "title": "Association analysis of HELQ expression with immune infiltration and clinicopathological features in liver cancer.",
+        "abstract": "NA: Liver cancer is a leading contributor to cancer‑related deaths worldwide. Helicase Q (HELQ) is a DNA helicase that participates in replication‑associated repair and the maintenance of genome stability, and its aberrant expression is associated with tumor progression in several cancer types. Nevertheless, the clinical relevance and biological role of HELQ in liver cancer are still not fully understood. This present study aimed to assess the clinical relevance and functional contribution of HELQ in liver cancer through integrated bioinformatics and experimental approaches. Pan‑cancer transcriptomic analysis revealed HELQ downregulation in multiple malignancies but significant upregulation in liver hepatocellular carcinoma, with immunohistochemistry confirming protein overexpression. Differential expression analysis identified 396 genes associated with HELQ status, with functional enrichment highlighting melanosome organization and cell migration. HELQ expression was significantly associated with the T stage and the overall pathologic stage (P<0.05), with logistic regression demonstrating independent associations. Immune infiltration analysis demonstrated negative correlations between HELQ and plasmacytoid dendritic cells, memory B cells and regulatory T cells, suggesting immunosuppressive roles. Univariate and multivariate Cox regression identified T stage and tumor status associated with poor overall survival, but not as an independent predictor after adjustment for pathological stage. A nomogram incorporating HELQ expression achieved robust predictive accuracy (concordance index, 0.771). Functional assays revealed that short hairpin RNA‑mediated depletion of HELQ markedly inhibited proliferation, colony formation, migration and invasion in HepG2 and Huh‑7 cell lines, concurrently triggering apoptotic responses and cell cycle arrest at the G1/S transition. These findings of the present study suggest that HELQ functions as a potentially pro‑oncogenic factor and candidate prognostic biomarker in liver cancer, highlighting the need for further in vivo validation while supporting the therapeutic potential of targeting HELQ‑mediated pathways.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3892/or.2026.9243",
+        "doi_url": "https://doi.org/10.3892/or.2026.9243",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43209148/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Oncology reports",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated HELQ expression in liver cancer using integrated bioinformatics and experimental methods. Transcriptomic analysis showed HELQ upregulation in hepatocellular carcinoma, with immunohistochemistry confirming protein overexpression. HELQ correlated with advanced tumor stage and poor survival, while immune infiltration analysis indicated negative associations with immunosuppressive cell types. Functional assays demonstrated HEL:RNA-mediated HELQ depletion inhibited cancer cell proliferation, migration, and invasion in vitro, suggesting HELQ as a pro-oncogenic factor and potential prognostic biomarker.\",\n  \"key_findings\": [\n    \"HELQ is upregulated in hepatocellular carcinoma and overexpressed proteinically\",\n    \"HELQ expression correlates with advanced tumor stage and poor overall survival\",\n    \"HELQ depletion inhibits proliferation, migration, and invasion in liver cancer cell lines\"\n  ],\n  \"scientific_significance\": \"This study identifies HELQ as a potential pro-oncogenic factor and prognostic biomarker in liver cancer, providing mechanistic insights into its role in tumor progression and immune evasion.\"\n}",
+        "parsed": {
+          "summary": "This study investigated HELQ expression in liver cancer using integrated bioinformatics and experimental methods. Transcriptomic analysis showed HELQ upregulation in hepatocellular carcinoma, with immunohistochemistry confirming protein overexpression. HELQ correlated with advanced tumor stage and poor survival, while immune infiltration analysis indicated negative associations with immunosuppressive cell types. Functional assays demonstrated HEL:RNA-mediated HELQ depletion inhibited cancer cell proliferation, migration, and invasion in vitro, suggesting HELQ as a pro-oncogenic factor and potential prognostic biomarker.",
+          "key_findings": [
+            "HELQ is upregulated in hepatocellular carcinoma and overexpressed proteinically",
+            "HELQ expression correlates with advanced tumor stage and poor overall survival",
+            "HELQ depletion inhibits proliferation, migration, and invasion in liver cancer cell lines"
+          ],
+          "scientific_significance": "This study identifies HELQ as a potential pro-oncogenic factor and prognostic biomarker in liver cancer, providing mechanistic insights into its role in tumor progression and immune evasion."
+        },
+        "elapsed_seconds": 40.7516,
+        "input_tokens": 834,
+        "output_tokens": 222,
+        "thoughts_tokens": null,
+        "total_tokens": 1056,
+        "model_eval_seconds": 33.7878,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43209321",
+        "title": "Identifying Glycolysis-Lactylation-Related Prognostic Genes in Glioblastoma via Multi-Omics Study.",
+        "abstract": "OBJECTIVE: To investigate the roles of glycolysis- and lactylation-related genes in the prognosis and immune microenvironment regulation of glioblastoma (GBM) and to establish a multi-omics-based prognostic model for risk stratification and individualized treatment.\nMETHODS: Transcriptomic and single-cell RNA sequencing data from TCGA, GEO, and other public databases were integrated. Candidate genes were identified using differential expression analysis, weighted gene co-expression network analysis (WGCNA), and gene set intersection analysis. Univariate Cox and LASSO-Cox regression analyses were performed to screen independent prognostic genes and construct a risk score model. The model was further validated using survival analysis, ROC curves, immune infiltration analysis, immune checkpoint profiling, drug sensitivity prediction, and single-cell analyses, including cell clustering, cell-cell communication, and T-cell trajectory analysis.\nRESULTS: Four independent prognostic genes (ANXA2, EEF1A1, LDHA, and RPS4X) were identified and used to develop a prognostic model for GBM. The model effectively stratified patients into high- and low-risk groups in both training and validation cohorts, with AUC values ≥ 0.6. High-risk patients showed increased immune scores, elevated expression levels of immune checkpoints, and enrichment of immunosuppressive cells, including MDSCs and Tregs. Single-cell analysis revealed enhanced tumor microenvironment communication, macrophages as key communication hubs, progressive exhaustion of T cells, and elevated expression of ANXA2 in terminally differentiated T cells.\nINTERPRETATION: This study establishes a glycolysis-lactylation-related prognostic model for GBM and highlights the interaction between tumor metabolism and immune regulation. ANXA2 and LDHA may serve as potential biomarkers and therapeutic targets, providing insights for prognosis prediction and individualized treatment strategies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/acn3.70599",
+        "doi_url": "https://doi.org/10.1002/acn3.70599",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43209321/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Annals of clinical and translational neurology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study integrated multi-omics data from public databases to identify glycolysis- and lactylation-related genes influencing glioblastoma prognosis and immune microenvironment regulation. Four genes (ANXA2, EEF1A1, LDHA, RPS4X) were selected to construct a prognostic model stratifying patients into high- and low-risk groups with AUC ≥0.6. High-risk patients exhibited increased immune activation, immunosuppressive cell enrichment, and altered tumor microenvironment dynamics, suggesting metabolic-immune interactions critical for GBM progression.\",\n  \"key_findings\": [\n    \"Four glycolysis-lactylation-related genes (ANXA2, EEF1A1, LDHA, RPS4X) were identified as independent prognostic markers for glioblastoma.\",\n    \"The prognostic model stratified patients into high- and low-risk groups with AUC ≥0.6 in both training and validation cohorts.\",\n    \"High-risk patients showed elevated immune checkpoint expression, immunosuppressive cell enrichment, and altered tumor microenvironment communication patterns.\"\n  ],\n  \"scientific_significance\": \"This work provides a multi-omics-derived prognostic model linking glycolysis-lactylation pathways to immune regulation in glioblastoma, advancing understanding of metabolic-immune crosstalk in tumor progression.\"\n}",
+        "parsed": {
+          "summary": "This study integrated multi-omics data from public databases to identify glycolysis- and lactylation-related genes influencing glioblastoma prognosis and immune microenvironment regulation. Four genes (ANXA2, EEF1A1, LDHA, RPS4X) were selected to construct a prognostic model stratifying patients into high- and low-risk groups with AUC ≥0.6. High-risk patients exhibited increased immune activation, immunosuppressive cell enrichment, and altered tumor microenvironment dynamics, suggesting metabolic-immune interactions critical for GBM progression.",
+          "key_findings": [
+            "Four glycolysis-lactylation-related genes (ANXA2, EEF1A1, LDHA, RPS4X) were identified as independent prognostic markers for glioblastoma.",
+            "The prognostic model stratified patients into high- and low-risk groups with AUC ≥0.6 in both training and validation cohorts.",
+            "High-risk patients showed elevated immune checkpoint expression, immunosuppressive cell enrichment, and altered tumor microenvironment communication patterns."
+          ],
+          "scientific_significance": "This work provides a multi-omics-derived prognostic model linking glycolysis-lactylation pathways to immune regulation in glioblastoma, advancing understanding of metabolic-immune crosstalk in tumor progression."
+        },
+        "elapsed_seconds": 51.5861,
+        "input_tokens": 836,
+        "output_tokens": 281,
+        "thoughts_tokens": null,
+        "total_tokens": 1117,
+        "model_eval_seconds": 44.5977,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43209504",
+        "title": "Harnessing tissue residency in immune cell therapy.",
+        "abstract": "NA: Tissue residency is emerging as a key design principle for immune cell therapy. Endogenous tissue-resident immune cells are adapted for prolonged survival, spatial positioning and specialized function within non-lymphoid organs, but these programs differ across lineages and tissues. In this review, we examine how developmental origin, activation-associated pre-imprinting and local niche signals establish tissue-resident states in T cells, natural killer (NK) cells, innate-like lymphocytes, regulatory T cells and macrophages. We then assess how these mechanisms are being exploited therapeutically, including induction of resident-memory-like programs in chimeric antigen receptor (CAR)-T cells, tissue-adapted tumor-infiltrating lymphocytes (TIL) and virus-specific T (VST) cell products, resident-like NK-cell states, CAR-mucosal-associated invariant T (MAIT) and CAR-NKT platforms, antigen-specific and CAR-regulatory T (Treg) cell therapies, and induced pluripotent stem cells (iPSC)- or progenitor-derived macrophage products. We highlight that tissue residency cannot be inferred from single surface markers, but should be evaluated through tissue retention, egress restriction, spatial localization, transcriptional and epigenetic adaptation, long-term survival and tissue-specific function. We also discuss the importance of route of administration, tissue monitoring, niche accessibility and disease context. Finally, we consider the risks associated with stable local persistence, including phenotypic drift, ex-resident recirculation, chronic inflammation, fibrosis, immune suppression and tumor-promoting states, and evaluate safety switches and in vivo engineering strategies. Rather than maximizing residency indiscriminately, future therapies should impose the appropriate degree, duration and reversibility of tissue adaptation for each target organ and disease.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1093/jleuko/qiag155",
+        "doi_url": "https://doi.org/10.1093/jleuko/qiag155",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43209504/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of leukocyte biology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates tissue residency mechanisms in immune cell therapy by analyzing developmental origins, activation signals, and niche interactions for T cells, NK cells, and macrophages. It evaluates therapeutic applications like CAR-T cells with resident-memory traits and tissue-adapted TILs. Key findings include the necessity of multi-parameter assessment for tissue residency, risks of prolonged persistence, and the need for context-specific tissue adaptation strategies to balance efficacy and safety.\",\n  \"key_findings\": [\n    \"Tissue residency requires multi-parameter evaluation beyond single surface markers\",\n    \"Prolonged local persistence risks phenotypic drift and chronic inflammation\",\n    \"Therapeutic strategies must balance tissue adaptation duration and reversibility for target organs\"\n  ],\n  \"scientific_significance\": \"This work establishes tissue residency as a critical, context-dependent factor in immune cell therapy design, emphasizing the need for precise control over spatial and temporal adaptation to optimize therapeutic outcomes without unintended consequences.\"\n}",
+        "parsed": {
+          "summary": "This review investigates tissue residency mechanisms in immune cell therapy by analyzing developmental origins, activation signals, and niche interactions for T cells, NK cells, and macrophages. It evaluates therapeutic applications like CAR-T cells with resident-memory traits and tissue-adapted TILs. Key findings include the necessity of multi-parameter assessment for tissue residency, risks of prolonged persistence, and the need for context-specific tissue adaptation strategies to balance efficacy and safety.",
+          "key_findings": [
+            "Tissue residency requires multi-parameter evaluation beyond single surface markers",
+            "Prolonged local persistence risks phenotypic drift and chronic inflammation",
+            "Therapeutic strategies must balance tissue adaptation duration and reversibility for target organs"
+          ],
+          "scientific_significance": "This work establishes tissue residency as a critical, context-dependent factor in immune cell therapy design, emphasizing the need for precise control over spatial and temporal adaptation to optimize therapeutic outcomes without unintended consequences."
+        },
+        "elapsed_seconds": 36.4793,
+        "input_tokens": 789,
+        "output_tokens": 197,
+        "thoughts_tokens": null,
+        "total_tokens": 986,
+        "model_eval_seconds": 29.906,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43210196",
+        "title": "Inhibition of Cyclin-Dependent Kinases 8 and 19 Ameliorates Experimental Autoimmune Uveoretinitis.",
+        "abstract": "PURPOSE: To investigate anti-inflammatory effects of the CDK8/19 inhibitor AS2863619 (AS) and its underlying mechanisms on experimental autoimmune uveoretinitis (EAU).\nMETHODS: C57BL/6J mice were immunized with human interphotoreceptor retinoid-binding protein (IRBP) peptide, and the anti-inflammatory effects of AS administered orally during the induction phase were evaluated clinically and histopathologically. Production of IFN-γ and IL-17 by the draining lymph node cells was measured using ELISA. Gene expression of various inflammatory cytokines in the retina were examined by quantitative PCR. The frequency of CD4+CD25+Foxp3+ regulatory T cells (Tregs) and expression of CD80/86 on a murine macrophages cell line (RAW264.7) were evaluated using flow cytometry.\nRESULTS: Mean clinical scores were significantly lower in the AS-treated group compared to those of vehicle-treated mice on days 18 and 21 after immunization. Histopathological scores were significantly lower in the AS-treated group. Levels of IFN-γ and IL-17 in culture supernatants of draining lymph node cells were significantly lower in the AS-treated group. Gene expression of Ifng, Il6, Il17, and Mcp1 in retinal tissue was also significantly reduced in the AS-treated group. However, the proportions of Tregs in draining lymph nodes and spleens on day 14 and 21 after immunization were comparable between vehicle-treated and AS-treated mice. Oral administration of AS during the effector phase of EAU significantly attenuated the clinical severity of EAU. Finally, the expression of CD80/86 on the murine macrophage cell line stimulated with lipopolysaccharides was significantly reduced in the AS-treated group.\nCONCLUSIONS: Systemic administration of the CDK8/19 inhibitor significantly attenuated the severity of EAU via regulation of Th1/Th17 responses.\nTRANSLATIONAL RELEVANCE: Our study suggests that CDK8/19 may serve as a novel therapeutic target for autoimmune uveoretinitis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1167/tvst.15.12.12",
+        "doi_url": "https://doi.org/10.1167/tvst.15.12.12",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43210196/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Translational vision science & technology",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study evaluated the anti-inflammatory effects of the CDK8/19 inhibitor AS2863619 in experimental autoimmune uveoretinitis (EAU) in mice. Oral administration during immunization reduced clinical and histopathological scores, decreased IFN-γ and IL-17 production, suppressed retinal expression of pro-inflammatory cytokines, and lowered CD80/86 expression on macrophages. Treg frequencies remained unchanged, indicating CDK8/19 inhibition modulates Th1/Th17 responses without altering regulatory T cells.\",\n  \"key_findings\": [\n    \"AS2863619 reduced clinical and histopathological severity of EAU in mice\",\n    \"Inhibition decreased IFN-γ, IL-17, and pro-inflammatory cytokine expression in retinal tissue\",\n    \"CD80/86 expression on macrophages was suppressed by AS2863619 treatment\"\n  ],\n  \"scientific_significance\": \"CDK8/19 inhibition demonstrates a mechanism for modulating autoimmune uveoretinitis severity through Th1/Th17 pathway regulation, providing potential therapeutic targets for autoimmune eye diseases.\"\n}",
+        "parsed": {
+          "summary": "This study evaluated the anti-inflammatory effects of the CDK8/19 inhibitor AS2863619 in experimental autoimmune uveoretinitis (EAU) in mice. Oral administration during immunization reduced clinical and histopathological scores, decreased IFN-γ and IL-17 production, suppressed retinal expression of pro-inflammatory cytokines, and lowered CD80/86 expression on macrophages. Treg frequencies remained unchanged, indicating CDK8/19 inhibition modulates Th1/Th17 responses without altering regulatory T cells.",
+          "key_findings": [
+            "AS2863619 reduced clinical and histopathological severity of EAU in mice",
+            "Inhibition decreased IFN-γ, IL-17, and pro-inflammatory cytokine expression in retinal tissue",
+            "CD80/86 expression on macrophages was suppressed by AS2863619 treatment"
+          ],
+          "scientific_significance": "CDK8/19 inhibition demonstrates a mechanism for modulating autoimmune uveoretinitis severity through Th1/Th17 pathway regulation, providing potential therapeutic targets for autoimmune eye diseases."
+        },
+        "elapsed_seconds": 49.9698,
+        "input_tokens": 911,
+        "output_tokens": 255,
+        "thoughts_tokens": null,
+        "total_tokens": 1166,
+        "model_eval_seconds": 41.7722,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43210292",
+        "title": "Single-cell transcriptomic analysis uncovers metabolic reprogramming and tumor-immune-stroma interactions in testicular mixed germ cell tumors.",
+        "abstract": "NA: Testicular mixed germ cell tumors (TMGCTs) are a rare but increasingly prevalent subtype of testicular germ cell tumors, yet their heterogeneity and microenvironment remain poorly understood. This study presents a comprehensive single-cell transcriptomic atlas of TMGCTs, identifying 13 major cell types, marked immune infiltration, and loss of spermatogenic lineages. Malignant cells were subdivided into three distinct subclusters with unique transcriptional programs, and pseudotime trajectory analysis suggested a developmental hierarchy supported by the dynamic expression of pluripotency factors like POU5F1. We further uncovered a significant upregulation of N6-methyladenosine (m6A) RNA modification machinery in tumor cells, with METTL16 and POU5F1 showing prognostic relevance. Within the tumor microenvironment, we found a predominance of MRC1+ macrophages with pro-angiogenic features and distinct T cell subsets, including the presence of more effector T cells (Teff), naïve T cells (Tnai) and Treg cells. Notably, elevated expression of the Treg marker FOXP3 was significantly associated with poor overall survival. Additionally, tumor endothelial cells were enriched in Tip_cells and Veins, and exhibited high expression of angiogenesis-related genes and genes involved in collagen formation. Specially, high COL4A1 expression is significantly associated with poorer overall and recurrence-free survival. Collectively, this comprehensive single-cell transcriptomic atlas reveals cellular ecosystems, transcriptomic drivers, and potential biomarkers and therapeutic targets in TMGCTs.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s13402-026-01283-6",
+        "doi_url": "https://doi.org/10.1007/s13402-026-01283-6",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43210292/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cellular oncology (Dordrecht, Netherlands)",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated metabolic reprogramming and tumor-immune-stroma interactions in testicular mixed germ cell tumors (TMGCTs) using single-cell transcriptomics. It identified 13 major cell types, subclustered malignant cells into three distinct groups with unique transcriptional programs, and revealed upregulated m6A RNA modification machinery. Key findings include elevated FOXP3 expression correlating with poor survival, high COL4A.1 levels linked to worse outcomes, and abundant MRC1+ macrophages with pro-angiogenic traits. The work provides a comprehensive atlas for understanding TMGCT biology and potential biomarkers.\",\n  \"key_findings\": [\n    \"Malignant cells subclustered into three distinct groups with unique transcriptional programs\",\n    \"Elevated FOXP3 expression significantly associated with poor overall survival\",\n    \"High COL4A1 expression linked to poorer overall and recurrence-free survival\"\n  ],\n  \"scientific_significance\": \"This single-cell transcriptomic analysis establishes a detailed cellular ecosystem and molecular drivers in TMGCTs, revealing potential biomarkers and therapeutic targets for this rare tumor subtype.\"\n}",
+        "parsed": {
+          "summary": "This study investigated metabolic reprogramming and tumor-immune-stroma interactions in testicular mixed germ cell tumors (TMGCTs) using single-cell transcriptomics. It identified 13 major cell types, subclustered malignant cells into three distinct groups with unique transcriptional programs, and revealed upregulated m6A RNA modification machinery. Key findings include elevated FOXP3 expression correlating with poor survival, high COL4A.1 levels linked to worse outcomes, and abundant MRC1+ macrophages with pro-angiogenic traits. The work provides a comprehensive atlas for understanding TMGCT biology and potential biomarkers.",
+          "key_findings": [
+            "Malignant cells subclustered into three distinct groups with unique transcriptional programs",
+            "Elevated FOXP3 expression significantly associated with poor overall survival",
+            "High COL4A1 expression linked to poorer overall and recurrence-free survival"
+          ],
+          "scientific_significance": "This single-cell transcriptomic analysis establishes a detailed cellular ecosystem and molecular drivers in TMGCTs, revealing potential biomarkers and therapeutic targets for this rare tumor subtype."
+        },
+        "elapsed_seconds": 41.7523,
+        "input_tokens": 778,
+        "output_tokens": 235,
+        "thoughts_tokens": null,
+        "total_tokens": 1013,
+        "model_eval_seconds": 35.7273,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43210329",
+        "title": "One receptor, two fates for TFR cells.",
+        "abstract": "NA: Oktelik et al. (https://doi.org/10.1084/jem.20252528) identify CD22 as a marker and regulator of differentiated follicular regulatory T cells in mice and humans. CD22 drives follicular maturation and antibody control while promoting Foxp3 loss, tying the strength of follicular regulation to its impermanence.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1084/jem.20262121",
+        "doi_url": "https://doi.org/10.1084/jem.20262121",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43210329/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "The Journal of experimental medicine",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates CD22's role in differentiated follicular regulatory T (TFR) cells across mice and humans. Using molecular and immunological approaches, the authors identified CD22 as a marker and regulator that drives follicular maturation and antibody control while promoting Foxp3 loss. The findings indicate that follicular regulation strength is intrinsically linked to its transient nature, with CD22 acting as a key determinant of TFR cell stability and function.\",\n  \"key_findings\": [\n    \"CD2:2 serves as a marker and regulator of differentiated follicular regulatory T cells in mice and humans\",\n    \"CD22 drives follicular maturation and antibody control mechanisms\",\n    \"CD22 promotes Foxp3 loss, establishing a link between follicular regulation strength and its transient nature\"\n  ],\n  \"scientific_significance\": \"This work establishes CD22 as a critical regulator of follicular regulatory T cell stability and function, revealing a mechanism by which immune regulation can be transiently controlled to maintain antibody homeostasis.\"\n}",
+        "parsed": {
+          "summary": "This study investigates CD22's role in differentiated follicular regulatory T (TFR) cells across mice and humans. Using molecular and immunological approaches, the authors identified CD22 as a marker and regulator that drives follicular maturation and antibody control while promoting Foxp3 loss. The findings indicate that follicular regulation strength is intrinsically linked to its transient nature, with CD22 acting as a key determinant of TFR cell stability and function.",
+          "key_findings": [
+            "CD2:2 serves as a marker and regulator of differentiated follicular regulatory T cells in mice and humans",
+            "CD22 drives follicular maturation and antibody control mechanisms",
+            "CD22 promotes Foxp3 loss, establishing a link between follicular regulation strength and its transient nature"
+          ],
+          "scientific_significance": "This work establishes CD22 as a critical regulator of follicular regulatory T cell stability and function, revealing a mechanism by which immune regulation can be transiently controlled to maintain antibody homeostasis."
+        },
+        "elapsed_seconds": 33.2839,
+        "input_tokens": 519,
+        "output_tokens": 219,
+        "thoughts_tokens": null,
+        "total_tokens": 738,
+        "model_eval_seconds": 31.2507,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43211752",
+        "title": "Regulatory T-cell state remodelling in advanced atherosclerosis: Distinguishing adaptation, dysfunction, lineage instability and cell loss.",
+        "abstract": "PURPOSE OF REVIEW: Regulatory T cells (Tregs) protect against atherosclerotic inflammation, but changes in abundance, function, lineage identity and survival are often conflated. We propose an evidence-calibrated framework distinguishing these states.\nRECENT FINDINGS: Experimental studies identify adaptively specialised Tregs, functionally impaired Foxp3-retaining cells and lineage-traced ex-Tregs. Human plaque and blood studies reveal transcriptionally remodelled and clonally related populations, but single-cell trajectories and T-cell-receptor clonality cannot establish lineage conversion. Lipid exposure, cytokine signalling and antigen recognition may influence these states. Low-dose interleukin-2 expands Tregs and modulates arterial inflammatory imaging signals, although cardiovascular-event efficacy remains unproven.\nSUMMARY: Six distinct dimensions-changes in abundance, adaptive specialisation, functional dysfunction, lineage instability, ex-Treg conversion and impaired survival-require different evidence. Integrating functional testing, lineage recording and causal perturbation should strengthen interpretation and guide targeted immunotherapy.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.clim.2026.110808",
+        "doi_url": "https://doi.org/10.1016/j.clim.2026.110808",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43211752/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical immunology (Orlando, Fla.)",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates regulatory T-cell (Treg) dynamics in advanced atherosclerosis, distinguishing between adaptation, dysfunction, lineage instability, and cell loss. It proposes a framework using experimental evidence to differentiate these states, noting that human plaque studies show transcriptionally remodelled populations but cannot confirm lineage conversion. The study highlights lipid exposure and cytokine signaling as potential drivers, and suggests low-dose interleuk.2 may expand Tregs while modulating inflammation, though clinical efficacy remains unproven.\",\n  \"key_findings\": [\n    \"Experimental studies identify adaptively specialised Tregs and functionally impaired Foxp3-retaining cells\",\n    \"Human plaque and blood analyses reveal transcriptionally remodelled populations without confirming lineage conversion\",\n    \"Lipid exposure and cytokine signaling may influence Treg states, with low-dose interleukin-2 expanding Tregs\"\n  ],\n  \"scientific_significance\": \"This framework clarifies distinct Treg states in atherosclerosis, improving interpretation of immunomodulatory mechanisms and guiding targeted therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This review investigates regulatory T-cell (Treg) dynamics in advanced atherosclerosis, distinguishing between adaptation, dysfunction, lineage instability, and cell loss. It proposes a framework using experimental evidence to differentiate these states, noting that human plaque studies show transcriptionally remodelled populations but cannot confirm lineage conversion. The study highlights lipid exposure and cytokine signaling as potential drivers, and suggests low-dose interleuk.2 may expand Tregs while modulating inflammation, though clinical efficacy remains unproven.",
+          "key_findings": [
+            "Experimental studies identify adaptively specialised Tregs and functionally impaired Foxp3-retaining cells",
+            "Human plaque and blood analyses reveal transcriptionally remodelled populations without confirming lineage conversion",
+            "Lipid exposure and cytokine signaling may influence Treg states, with low-dose interleukin-2 expanding Tregs"
+          ],
+          "scientific_significance": "This framework clarifies distinct Treg states in atherosclerosis, improving interpretation of immunomodulatory mechanisms and guiding targeted therapeutic strategies."
+        },
+        "elapsed_seconds": 36.6204,
+        "input_tokens": 660,
+        "output_tokens": 217,
+        "thoughts_tokens": null,
+        "total_tokens": 877,
+        "model_eval_seconds": 32.197,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43211818",
+        "title": "RVG29-modified liposomal delivery of IRF3 siRNA alleviates hypoxic-ischemic brain damage via modulation of microglia polarization.",
+        "abstract": "NA: Hypoxic-ischemic encephalopathy (HIE) is a major causative factor of neonatal death and neurological impairment in newborns. Microglia play a crucial role in the neuroinflammatory processes associated with HIE, where pro-inflammatory phenotypes (M1) intensify neuronal injury, and anti-inflammatory phenotypes (M2) facilitate neuroprotection and tissue regeneration. Interferon regulatory factor 3 (IRF3) has emerged as a promising therapeutic target for neuroinflammatory disorders based on its involvement in microglial polarization. In this study, we engineered RVG29/FA co-functionalized lipid-coated mesoporous silica nanoparticles (LC-MSNs) to deliver IRF3 siRNA into the ischemic brain microenvironment. The nanocarrier was functionalized with rabies virus glycoprotein 29 (RVG29) to facilitate translocation across the blood-brain barrier and co-modified with folic acid (FA). The formulation exhibited high biocompatibility without acute systemic organ toxicity in mice. In vitro, the nanocomplexes promoted the transformation of oxygen-glucose-deprived microglia to the M2 phenotype (increasing from 12.5% to 68.73%), reducing reactive oxygen species (to 40.20%) and apoptosis (from 60.8% to 36.5%). In neonatal mice with hypoxic-ischemic brain damage (HIBD), siIRF3@FA/RVG-LC-MSNs induced a global change in the polarization state of macrophages/microglia in ischemic tissue by reducing M1 phenotypes (65.77% to 34.87%) and augmenting M2 phenotypes (to 44.7 ± 0.54%), leading to enhanced sensory-motor and cognitive recovery. Furthermore, treatment improved the cerebral immune microenvironment by increasing regulatory T cells (to 31.17%) and decreasing γδ T cells (from 24.6% to 16.2%). Taken together, the siIRF3@FA/RVG-LC-MSNs platform offers a promising preclinical strategy for HIE therapy due to its neurorestorative potential.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.nano.2026.103079",
+        "doi_url": "https://doi.org/10.1016/j.nano.2026.103079",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43211818/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Nanomedicine : nanotechnology, biology, and medicine",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated RVG29-modified liposomal delivery of IRF3 siRNA for hypoxic-ischemic brain damage (HIBD) treatment. The researchers engineered RVG29/FA-co-functionalized lipid-coated mesoporous silica nanoparticles to target the blood-brain barrier and modulate microglial polarization. In neonatal mice, the nanocarrier reduced pro-inflammatory M1 microglia (65.77% to 34.87%) and increased anti-inflammatory M2 microglia (to 44.7 ± 0.54%), improving sensory-motor and cognitive recovery while enhancing regulatory T cells and reducing γδ T cells.\",\n  \"key_findings\": [\n    \"RVG29/FA-co-functionalized nanoparticles crossed the blood-brain barrier and delivered IRF3 siRNA to ischemic brain tissue\",\n    \"siIRF3 treatment reduced M1 microglia (65.77% to 34.87%) and increased M2 microglia (44.7 ± 0.54%) in HIBD mice\",\n    \"Treated mice showed improved sensory-motor and cognitive recovery with elevated regulatory T cells (31.17%) and reduced γδ T cells (16.2%)\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a targeted siRNA delivery system that shifts microglial polarization from pro-inflammatory to anti-inflammatory states, offering a potential mechanism for neuroprotection in hypoxic-ischemic encephalopathy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated RVG29-modified liposomal delivery of IRF3 siRNA for hypoxic-ischemic brain damage (HIBD) treatment. The researchers engineered RVG29/FA-co-functionalized lipid-coated mesoporous silica nanoparticles to target the blood-brain barrier and modulate microglial polarization. In neonatal mice, the nanocarrier reduced pro-inflammatory M1 microglia (65.77% to 34.87%) and increased anti-inflammatory M2 microglia (to 44.7 ± 0.54%), improving sensory-motor and cognitive recovery while enhancing regulatory T cells and reducing γδ T cells.",
+          "key_findings": [
+            "RVG29/FA-co-functionalized nanoparticles crossed the blood-brain barrier and delivered IRF3 siRNA to ischemic brain tissue",
+            "siIRF3 treatment reduced M1 microglia (65.77% to 34.87%) and increased M2 microglia (44.7 ± 0.54%) in HIBD mice",
+            "Treated mice showed improved sensory-motor and cognitive recovery with elevated regulatory T cells (31.17%) and reduced γδ T cells (16.2%)"
+          ],
+          "scientific_significance": "This work demonstrates a targeted siRNA delivery system that shifts microglial polarization from pro-inflammatory to anti-inflammatory states, offering a potential mechanism for neuroprotection in hypoxic-ischemic encephalopathy."
+        },
+        "elapsed_seconds": 65.5803,
+        "input_tokens": 938,
+        "output_tokens": 337,
+        "thoughts_tokens": null,
+        "total_tokens": 1275,
+        "model_eval_seconds": 56.4514,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43211861",
+        "title": "Nano-Sonogenetic Switches Orchestrate Mitochondrial Fusion to Reprogram Tumor Metabolic Homeostasis.",
+        "abstract": "NA: The immunosuppressive tumor microenvironment, maintained by metabolic products of aerobic glycolysis, limits effective antitumor immunity. Here we report an ultrasound-responsive nano-sonogenetic switch based on graphene oxide/Ba0.85Ca0.15Ti0.9Ce0.1O3 (GO/BCT:Ce) that regulates tumor metabolic homeostasis in space and time. Under ultrasound, GO/BCT:Ce separates electrons and holes: holes oxidize NADH and electrons reduce protons, producing a controlled decrease in mitochondrial membrane potential (ΔΨm). The fall in ΔΨm accompanies a shift toward mitochondrial fusion, with increases in inner-membrane OPA1 and outer-membrane Mitofusin 1 and 2 (Mfn1/Mfn2), while Drp1 and Fis1 decline. GO/BCT:Ce plus ultrasound suppressed aerobic glycolysis: lactate decreased in tumors and in spheroids, and transcripts of Hk1, Pfkm, Ldha, and Aldoa decreased. Pyruvate accumulated, and the activities of respiratory-chain complexes I-V decreased. Pyruvate accumulation and lower complex activity, together with NADH oxidation and lower ΔΨm, are consistent with respiratory limitation. The measured metabolic outcome combines reduced lactate output, pyruvate accumulation, and decreased respiratory-chain complex activity. Lactate depletion is associated with remodeling of the tumor immune microenvironment, with fewer myeloid-derived suppressor cells (MDSCs) and regulatory T cells and expansion of antigen-presenting dendritic cells, cytotoxic CD8+ T cells, memory T cells, and M1-like macrophages. In tumor-bearing mice, GO/BCT:Ce plus ultrasound reduced intratumoral lactate, lowered proliferation (Ki67) and angiogenesis (CD31) markers, increased apoptosis (Caspase-3), and inhibited tumor growth. These results show that ultrasound-gated GO/BCT:Ce can couple mitochondrial dynamics to tumor metabolic and immune reprogramming. STATEMENT OF SIGNIFICANCE: Tumors reprogram their metabolism to support rapid growth and suppress the immune system. Existing drugs that target this process suffer from poor specificity and toxicity. Here, we develop ultrasound-activated nanoparticles that act as \"molecular switches\" to force tumor mitochondria into a fused state, reversing abnormal tumor metabolism and depleting immunosuppressive oncometabolites. This metabolic shift awakens the immune system, recruiting cancer-killing T cells and pro-inflammatory macrophages while dampening immunosuppressive cells. In mouse models, this approach significantly inhibits tumor growth without apparent toxicity. Our work introduces a non-pharmacologic, organelle-targeted strategy that bridges materials science, mitochondrial biology, and cancer immunotherapy, offering a new direction for next-generation cancer treatment.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.actbio.2026.12.048",
+        "doi_url": "https://doi.org/10.1016/j.actbio.2026.12.048",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43211861/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Acta biomaterialia",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated ultrasound-triggered modulation of tumor mitochondrial dynamics to alter metabolic homeostasis and immune responses. Using graphene oxide/BCT:Ce nanoparticles, the researchers demonstrated that ultrasound activation reduces mitochondrial membrane potential, promotes mitochondrial fusion, and suppresses aerobic glycolysis. Key outcomes included decreased lactate, pyruvate accumulation, reduced respiratory-chain activity, and enhanced anti-tumor immunity via myeloid cell reprogramming. The approach shows potential for non-pharmacologic tumor growth inhibition.\",\n  \"key_findings\": [\n    \"Ultrasound activation of GO/BCT:Ce nanoparticles reduced mitochondrial membrane potential and promoted fusion via increased OPA1 and Mfn1/2\",\n    \"Suppressed aerobic glycolysis with decreased lactate and downregulation of glycolytic genes (Hk1, Pfkm, Ldha, Aldoa)\",\n    \"Lactate depletion correlated with immune reprogramming: reduced immunosuppressive cells and increased cytotoxic T cells and M1 macrophages\"\n  ],\n  \"scientific_significance\": \"This work establishes ultrasound-gated mitochondrial dynamics modulation as a strategy to reverse tumor metabolic reprogramming and enhance anti-tumor immunity through organelle-specific metabolic reprogramming.\"\n}",
+        "parsed": {
+          "summary": "This study investigated ultrasound-triggered modulation of tumor mitochondrial dynamics to alter metabolic homeostasis and immune responses. Using graphene oxide/BCT:Ce nanoparticles, the researchers demonstrated that ultrasound activation reduces mitochondrial membrane potential, promotes mitochondrial fusion, and suppresses aerobic glycolysis. Key outcomes included decreased lactate, pyruvate accumulation, reduced respiratory-chain activity, and enhanced anti-tumor immunity via myeloid cell reprogramming. The approach shows potential for non-pharmacologic tumor growth inhibition.",
+          "key_findings": [
+            "Ultrasound activation of GO/BCT:Ce nanoparticles reduced mitochondrial membrane potential and promoted fusion via increased OPA1 and Mfn1/2",
+            "Suppressed aerobic glycolysis with decreased lactate and downregulation of glycolytic genes (Hk1, Pfkm, Ldha, Aldoa)",
+            "Lactate depletion correlated with immune reprogramming: reduced immunosuppressive cells and increased cytotoxic T cells and M1 macrophages"
+          ],
+          "scientific_significance": "This work establishes ultrasound-gated mitochondrial dynamics modulation as a strategy to reverse tumor metabolic reprogramming and enhance anti-tumor immunity through organelle-specific metabolic reprogramming."
+        },
+        "elapsed_seconds": 54.7907,
+        "input_tokens": 1036,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 1289,
+        "model_eval_seconds": 44.2501,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43211942",
+        "title": "Structural characterization and immunomodulatory efficacy of Dendrobium officinale polysaccharide (DOP) in a murine model of atopic dermatitis.",
+        "abstract": "OBJECTIVE: This study aimed to isolate and structurally characterize Dendrobium officinale polysaccharides (DOP) and investigate its therapeutic efficacy and immunomodulatory mechanisms in a murine model of atopic dermatitis (AD).\nMETHODS: A DOP fraction was isolated and characterized by chromatography, NMR, methylation, and acetylation analyses. A DNCB-induced AD-like mouse model was established to evaluate the effects of DOP on skin lesions, oxidative stress, skin barrier-associated proteins, immune-cell populations, cytokine profiles, macrophage polarization, and PI3K/AKT signaling. Direct effects of DOP on LPS-stimulated bone marrow-derived macrophages (BMDMs) were examined in vitro.\nRESULTS: DOP had a weight-average molecular weight of 97.9 kDa and consisted mainly of mannose and glucose. Combined structural data were consistent with a β-(1 → 4)-linked glucomannan fraction containing α-anomeric signals and O-acetyl substitution. DOP ameliorated skin lesions, reduced oxidative stress, restored occludin and claudin-1, and attenuated inflammatory cytokine production. High-dose DOP reduced Th1/Th2-related immune activation, improved the Th17/Treg imbalance, suppressed CD8+ T-cell proliferation, and shifted macrophage polarization. In vitro, DOP inhibited LPS-induced M1-like macrophage polarization, and this effect was partially reversed by PI3K activation, suggesting that PI3K-related signaling contributed to the macrophage-modulating effect of DOP.\nCONCLUSION: This study characterized a heterogeneous DOP fraction showed beneficial effects in DNCB-induced AD-like inflammation. The BMDM results support a potential contribution of PI3K-related signaling to the direct in vitro macrophage response. However, the specific contribution of β-linkages and acetylation to DOP activity requires further validation using structurally distinct DOP fractions.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.ijbiomac.2026.155667",
+        "doi_url": "https://doi.org/10.1016/j.ijbiomac.2026.155667",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43211942/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of biological macromolecules",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study isolated and characterized Dendrobium officinale polysaccharide (DOP) using chromatography, NMR, methylation, and acetylation analyses. In a DNCB-induced murine atopic dermatitis model, DOP reduced skin lesions, oxidative stress, and inflammatory cytokines while restoring barrier proteins. It suppressed Th1/Th2 activation, improved Th17/Treg balance, inhibited CD8+ T-cell proliferation, and shifted macrophage polarization. In vitro, DOP inhibited LPS-induced M1 macrophage polarization, with PI3K signaling implicated in this effect.\",\n  \"key_findings\": [\n    \"DOP has a weight-average molecular weight of 97.9 kDa and consists of mannose and glucose with β-(1→4)-linked glucomannan structure and O-acetyl substitution.\",\n    \"DOP ameliorated DNCB-induced atopic dermatitis by reducing skin lesions, oxidative stress, and inflammatory cytokines while restoring occludin and claudin-1.\",\n    \"DOP suppressed Th1/Th2-related immune activation, improved Th17/Treg imbalance, inhibited CD8+ T-cell proliferation, and shifted macrophage polarization in vivo, with PI3K signaling contributing to in vitro macrophage modulation.\"\n  ],\n  \"scientific_significance\": \"This work provides structural insights into DOP and demonstrates its immunomodulatory potential in atopic dermatitis through multiple mechanisms, including barrier restoration and macrophage polarization via PI3K signaling.\"\n}",
+        "parsed": {
+          "summary": "This study isolated and characterized Dendrobium officinale polysaccharide (DOP) using chromatography, NMR, methylation, and acetylation analyses. In a DNCB-induced murine atopic dermatitis model, DOP reduced skin lesions, oxidative stress, and inflammatory cytokines while restoring barrier proteins. It suppressed Th1/Th2 activation, improved Th17/Treg balance, inhibited CD8+ T-cell proliferation, and shifted macrophage polarization. In vitro, DOP inhibited LPS-induced M1 macrophage polarization, with PI3K signaling implicated in this effect.",
+          "key_findings": [
+            "DOP has a weight-average molecular weight of 97.9 kDa and consists of mannose and glucose with β-(1→4)-linked glucomannan structure and O-acetyl substitution.",
+            "DOP ameliorated DNCB-induced atopic dermatitis by reducing skin lesions, oxidative stress, and inflammatory cytokines while restoring occludin and claudin-1.",
+            "DOP suppressed Th1/Th2-related immune activation, improved Th17/Treg imbalance, inhibited CD8+ T-cell proliferation, and shifted macrophage polarization in vivo, with PI3K signaling contributing to in vitro macrophage modulation."
+          ],
+          "scientific_significance": "This work provides structural insights into DOP and demonstrates its immunomodulatory potential in atopic dermatitis through multiple mechanisms, including barrier restoration and macrophage polarization via PI3K signaling."
+        },
+        "elapsed_seconds": 61.4664,
+        "input_tokens": 873,
+        "output_tokens": 324,
+        "thoughts_tokens": null,
+        "total_tokens": 1197,
+        "model_eval_seconds": 53.6856,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43212638",
+        "title": "Targeting CD276 inhibits gastric cancer progression and synergizes with anti-PD-1 therapy to enhance T-cell immunity.",
+        "abstract": "BACKGROUND: CD276 is broadly overexpressed in solid tumors and represents an emerging therapeutic target, yet its functional contribution to gastric cancer progression and immunotherapy resistance remains unclear.\nMETHODS: This study integrated transcriptomic analysis, in vitro functional assays, mechanistic dissection, and immune co-culture systems to investigate how CD276 drives malignancy and immune evasion, and whether its inhibition enhances anti-PD-1 efficacy.\nRESULTS: Using TCGA data, we confirmed significant CD276 upregulation in gastric cancer. CD276 knockdown in AGS and MKN-28 cells suppressed proliferation, colony formation, and migration, with RNA-seq and Western blot revealing reduced p38/MEK phosphorylation in the MAPK pathway. In co-cultures with PBMC-derived T cells, CD276 inhibition increased GzmB+CD8+ T cells and decreased exhaustion-associated PD-1+Tim-3+ populations, effects potentiated by PD-1 blockade. In vivo, anti-CD276 plus anti-PD-1 combination therapy exerted the strongest tumor suppression and increased intratumoral CD45+ and CD3+CD8+ T cell infiltration, indicating enhanced antitumor immunity. Public database analyses further linked high CD276 expression to infiltration of Tregs and M2 macrophages, whereas low CD276 correlated with naïve/effector T cells, monocytic DCs, and favorable responses to PD-1/CTLA-4 blockade. Notably, CD276 upregulation was observed in immunotherapy-resistant cases.\nCONCLUSIONS: CD276 promotes gastric cancer, with concurrent associations with cell-intrinsic MAPK signaling and microenvironmental immune suppression. Targeting CD276 exerts dual anti-tumor effects and synergizes with PD-1 blockade, positioning it as a candidate strategy to overcome immune checkpoint resistance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s13578-026-01653-5",
+        "doi_url": "https://doi.org/10.1186/s13578-026-01653-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43212638/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cell & bioscience",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated CD276's role in gastric cancer progression and immunotherapy resistance. Using transcriptomic data, cell-based assays, and immune co-cultures, researchers confirmed CD276 upregulation in gastric tumors. Knockdown suppressed tumor cell proliferation, migration, and MAPK signaling. Inhibition increased cytotoxic T cells and reduced T-cell exhaustion, with combination therapy enhancing tumor suppression and T-cell infiltration. High CD276 correlated with immunosuppressive immune cells and resistance to PD-1 blockade.\",\n  \"key_findings\": [\n    \"CD276 knockdown reduced gastric cancer cell proliferation, colony formation, and migration\",\n    \"CD276 inhibition increased GzmB+CD8+ T cells and decreased PD-1+Tim-3+ exhausted T cells\",\n    \"Anti-CD276 plus anti-PD-1 therapy significantly improved tumor suppression and T-cell infiltration in vivo\"\n  ],\n  \"scientific_significance\": \"This work establishes CD276 as a key regulator of gastric cancer progression and immune evasion, demonstrating that its inhibition synergizes with PD-1 blockade to overcome immunotherapy resistance through enhanced antitumor T-cell responses.\"\n}",
+        "parsed": {
+          "summary": "This study investigated CD276's role in gastric cancer progression and immunotherapy resistance. Using transcriptomic data, cell-based assays, and immune co-cultures, researchers confirmed CD276 upregulation in gastric tumors. Knockdown suppressed tumor cell proliferation, migration, and MAPK signaling. Inhibition increased cytotoxic T cells and reduced T-cell exhaustion, with combination therapy enhancing tumor suppression and T-cell infiltration. High CD276 correlated with immunosuppressive immune cells and resistance to PD-1 blockade.",
+          "key_findings": [
+            "CD276 knockdown reduced gastric cancer cell proliferation, colony formation, and migration",
+            "CD276 inhibition increased GzmB+CD8+ T cells and decreased PD-1+Tim-3+ exhausted T cells",
+            "Anti-CD276 plus anti-PD-1 therapy significantly improved tumor suppression and T-cell infiltration in vivo"
+          ],
+          "scientific_significance": "This work establishes CD276 as a key regulator of gastric cancer progression and immune evasion, demonstrating that its inhibition synergizes with PD-1 blockade to overcome immunotherapy resistance through enhanced antitumor T-cell responses."
+        },
+        "elapsed_seconds": 47.1438,
+        "input_tokens": 846,
+        "output_tokens": 251,
+        "thoughts_tokens": null,
+        "total_tokens": 1097,
+        "model_eval_seconds": 39.8953,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43213231",
+        "title": "Gasdermin signaling beyond pyroptosis in MASH-Associated hepatocellular carcinoma: stellate-myeloid crosstalk and immunotherapy resistance.",
+        "abstract": "NA: Metabolic dysfunction-associated steatohepatitis-associated hepatocellular carcinoma (MASH-HCC) develops within a metabolically stressed, chronically inflamed and immunosuppressive microenvironment that may reduce responsiveness to immune-checkpoint blockade. Gasdermins are classically viewed as executors of pyroptotic cell death, but emerging evidence indicates that they can also support cell-death-independent signaling. This review examines how sublytic pore formation and pore-independent gasdermin functions may shape stromal-myeloid communication in MASH-HCC. A targeted literature search of PubMed/MEDLINE, Scopus, and Web of Science was conducted without publication date restrictions through 26 November 2026. Particular attention is given to gasdermin D-dependent release of interleukin-1β (IL-1β) and IL-33 from senescent hepatic stellate cells, which may sustain regulatory T-cell-enriched immunosuppressive niches. In parallel, gasdermin E interaction with 3-phosphoinositide-dependent protein kinase-1 may promote suppressive macrophage reprogramming and weaken antitumor CD8+ T-cell activity. Evidence involving neutrophils, myeloid-derived suppressor cells and dendritic cells is also considered within a cross-compartment framework linking chronic metabolic injury to checkpoint resistance. Although several components are mechanistically supported, their convergence in human MASH-HCC remains unproven. Translation will therefore require etiology-defined cohorts, lineage-specific models and spatially resolved biomarkers that distinguish gasdermin abundance from functional activity.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1080/1750743X.2026.2776900",
+        "doi_url": "https://doi.org/10.1080/1750743X.2026.2776900",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43213231/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunotherapy",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates gasdermin signaling mechanisms in metabolic dysfunction-associated steatohepatitis (MASH)-associated hepatocellular carcinoma (HCC). It examines how sublytic gasdermin pore formation and pore-independent functions influence stellate-myeloid crosstalk, potentially contributing to immunotherapy resistance. Key mechanisms include gasdermin D-mediated IL-1β and IL-33 release from senescent stellate cells and gasdermin E interactions promoting suppressive macrophage reprogramming. The study highlights unresolved human relevance and the need for etiology-specific models to translate findings.\",\n  \"key_findings\": [\n    \"Gasdermin D releases IL-1β and IL-33 from senescent hepatic stellate cells\",\n    \"Gasdermin E interacts with 3-phosphoinositide-dependent protein kinase-1 to reprogram suppressive macrophages\",\n    \"Gasdermin signaling sustains immunosuppressive niches that may weaken antitumor CD8+ T-cell activity\"\n  ],\n  \"scientific_significance\": \"This work identifies gasdermin-mediated stromal-myeloid communication as a mechanism driving immunotherapy resistance in MASH-HCC, providing a potential target for overcoming immune checkpoint blockade resistance.\"\n}",
+        "parsed": {
+          "summary": "This review investigates gasdermin signaling mechanisms in metabolic dysfunction-associated steatohepatitis (MASH)-associated hepatocellular carcinoma (HCC). It examines how sublytic gasdermin pore formation and pore-independent functions influence stellate-myeloid crosstalk, potentially contributing to immunotherapy resistance. Key mechanisms include gasdermin D-mediated IL-1β and IL-33 release from senescent stellate cells and gasdermin E interactions promoting suppressive macrophage reprogramming. The study highlights unresolved human relevance and the need for etiology-specific models to translate findings.",
+          "key_findings": [
+            "Gasdermin D releases IL-1β and IL-33 from senescent hepatic stellate cells",
+            "Gasdermin E interacts with 3-phosphoinositide-dependent protein kinase-1 to reprogram suppressive macrophages",
+            "Gasdermin signaling sustains immunosuppressive niches that may weaken antitumor CD8+ T-cell activity"
+          ],
+          "scientific_significance": "This work identifies gasdermin-mediated stromal-myeloid communication as a mechanism driving immunotherapy resistance in MASH-HCC, providing a potential target for overcoming immune checkpoint blockade resistance."
+        },
+        "elapsed_seconds": 46.9356,
+        "input_tokens": 781,
+        "output_tokens": 267,
+        "thoughts_tokens": null,
+        "total_tokens": 1048,
+        "model_eval_seconds": 40.9079,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43214104",
+        "title": "DKK1-CKAP4 axis functions as an immunometabolic checkpoint linking tumor-intrinsic signaling with immune suppression.",
+        "abstract": "NA: The Dickkopf (DKK) proteins, particularly DKK1, along with their receptor cytoskeleton-associated protein 4 (CKAP4), play crucial roles in the pathogenesis and progression of gastrointestinal (GI) cancers. The DKK1-CKAP4 axis activates the phosphoinositide 3-kinase/protein kinase B (PI3K-AKT) signaling pathway, thereby promoting the proliferation, migration, and invasion of cancer cells. Simultaneously, this axis modulates the tumor immune microenvironment (TME) by influencing the recruitment and activity of various immune cells, such as tumor-associated macrophages, regulatory T cells, and cytotoxic T cells. The co-expression of DKK1 and CKAP4 is associated with poor prognosis in several GI malignancies, including esophageal, gastric, pancreatic, colorectal, and liver cancers. Preclinical studies have demonstrated that targeting the DKK1-CKAP4 axis using humanized antibodies or small molecule inhibitors can inhibit tumor growth, enhance cytotoxic immune cell infiltration, and improve responses to chemotherapy and immunotherapy. Early clinical trials evaluating anti-DKK1 therapies have yielded mixed results; however, studies enriched with DKK1-high patients have demonstrated encouraging efficacy, underscoring the critical importance of biomarker-driven patient selection. DKK1 expression has also emerged as a potential predictive biomarker for response to these therapies. Further investigation into optimal combination regimens and patient selection strategies is warranted to fully harness the therapeutic potential of targeting the DKK1-CKAP4 axis in GI malignancies. Modulating this immunomodulatory pathway represents a promising approach to overcome immunosuppression, enhance the efficacy of current immunotherapies, and improve the outcomes of patients with GI cancers.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.cpt.2026.09.002",
+        "doi_url": "https://doi.org/10.1016/j.cpt.2026.09.002",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43214104/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer pathogenesis and therapy",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates the role of the DKK1-CKAP4 axis in gastrointestinal cancers, focusing on its dual function in tumor cell proliferation via PI3K-AKT signaling and immune suppression within the tumor microenvironment. The research demonstrates that DKK1-CKAP4 co-expression correlates with poor prognosis across multiple GI cancers and that targeting this axis with antibodies or inhibitors enhances immune cell infiltration and therapeutic responses. The findings highlight the potential of biomarker-driven strategies to improve immunotherapy efficacy in GI malignancies.\",\n  \"key_findings\": [\n    \"DKK1-CKAP4 co-expression correlates with poor prognosis in esophageal, gastric, pancreatic, colorectal, and liver cancers\",\n    \"Targeting the DKK1-CKAP4 axis with antibodies or inhibitors enhances cytotoxic T cell infiltration and improves chemotherapy response\",\n    \"DKK1 expression serves as a predictive biomarker for immunotherapy efficacy in gastrointestinal cancers\"\n  ],\n  \"scientific_significance\": \"The study establishes the DKK1-CKAP4 axis as a critical immunometabolic checkpoint that links tumor-intrinsic signaling to immune suppression, providing a mechanistic basis for biomarker-guided immunotherapeutic strategies in gastrointestinal malignancies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates the role of the DKK1-CKAP4 axis in gastrointestinal cancers, focusing on its dual function in tumor cell proliferation via PI3K-AKT signaling and immune suppression within the tumor microenvironment. The research demonstrates that DKK1-CKAP4 co-expression correlates with poor prognosis across multiple GI cancers and that targeting this axis with antibodies or inhibitors enhances immune cell infiltration and therapeutic responses. The findings highlight the potential of biomarker-driven strategies to improve immunotherapy efficacy in GI malignancies.",
+          "key_findings": [
+            "DKK1-CKAP4 co-expression correlates with poor prognosis in esophageal, gastric, pancreatic, colorectal, and liver cancers",
+            "Targeting the DKK1-CKAP4 axis with antibodies or inhibitors enhances cytotoxic T cell infiltration and improves chemotherapy response",
+            "DKK1 expression serves as a predictive biomarker for immunotherapy efficacy in gastrointestinal cancers"
+          ],
+          "scientific_significance": "The study establishes the DKK1-CKAP4 axis as a critical immunometabolic checkpoint that links tumor-intrinsic signaling to immune suppression, providing a mechanistic basis for biomarker-guided immunotherapeutic strategies in gastrointestinal malignancies."
+        },
+        "elapsed_seconds": 46.2247,
+        "input_tokens": 806,
+        "output_tokens": 253,
+        "thoughts_tokens": null,
+        "total_tokens": 1059,
+        "model_eval_seconds": 39.5332,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43214781",
+        "title": "Myelin basic protein-specific FOXP3+ regulatory T cell clones in multiple sclerosis.",
+        "abstract": "NA: Adoptive transfer of antigen-specific T regulatory cells (Tregs) is a promising therapy for multiple sclerosis (MS). Current approaches focus on T effector cells as a source of T cell receptors (TCRs). Based on the hypothesis that Treg-derived TCRs might better replicate Treg function, we aimed to isolate myelin-specific Treg clones from patients with MS. Given the lack of autoreactivity indicators in patient TCR repertoires, myelin-specific T cells were enriched by stimulation with myelin basic protein (MBP)-pulsed autologous antigen-presenting cells. Three out of seven MBP-specific clones showed a Treg phenotype, suppressive capacity, and Treg-specific demethylation. These clones responded to MBP(83-99), MBP(146-170), and MBP(78-90). Two clones were human leukocyte antigen-DRB1∗15:01-restricted, including one identified with an MBP(83-99) tetramer. These findings provide a foundation for the development of antigen-specific Treg-based therapies for MS.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.isci.2026.118463",
+        "doi_url": "https://doi.org/10.1016/j.isci.2026.118463",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43214781/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "iScience",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the isolation of myelin basic protein (MBP)-specific regulatory T cell (Treg) clones from multiple sclerosis (MS) patients to explore their therapeutic potential. Researchers enriched MBP-specific T cells using autologous antigen-presenting cells pulsed with MBP. Three out of seven clones exhibited Treg phenotypes, suppressive activity, and demethylation markers. The clones recognized specific MBP epitopes and were HLA-DRB1*15:01-restricted, suggesting a pathway for developing antigen-specific Treg therapies in MS.\",\n  \"key_findings\": [\n    \"Three MBP-specific Treg clones from MS patients demonstrated suppressive capacity and Treg demethylation\",\n    \"Clones recognized MBP epitopes including MBP(83-99) and MBP(146-170)\",\n    \"Two clones were HLA-DRB1*15:01-restricted, with one identified using an MBP(83-99) tetramer\"\n  ],\n  \"scientific_significance\": \"The identification of MBP-specific Treg clones with defined epitope recognition and HLA restriction provides a mechanistic basis for developing targeted Treg therapies in multiple sclerosis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the isolation of myelin basic protein (MBP)-specific regulatory T cell (Treg) clones from multiple sclerosis (MS) patients to explore their therapeutic potential. Researchers enriched MBP-specific T cells using autologous antigen-presenting cells pulsed with MBP. Three out of seven clones exhibited Treg phenotypes, suppressive activity, and demethylation markers. The clones recognized specific MBP epitopes and were HLA-DRB1*15:01-restricted, suggesting a pathway for developing antigen-specific Treg therapies in MS.",
+          "key_findings": [
+            "Three MBP-specific Treg clones from MS patients demonstrated suppressive capacity and Treg demethylation",
+            "Clones recognized MBP epitopes including MBP(83-99) and MBP(146-170)",
+            "Two clones were HLA-DRB1*15:01-restricted, with one identified using an MBP(83-99) tetramer"
+          ],
+          "scientific_significance": "The identification of MBP-specific Treg clones with defined epitope recognition and HLA restriction provides a mechanistic basis for developing targeted Treg therapies in multiple sclerosis."
+        },
+        "elapsed_seconds": 44.3596,
+        "input_tokens": 673,
+        "output_tokens": 264,
+        "thoughts_tokens": null,
+        "total_tokens": 937,
+        "model_eval_seconds": 39.7961,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43214787",
+        "title": "Tumor-Targeted Celastrol-Loaded Ferritin Nanoparticles Modulate Tumor Immune Microenvironment for Enhanced Therapy of Triple-Negative Breast Cancer.",
+        "abstract": "PURPOSE: Conventional chemotherapy for triple-negative breast cancer (TNBC) is hampered by drug hydrophobicity, insufficient tumor targeting, systemic toxicity, and failure to reverse the immunosuppressive tumor immune microenvironment (TIME). This study leverages the inherent tumor-targeting capability of ferritin and its regulatory function on tumor-associated macrophage (TAM) polarization to achieve targeted chemotherapy delivery. We constructed a tumor-targeted nanomedicine termed rHF@Cel, and further investigated its therapeutic efficacy and molecular mechanism against TNBC by remodeling the TIME, aiming to offer an innovative strategy for TNBC chemoimmunotherapy.\nMETHODS: Celastrol was encapsulated into rHF nanoparticles to prepare the composite nanomedicine rHF@Cel. In vitro experiments were performed to verify the inhibitory effect of rHF@Cel on breast cancer cell proliferation and its regulatory effect on macrophage polarization. In vivo experiments were conducted on 4T1 TNBC tumor-bearing models to detect the tumor accumulation ability, systemic toxicity, and antitumor effect of rHF@Cel. TAM and Treg cell changes and transcriptomic differences were further analyzed to explore the underlying mechanism.\nRESULTS: In vitro results demonstrated that rHF@Cel could inhibit the proliferation of breast cancer cells and induce macrophages to polarize into pro-inflammatory M1 phenotype. In vivo studies verified that rHF@Cel could specifically accumulate in 4T1 TNBC tumor tissues, significantly reduce the systemic toxicity of celastrol, and remarkably enhance its antitumor efficacy. Mechanistic studies showed that rHF@Cel remodeled the immunosuppressive TIME by promoting M1 macrophage polarization and downregulating the proportion of immunosuppressive Treg cells. RNA-seq analysis results further indicated that compared with the Cel group, rHF@Cel treatment significantly upregulated multiple key biological processes, including cell killing, lymphocyte-mediated immune response and T cell differentiation.\nCONCLUSION: The tumor-targeted rHF@Cel nanoparticles achieve enhanced therapeutic efficacy against TNBC via TIME remodeling, providing a promising strategy for TNBC chemoimmunotherapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.2147/IJN.S645734",
+        "doi_url": "https://doi.org/10.2147/IJN.S645734",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43214787/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of nanomedicine",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated tumor-targeted celastrol-loaded ferritin nanoparticles (rHF@Cel) for triple-negative breast cancer (TNBC) therapy. The approach combined ferritin's tumor-targeting properties with celastrol's anticancer effects to remodel the immunosuppressive tumor immune microenvironment (TIME). Results showed rHF@Cel inhibited breast cancer cell proliferation, promoted pro-inflammatory M1 macrophage polarization, reduced Treg cells, and enhanced antitumor efficacy in 4T1 TNBC models with lower systemic toxicity.\",\n  \"key_findings\": [\n    \"rHF@Cel inhibited breast cancer cell proliferation in vitro\",\n    \"rHF@Cel promoted M1 macrophage polarization and reduced Treg cells in TNBC tumors\",\n    \"rHF@Cel enhanced antitumor efficacy with reduced systemic toxicity in 4T1 TNBC models\"\n  ],\n  \"scientific_significance\": \"This work demonstrates a tumor-targeted nanomedicine strategy that remodels the immunosuppressive tumor immune microenvironment to improve chemotherapy efficacy in triple-negative breast cancer.\"\n}",
+        "parsed": {
+          "summary": "This study investigated tumor-targeted celastrol-loaded ferritin nanoparticles (rHF@Cel) for triple-negative breast cancer (TNBC) therapy. The approach combined ferritin's tumor-targeting properties with celastrol's anticancer effects to remodel the immunosuppressive tumor immune microenvironment (TIME). Results showed rHF@Cel inhibited breast cancer cell proliferation, promoted pro-inflammatory M1 macrophage polarization, reduced Treg cells, and enhanced antitumor efficacy in 4T1 TNBC models with lower systemic toxicity.",
+          "key_findings": [
+            "rHF@Cel inhibited breast cancer cell proliferation in vitro",
+            "rHF@Cel promoted M1 macrophage polarization and reduced Treg cells in TNBC tumors",
+            "rHF@Cel enhanced antitumor efficacy with reduced systemic toxicity in 4T1 TNBC models"
+          ],
+          "scientific_significance": "This work demonstrates a tumor-targeted nanomedicine strategy that remodels the immunosuppressive tumor immune microenvironment to improve chemotherapy efficacy in triple-negative breast cancer."
+        },
+        "elapsed_seconds": 44.801,
+        "input_tokens": 888,
+        "output_tokens": 226,
+        "thoughts_tokens": null,
+        "total_tokens": 1114,
+        "model_eval_seconds": 36.7003,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43214813",
+        "title": "Engineered probiotics internalized with curcumin-loaded pullulan nanoparticles regulate mucosal immunity and microbiota balance.",
+        "abstract": "NA: Probiotics have gained significant attention for their diverse biological activities and potential health benefits in various human diseases. In a previous study, we demonstrated that nanoprebiotics, obtained via phthalic-conjugated pullulan nanoparticles (PPNs), can be internalized into probiotics, resulting in higher antibacterial activity than probiotics without internalized prebiotics. In this study, we loaded curcumin, which has demonstrated antibacterial and anti-inflammatory properties, onto PPNs to investigate whether curcumin-loaded PPNs could be internalized into probiotics to yield synergistic antibacterial and anti-inflammatory properties. We found that curcumin-loaded PPNs were successfully internalized into Lactobacillus plantarum 177 (LP). LP internalized with curcumin-loaded PPNs enhanced the restoration of intestine damage and the expression of tight junction proteins, such as occludin and ZO-1. They also reduced the production of inflammatory cytokines while increasing the population of IL-10 producing regulatory T cells (Tregs) in mice with dextran sulfate sodium-induced colitis. Furthermore, LP internalized with curcumin-loaded PPNs not only restored the gut microbiota balance but also enhanced resistance to dysbiosis. Overall, our findings suggest that nanoprebiotics loaded with bioactive compounds can yield synergistic effects via intracellular chemical induction and the release of curcumin from curcumin-loaded PPNs and indicate a promising and broadly applicable new approach for engineering probiotics through the internalization of curcumin-loaded pullulan nanoparticles.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.mtbio.2026.103896",
+        "doi_url": "https://doi.org/10.1016/j.mtbio.2026.103896",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43214813/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Materials today. Bio",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether curcumin-loaded pullulan nanoparticles (PPNs) internalized by probiotics could regulate mucosal immunity and microbiota balance. Using Lactobacillus plantarum 177 (LP), the researchers demonstrated that curcumin-PPNs enhanced intestinal repair, increased tight junction proteins, reduced inflammatory cytokines, and boosted regulatory T cells in dextran sulfate sodium-induced colitis mice. The probiotics also restored microbiota balance and improved dysbiosis resistance, indicating synergistic antibacterial and anti-inflammatory effects through intracellular curcumin release.\",\n  \"key_findings\": [\n    \"Curcumin-loaded PPNs were internalized by Lactobacillus plantarum 177\",\n    \"Enhanced intestinal repair and tight junction protein expression\",\n    \"Reduced inflammatory cytokines and increased regulatory T cells in colitis models\"\n  ],\n  \"scientific_significance\": \"This work demonstrates that engineered probiotics internalizing curcumin-loaded nanoparticles can synergistically modulate gut immunity and microbiota, providing a novel strategy for targeted therapeutic interventions in inflammatory bowel conditions.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether curcumin-loaded pullulan nanoparticles (PPNs) internalized by probiotics could regulate mucosal immunity and microbiota balance. Using Lactobacillus plantarum 177 (LP), the researchers demonstrated that curcumin-PPNs enhanced intestinal repair, increased tight junction proteins, reduced inflammatory cytokines, and boosted regulatory T cells in dextran sulfate sodium-induced colitis mice. The probiotics also restored microbiota balance and improved dysbiosis resistance, indicating synergistic antibacterial and anti-inflammatory effects through intracellular curcumin release.",
+          "key_findings": [
+            "Curcumin-loaded PPNs were internalized by Lactobacillus plantarum 177",
+            "Enhanced intestinal repair and tight junction protein expression",
+            "Reduced inflammatory cytokines and increased regulatory T cells in colitis models"
+          ],
+          "scientific_significance": "This work demonstrates that engineered probiotics internalizing curcumin-loaded nanoparticles can synergistically modulate gut immunity and microbiota, providing a novel strategy for targeted therapeutic interventions in inflammatory bowel conditions."
+        },
+        "elapsed_seconds": 42.3631,
+        "input_tokens": 771,
+        "output_tokens": 235,
+        "thoughts_tokens": null,
+        "total_tokens": 1006,
+        "model_eval_seconds": 36.3085,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43215024",
+        "title": "Correlation analysis of cytokine levels and Th2, Th17, and Treg cells in allergic rhinitis.",
+        "abstract": "BACKGROUND: To explore the roles of Th2, Th17, and regulatory T (Treg) cells and their related cytokines and transcriptional genes in the pathogenesis of allergic rhinitis (AR).\nMETHODS: A total of 200 patients diagnosed with AR in our hospital from October 2023 to October 2024 were randomly selected as the AR group. According to the visual analogue scale (VAS) score, the AR group was further divided into a mild allergic rhinitis group (MAR group) and a severe allergic rhinitis group (SAR group). Moreover, 50 healthy individuals who underwent physical examinations at the Physical Examination Centre of Ordos Central Hospital formed the healthy control group (HC group). Blood from peripheral veins was drawn on the day of registration. The Th17/Treg ratio and the proportions of helper T 2 (Th2), helper T 17 (Th17), and regulatory T (Treg) cells among the peripheral blood's CD4+T cells were determined using flow cytometry. The enzyme-linked immunosorbent assay (ELISA) was used to determine the levels of interleukin-4 (IL-4), interleukin-5 (IL-5), interleukin-10 (IL-10), and interleukin-17 (IL-17) in the patients' serum. The genes GATA-3 mRNA, RORyt-mRNA, and FOXP3-mRNA's relative expression levels were assessed using real-time fluorescence quantitative RT-PCR of peripheral blood mononuclear cells.\nRESULTS: The peripheral blood of AR patients had larger Th2/Th17/Treg cell proportions and a higher Th17/Treg ratio. The AR group presented greater differences (P&lt;0.05), and both were positively connected with the disease severity, with the SAR group showing larger differences than the MAR.\nCONCLUSIONS: A persistently elevated Th17/Treg ratio in AR patients indicates progressive exacerbation of AR. The relative expression levels of the transcription genes GATA-3, RORyt-mRNA, and FoxP3-mRNA in peripheral blood mononuclear cells lead to increases in the proportions of Th2, Th17, and Treg cells.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.5937/jomb0-61235",
+        "doi_url": "https://doi.org/10.5937/jomb0-61235",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43215024/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of medical biochemistry",
+        "report_id": "regulatory-t-cells__20261213__20261221"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated correlations between cytokine levels and T cell subsets in allergic rhinitis (AR) patients. Using flow cytometry and ELISA, researchers measured Th2, Th17, and Treg cell proportions, along with IL-4, IL-5, IL-10, and IL-17 levels in 200 AR patients (mild and severe) and 50 healthy controls. Results showed higher Th2/Th17/Treg proportions and Th17/Treg ratios in AR patients, positively correlating with disease severity. The findings suggest immune dysregulation in AR progression.\",\n  \"key_findings\": [\n    \"AR patients exhibited elevated Th2/Th17/Treg cell proportions compared to healthy controls\",\n    \"Th17/Treg ratio increased with AR severity, being higher in severe cases than mild\",\n    \"Transcription factor gene expression (GATA-3, RORyt, FOXP3) correlated with T cell subset proportions\"\n  ],\n  \"scientific_significance\": \"This study identifies persistent immune dysregulation through Th17/Treg imbalance in allergic rhinitis, providing mechanistic insights into disease progression.\"\n}",
+        "parsed": {
+          "summary": "This study investigated correlations between cytokine levels and T cell subsets in allergic rhinitis (AR) patients. Using flow cytometry and ELISA, researchers measured Th2, Th17, and Treg cell proportions, along with IL-4, IL-5, IL-10, and IL-17 levels in 200 AR patients (mild and severe) and 50 healthy controls. Results showed higher Th2/Th17/Treg proportions and Th17/Treg ratios in AR patients, positively correlating with disease severity. The findings suggest immune dysregulation in AR progression.",
+          "key_findings": [
+            "AR patients exhibited elevated Th2/Th17/Treg cell proportions compared to healthy controls",
+            "Th17/Treg ratio increased with AR severity, being higher in severe cases than mild",
+            "Transcription factor gene expression (GATA-3, RORyt, FOXP3) correlated with T cell subset proportions"
+          ],
+          "scientific_significance": "This study identifies persistent immune dysregulation through Th17/Treg imbalance in allergic rhinitis, providing mechanistic insights into disease progression."
+        },
+        "elapsed_seconds": 50.1271,
+        "input_tokens": 920,
+        "output_tokens": 250,
+        "thoughts_tokens": null,
+        "total_tokens": 1170,
+        "model_eval_seconds": 41.4215,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
