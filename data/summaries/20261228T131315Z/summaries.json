@@ -1,0 +1,981 @@
+{
+  "schema_version": 1,
+  "run_id": "20261228T131315Z",
+  "generated_at_utc": "2026-12-28 13:28:12 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 50,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43154144",
+        "title": "Aquaporin 1 is a mechano-osmotic sensor controlling joint macrophage specification.",
+        "abstract": "NA: Tissue-resident macrophages are immune cells specifically adapted to their tissue of residence. However, little is known about how these cells adapt to mechanically active tissues and contribute to mechano-inflammatory pathologies. Here, we identified a subset of embryonically derived macrophages marked by a high expression of aquaporin 1 (AQP1). These AQP1-positive macrophages (APMs) localized to mechanically strained areas of the joint, and their maintenance depended on a healthy mechanical load. The cytosolic phospholipase A2 (cPLA2) mechano-osmotic sensing pathway directed migration of APMs out of the meniscus micro-niche into the synovial lining that protects the joint. Mechanical stimulation was required for the APM specification into synovial lining macrophages in a process mediated by AQP1 and the transcription factor KLF4. Macrophage AQP1 deficiency exacerbated the progression of inflammatory arthritis in vivo. This study identifies AQP1 as a key mechano-osmotic sensor controlling joint macrophage maintenance and specification in physiology and pathology.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.11.008",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.11.008",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43154144/",
+        "journal_id": "immunity",
+        "journal_name": "Immunity",
+        "report_id": "immunity__20261130__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how mechanically active tissues regulate tissue-resident macro: The research identified aquaporin 1 (AQP1)-positive macrophages (APMs) in joints that localize to mechanically strained areas and depend on mechanical load for maintenance. AQP1 and KLF4 mediate migration from the meniscus into synovial lining macrophages via the cPLA2 mechano-osmotic pathway. AQP1 deficiency worsened inflammatory arthritis, indicating AQP1's role in joint macrophage specification under mechanical stress.\",\n  \"key_findings\": [\n    \"AQP1-positive macrophages localize to mechanically strained joint regions and require mechanical load for maintenance\",\n    \"AQP1 and KLF4 mediate migration of macrophages from meniscus to synovial lining via cPLA2 mechano-osmotic signaling\",\n    \"AQP1 deficiency exacerbates inflammatory arthritis progression in vivo\"\n  ],\n  \"scientific_significance\": \"This work establishes aquaporin 1 as a critical mechano-osmotic sensor governing joint macrophage specification and maintenance, providing mechanistic insights into how mechanical forces influence immune cell adaptation in mechanically active tissues.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how mechanically active tissues regulate tissue-resident macro: The research identified aquaporin 1 (AQP1)-positive macrophages (APMs) in joints that localize to mechanically strained areas and depend on mechanical load for maintenance. AQP1 and KLF4 mediate migration from the meniscus into synovial lining macrophages via the cPLA2 mechano-osmotic pathway. AQP1 deficiency worsened inflammatory arthritis, indicating AQP1's role in joint macrophage specification under mechanical stress.",
+          "key_findings": [
+            "AQP1-positive macrophages localize to mechanically strained joint regions and require mechanical load for maintenance",
+            "AQP1 and KLF4 mediate migration of macrophages from meniscus to synovial lining via cPLA2 mechano-osmotic signaling",
+            "AQP1 deficiency exacerbates inflammatory arthritis progression in vivo"
+          ],
+          "scientific_significance": "This work establishes aquaporin 1 as a critical mechano-osmotic sensor governing joint macrophage specification and maintenance, providing mechanistic insights into how mechanical forces influence immune cell adaptation in mechanically active tissues."
+        },
+        "elapsed_seconds": 43.5709,
+        "input_tokens": 669,
+        "output_tokens": 251,
+        "thoughts_tokens": null,
+        "total_tokens": 920,
+        "model_eval_seconds": 24.4298,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43154145",
+        "title": "CD8+ T cells co-opt interference with nociception to drive dysfunction with tumor progression.",
+        "abstract": "NA: The tumor microenvironment (TME) evolves dynamically with tumor progression, necessitating longitudinal analyses to capture these changes and inform therapeutic strategies. Here, we employed time-resolved single-cell transcriptomics to characterize the evolving melanoma immune landscape. We observed changes in the abundance, gene expression, and pathway activity of tumor-infiltrating immune cells. In CD8+ T cells, acquisition of dysfunction correlated with increased expression of Penk, encoding the endogenous opioid precursor proenkephalin. Genetic perturbation of Penk in CD8+ T cells, as well as pharmacological antagonism of opioid signaling, improved tumor antigen-specific CD8+ T cell effector function and immunotherapy response in preclinical models. In patients receiving immunotherapy, opioid use correlated with significantly lower progression-free survival across multiple tumor types. We thus uncover that chronically stimulated CD8+ T cells temper their function by co-opting a pathway used by the nervous system to dampen pain sensing, highlighting implications for opioid-based pain management in patients receiving immunotherapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.11.003",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.11.003",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43154145/",
+        "journal_id": "immunity",
+        "journal_name": "Immunity",
+        "report_id": "immunity__20261130__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how CD8+ T cell function changes during melanoma progression using time-resolved single-cell transcriptomics. It found that dysfunctional CD8+ T cells acquire increased proenkephalin expression, which inhibits antitumor immunity. Genetic or pharmacological disruption of this opioid pathway restored CD8+ T cell efficacy and improved immunotherapy outcomes in preclinical models. Opioid use in patients also correlated with reduced progression-free survival, suggesting a link between opioid signaling and immunotherapy response.\",\n  \"key_findings\": [\n    \"Dysfunctional CD8+ T cells in melanoma show elevated proen:enkephalin expression\",\n    \"Genetic or pharmacological inhibition of opioid signaling enhances CD8+ T cell antitumor function\",\n    \"Opioid use in patients correlates with poorer immunotherapy outcomes\"\n  ],\n  \"scientific_significance\": \"The study reveals a mechanism by which chronically activated CD8+ T cells suppress antitumor immunity through endogenous opioid pathways, providing a basis for targeting opioid signaling to improve immunotherapy efficacy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how CD8+ T cell function changes during melanoma progression using time-resolved single-cell transcriptomics. It found that dysfunctional CD8+ T cells acquire increased proenkephalin expression, which inhibits antitumor immunity. Genetic or pharmacological disruption of this opioid pathway restored CD8+ T cell efficacy and improved immunotherapy outcomes in preclinical models. Opioid use in patients also correlated with reduced progression-free survival, suggesting a link between opioid signaling and immunotherapy response.",
+          "key_findings": [
+            "Dysfunctional CD8+ T cells in melanoma show elevated proen:enkephalin expression",
+            "Genetic or pharmacological inhibition of opioid signaling enhances CD8+ T cell antitumor function",
+            "Opioid use in patients correlates with poorer immunotherapy outcomes"
+          ],
+          "scientific_significance": "The study reveals a mechanism by which chronically activated CD8+ T cells suppress antitumor immunity through endogenous opioid pathways, providing a basis for targeting opioid signaling to improve immunotherapy efficacy."
+        },
+        "elapsed_seconds": 27.928,
+        "input_tokens": 648,
+        "output_tokens": 225,
+        "thoughts_tokens": null,
+        "total_tokens": 873,
+        "model_eval_seconds": 21.5036,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43233976",
+        "title": "Synapse-seq reveals cytotoxic CD4+ T cell suppression of human antibody responses.",
+        "abstract": "NA: Deciphering the molecular dialogue between cells is central to understanding how immune responses are orchestrated. Here, we developed Synapse-seq, an image-enabled cell interaction sorting and transcriptomic profiling approach, to characterize CD4+ T-B cell interactions in human spleen organoids. We identified B cells interacting with follicular helper T cells and FOXP3+ regulatory T cells (Tregs). The latter expressed high levels of perforin and granzymes A and B. Both CD3+ and CD4+ T cell-specific knockouts of cytotoxic genes robustly increased antibody responses against both nuclear autoantigens and viral antigens. Consistent with these findings, a cytotoxic-enriched CD4+ Treg population constituted a significantly greater proportion of T cells in patients with systemic lupus erythematosus (SLE) than in healthy controls. Our findings support cytotoxicity as a dominant way CD4+ T cells regulate B cells and antibody responses. More broadly, we suggest Synapse-seq as a generalizable method to characterize cell interactions without requiring cell engineering.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.cell.2026.11.035",
+        "doi_url": "https://doi.org/10.1016/j.cell.2026.11.035",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43233976/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cell",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study used Synapse-seq, an image-enabled method for profiling cell interactions, to investigate CD4+ T-B cell communication in human spleen organoids. It identified follicular helper T cells and FOXP3+ regulatory T cells (Tregs) interacting with B cells. Tregs expressed perforin and granzymes A/B, indicating cytotoxic potential. Knockout of cytotoxic genes in CD4+ T cells enhanced antibody responses to autoantigens and viruses. SLE patients showed higher proportions of cytotoxic Tregs compared to healthy controls, suggesting cytotoxic CD4+ T cells suppress antibody production.\",\n  \"key_findings\": [\n    \"Synapse-se: A method enabling image-guided cell interaction profiling without cell engineering\",\n    \"Cytotoxic Tregs expressed perforin and granzymes A/B, indicating cytotoxic potential\",\n    \"CD4+ T cell cytotoxic gene knockouts increased antibody responses to autoantigens and viral antigens\"\n  ],\n  \"scientific_significance\": \"This work demonstrates cytotoxic CD4+ T cells as a primary regulator of B cell-mediated antibody responses, providing a mechanistic basis for immune suppression in autoimmune conditions.\"\n}",
+        "parsed": {
+          "summary": "This study used Synapse-seq, an image-enabled method for profiling cell interactions, to investigate CD4+ T-B cell communication in human spleen organoids. It identified follicular helper T cells and FOXP3+ regulatory T cells (Tregs) interacting with B cells. Tregs expressed perforin and granzymes A/B, indicating cytotoxic potential. Knockout of cytotoxic genes in CD4+ T cells enhanced antibody responses to autoantigens and viruses. SLE patients showed higher proportions of cytotoxic Tregs compared to healthy controls, suggesting cytotoxic CD4+ T cells suppress antibody production.",
+          "key_findings": [
+            "Synapse-se: A method enabling image-guided cell interaction profiling without cell engineering",
+            "Cytotoxic Tregs expressed perforin and granzymes A/B, indicating cytotoxic potential",
+            "CD4+ T cell cytotoxic gene knockouts increased antibody responses to autoantigens and viral antigens"
+          ],
+          "scientific_significance": "This work demonstrates cytotoxic CD4+ T cells as a primary regulator of B cell-mediated antibody responses, providing a mechanistic basis for immune suppression in autoimmune conditions."
+        },
+        "elapsed_seconds": 30.8548,
+        "input_tokens": 656,
+        "output_tokens": 248,
+        "thoughts_tokens": null,
+        "total_tokens": 904,
+        "model_eval_seconds": 24.1664,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43154121",
+        "title": "Advancing immunology from discovery to health across Asia-Oceania: Joint meeting of FIMSA and ASI in Brisbane.",
+        "abstract": "NA: Twenty years after Gardasil, the lesson is larger than one vaccine. Immunology can change the natural history of human disease when fundamental discovery, technology, clinical medicine, public health, and scientific communities are connected. Asia-Oceania has already provided discoveries that have helped build modern immunology. Its growing scientific and translational capacity positions it to shape many of those that define immunology's future. For the Federation of Immunological Societies of Asia-Oceania (FIMSA), the opportunity is to connect these two strengths: a remarkable scientific inheritance and an even larger scientific possibility.",
+        "publication_types": [
+          "Conference Proceedings"
+        ],
+        "doi": "10.1016/j.immuni.2026.11.010",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.11.010",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43154121/",
+        "journal_id": "immunity",
+        "journal_name": "Immunity",
+        "report_id": "immunity__20261130__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examines the potential for Asia-Oceania to advance immunology through collaborative efforts between scientific communities and translational research. The authors highlight the region's historical contributions to immunology and its growing capacity to drive future discoveries. The meeting between FIMSA and ASI aims to bridge fundamental research with clinical applications, emphasizing interconnectedness across discovery, technology, medicine, and public health to shape immunology's trajectory.\",\n  \"key_findings\": [\n    \"Asia-Oceania has historically contributed key immunological discoveries\",\n    \"The region possesses expanding scientific and translational research capabilities\",\n    \"Collaborative frameworks like FIM:SA-ASI meetings can integrate discovery with clinical applications\"\n  ],\n  \"scientific_significance\": \"This work underscores Asia-Oceania's role in advancing immunology by linking historical contributions with emerging translational capacities through strategic collaboration.\"\n}",
+        "parsed": {
+          "summary": "This study examines the potential for Asia-Oceania to advance immunology through collaborative efforts between scientific communities and translational research. The authors highlight the region's historical contributions to immunology and its growing capacity to drive future discoveries. The meeting between FIMSA and ASI aims to bridge fundamental research with clinical applications, emphasizing interconnectedness across discovery, technology, medicine, and public health to shape immunology's trajectory.",
+          "key_findings": [
+            "Asia-Oceania has historically contributed key immunological discoveries",
+            "The region possesses expanding scientific and translational research capabilities",
+            "Collaborative frameworks like FIM:SA-ASI meetings can integrate discovery with clinical applications"
+          ],
+          "scientific_significance": "This work underscores Asia-Oceania's role in advancing immunology by linking historical contributions with emerging translational capacities through strategic collaboration."
+        },
+        "elapsed_seconds": 20.9391,
+        "input_tokens": 564,
+        "output_tokens": 181,
+        "thoughts_tokens": null,
+        "total_tokens": 745,
+        "model_eval_seconds": 16.702,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43219932",
+        "title": "Short-chain fatty acids as precision immunometabolic modulators: Engineering the microbiome for next-generation atherosclerosis therapy.",
+        "abstract": "NA: Atherosclerosis is a chronic, low-grade inflammatory process that drives most cardiovascular diseases, beginning with endothelial injury, lipid retention and immune cell infiltration and progressing to plaque formation and rupture. Although current anti-inflammatory therapies, including statins, IL-1β inhibitors and colchicine, have demonstrated cardiovascular benefit, with IL-1β inhibition validating inflammation as a causal target and colchicine exemplifying the potential of repurposed drugs, these approaches remain non-specific and carry systemic side effects. Consequently, there is growing interest in identifying safer and more targeted therapeutic strategies to control vascular inflammation and slow disease progression. This review examines the therapeutic potential of SCFAs in atherosclerosis, focusing on their anti-inflammatory mechanisms, emerging microbiome-engineering strategies and opportunities for precision cardiovascular medicine. A comprehensive literature review was conducted using peer-reviewed articles retrieved from different scientific databases, including Google Scholar, PubMed, Scopus and Web of Science. SCFAs exert broad immunomodulatory and vasculoprotective effects, supporting their therapeutic potential through inhibition of the NLRP3 inflammasome, suppression of NF-κB signaling, promotion of regulatory T-cell differentiation, enhancement of endothelial barrier integrity and stabilization of atherosclerotic plaques. Preclinical studies consistently demonstrate reduced vascular inflammation and attenuation of plaque progression following SCFA-mediated interventions. Emerging biotechnological approaches, including engineered probiotic platforms and gene-editing technologies, enable targeted enhancement of SCFA production and therapeutic efficacy. Furthermore, AI and machine learning tools facilitate the integration of microbiome, metabolomic and clinical datasets to identify responsive patient populations and support the development of personalized synbiotic interventions. SCFAs represent a promising class of microbiome-derived therapeutics that can target key inflammatory pathways involved in atherosclerosis. Combined with advances in microbial engineering and AI-guided precision medicine, SCFA-based interventions may offer a safer and more targeted alternative to conventional systemic anti-inflammatory therapies, supporting their development as next-generation strategies for cardiovascular disease prevention and treatment.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.36721/PJPS/2026.40.15921.1",
+        "doi_url": "https://doi.org/10.36721/PJPS/2026.40.15921.1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43219932/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Pakistan journal of pharmaceutical sciences",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review investigates short-chain fatty acids (SCFAs) as precision immunometabolic modulators for atherosclerosis therapy. It evaluates SCFAs' anti-inflammatory mechanisms, microbiome-engineering strategies, and their potential to target vascular inflammation with reduced systemic side effects. Preclinical evidence supports SCFAs' efficacy in inhibiting NLRP3 inflammasomes, suppressing NF-κB, and stabilizing plaques. Emerging approaches like engineered probiotics and AI-driven patient stratification show promise for precision cardiovascular interventions.\",\n  \"key_findings\": [\n    \"SCFAs inhibit NLRP3 inflammasome activation and suppress NF-κB signaling pathways\",\n    \"Engineered probiotics and gene-editing technologies enhance SCFA production for targeted anti-atherosclerotic effects\",\n    \"AI tools integrate microbiome and metabolomic data to identify responsive patient populations for personalized synbiotic therapies\"\n  ],\n  \"scientific_significance\": \"This review establishes SCFAs as a foundation for microbiome-targeted, precision immunometabolic therapies to address atherosclerosis with reduced systemic inflammation and improved safety profiles.\"\n}",
+        "parsed": {
+          "summary": "This review investigates short-chain fatty acids (SCFAs) as precision immunometabolic modulators for atherosclerosis therapy. It evaluates SCFAs' anti-inflammatory mechanisms, microbiome-engineering strategies, and their potential to target vascular inflammation with reduced systemic side effects. Preclinical evidence supports SCFAs' efficacy in inhibiting NLRP3 inflammasomes, suppressing NF-κB, and stabilizing plaques. Emerging approaches like engineered probiotics and AI-driven patient stratification show promise for precision cardiovascular interventions.",
+          "key_findings": [
+            "SCFAs inhibit NLRP3 inflammasome activation and suppress NF-κB signaling pathways",
+            "Engineered probiotics and gene-editing technologies enhance SCFA production for targeted anti-atherosclerotic effects",
+            "AI tools integrate microbiome and metabolomic data to identify responsive patient populations for personalized synbiotic therapies"
+          ],
+          "scientific_significance": "This review establishes SCFAs as a foundation for microbiome-targeted, precision immunometabolic therapies to address atherosclerosis with reduced systemic inflammation and improved safety profiles."
+        },
+        "elapsed_seconds": 35.3241,
+        "input_tokens": 853,
+        "output_tokens": 237,
+        "thoughts_tokens": null,
+        "total_tokens": 1090,
+        "model_eval_seconds": 23.4271,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43192551",
+        "title": "Diabetes-associated gut dysbiosis impairs alveolar macrophage defense against influenza through LPS-TLR4 signaling.",
+        "abstract": "NA: Individuals with diabetes experience more severe respiratory infections. Although classically associated with hyperglycemia, diabetes elicits a broad range of metabolic, immune, and microbial shifts. Here, we investigated the mechanisms influencing susceptibility to influenza A virus (IAV) infection. Multiple murine diabetes models showed increased lung pathology, reduced alveolar macrophage (AM) abundance, and impaired antiviral defense. AM depletion and transfer experiments validated that AMs from diabetic mice worsened influenza infection. These AMs displayed mitochondrial metabolic dysfunction, impaired phagocytosis, and increased cell death. Microbiota transfer from diabetic mice impaired AM function and increased IAV susceptibility. Mechanistically, diabetes-associated gut microbiota increased intestinal and systemic LPS exposure, leading to TLR4-dependent AM dysfunction. Colonic biopsies from individuals with diabetes held increased abundances of Gram-negative bacteria. Microbiota transplantation from diabetic individuals into germ-free mice induced TLR4-dependent AM dysfunction and increased IAV susceptibility. Together, these findings highlight a gut microbiota-lung immune axis that exacerbates respiratory infection in diabetes.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.immuni.2026.11.014",
+        "doi_url": "https://doi.org/10.1016/j.immuni.2026.11.014",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43192551/",
+        "journal_id": "immunity",
+        "journal_name": "Immunity",
+        "report_id": "immunity__20261130__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how diabetes-associated gut dysbiosis contributes to impaired alveolar macro: The research used murine diabetes models, AM depletion/transfer experiments, and microbiota transfers to demonstrate that diabetes increases gut Gram-negative bacteria, elevating systemic LPS. This triggers TLR4 signaling in alveolar macrophages, reducing their antiviral defense and increasing influenza susceptibility. The findings reveal a gut-lung axis where microbiota shifts worsen respiratory infections in diabetes.\",\n  \"key_findings\": [\n    \"Diabetic mice exhibited reduced alveolar macrophage abundance and impaired antiviral defense against influenza\",\n    \"Microbiota transfer from diabetic mice worsened influenza susceptibility in alveolar macrophages\",\n    \"Diabetes increased gut Gram-negative bacteria, elevating LPS that activated TLR4 signaling in alveolar macrophages\"\n  ],\n  \"scientific_significance\": \"This work identifies a gut microbiota-driven mechanism linking diabetes to heightened influenza susceptibility via TLR4-mediated alveolar macrophage dysfunction, advancing understanding of diabetes-related immune vulnerabilities.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how diabetes-associated gut dysbiosis contributes to impaired alveolar macro: The research used murine diabetes models, AM depletion/transfer experiments, and microbiota transfers to demonstrate that diabetes increases gut Gram-negative bacteria, elevating systemic LPS. This triggers TLR4 signaling in alveolar macrophages, reducing their antiviral defense and increasing influenza susceptibility. The findings reveal a gut-lung axis where microbiota shifts worsen respiratory infections in diabetes.",
+          "key_findings": [
+            "Diabetic mice exhibited reduced alveolar macrophage abundance and impaired antiviral defense against influenza",
+            "Microbiota transfer from diabetic mice worsened influenza susceptibility in alveolar macrophages",
+            "Diabetes increased gut Gram-negative bacteria, elevating LPS that activated TLR4 signaling in alveolar macrophages"
+          ],
+          "scientific_significance": "This work identifies a gut microbiota-driven mechanism linking diabetes to heightened influenza susceptibility via TLR4-mediated alveolar macrophage dysfunction, advancing understanding of diabetes-related immune vulnerabilities."
+        },
+        "elapsed_seconds": 28.9706,
+        "input_tokens": 668,
+        "output_tokens": 228,
+        "thoughts_tokens": null,
+        "total_tokens": 896,
+        "model_eval_seconds": 21.8597,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43219941",
+        "title": "A machine learning-based senescence scoring system reveals immunosuppressive tumor microenvironment remodeling and predicts prognosis in head and neck squamous cell carcinoma.",
+        "abstract": "BACKGROUND: Head and neck squamous cell carcinoma (HNSCC) exhibits pronounced molecular heterogeneity and limited durable response to immune checkpoint blockade (ICB). Cellular senescence is an emerging modulator of the tumor microenvironment, yet a validated senescence-based prognostic system for HNSCC remains lacking.\nOBJECTIVES: To develop and validate a senescence-based scoring system (SceScore) for predicting prognosis, characterizing immune microenvironment features and guiding therapeutic decision-making in HNSCC.\nMETHODS: Seven senescence- and metabolism-related gene sets were evaluated across 30 TCGA pan-cancer cohorts. Differentially expressed senescence genes in HNSCC were integrated using 101 machine learning algorithm combinations under a leave-one-out cross-validation (LOOCV) framework to construct SceScore. Prognostic performance was validated in three independent GEO cohorts (GSE42743, GSE65858, GSE41613). Associations with immune infiltration, drug sensitivity and tumor mutational burden (TMB) were systematically assessed. Single-cell and spatial transcriptomic datasets were analyzed to validate cellular origins and the spatial distribution of SceScore.\nRESULTS: Senescence features showed the strongest pan-cancer association with survival and immune phenotypes. An eight-gene SceScore independently predicted overall survival across all HNSCC cohorts. High SceScore correlated with advanced stage, elevated TMB and an immunosuppressive microenvironment enriched for M0 macrophages and regulatory T cells, with upregulated PD-1/PD-L1, CTLA-4 and IDO1 expression. High-SceScore tumors exhibited reduced sensitivity to platinum-based chemotherapy but greater sensitivity to EGFR inhibitors. Single-cell analysis identified SPP1+ tumor-associated macrophages as the primary drivers of high SceScore and spatial transcriptomics confirmed their preferential enrichment at the tumor-stroma invasive front.\nCONCLUSION: SceScore is a robust, independently validated prognostic tool that captures senescence-driven immunosuppression in HNSCC, offering a clinically actionable framework for risk stratification and therapeutic decision-making, including guidance for ICB and targeted therapy selection.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.36721/PJPS/2026.40.16635.1",
+        "doi_url": "https://doi.org/10.36721/PJPS/2026.40.16635.1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43219941/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Pakistan journal of pharmaceutical sciences",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed and validated an eight-gene machine learning-based senescence scoring system (SceScore) for head and neck squamous cell carcinoma (HNSCC). The system predicted overall survival, correlated with advanced stage, elevated tumor mutational burden, and an immunosuppressive microenvironment rich in M0 macrophages and regulatory T cells. High SceScore also indicated reduced platinum sensitivity but increased EGFR inhibitor responsiveness, providing a framework for prognostic stratification and immunotherapy guidance.\",\n  \"key_findings\": [\n    \"SceScore independently predicted overall survival across HNSCC cohorts\",\n    \"High SceScore correlated with advanced stage, elevated tumor mutational burden, and immunosuppressive microenvironment features\",\n    \"High SceScore tumors showed reduced platinum sensitivity but enhanced EGFR inhibitor sensitivity\"\n  ],\n  \"scientific_significance\": \"This study establishes a senescence-based scoring system that quantifies immunosuppressive tumor microenvironment remodeling in HNSCC, offering a clinically actionable tool for prognostic stratification and therapeutic decision-making through immune checkpoint blockade and targeted therapy selection.\"\n}",
+        "parsed": {
+          "summary": "This study developed and validated an eight-gene machine learning-based senescence scoring system (SceScore) for head and neck squamous cell carcinoma (HNSCC). The system predicted overall survival, correlated with advanced stage, elevated tumor mutational burden, and an immunosuppressive microenvironment rich in M0 macrophages and regulatory T cells. High SceScore also indicated reduced platinum sensitivity but increased EGFR inhibitor responsiveness, providing a framework for prognostic stratification and immunotherapy guidance.",
+          "key_findings": [
+            "SceScore independently predicted overall survival across HNSCC cohorts",
+            "High SceScore correlated with advanced stage, elevated tumor mutational burden, and immunosuppressive microenvironment features",
+            "High SceScore tumors showed reduced platinum sensitivity but enhanced EGFR inhibitor sensitivity"
+          ],
+          "scientific_significance": "This study establishes a senescence-based scoring system that quantifies immunosuppressive tumor microenvironment remodeling in HNSCC, offering a clinically actionable tool for prognostic stratification and therapeutic decision-making through immune checkpoint blockade and targeted therapy selection."
+        },
+        "elapsed_seconds": 37.6172,
+        "input_tokens": 908,
+        "output_tokens": 235,
+        "thoughts_tokens": null,
+        "total_tokens": 1143,
+        "model_eval_seconds": 24.1494,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43220735",
+        "title": "Innate Cytokines IL-1β/IL-18 as a Link between Inflammation and Synovial Peripheral T Helper Cell Expansion in Still`s Disease.",
+        "abstract": "OBJECTIVES: Still's disease (SD) is an inflammatory disease driven by innate immune activation, yet many patients develop chronic arthritis, for which a contribution of adaptive immune responses, particularly CD4+ T helper cells, has been proposed. How innate inflammation in SD shapes pathogenic T cell responses remains poorly understood.\nMETHODS: We combined single-cell RNA sequencing, flow cytometry, and in vitro polarization and functional assays to characterize the synovial fluid CD4+ T cell landscape in children with SD (n=8) and compared it with antinuclear-antibody positive oligo-/polyarticular juvenile idiopathic arthritis (o/p-JIA) (n=22), representing prototypical autoimmune forms of JIA.\nRESULTS: Synovial fluid CD4+ T cells in both diseases share core gene expression programs characterized by clonally expanded peripheral T helper (Tph) cells, which were more frequent in SD than o/p-JIA (33.6% vs. 10.0%, p<0.05), but differed in their transcriptional and functional modules. Whereas o/p-JIA was characterized by Tph cells with stem-like signatures and strong B cell helper capacity, SD showed expansion of overlapping Tph/Treg states (10.1% vs. 1.9%, p<0.05) and effector/inflammatory Tph programs, including enrichment of Granzyme A+HLA-DR+ cells (29.0% vs.13.3%, p<0.001). In vitro, the SD-associated cytokines IL-1β and IL-18 enhanced Tph-associated features and effector transcriptional programs partially resembling those observed in SD Tph cells in vivo.\nCONCLUSION: These findings identify effector-skewed Tph cells as a dominant CD4+ T cell population in SD joints and provide a mechanistic framework linking the targetable innate cytokines IL-1β and IL-18 to pathogenic T cell responses in chronic inflammatory arthritis.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/art.70420",
+        "doi_url": "https://doi.org/10.1002/art.70420",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43220735/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Arthritis & rheumatology (Hoboken, N.J.)",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how innate inflammation in Still's disease (SD) influences synovial CD4+ T cell responses. Using single-cell RNA sequencing and functional assays, researchers compared synovial fluid T cells in SD (n=8) and oligo-/polyarticular JIA (o/p-JIA) (n=22). Results showed SD features expanded effector-skewed peripheral T helper (Tph) cells with higher Granzyme A+HLA-DR+ populations and IL-1β/IL-18-driven Tph activation compared to o/p-JIA. These findings link innate cytokines to pathogenic T cell expansion in chronic arthritis.\",\n  \"key_findings\": [\n    \"SD synovial fluid CD4+ T cells exhibit higher frequencies of effector-skewed peripheral T helper (Tph) cells (33.6% vs. 10.0% in o/p-JIA)\",\n    \"SD Tph cells show significant enrichment of Granzyme A+HLA-DR+ cells (29.0% vs. 13.3% in o/p-JIA)\",\n    \"IL-1β and IL-18 cytokines enhance Tph effector programs in vitro, mirroring in vivo SD Tph characteristics\"\n  ],\n  \"scientific_significance\": \"The study establishes a mechanistic link between innate cytokines IL-1β/IL-18 and pathogenic T cell expansion in chronic inflammatory arthritis, providing a targetable pathway for therapeutic intervention.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how innate inflammation in Still's disease (SD) influences synovial CD4+ T cell responses. Using single-cell RNA sequencing and functional assays, researchers compared synovial fluid T cells in SD (n=8) and oligo-/polyarticular JIA (o/p-JIA) (n=22). Results showed SD features expanded effector-skewed peripheral T helper (Tph) cells with higher Granzyme A+HLA-DR+ populations and IL-1β/IL-18-driven Tph activation compared to o/p-JIA. These findings link innate cytokines to pathogenic T cell expansion in chronic arthritis.",
+          "key_findings": [
+            "SD synovial fluid CD4+ T cells exhibit higher frequencies of effector-skewed peripheral T helper (Tph) cells (33.6% vs. 10.0% in o/p-JIA)",
+            "SD Tph cells show significant enrichment of Granzyme A+HLA-DR+ cells (29.0% vs. 13.3% in o/p-JIA)",
+            "IL-1β and IL-18 cytokines enhance Tph effector programs in vitro, mirroring in vivo SD Tph characteristics"
+          ],
+          "scientific_significance": "The study establishes a mechanistic link between innate cytokines IL-1β/IL-18 and pathogenic T cell expansion in chronic inflammatory arthritis, providing a targetable pathway for therapeutic intervention."
+        },
+        "elapsed_seconds": 46.1288,
+        "input_tokens": 884,
+        "output_tokens": 320,
+        "thoughts_tokens": null,
+        "total_tokens": 1204,
+        "model_eval_seconds": 33.3989,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43220928",
+        "title": "The Expanding Role of Bile Acids as Metabolic Messengers in Immune Regulation.",
+        "abstract": "NA: Metabolites are increasingly recognised as important regulators of immune cell function. Among these, bile acids (BAs) have emerged as key mediators of host-microbiota communication with direct effects on host physiology and immune regulation. Synthesised in the liver and extensively modified by the gut microbiota, BAs form a chemically diverse pool capable of engaging nuclear and membrane receptors expressed by immune and non-immune cells. Through these receptors, BAs influence barrier integrity, innate immune activation, antigen presentation, and the balance between effector and regulatory T cell responses. While these effects are most prominent in the intestine, circulating BAs can also shape immune responses in peripheral tissues. Perturbations in BA composition disrupt host-microbiota crosstalk and can contribute to inflammatory and immune-mediated diseases. Recent work has further highlighted the remarkable diversity of microbiota-derived BA metabolites and their context-dependent effects on immunity. Together, these findings position BAs as important signalling molecules through which metabolic state and commensal activity shape immune function.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1002/eji.70342",
+        "doi_url": "https://doi.org/10.1002/eji.70342",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43220928/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "European journal of immunology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates bile acids' role as metabolic messengers in immune regulation. It reviews how bile acids, synthesized in the liver and modified by gut microbiota, engage nuclear and membrane receptors to influence barrier integrity, innate immunity, antigen presentation, and T cell balance. Circulating bile acids affect peripheral immune responses, and their dysregulation may contribute to inflammatory diseases. The findings highlight bile acids as critical mediators of host-microbiota interactions in immune function.\",\n  \"key_findings\": [\n    \"Bile acids engage nuclear and membrane receptors to modulate immune cell functions\",\n    \"Bile acids influence barrier integrity, innate immune activation, and T cell balance\",\n    \"Dysregulated bile acid composition disrupts host-microbiota crosstalk and may contribute to inflammatory diseases\"\n  ],\n  \"scientific_significance\": \"This research establishes bile acids as pivotal metabolic signals linking host physiology and gut microbiota to immune regulation, advancing understanding of how metabolic states influence immune responses.\"\n}",
+        "parsed": {
+          "summary": "This study investigates bile acids' role as metabolic messengers in immune regulation. It reviews how bile acids, synthesized in the liver and modified by gut microbiota, engage nuclear and membrane receptors to influence barrier integrity, innate immunity, antigen presentation, and T cell balance. Circulating bile acids affect peripheral immune responses, and their dysregulation may contribute to inflammatory diseases. The findings highlight bile acids as critical mediators of host-microbiota interactions in immune function.",
+          "key_findings": [
+            "Bile acids engage nuclear and membrane receptors to modulate immune cell functions",
+            "Bile acids influence barrier integrity, innate immune activation, and T cell balance",
+            "Dysregulated bile acid composition disrupts host-microbiota crosstalk and may contribute to inflammatory diseases"
+          ],
+          "scientific_significance": "This research establishes bile acids as pivotal metabolic signals linking host physiology and gut microbiota to immune regulation, advancing understanding of how metabolic states influence immune responses."
+        },
+        "elapsed_seconds": 26.2073,
+        "input_tokens": 651,
+        "output_tokens": 207,
+        "thoughts_tokens": null,
+        "total_tokens": 858,
+        "model_eval_seconds": 19.6696,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43222158",
+        "title": "Topical Isovitexin Alleviates Atopic Dermatitis Inflammation by Inhibiting Th2 Cell Differentiation.",
+        "abstract": "PURPOSE: To investigate the protective effect of topical isovitexin (IVT), a natural flavonoid from Hydrocotyle sibthorpioides Lam., on atopic dermatitis (AD) development and to characterize associated immunological changes.\nMETHODS: In vitro, CCK-8 assay was used to assess the cytotoxicity of IVT in HaCaT cells. Naïve CD4+ T cells from C57BL/6 mice were isolated for Th1/Th2/Th17/Treg differentiation assays, and cell subsets were analyzed by flow cytometry. Multi-database mining was performed to identify potential pathways underlying the effects of IVT in AD treatment. In vivo, an MC903-induced AD mouse model was established, in which the mice were divided into control, AD, positive control (halcinonide), and three IVT dose groups. Dermatitis severity (EASI score), ear thickness, and histological changes (HE staining) were assessed. The mRNA levels of the inflammatory mediators Il4, Il5, Il13, and Tslp, together with the mRNA expression of Ctla4 and Cd80 (RT‒qPCR) and the protein expression of CTLA4 and CD80 (Western blot), were quantified. Immunohistochemistry (IHC) was used to detect CD3- and NF-κB p50-positive cells, and pathological changes in the liver, spleen, and kidney were evaluated for safety.\nRESULTS: IVT did not significantly reduce HaCaT cell viability at the contentration tested below 50 μM. In vitro, IVT selectively inhibited Th2 cell differentiation without significantly affecting Th1, Th17, or Treg cells. Database analysis indicated that IVT alleviated AD by inhibiting Th1/Th2 cell differentiation. In AD mice, topical IVT (5 mg/mL) significantly reduced ear thickness, EASI scores, and epidermal hyperplasia and decreased dermal lymphocyte infiltration. IVT downregulated the mRNA levels of Il4, Il5, and Il13 and reduced both Ctla4/Cd80 mRNA and CTLA4/CD80 protein expression. IHC revealed reduced numbers of CD3- and NF-κB p50-positive cells in IVT-treated mice. No pathological changes were observed in the liver, spleen, or kidney following IVT treatment.\nCONCLUSIONS: Topical IVT protected against the development of MC903-induced AD-like cutaneous inflammation, an outcome accompanied by suppressed Th2-type responses and reduced CTLA4/CD80 expression in lesional skin.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s11596-026-00272-y",
+        "doi_url": "https://doi.org/10.1007/s11596-026-00272-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43222158/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Current medical science",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated topical isovitexin (IVT) for atopic dermatitis (AD) treatment. Using in vitro assays with mouse T cells and an MC903-induced AD mouse model, IVT selectively inhibited Th2 cell differentiation without affecting Th1, Th17, or Treg cells. Topical IVT (5 mg/mL) reduced AD symptoms, inflammatory markers (IL-4, IL-5, IL-13), and CTLA4/CD80 expression in skin. No systemic toxicity was observed in liver, spleen, or kidney.\",\n  \"key_findings\": [\n    \"Topical IVT (5 mg/mL) reduced AD severity markers including ear thickness and EASI scores in mice\",\n    \"IVT selectively inhibited Th2 cell differentiation without altering Th1, Th17, or Treg cell populations\",\n    \"IVT downregulated IL-4, IL-5, IL-13, and CTLA4/CD80 expression in lesional skin\"\n  ],\n  \"scientific_significance\": \"This work identifies topical isovitexin as a selective modulator of Th2 differentiation, offering a potential natural flavonoid-based therapeutic strategy for atopic dermatitis.\"\n}",
+        "parsed": {
+          "summary": "This study investigated topical isovitexin (IVT) for atopic dermatitis (AD) treatment. Using in vitro assays with mouse T cells and an MC903-induced AD mouse model, IVT selectively inhibited Th2 cell differentiation without affecting Th1, Th17, or Treg cells. Topical IVT (5 mg/mL) reduced AD symptoms, inflammatory markers (IL-4, IL-5, IL-13), and CTLA4/CD80 expression in skin. No systemic toxicity was observed in liver, spleen, or kidney.",
+          "key_findings": [
+            "Topical IVT (5 mg/mL) reduced AD severity markers including ear thickness and EASI scores in mice",
+            "IVT selectively inhibited Th2 cell differentiation without altering Th1, Th17, or Treg cell populations",
+            "IVT downregulated IL-4, IL-5, IL-13, and CTLA4/CD80 expression in lesional skin"
+          ],
+          "scientific_significance": "This work identifies topical isovitexin as a selective modulator of Th2 differentiation, offering a potential natural flavonoid-based therapeutic strategy for atopic dermatitis."
+        },
+        "elapsed_seconds": 43.9605,
+        "input_tokens": 1004,
+        "output_tokens": 261,
+        "thoughts_tokens": null,
+        "total_tokens": 1265,
+        "model_eval_seconds": 27.7763,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43222425",
+        "title": "Discovery of a Novel, Orally Bioavailable HsClpP Agonist for the Treatment of Inflammatory Bowel Disease.",
+        "abstract": "NA: Inflammatory bowel disease (IBD) is a chronic, relapsing disorder driven by dysregulated immune responses and impaired intestinal barrier function. Human mitochondrial caseinolytic protease P (HsClpP) has emerged as a promising therapeutic target for intestinal inflammation. Herein, we identified LCL161 as a previously unrecognized HsClpP agonist via high-throughput screening and subsequently developed a novel series of urea-containing HsClpP agonists through structure-activity relationship optimization. Among these, compound 5h potently activated HsClpP (EC50 = 1.9 μM) and exhibited favorable pharmacokinetic properties, including high oral bioavailability in mice (F = 70.4%). Mechanistically, 5h engaged HsClpP to degrade oxidative phosphorylation (OXPHOS) components and concomitantly modulate the Th17/Treg balance. Notably, oral administration of 5h dose-dependently alleviated DSS-induced colitis, as evidenced by reduced systemic inflammatory cytokines and reinforced intestinal barrier integrity. Collectively, 5h represents a structurally novel, orally bioavailable HsClpP agonist, providing a promising lead candidate for IBD therapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1021/acs.jmedchem.6c02435",
+        "doi_url": "https://doi.org/10.1021/acs.jmedchem.6c02435",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43222425/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of medicinal chemistry",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated identifying orally bioavailable HsClpP agonists for inflammatory bowel disease (IBD) treatment. Using high-throughput screening and structure-activity relationship optimization, researchers discovered compound 5h, which potently activates HsClpP (EC50 = 1.9 μM) and achieves 70.4% oral bioavailability in mice. Mechanistically, 5h degrades oxidative phosphorylation components and modulates Th17/Treg balance, reducing DSS-induced colitis severity through decreased inflammation and improved intestinal barrier function.\",\n  \"key_findings\": [\n    \"Compound 5h is a novel HsClpP agonist with high oral bioavailability (F = 70.4%) in mice\",\n    \"5h potently activates HsClpP (EC50 = 1.9 μM) and degrades oxidative phosphorylation components\",\n    \"Oral administration of 5h dose-dependently alleviates DSS-induced colitis by reducing inflammation and reinforcing intestinal barrier integrity\"\n  ],\n  \"scientific_significance\": \"This work identifies a structurally novel HsClpP agonist that effectively modulates intestinal inflammation and barrier function, offering a potential therapeutic strategy for inflammatory bowel disease.\"\n}",
+        "parsed": {
+          "summary": "This study investigated identifying orally bioavailable HsClpP agonists for inflammatory bowel disease (IBD) treatment. Using high-throughput screening and structure-activity relationship optimization, researchers discovered compound 5h, which potently activates HsClpP (EC50 = 1.9 μM) and achieves 70.4% oral bioavailability in mice. Mechanistically, 5h degrades oxidative phosphorylation components and modulates Th17/Treg balance, reducing DSS-induced colitis severity through decreased inflammation and improved intestinal barrier function.",
+          "key_findings": [
+            "Compound 5h is a novel HsClpP agonist with high oral bioavailability (F = 70.4%) in mice",
+            "5h potently activates HsClpP (EC50 = 1.9 μM) and degrades oxidative phosphorylation components",
+            "Oral administration of 5h dose-dependently alleviates DSS-induced colitis by reducing inflammation and reinforcing intestinal barrier integrity"
+          ],
+          "scientific_significance": "This work identifies a structurally novel HsClpP agonist that effectively modulates intestinal inflammation and barrier function, offering a potential therapeutic strategy for inflammatory bowel disease."
+        },
+        "elapsed_seconds": 34.1674,
+        "input_tokens": 711,
+        "output_tokens": 267,
+        "thoughts_tokens": null,
+        "total_tokens": 978,
+        "model_eval_seconds": 26.0164,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43223402",
+        "title": "Early-life commensal microbes shape the T cell receptor repertoire of colonic regulatory T cells.",
+        "abstract": "NA: Early-life commensal gut microbes shape immune development and influence long-term risk of autoimmune and inflammatory diseases. We previously established PedsCom, a defined consortium of nine bacterial species that models the early-life gut microbiota, to determine the overall impact of early-life commensal microbes on immune ontogeny and, in particular, the risk of developing type 1 diabetes (T1D). Here, we show that PedsCom microbes shape CD4+ T cell repertoires in diabetes-susceptible non-obese diabetic (NOD) mice by enriching for specific T cell receptor (TCR) sequences. Among colonic Rorγ+ regulatory T cells (Tregs), mice colonized with PedsCom microbes have more repeated TCR beta chain complementarity-determining region 3 (CDR3) amino acid sequences than do mice from other microbial colonization conditions. Colonic Rorγ+ Treg repertoires across PedsCom-colonized mice are highly enriched for specific CDR3 sequences, with different TCR clonotypes converging upon shared CDR3 sequences. Expanded CDR3 sequences recur in PedsCom-colonized mice across multiple experimental replicates, reach abundances up to 15% of Rorγ+ Tregs, and are absent from germ-free mice and from mice colonized with a subset of PedsCom microbes. These findings provide strong evidence that the enrichment for specific CDR3 sequences among PedsCom Rorγ+ Tregs is driven by TCR recognition of antigens within PedsCom-colonized mice, likely microbial antigens derived from Parabacteroides distasonis, Anaerostipes sp., or Clostridium intestinale. This study shows that Treg TCR repertoires are shaped by early-life commensal microbes and provides new insights into potential mechanisms of protection from T1D.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.mucimm.2026.100443",
+        "doi_url": "https://doi.org/10.1016/j.mucimm.2026.100443",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43223402/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Mucosal immunology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how early-life commensal gut microbes influence the T cell receptor (TCR) repertoire of colonic regulatory T cells (Tregs) in diabetes-susceptible mice. Using a defined bacterial consortium (PedsCom) to model early gut microbiota, researchers found that PedsCom colonization enriches specific TCR beta chain CDR3 sequences in colonic Rorγ+ Tregs. These sequences recur across replicates, reach up to 15% abundance, and are absent in germ-free or partially colonized mice, suggesting microbial antigen-driven TCR selection. The findings indicate early commensals shape Treg repertoires, potentially contributing to type 1 diabetes protection.\",\n  \"key_findings\": [\n    \"PedsCom colonization enriches specific TCR beta chain CDR3 sequences in colonic Rorγ+ Tregs\",\n    \"These sequences recur across replicates and reach up to 15% abundance in Tregs\",\n    \"Sequences are absent in germ-free and partially colonized mice, indicating microbial antigen-driven selection\"\n  ],\n  \"scientific_significance\": \"The study demonstrates that early-life commensal microbes directly shape TCR repertoires in colonic regulatory T cells, providing mechanistic insights into how gut microbiota may influence autoimmune disease susceptibility through T cell receptor selection.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how early-life commensal gut microbes influence the T cell receptor (TCR) repertoire of colonic regulatory T cells (Tregs) in diabetes-susceptible mice. Using a defined bacterial consortium (PedsCom) to model early gut microbiota, researchers found that PedsCom colonization enriches specific TCR beta chain CDR3 sequences in colonic Rorγ+ Tregs. These sequences recur across replicates, reach up to 15% abundance, and are absent in germ-free or partially colonized mice, suggesting microbial antigen-driven TCR selection. The findings indicate early commensals shape Treg repertoires, potentially contributing to type 1 diabetes protection.",
+          "key_findings": [
+            "PedsCom colonization enriches specific TCR beta chain CDR3 sequences in colonic Rorγ+ Tregs",
+            "These sequences recur across replicates and reach up to 15% abundance in Tregs",
+            "Sequences are absent in germ-free and partially colonized mice, indicating microbial antigen-driven selection"
+          ],
+          "scientific_significance": "The study demonstrates that early-life commensal microbes directly shape TCR repertoires in colonic regulatory T cells, providing mechanistic insights into how gut microbiota may influence autoimmune disease susceptibility through T cell receptor selection."
+        },
+        "elapsed_seconds": 39.8416,
+        "input_tokens": 832,
+        "output_tokens": 280,
+        "thoughts_tokens": null,
+        "total_tokens": 1112,
+        "model_eval_seconds": 28.3505,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43223943",
+        "title": "Treadmill training is associated with motor improvement and immunoregulatory remodeling in a progressive Parkinson's disease mouse model.",
+        "abstract": "NA: Neuroinflammation contributes to Parkinson's disease, but the neuroimmune mechanisms underlying the potential protective effects of exercise remain incompletely understood. We investigated forced treadmill training in a unilateral A53T human α-synuclein overexpression mouse model combining behavioral, histological, stereological, immunophenotyping, correlation, and exploratory machine-learning analyses. We found that exercise, mitigated treadmill-based PD-like symptom severity, and was associated with numerical higher nigral TH+ neuron counts, although Bayesian evidence for this difference was weak. Centrally, forced treadmill training was associated with lower Iba-1+ and NLRP3+ cell numbers and higher HIF-1α+ cell numbers in the substantia nigra. Peripherally, forced treadmill training was associated with selective changes in CD4+CD25+FoxP3+CD69+ regulatory T cells and CD11b+TNFR2+ myeloid cell populations. Correlation and SHAP-based analyses linked peripheral immune signatures with central inflammatory markers and identified Iba-1, bodyweight, HIF-1α, and regulatory immune populations as prominent group-discriminating variables. These findings suggest that exercise-associated and treadmill-based motor benefits are accompanied by central and peripheral immune modulation while their distinct contribution to dopaminergic neuron survival or disease modification remains unresolved. Schematic diagram comparing treadmill exercise and sedentary cage housing in a Parkinson's disease mouse model. The upper pathway shows treadmill exercise, associated with increased HIF-1α and decreased NLRP3 and microglia in the central nervous system, upregulation in peripheral cells, a stimulatory effect on motor function and inhibition of dopaminergic neurodegeneration. The lower pathway shows sedentary housing, associated with increased NLRP3 and microglia in the central nervous system and partial downregulation in peripheral cells, with arrows indicating effects on motor function and dopaminergic neurodegeneration.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41531-026-01670-8",
+        "doi_url": "https://doi.org/10.1038/s41531-026-01670-8",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43223943/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "NPJ Parkinson's disease",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study examined forced treadmill training in a Parkinson's disease mouse model to assess its impact on motor function and neuroimmune mechanisms. Using behavioral, histological, and immunophenotyping analyses, researchers found exercise reduced PD-like symptoms, increased nigral tyrosine hydroxylase-positive neurons (though with weak Bayesian support), and altered central (reduced Iba-1 and NLRP3+ cells, elevated HIF-1α+ cells) and peripheral immune populations. The findings indicate exercise-induced immune remodeling may support motor improvement but do not confirm its role in dopaminergic neuron survival.\",\n  \"key_findings\": [\n    \"Forced treadmill training reduced PD-like symptom severity in Parkinson's disease mice\",\n    \"Exercise correlated with higher nigral tyrosine hydroxylase-positive neuron counts (weak Bayesian evidence)\",\n    \"Central and peripheral immune changes included reduced Iba-1 and NLRP3+ cells, elevated HIF-1α+ cells, and altered regulatory T cell populations\"\n  ],\n  \"scientific_significance\": \"The study demonstrates exercise-induced immune remodeling in Parkinson's disease models may contribute to motor improvement through central and peripheral neuroimmune mechanisms, providing insights into exercise's protective effects beyond symptom mitigation.\"\n}",
+        "parsed": {
+          "summary": "This study examined forced treadmill training in a Parkinson's disease mouse model to assess its impact on motor function and neuroimmune mechanisms. Using behavioral, histological, and immunophenotyping analyses, researchers found exercise reduced PD-like symptoms, increased nigral tyrosine hydroxylase-positive neurons (though with weak Bayesian support), and altered central (reduced Iba-1 and NLRP3+ cells, elevated HIF-1α+ cells) and peripheral immune populations. The findings indicate exercise-induced immune remodeling may support motor improvement but do not confirm its role in dopaminergic neuron survival.",
+          "key_findings": [
+            "Forced treadmill training reduced PD-like symptom severity in Parkinson's disease mice",
+            "Exercise correlated with higher nigral tyrosine hydroxylase-positive neuron counts (weak Bayesian evidence)",
+            "Central and peripheral immune changes included reduced Iba-1 and NLRP3+ cells, elevated HIF-1α+ cells, and altered regulatory T cell populations"
+          ],
+          "scientific_significance": "The study demonstrates exercise-induced immune remodeling in Parkinson's disease models may contribute to motor improvement through central and peripheral neuroimmune mechanisms, providing insights into exercise's protective effects beyond symptom mitigation."
+        },
+        "elapsed_seconds": 38.0418,
+        "input_tokens": 848,
+        "output_tokens": 258,
+        "thoughts_tokens": null,
+        "total_tokens": 1106,
+        "model_eval_seconds": 26.181,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43223990",
+        "title": "The Mediator complex controls Treg lineage commitment, stability and aging-dependent immune tolerance.",
+        "abstract": "NA: Regulatory T cells (Tregs) are essential for maintaining peripheral immune tolerance and preventing autoimmune diseases. The lineage commitment and stability of Treg cells are governed by the master regulator Foxp3, whose expression is tightly regulated by multiple canonical transcription factors. However, how these factors are integrated to initiate and sustain Foxp3 expression remains unclear. Chromatin immunoprecipitation sequencing (ChIP-seq) revealed that Med1, a core component of the Mediator complex, binds to the enhancers of several key genes, including Foxp3, Stat5b, Foxp1, Satb1 and Ets1. Conditional deletion of Med1 at the double-negative stage of thymocyte development markedly impaired the generation of Foxp3lo Treg progenitors and the development of mature Tregs. Moreover, Treg-specific Med1 deletion resulted in defective suppressive function, expansion of peripheral effector T cells, age-dependent autoimmunity, and an enhanced antitumor immune response. Mechanistically, Med1 regulates the differentiation of Foxp3lo Treg progenitors via the NF1-Satb1 axis. Moreover, it maintains Foxp3 expression both directly through Hivep1 and indirectly via the Hcfc1-Ets1/Foxp1 pathway, and this regulatory module confers age-dependent immune tolerance. Thus, our findings reveal a novel role for the Mediator complex in coordinating transcriptional networks that control Treg development, Foxp3 regulation and age-dependent immune tolerance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41423-026-01513-9",
+        "doi_url": "https://doi.org/10.1038/s41423-026-01513-9",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43223990/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cellular & molecular immunology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how the Mediator complex, specifically Med1, regulates regulatory T cell (Treg) development, stability, and age-dependent immune tolerance. Using ChIP-seq, the authors identified Med1 binding to Foxp3 and other key genes. Conditional deletion of Med1 impaired Treg generation, caused defective suppression, expanded effector T cells, and triggered age-dependent autoimmunity while enhancing antitumor responses. The findings highlight Med1's role in coordinating transcriptional networks critical for Treg function and immune tolerance across aging.\",\n  \"key_findings\": [\n    \"Med1 deletion at thymocyte development impaired Foxp3lo Treg progenitor generation\",\n    \"Treg-specific Med1 loss caused defective suppressive function and effector T cell expansion\",\n    \"Med1 regulates age-dependent immune tolerance via NF1-Satb1, Hivep1, and Hcfc1-Ets1/Foxp1 pathways\"\n  ],\n  \"scientific_significance\": \"The study establishes Med1 as a central coordinator of transcriptional networks that govern Treg development, Foxp3 expression, and age-dependent immune tolerance, providing mechanistic insights into immune aging and tolerance maintenance.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how the Mediator complex, specifically Med1, regulates regulatory T cell (Treg) development, stability, and age-dependent immune tolerance. Using ChIP-seq, the authors identified Med1 binding to Foxp3 and other key genes. Conditional deletion of Med1 impaired Treg generation, caused defective suppression, expanded effector T cells, and triggered age-dependent autoimmunity while enhancing antitumor responses. The findings highlight Med1's role in coordinating transcriptional networks critical for Treg function and immune tolerance across aging.",
+          "key_findings": [
+            "Med1 deletion at thymocyte development impaired Foxp3lo Treg progenitor generation",
+            "Treg-specific Med1 loss caused defective suppressive function and effector T cell expansion",
+            "Med1 regulates age-dependent immune tolerance via NF1-Satb1, Hivep1, and Hcfc1-Ets1/Foxp1 pathways"
+          ],
+          "scientific_significance": "The study establishes Med1 as a central coordinator of transcriptional networks that govern Treg development, Foxp3 expression, and age-dependent immune tolerance, providing mechanistic insights into immune aging and tolerance maintenance."
+        },
+        "elapsed_seconds": 33.8235,
+        "input_tokens": 744,
+        "output_tokens": 250,
+        "thoughts_tokens": null,
+        "total_tokens": 994,
+        "model_eval_seconds": 24.8226,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43224141",
+        "title": "PLA2G2A drives gallbladder cancer progression by enhancing stemness and tumor immune suppression.",
+        "abstract": "BACKGROUND: Gallbladder cancer (GBC) is highly malignant, but the molecular mechanisms of its initiation and progression remain unclear. Our previous single-cell analyses identified phospholipase A2 group IIA (PLA2G2A) as an early-stage GBC marker potentially involved in cancer stemness regulation.\nMETHODS: Gain- and loss-of-function assays were conducted in vivo and in vitro to evaluate stemness, tumorigenicity, and chemoresistance. Protein interactions and downstream signaling pathways were investigated using co-immunoprecipitation, western blotting, and functional inhibition assays. The immunomodulatory role of PLA2G2A was assessed by measuring soluble PD-L1 (sPD-L1) secretion in cell lines and evaluating its effects on immune cells.\nRESULTS: PLA2G2A enhances GBC cell stem-like properties, including increased CD44 and CD133 expression, tumor-initiating capacity, and resistance to gemcitabine, which is consistent with the positive correlation between PLA2G2A and CD44/CD133 expression in clinical GBC samples. Mechanistically, PLA2G2A activates its receptor PLA2R1 and promotes its interaction with filamin A (FLNA), thereby triggering ERK1/2 signaling and inducing stemness-associated gene expression. Additionally, PLA2G2A induces soluble PD-L1 secretion to sustain an immunosuppressive tumor microenvironment, and its high expression correlates with infiltration of exhausted CD8+ T cells, M2 macrophages and Treg cells in clinical samples.\nCONCLUSION: Our findings clarify the multifaceted role of PLA2G2A in GBC progression by regulating cancer stemness and remodeling the tumor microenvironment, identifying it as a critical driver of GBC and providing a rationale for further investigating its therapeutic potential.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s13402-026-01303-5",
+        "doi_url": "https://doi.org/10.1007/s13402-026-01303-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43224141/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cellular oncology (Dordrecht, Netherlands)",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates PLA2G2A's role in gallbladder cancer (GBC) progression. Using gain- and loss-of-function assays, the researchers demonstrated PLA2G2A enhances cancer stemness markers (CD44, CD133), tumor-initiating capacity, and gemcitabine resistance. Mechanistically, PLA2G2A activates PLA2R1 and filamin A, triggering ERK1/2 signaling to promote stemness and induces soluble PD-L1 secretion, creating an immunosuppressive microenvironment with exhausted T cells and M2 macrophages. These findings link PLA2G2A to GBC aggressiveness through stemness and immune evasion.\",\n  \"key_findings\": [\n    \"PLA2G2A enhances GBC stemness markers CD44 and CD133 expression\",\n    \"PLA2G2A activates PLA2R1 and filamin A to trigger ERK1/2 signaling\",\n    \"PLA2G2A induces soluble PD-L1 secretion, promoting immunosuppression\"\n  ],\n  \"scientific_significance\": \"PLA2G2A serves as a critical molecular driver in gallbladder cancer progression by simultaneously regulating cancer stemness and tumor immune suppression, offering insights into therapeutic targeting strategies for this aggressive malignancy.\"\n}",
+        "parsed": {
+          "summary": "This study investigates PLA2G2A's role in gallbladder cancer (GBC) progression. Using gain- and loss-of-function assays, the researchers demonstrated PLA2G2A enhances cancer stemness markers (CD44, CD133), tumor-initiating capacity, and gemcitabine resistance. Mechanistically, PLA2G2A activates PLA2R1 and filamin A, triggering ERK1/2 signaling to promote stemness and induces soluble PD-L1 secretion, creating an immunosuppressive microenvironment with exhausted T cells and M2 macrophages. These findings link PLA2G2A to GBC aggressiveness through stemness and immune evasion.",
+          "key_findings": [
+            "PLA2G2A enhances GBC stemness markers CD44 and CD133 expression",
+            "PLA2G2A activates PLA2R1 and filamin A to trigger ERK1/2 signaling",
+            "PLA2G2A induces soluble PD-L1 secretion, promoting immunosuppression"
+          ],
+          "scientific_significance": "PLA2G2A serves as a critical molecular driver in gallbladder cancer progression by simultaneously regulating cancer stemness and tumor immune suppression, offering insights into therapeutic targeting strategies for this aggressive malignancy."
+        },
+        "elapsed_seconds": 39.5972,
+        "input_tokens": 823,
+        "output_tokens": 277,
+        "thoughts_tokens": null,
+        "total_tokens": 1100,
+        "model_eval_seconds": 28.369,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43225133",
+        "title": "A candidate KIF26B-marked ECM-remodeling CAF state is associated with T-cell remodeling in residual luminal-B/HER2-negative breast cancer after NAC.",
+        "abstract": "INTRODUCTION: Residual disease after neoadjuvant chemotherapy (NAC) remains a major clinical problem in luminal-B/HER2-negative breast cancer, yet paired cellular analyses of tissue collected before and after treatment remain scarce.\nMETHODS: We used random-primed single-nucleus RNA sequencing (snRandom-seq) to profile 169,555 nuclei from matched pre- and post-NAC archival formalin-fixed paraffin-embedded (FFPE) specimens from six patients with luminal-B/HER2-negative breast cancer.\nRESULTS: A candidate KIF26B-marked extracellular matrix (ECM)-remodeling cancer-associated fibroblast (CAF) state most closely resembled the Sahai matrix-CAF reference. Among the characterized fibroblast states, it also showed the largest exploratory residual-disease-associated change in this six-patient cohort. Patient-level changes in this CAF state were positively associated with changes in regulatory T cells. Dysfunction-like T cells also showed a larger pre-to-post increase in their relative fraction in patients with residual disease (non-pCR) than in those with pathological complete response (pCR). Transcript-inferred analysis identified a candidate COLLAGEN/FN1-CD44 communication hypothesis from fibroblasts to T cells. In the strict HR-positive/HER2-negative GSE25066 cohort, the composite reprogramming index was associated with pCR (OR = 2.37 per standard deviation, 95% CI 1.53-3.65, p = 9.78 × 10-5). The HER2-unavailable GSE22093 cohort yielded a non-pooled descriptive sensitivity estimate (OR = 2.06, 95% CI 0.862-4.93, p = 0.104). The tumor reprogramming index was associated with relapse-free survival in METABRIC luminal disease (age-adjusted HR = 1.58). Co-expression analyses prioritized RUNX1, RUNX2, and PRRX1 as candidate regulators.\nDISCUSSION: These public-cohort findings provide gene-program context and do not directly validate the KIF26B-marked CAF state. The paired data associate this ECM-remodeling CAF state with residual disease and T-cell changes after NAC. Its spatial and causal relationships require testing in larger luminal-B/HER2-negative cohorts.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fcell.2026.1995066",
+        "doi_url": "https://doi.org/10.3389/fcell.2026.1995066",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43225133/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in cell and developmental biology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated residual luminal-B/HER2-negative breast cancer after neoadjuvant chemotherapy using single-nucleus RNA sequencing of matched pre- and post-treatment tissue. It identified a KIF26B-marked ECM-remodeling cancer-associated fibroblast state linked to residual disease and T-cell remodeling. The CAF state showed positive association with regulatory T-cell changes and was associated with pathological complete response in public cohorts. The findings suggest a potential role for ECM-remodeling CAFs in treatment resistance.\",\n  \"key_findings\": [\n    \"A KIF26B-marked ECM-remodeling CAF state was identified as most closely resembling the Sahai matrix-CAF reference\",\n    \"Patient-level changes in this CAF state correlated with regulatory T-cell changes post-NAC\",\n    \"The composite reprogramming index predicted pathological complete response with an odds ratio of 2.37 per standard deviation in the GSE25066 cohort\"\n  ],\n  \"scientific_significance\": \"This work provides evidence that ECM-remodeling cancer-associated fibroblasts may drive T-cell remodeling and residual disease in luminal-B/HER2-negative breast cancer following neoadjuvant chemotherapy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated residual luminal-B/HER2-negative breast cancer after neoadjuvant chemotherapy using single-nucleus RNA sequencing of matched pre- and post-treatment tissue. It identified a KIF26B-marked ECM-remodeling cancer-associated fibroblast state linked to residual disease and T-cell remodeling. The CAF state showed positive association with regulatory T-cell changes and was associated with pathological complete response in public cohorts. The findings suggest a potential role for ECM-remodeling CAFs in treatment resistance.",
+          "key_findings": [
+            "A KIF26B-marked ECM-remodeling CAF state was identified as most closely resembling the Sahai matrix-CAF reference",
+            "Patient-level changes in this CAF state correlated with regulatory T-cell changes post-NAC",
+            "The composite reprogramming index predicted pathological complete response with an odds ratio of 2.37 per standard deviation in the GSE25066 cohort"
+          ],
+          "scientific_significance": "This work provides evidence that ECM-remodeling cancer-associated fibroblasts may drive T-cell remodeling and residual disease in luminal-B/HER2-negative breast cancer following neoadjuvant chemotherapy."
+        },
+        "elapsed_seconds": 44.1513,
+        "input_tokens": 978,
+        "output_tokens": 260,
+        "thoughts_tokens": null,
+        "total_tokens": 1238,
+        "model_eval_seconds": 27.7112,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43225180",
+        "title": "Ex vivo autologous immune cell assay to study modulation of type 2 inflammation by processed or novel food extracts in peanut allergy.",
+        "abstract": "INTRODUCTION: Peanut allergy represents a major food-allergy burden, raising concerns about food processing and novel dietary products. Current diagnostics primarily assess allergic endpoints rather than immune mechanisms initiating and maintaining type 2 inflammation, particularly DC2-mediated Th2 polarization. Here, an ex vivo autologous type 2 inflammatory monocyte-derived dendritic cell (moDC) DC2/T cell and B cell assay was introduced to study immunomodulatory effects induced by unprocessed (P-D) versus processed (P-DH (heated) or P-DHG (heated and glycated)) peanut proteins. Separately, different emerging food samples (protein concentrates or whole biomass) were assessed to study their capacities to modify inflammatory DC2/T cell responses.\nMETHODS: CD14+ monocytes, CD4+ T cells, and CD19+ B cells were isolated from peripheral blood mononuclear cells (PBMCs) from six peanut-allergic patients. MoDCs generated with IL4/GM-CSF were exposed for 48 h to a type 2-polarizing cytokine (DC2) mix or the DC2 mix combined with the food samples. Next, DC2s were co-cultured with T cells (5 d), followed by B cell incubation with DC2/T cell supernatant and food samples (10 d).\nRESULTS: Supernatants and cells were analyzed for Th1/Th2/Th-regulatory (Treg) cells and IgE and IgG profiles. DC2 induced a strong Th2 phenotype and activity; P-D DC2 further enhanced IL13 secretion and the percentage of Tregs. P-DH DC2 favored Th2, whereas P-DHG DC2 increased IFNγ, with neither condition increasing the percentage of Tregs. P-D and P-DH DC2 increased CD40L+CD25+ memory Th2, and P-DHG showed the same tendency. Wheat, whey, and seaweed biomass had little effect on DC2/Th2-driven type 2 inflammation at the dose studied, whereas algae showed distinct immunomodulatory, adjuvant-like activity upon co-exposure during inflammatory DC2 maturation.\nCONCLUSION: In conclusion, this autologous in vitro assay captures modifications of the type 2 inflammatory response in DC2-Th2 interactions, which can encompass both allergen-specific and generic reactivity to food samples, supporting the potential future use of this assay as an additional tool to assess type 2-driving potential and possible allergenicity of emerging foods and processing methods in peanut-allergic patients.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fimmu.2026.1953845",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.1953845",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43225180/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study used an ex vivo autologous assay with peanut-allergic patients' blood cells to evaluate how unprocessed and processed peanut proteins, as well as novel food extracts, modulate type 2 inflammation. The assay measured DC2-driven Th2 polarization, Treg responses, and cytokine profiles. Results showed processed peanut proteins altered Th2 activity, with P-DH increasing IFNγ and P-DHG shifting toward Th1. Algae extracts demonstrated unique immunomodulatory effects during DC2 maturation, while other foods had minimal impact.\",\n  \"key_findings\": [\n    \"Processed peanut proteins (P-DH and P:DHG) modulate Th2 responses, with P-DH favoring Th2 and P-DHG increasing IFNγ\",\n    \"P-D and P-DH DC2 enhanced memory Th2 cells (CD40L+CD25+), while P-DHG showed similar trends\",\n    \"Algae extracts exhibited distinct immunomodulatory activity during DC2 maturation, unlike wheat, whey, and seaweed biomass\"\n  ],\n  \"scientific_significance\": \"This assay provides a method to assess type 2 inflammatory responses in peanut allergy, offering insights into how food processing and novel extracts influence immune mechanisms beyond allergen-specific reactions.\"\n}",
+        "parsed": {
+          "summary": "This study used an ex vivo autologous assay with peanut-allergic patients' blood cells to evaluate how unprocessed and processed peanut proteins, as well as novel food extracts, modulate type 2 inflammation. The assay measured DC2-driven Th2 polarization, Treg responses, and cytokine profiles. Results showed processed peanut proteins altered Th2 activity, with P-DH increasing IFNγ and P-DHG shifting toward Th1. Algae extracts demonstrated unique immunomodulatory effects during DC2 maturation, while other foods had minimal impact.",
+          "key_findings": [
+            "Processed peanut proteins (P-DH and P:DHG) modulate Th2 responses, with P-DH favoring Th2 and P-DHG increasing IFNγ",
+            "P-D and P-DH DC2 enhanced memory Th2 cells (CD40L+CD25+), while P-DHG showed similar trends",
+            "Algae extracts exhibited distinct immunomodulatory activity during DC2 maturation, unlike wheat, whey, and seaweed biomass"
+          ],
+          "scientific_significance": "This assay provides a method to assess type 2 inflammatory responses in peanut allergy, offering insights into how food processing and novel extracts influence immune mechanisms beyond allergen-specific reactions."
+        },
+        "elapsed_seconds": 44.3573,
+        "input_tokens": 981,
+        "output_tokens": 270,
+        "thoughts_tokens": null,
+        "total_tokens": 1251,
+        "model_eval_seconds": 28.7452,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43225222",
+        "title": "Local immune-tissue circuits in viral eye disease: from antiviral control to injury and repair.",
+        "abstract": "NA: Viral tropism determines which cells are susceptible to infection, while local immune-tissue interactions shape containment, injury, and recovery. This narrative review organizes viral eye disease around four elements: the virus-bearing or virus-exposed cell, the immune relay, the receiving tissue, and its capacity for resolution and repair. At the ocular surface, epithelial sensing and mucosal immunity restrict viral access and replication. In the cornea, epithelial alarmins and antigen-responsive T cells activate stromal effectors, proteases, vascular remodeling, and sensory nerve changes. Regulatory T cells, tissue-resident memory, and pro-resolving pathways shape the balance between antiviral protection and sustained inflammation. Mouse studies reveal both protective and pathogenic complement functions across stromal, vascular, and sensory outcomes; human intraocular studies identify complement-associated inflammatory signatures. Trigeminal ganglion surveillance links control of the latent herpes simplex virus reservoir to recurrent ocular exposure. In the anterior segment and retina, antiviral responses intersect with endothelial survival, aqueous outflow, and neural barrier integrity. Persistent ocular virus, infected inflammatory leukocytes, and immune reconstitution provide distinct sources of sustained inflammation. Across these compartments, experimental perturbations identify causal interactions, human tissue studies map their clinical context, and randomized trials establish treatment effects. We propose that immune-relay measurements improve prediction beyond viral burden, baseline clinical status, and tissue reserve; that reserve shapes recovery; and that selective interruption of damaging relays improves tissue function while preserving antiviral control. This framework connects viral suppression, control of damaging inflammation, and restoration of the structures that sustain vision.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.3389/fimmu.2026.2008985",
+        "doi_url": "https://doi.org/10.3389/fimmu.2026.2008985",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43225222/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in immunology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines viral eye disease mechanisms by analyzing immune-tissue interactions across ocular compartments. It identifies how epithelial sensing limits viral replication, corneal immune responses trigger stromal changes, and regulatory mechanisms balance antiviral activity with tissue repair. The study highlights complement's dual role in protection and pathology, links herpes simplex latency to recurrent disease, and demonstrates that immune-relay measurements predict outcomes better than viral burden alone. These insights advance understanding of targeted immunomodulation for vision preservation.\",\n  \"key_findings\": [\n    \"Epithelial sensing and mucosal immunity restrict viral access and replication at the ocular surface\",\n    \"Corne: epithelial alarmins and antigen-responsive T cells activate stromal effectors, proteases, vascular remodeling, and sensory nerve changes\",\n    \"Complement functions exhibit both protective and pathogenic roles across stromal, vascular, and sensory outcomes\"\n  ],\n  \"scientific_significance\": \"The framework establishes immune-relay dynamics as critical determinants of ocular disease progression and recovery, providing a mechanistic basis for targeted interventions that preserve vision without compromising antiviral immunity.\"\n}",
+        "parsed": {
+          "summary": "This review examines viral eye disease mechanisms by analyzing immune-tissue interactions across ocular compartments. It identifies how epithelial sensing limits viral replication, corneal immune responses trigger stromal changes, and regulatory mechanisms balance antiviral activity with tissue repair. The study highlights complement's dual role in protection and pathology, links herpes simplex latency to recurrent disease, and demonstrates that immune-relay measurements predict outcomes better than viral burden alone. These insights advance understanding of targeted immunomodulation for vision preservation.",
+          "key_findings": [
+            "Epithelial sensing and mucosal immunity restrict viral access and replication at the ocular surface",
+            "Corne: epithelial alarmins and antigen-responsive T cells activate stromal effectors, proteases, vascular remodeling, and sensory nerve changes",
+            "Complement functions exhibit both protective and pathogenic roles across stromal, vascular, and sensory outcomes"
+          ],
+          "scientific_significance": "The framework establishes immune-relay dynamics as critical determinants of ocular disease progression and recovery, providing a mechanistic basis for targeted interventions that preserve vision without compromising antiviral immunity."
+        },
+        "elapsed_seconds": 33.7572,
+        "input_tokens": 777,
+        "output_tokens": 238,
+        "thoughts_tokens": null,
+        "total_tokens": 1015,
+        "model_eval_seconds": 23.7747,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43225242",
+        "title": "FOXP3+ T-Cell niches and high endothelial venule remodeling in the pre-metastatic lymph node microenvironment.",
+        "abstract": "BACKGROUND: Sentinel LNs (SLNs) are the first anatomical site encountered by tumor cells migrating through the lymphatic network. Although pre-metastatic niche formation in tumor-draining LN is recognized as a key determinant of metastatic dissemination, the spatiotemporal dynamics of immune and vascular remodeling preceding metastatic colonization remains poorly understood.\nMETHODOLOGY: We analyzed non-metastatic pelvic SLN (PSLN) and pelvic non-SLN (PnonSLN) from patients with early-stage cervical cancer (FIGO 2009 stage IB1; N = 63). Multiplex immunostainings and whole-slide image analyses were used to quantify immune cell populations including CD4+, CD8+ FOXP3+ T cell, germinal centers, and neutrophils, together with High Endothelial Venules (HEV). Findings were validated and extended through mapping using an ear sponge model of tumor-draining LN remodeling.\nRESULTS: Compared with PnonSLNs, PSLNs displayed increased number of germinal centers, and higher densities of CD4+ T cells, FOXP3+ T cells, and proliferating Ki67+FOXP3+ T cells accompanied by HEV dilation. Metastatic LN were similarly altered with additional increased CD8+ T cell and CD66b+ neutrophil densities. Analysis of paired samples from same patient (N = 38) strengthened this immune remodeling, except for CD66b+ neutrophil density and NET formation. These changes were restricted to tumor-draining LNs, indicating tumor-LN dialogue, rather than systemic immune remodeling. The ear sponge model faithfully reproduced the changes, including HEV dilation, B-cell expansion, CD66b+ cell accumulation, and a shift in the FOXP3+/CD8+ T-cell balance. FOXP3+ cells were the most consistent population altered across species. Spatial mapping conducted on well-oriented sections of murine LNs, revealed their progressive accumulation, throughout the metastatic process, in the cortex, forming Treg-enriched zones in the interfollicular regions. Beyond the increase of FOXP3+ cell abundance, our work highlights a progressive imbalance between immunosuppressive and cytotoxic compartment, not only at a whole-organ level, but also in microenvironmental niches.\nCONCLUSION: Tumor-draining SLNs undergo coordinated vascular and immune remodeling before metastatic colonization, characterized by HEV dilation and progressive spatial enrichment of immunosuppressive FOXP3+ T cells relative to cytotoxic CD8+ T cells. These findings identify the spatial organization of Tregs as a potential hallmark of the pre-metastatic niche and establish the ear sponge model as a relevant platform to dissect its underlying mechanisms.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.3389/fcell.2026.1998318",
+        "doi_url": "https://doi.org/10.3389/fcell.2026.1998318",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43225242/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Frontiers in cell and developmental biology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated immune and vascular remodeling in tumor-draining lymph nodes before metastatic colonization. Using multiplex immunostaining and whole-slide analysis of cervical cancer patients' lymph nodes, researchers found increased germinal centers, higher densities of FOXP3+ T cells, proliferating T cells, and HEV dilation in tumor-draining lymph nodes compared to non-draining nodes. The ear sponge model replicated these changes, including Treg enrichment and shifts in T-cell balance. These findings indicate coordinated pre-metastatic niche formation with immunosuppressive Tregs accumulating spatially before metastasis.\",\n  \"key_findings\": [\n    \"Tumor-draining lymph nodes show increased germinal centers and FOXP3+ T cell density compared to non-draining lymph nodes\",\n    \"High endothelial venules dilate and proliferating FOXP3+ T cells increase in tumor-draining lymph nodes\",\n    \"The ear sponge model replicates key remodeling features including Treg enrichment and shifts in T-cell balance\"\n  ],\n  \"scientific_significance\": \"This work identifies spatially organized immunosuppressive Treg enrichment as a hallmark of pre-metastatic niche formation, providing mechanistic insights into early metastatic processes.\"\n}",
+        "parsed": {
+          "summary": "This study investigated immune and vascular remodeling in tumor-draining lymph nodes before metastatic colonization. Using multiplex immunostaining and whole-slide analysis of cervical cancer patients' lymph nodes, researchers found increased germinal centers, higher densities of FOXP3+ T cells, proliferating T cells, and HEV dilation in tumor-draining lymph nodes compared to non-draining nodes. The ear sponge model replicated these changes, including Treg enrichment and shifts in T-cell balance. These findings indicate coordinated pre-metastatic niche formation with immunosuppressive Tregs accumulating spatially before metastasis.",
+          "key_findings": [
+            "Tumor-draining lymph nodes show increased germinal centers and FOXP3+ T cell density compared to non-draining lymph nodes",
+            "High endothelial venules dilate and proliferating FOXP3+ T cells increase in tumor-draining lymph nodes",
+            "The ear sponge model replicates key remodeling features including Treg enrichment and shifts in T-cell balance"
+          ],
+          "scientific_significance": "This work identifies spatially organized immunosuppressive Treg enrichment as a hallmark of pre-metastatic niche formation, providing mechanistic insights into early metastatic processes."
+        },
+        "elapsed_seconds": 44.1839,
+        "input_tokens": 1021,
+        "output_tokens": 256,
+        "thoughts_tokens": null,
+        "total_tokens": 1277,
+        "model_eval_seconds": 27.3999,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43225277",
+        "title": "Immune Checkpoint Blockade in Soft Tissue Sarcoma: Treatment Efficacy and Biomarker Exploration.",
+        "abstract": "NA: Objectives: The effectiveness of immune checkpoint inhibitors (ICIs) in soft tissue sarcomas (STS) is still under investigation. The present study aimed to explore the activity of atezolizumab in combination with different chemotherapeutic drugs in leiomyosarcoma (LMS) and liposarcoma (LPS) cell lines. Methods: The immune cell composition in tumors and the peripheral blood from STS patients who received ICIs was analyzed. LMS HTB-88 cells and LPS HTB-92 cells were co-cultured with Peripheral Blood Mononuclear Cells (PBMCs) to establish 3D cell cultures. Cell viability was assessed with the methyl-thiazol-tetrazolium assay. Flow cytometry was used to assess the frequency of peripheral blood mononuclear cell subsets in five STS patients. Baseline formalin-fixed paraffin-embedded tumor specimens from n = 9 patients who received off-label ICIs were used for an immunohistochemical study of the tumor microenvironment. Results: Atezolizumab significantly reduced cell viability in both cell lines when combined with single-agent chemotherapies, suggesting an enhanced inhibitory effect. A consistent pattern of decreased cell viability was observed when atezolizumab was added to chemotherapy doublets. Peripheral blood immunophenotyping of STS patients revealed that patients with mixed response to ICIs showed higher natural killer and lower natural killer T cells (NKT) and regulatory T cell pre-treatment levels, compared to nonresponders. Tumor samples from responders exhibited cluster of differentiation 20 (CD20) + B-cell infiltration. Conclusions: Atezolizumab in combination with chemotherapies has demonstrated promising results and therefore warrants further evaluation in clinical trials involving LMS and LPS patients. Moreover, immune cell infiltration within tumors, as well as distinct immune cell patterns in the peripheral blood at treatment initiation, could serve as biomarkers of response to ICIs.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.32604/or.2026.082480",
+        "doi_url": "https://doi.org/10.32604/or.2026.082480",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43225277/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Oncology research",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated the efficacy of atezolizumab combined with chemotherapy in leiomyosarcoma and liposarcoma cell lines and STS patients receiving immune checkpoint inhibitors. It assessed tumor microenvironment composition and peripheral blood immune cell subsets using 3D cell cultures, flow cytometry, and immunohistochemistry. Results showed enhanced cell viability reduction with atezolizumab-chemotherapy combinations, distinct immune cell patterns in peripheral blood predicting response, and B-cell infiltration in tumor responders. These findings suggest potential biomarkers for immunotherapy response in soft tissue sarcomas.\",\n  \"key_findings\": [\n    \"Atezolizumab significantly reduced cell viability in leiomyosarcoma and liposarcoma cell lines when combined with single-agent chemotherapy\",\n    \"Peripheral blood immunophenotyping revealed higher natural killer and lower natural killer T and regulatory T cell counts in mixed responders compared to nonresponders\",\n    \"Tumor responders exhibited CD20-positive B-cell infiltration in immunohistochemical analysis\"\n  ],\n  \"scientific_significance\": \"The study identifies potential immune-based biomarkers and therapeutic combinations for immune checkpoint inhibitors in soft tissue sarcomas, advancing understanding of immunotherapy response mechanisms in these aggressive tumors.\"\n}",
+        "parsed": {
+          "summary": "This study investigated the efficacy of atezolizumab combined with chemotherapy in leiomyosarcoma and liposarcoma cell lines and STS patients receiving immune checkpoint inhibitors. It assessed tumor microenvironment composition and peripheral blood immune cell subsets using 3D cell cultures, flow cytometry, and immunohistochemistry. Results showed enhanced cell viability reduction with atezolizumab-chemotherapy combinations, distinct immune cell patterns in peripheral blood predicting response, and B-cell infiltration in tumor responders. These findings suggest potential biomarkers for immunotherapy response in soft tissue sarcomas.",
+          "key_findings": [
+            "Atezolizumab significantly reduced cell viability in leiomyosarcoma and liposarcoma cell lines when combined with single-agent chemotherapy",
+            "Peripheral blood immunophenotyping revealed higher natural killer and lower natural killer T and regulatory T cell counts in mixed responders compared to nonresponders",
+            "Tumor responders exhibited CD20-positive B-cell infiltration in immunohistochemical analysis"
+          ],
+          "scientific_significance": "The study identifies potential immune-based biomarkers and therapeutic combinations for immune checkpoint inhibitors in soft tissue sarcomas, advancing understanding of immunotherapy response mechanisms in these aggressive tumors."
+        },
+        "elapsed_seconds": 39.0595,
+        "input_tokens": 858,
+        "output_tokens": 261,
+        "thoughts_tokens": null,
+        "total_tokens": 1119,
+        "model_eval_seconds": 26.7926,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43225341",
+        "title": "Porphyromonas gingivalis as a Chronic Modulator of Oncogenic Processes in Oral Cancer: A Systematic Review.",
+        "abstract": "NA: Objectives: Oral squamous cell carcinoma (OSCC) remains a major global health burden with substantial morbidity, recurrence, and limited improvement in long-term survival. This systematic review aimed to synthesize mechanistic and translational evidence linking Porphyromonas gingivalis to OSCC development, progression, therapeutic resistance, and clinical relevance. Methods: A scoping review was conducted according to the PRISMA-ScR framework. Searches were performed in PubMed/MEDLINE, Scopus, Web of Science, Google Scholar, and the reference lists of relevant articles using terms related to OSCC, oral cancer, Porphyromonas gingivalis (P. gingivalis), oncogenic signaling, immune modulation, epithelial-mesenchymal transition, therapy resistance, and tumor progression. Findings were synthesized qualitatively. Results: Fifty-four studies were included. Evidence indicates that chronic P. gingivalis exposure may modulate PI3K/Akt, MAPK, NF-κB, STAT3, NDK-ATP-P2X7, IL-6/EZH2/Snai2, miR-21/PDCD4/AP-1, autophagy, epithelial-mesenchymal transition, oxidative stress, epigenetic remodeling, ferroptosis, and stemness-related pathways. P. gingivalis also appears to reshape the tumor immune microenvironment by promoting macrophage and neutrophil remodeling, regulatory T-cell recruitment, PD-L1/checkpoint pathway activation, impaired cytotoxic responses, and resistance to cell death. Clinical and translational data suggest associations with aggressive phenotypes, unfavorable immune landscapes, poorer prognosis, and reduced therapeutic responsiveness, although evidence remains heterogeneous and not uniformly directional. Conclusions: Current evidence supports a model in which P. gingivalis acts as a chronic modulator of OSCC biology rather than a passive bystander. Microbial assessment may inform future risk stratification and microbiome-informed preventive or therapeutic strategies, pending standardized detection methods and prospective clinical validation.",
+        "publication_types": [
+          "Journal Article",
+          "Systematic Review",
+          "Review"
+        ],
+        "doi": "10.32604/or.2026.083280",
+        "doi_url": "https://doi.org/10.32604/or.2026.083280",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43225341/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Oncology research",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This systematic review synthesizes evidence linking Porphyromonas gingivalis to oral squamous cell carcinoma (OSCC) pathogenesis. It identifies chronic P. gingivalis exposure modulating oncogenic pathways including PI3K/Akt, NF-κB, EMT, and immune evasion mechanisms. Findings indicate associations with aggressive tumor phenotypes, poor prognosis, and therapy resistance, though evidence heterogeneity necessitates further validation for clinical translation.\",\n  \"key_findings\": [\n    \"Chronic P. gingivalis exposure modulates PI3K/Akt, NF-κB, and EMT pathways in OSCC\",\n    \"P. gingivalis reshapes the tumor immune microenvironment through macrophage/neutrophil remodeling and PD-L1 activation\",\n    \"Clinical evidence links P. gingivalis to aggressive OSCC phenotypes and reduced therapeutic responsiveness\"\n  ],\n  \"scientific_significance\": \"This review establishes P. gingivalis as a chronic modulator of OSCC biology, providing mechanistic insights into microbial contributions to oral cancer progression and potential targets for microbiome-informed therapeutic strategies.\"\n}",
+        "parsed": {
+          "summary": "This systematic review synthesizes evidence linking Porphyromonas gingivalis to oral squamous cell carcinoma (OSCC) pathogenesis. It identifies chronic P. gingivalis exposure modulating oncogenic pathways including PI3K/Akt, NF-κB, EMT, and immune evasion mechanisms. Findings indicate associations with aggressive tumor phenotypes, poor prognosis, and therapy resistance, though evidence heterogeneity necessitates further validation for clinical translation.",
+          "key_findings": [
+            "Chronic P. gingivalis exposure modulates PI3K/Akt, NF-κB, and EMT pathways in OSCC",
+            "P. gingivalis reshapes the tumor immune microenvironment through macrophage/neutrophil remodeling and PD-L1 activation",
+            "Clinical evidence links P. gingivalis to aggressive OSCC phenotypes and reduced therapeutic responsiveness"
+          ],
+          "scientific_significance": "This review establishes P. gingivalis as a chronic modulator of OSCC biology, providing mechanistic insights into microbial contributions to oral cancer progression and potential targets for microbiome-informed therapeutic strategies."
+        },
+        "elapsed_seconds": 36.2015,
+        "input_tokens": 861,
+        "output_tokens": 235,
+        "thoughts_tokens": null,
+        "total_tokens": 1096,
+        "model_eval_seconds": 23.8583,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43225640",
+        "title": "Integrative Computational Analyses Suggest a Potential Rutin-TOP2A Association Linked to Immune and Metabolic Features in Glioma.",
+        "abstract": "NA: The crosstalk between molecular alterations and the tumor immune microenvironment is associated with glioma progression and therapeutic response. In this integrative study, we combined network pharmacology, bulk transcriptomic profiling, immune-cell deconvolution, single-cell analysis, in silico virtual knockout, molecular docking, molecular dynamics simulation, and preliminary in vitro validation to investigate a potential relationship among rutin, TOP2A, and glioma-associated biological features. TOP2A was prioritized as the sole gene shared by 972 differentially expressed genes, 84 genes in the glioma-associated MEgreen module, and 39 putative rutin-glioma targets. Higher TOP2A expression was associated with poorer overall survival in unadjusted TCGA analyses. Immune-infiltration analysis revealed a heterogeneous pattern, with TOP2A positively correlated with regulatory T cells and resting natural killer cells but negatively correlated with M2 macrophages, monocytes, and resting CD4 memory T cells. scTenifoldKnk-based virtual perturbation predicted transcriptional changes involving CXCL2 and enrichment of oxidative-phosphorylation and proteasome-related gene sets, representing pathway-level associations rather than demonstrated metabolic reprogramming or immune-cell recruitment. Molecular docking and a 50-ns molecular-dynamics simulation supported the structural plausibility of a potential rutin-TOP2A interaction but did not establish direct binding, inhibition, or target specificity. In U251 glioma cells, rutin reduced cell viability at higher concentrations and was associated with significantly decreased TOP2A mRNA expression. Collectively, these findings provide preliminary computational and experimental support for a potential rutin-TOP2A relationship in glioma, whereas further biochemical, genetic, metabolic, in vivo, and clinically adjusted validation is required to establish its mechanistic and therapeutic significance.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1155/ijog/9879691",
+        "doi_url": "https://doi.org/10.1155/ijog/9879691",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43225640/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "International journal of genomics",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated potential links between rutin, TOP2A, and glioma biology using integrative computational methods. It combined transcriptomic profiling, immune-cell deconvolution, single-cell analysis, virtual perturbation, molecular docking, and in vitro validation. Key results showed TOP2A correlates with poorer survival, immune cell heterogeneity, and rutin-induced TOP2A downregulation in glioma cells. The findings suggest a preliminary rutin-TOP2A association but require further validation for mechanistic and therapeutic relevance.\",\n  \"key_findings\": [\n    \"TOP2A expression correlates with poorer overall survival in glioma\",\n    \"TOP2A shows positive correlation with regulatory T cells and resting NK cells but negative correlation with M2 macrophages and monocytes\",\n    \"Rutin reduces glioma cell viability and decreases TOP2A mRNA expression in vitro\"\n  ],\n  \"scientific_significance\": \"This work provides preliminary computational and experimental evidence for a potential rutin-TOP2A interaction in glioma, advancing understanding of molecular mechanisms linking flavonoids to tumor immune microenvironment dynamics.\"\n}",
+        "parsed": {
+          "summary": "This study investigated potential links between rutin, TOP2A, and glioma biology using integrative computational methods. It combined transcriptomic profiling, immune-cell deconvolution, single-cell analysis, virtual perturbation, molecular docking, and in vitro validation. Key results showed TOP2A correlates with poorer survival, immune cell heterogeneity, and rutin-induced TOP2A downregulation in glioma cells. The findings suggest a preliminary rutin-TOP2A association but require further validation for mechanistic and therapeutic relevance.",
+          "key_findings": [
+            "TOP2A expression correlates with poorer overall survival in glioma",
+            "TOP2A shows positive correlation with regulatory T cells and resting NK cells but negative correlation with M2 macrophages and monocytes",
+            "Rutin reduces glioma cell viability and decreases TOP2A mRNA expression in vitro"
+          ],
+          "scientific_significance": "This work provides preliminary computational and experimental evidence for a potential rutin-TOP2A interaction in glioma, advancing understanding of molecular mechanisms linking flavonoids to tumor immune microenvironment dynamics."
+        },
+        "elapsed_seconds": 34.1121,
+        "input_tokens": 824,
+        "output_tokens": 231,
+        "thoughts_tokens": null,
+        "total_tokens": 1055,
+        "model_eval_seconds": 22.8274,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43226261",
+        "title": "Mono-ADP-Ribosylation Drives Immunosuppression and Cross-Resistance to Therapy Through Cancer Cell Intrinsic and Extrinsic Mechanisms.",
+        "abstract": "NA: Mono-ADP-ribosylation (MARylation) is emerging as an important regulator of anti-cancer immunity and the immunosuppressive tumor microenvironment (TME). Previous studies showed that PARP11, one of several enzymes that facilitate MARylation, regulates the activities of intratumoral cytotoxic T lymphocytes (CTLs) and regulatory T cells (Tregs). Here, we demonstrated that stimuli such as adenosine, epinephrine, or glucagon-like peptide-1 (GLP-1) induced PARP11 in cancer cells. Upregulation of PARP11 in cancer cells led to PARP11-mediated MARylation, ubiquitination, and accelerated degradation of MHC-I through the autophagy-lysosomal pathway. Induction of PARP11 protected cancer cells from killing by specific CTLs and stimulated tumor growth and progression. Genetic ablation of PARP11 attenuated MHC-I MARylation, ubiquitination, and interaction with autophagy receptors. Pharmacologic inhibition of PARP11 in pancreatic ductal adenocarcinoma cells restored MHC-I levels, enhanced sensitivity to killing by CTLs, inhibited tumor growth, and impeded initial resistance to chemotherapy and acquired resistance to targeted therapy with RAS inhibitors. Moreover, inhibition of PARP11 prevented hyperprogressive disease in a mouse melanoma model treated with immune checkpoint inhibitors. Together, these findings indicate that PARP11 is a major therapeutically actionable driver of immunosuppression in tumors.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1158/0008-5472.CAN-26-2402",
+        "doi_url": "https://doi.org/10.1158/0008-5472.CAN-26-2402",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43226261/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cancer research",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how mono-ADP-ribosylation (MARylation) via PARP11 in cancer cells suppresses anti-tumor immunity. The research demonstrates that adenosine, epinephrine, and GLP-1 induce PARP11, which promotes MARylation, ubiquitination, and autophagy-mediated degradation of MHC-I. This mechanism reduces cytotoxic T lymphocyte (CTL) efficacy, enabling tumor growth and therapy resistance. PARP11 inhibition restored MHC-I expression, enhanced CTL killing, and reversed resistance to chemotherapy and targeted therapies.\",\n  \"key_findings\": [\n    \"PARP11 induction by adenosine, epinephrine, and GLP-1 in cancer cells\",\n    \"PARP11-mediated MARylation triggers MHC-I degradation via autophagy-lysosomal pathway\",\n    \"PARP11 inhibition restores MHC-I levels, improves CTL sensitivity, and reverses therapy resistance\"\n  ],\n  \"scientific_significance\": \"PARP11 represents a critical target for overcoming immunosuppression in tumors by restoring MHC-I expression and overcoming resistance to immunotherapies and targeted treatments.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how mono-ADP-ribosylation (MARylation) via PARP11 in cancer cells suppresses anti-tumor immunity. The research demonstrates that adenosine, epinephrine, and GLP-1 induce PARP11, which promotes MARylation, ubiquitination, and autophagy-mediated degradation of MHC-I. This mechanism reduces cytotoxic T lymphocyte (CTL) efficacy, enabling tumor growth and therapy resistance. PARP11 inhibition restored MHC-I expression, enhanced CTL killing, and reversed resistance to chemotherapy and targeted therapies.",
+          "key_findings": [
+            "PARP11 induction by adenosine, epinephrine, and GLP-1 in cancer cells",
+            "PARP11-mediated MARylation triggers MHC-I degradation via autophagy-lysosomal pathway",
+            "PARP11 inhibition restores MHC-I levels, improves CTL sensitivity, and reverses therapy resistance"
+          ],
+          "scientific_significance": "PARP11 represents a critical target for overcoming immunosuppression in tumors by restoring MHC-I expression and overcoming resistance to immunotherapies and targeted treatments."
+        },
+        "elapsed_seconds": 34.4917,
+        "input_tokens": 767,
+        "output_tokens": 249,
+        "thoughts_tokens": null,
+        "total_tokens": 1016,
+        "model_eval_seconds": 24.7352,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43226313",
+        "title": "Optimizing CRISPR-Cas9-mediated TCR knockout in primary mouse CD8+, CD4+, and regulatory T cells.",
+        "abstract": "NA: CRISPR-Cas9 genome editing has transformed biomedical research by enabling precise and efficient genetic modification. Among its applications, gene knockout using ribonucleoprotein (RNP) complexes provides a non-viral strategy for introducing loss-of-function mutations. Here, we present an optimized CRISPR-Cas9 RNP-based genome editing pipeline for T cells, beginning with human Jurkat cells and extending to primary mouse CD4⁺, CD8⁺, and regulatory T cells (Tregs). We benchmarked the workflow by targeting the T cell receptor alpha constant (TRAC/Trac) locus, an important site for engineering therapeutic T cells. In Jurkat cells, optimized RNP conditions yielded > 98% knockout efficiency. In primary mouse T cells, we achieved up to 95% and 80% TCR knockout in CD8⁺ and CD4⁺ subsets, respectively, with minimal effects on viability. CRISPR-Cas9-mediated editing was validated by Sanger sequencing and Inference of CRISPR Edits (ICE) analysis, confirming efficient on-target indel formation consistent with loss of surface CD3 expression. Edited cells retained their capacity for activation. The sgRNA design, the Cas9:sgRNA molar ratio, cell number, and RNP dose were key determinants of editing efficiency. Notably, we demonstrate efficient Trac editing in primary mouse Tregs, reaching up to 85% knockout. Although Tregs displayed modestly reduced viability after electroporation, editing remained robust. Overall, this work provides an optimized non‑viral genome editing platform for mouse T cells, supporting mechanistic studies in syngeneic models and the development of next‑generation cellular immunotherapies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41598-026-69945-x",
+        "doi_url": "https://doi.org/10.1038/s41598-026-69945-x",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43226313/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Scientific reports",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study optimized CRISPR-Cas9 RNP-mediated genome editing for TCR knockout in primary mouse T cell subsets. The approach involved benchmarking conditions in Jurkat cells and primary mouse CD4⁺, CD.8⁺, and regulatory T cells targeting the TRAC locus. Results showed >98% knockout efficiency in Jurkat cells, up to 95% in CD8⁺ and 80% in CD4⁺ T cells, with 85% efficiency in Tregs. Edited cells maintained viability and activation capacity, demonstrating a robust non-viral platform for T cell engineering.\",\n  \"key_findings\": [\n    \"Optimized CRISPR-Cas9 RNP conditions achieved >98% TCR knockout in Jurkat cells\",\n    \"Primary mouse CD8⁺ T cells showed up to 95% TCR knockout efficiency\",\n    \"Regulatory T cells attained 85% TCR knockout with minimal viability impact\"\n  ],\n  \"scientific_significance\": \"This work establishes a high-efficiency, non-viral CRISPR-Cas9 editing platform for precise TCR knockout in primary mouse T cells, advancing the field of T cell engineering for immunotherapy development.\"\n}",
+        "parsed": {
+          "summary": "This study optimized CRISPR-Cas9 RNP-mediated genome editing for TCR knockout in primary mouse T cell subsets. The approach involved benchmarking conditions in Jurkat cells and primary mouse CD4⁺, CD.8⁺, and regulatory T cells targeting the TRAC locus. Results showed >98% knockout efficiency in Jurkat cells, up to 95% in CD8⁺ and 80% in CD4⁺ T cells, with 85% efficiency in Tregs. Edited cells maintained viability and activation capacity, demonstrating a robust non-viral platform for T cell engineering.",
+          "key_findings": [
+            "Optimized CRISPR-Cas9 RNP conditions achieved >98% TCR knockout in Jurkat cells",
+            "Primary mouse CD8⁺ T cells showed up to 95% TCR knockout efficiency",
+            "Regulatory T cells attained 85% TCR knockout with minimal viability impact"
+          ],
+          "scientific_significance": "This work establishes a high-efficiency, non-viral CRISPR-Cas9 editing platform for precise TCR knockout in primary mouse T cells, advancing the field of T cell engineering for immunotherapy development."
+        },
+        "elapsed_seconds": 36.3771,
+        "input_tokens": 803,
+        "output_tokens": 254,
+        "thoughts_tokens": null,
+        "total_tokens": 1057,
+        "model_eval_seconds": 25.6511,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
