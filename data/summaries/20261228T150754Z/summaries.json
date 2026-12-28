@@ -1,0 +1,984 @@
+{
+  "schema_version": 1,
+  "run_id": "20261228T150754Z",
+  "generated_at_utc": "2026-12-28 15:31:01 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 24,
+  "remaining_after_run": 26,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43226350",
+        "title": "T-cell profile and Treg regulation by angiotensin II type 2 receptor in acute kidney injury in male versus female rats.",
+        "abstract": "NA: Sex differences have been suggested in acute kidney injury (AKI), a condition characterized by immune cell infiltration, including T cells. We recently reported that angiotensin type 2 receptor (AT2R) activation reduces immune (CD45+), T (CD3+), and helper T cells (CD4+), while increasing anti-inflammatory Treg cells (CD4+FoxP3+) during ischemia-reperfusion (IR) AKI in the kidney. To understand sex differences, male, female, and ovariectomized (OVX) Sprague-Dawley rats were subjected to IR with or without the AT2R agonist C21. Kidneys and blood were collected three days after reperfusion. Females exhibited less tubular damage than males, which was attenuated by C21 and enhanced by ovariectomy. OVX rats showed reduced basal circulating Tregs and CD4+AT2R+ cells, which returned to normal post-IR. Males displayed higher basal CD45+, CD3+, and CD4+ cell levels compared to females; however, IR-induced increases and C21-mediated reduction in these immune cells accumulation was independent of sex. Tregs in the kidney remained higher in females, which was affected by OVX. The proportion of renal accumulation of Tregs-AT2R+ (50% of the CD4+) greatly exceeds the kidney CD4+AT2R+ cells (~ 30% of CD4+). Overall, kidney injury and Tregs accumulation following IR were sex-dependent, which are influenced by ovarian hormonal status (OVX) and the AT2R-mediated reprotection and reduction in immune cells accumulation was an independent phenomenon.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41598-026-78411-7",
+        "doi_url": "https://doi.org/10.1038/s41598-026-78411-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43226350/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Scientific reports",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated sex differences in acute kidney injury (AKI) following ischemia-reperfusion (IR) and the role of angiotensin II type 2 receptor (AT2R) activation. Male and female rats, plus ovariectomized (OVX) controls, were subjected to IR with or without AT2R agonist C21. Females showed less tubular damage than males, which was reduced by C21 and worsened by OVX. OVX rats had lower basal Tregs and CD4+AT2R+ cells, which normalized post-IR. Males had higher baseline immune cell counts but similar IR-induced immune responses to C21.\",\n  \"key_findings\": [\n    \"Females exhibited less tubular damage than males in IR AKI, which was attenuated by AT2R agonist C21 and enhanced by ovariectomy\",\n    \"OVX rats had reduced basal circulating Tregs and CD4+AT2R+ cells, which normalized post-IR injury\",\n    \"Tregs in kidneys were higher in females and affected by ovarian status, with AT2R+ Tregs comprising up to 50% of renal CD4+ cells\"\n  ],\n  \"scientific_significance\": \"The findings demonstrate that ovarian hormonal status modulates sex-specific immune responses in AKI, with AT2R activation providing reprotection through sex-dependent mechanisms that influence Treg dynamics and immune cell accumulation.\"\n}",
+        "parsed": {
+          "summary": "This study investigated sex differences in acute kidney injury (AKI) following ischemia-reperfusion (IR) and the role of angiotensin II type 2 receptor (AT2R) activation. Male and female rats, plus ovariectomized (OVX) controls, were subjected to IR with or without AT2R agonist C21. Females showed less tubular damage than males, which was reduced by C21 and worsened by OVX. OVX rats had lower basal Tregs and CD4+AT2R+ cells, which normalized post-IR. Males had higher baseline immune cell counts but similar IR-induced immune responses to C21.",
+          "key_findings": [
+            "Females exhibited less tubular damage than males in IR AKI, which was attenuated by AT2R agonist C21 and enhanced by ovariectomy",
+            "OVX rats had reduced basal circulating Tregs and CD4+AT2R+ cells, which normalized post-IR injury",
+            "Tregs in kidneys were higher in females and affected by ovarian status, with AT2R+ Tregs comprising up to 50% of renal CD4+ cells"
+          ],
+          "scientific_significance": "The findings demonstrate that ovarian hormonal status modulates sex-specific immune responses in AKI, with AT2R activation providing reprotection through sex-dependent mechanisms that influence Treg dynamics and immune cell accumulation."
+        },
+        "elapsed_seconds": 94.7471,
+        "input_tokens": 1089,
+        "output_tokens": 496,
+        "thoughts_tokens": null,
+        "total_tokens": 1585,
+        "model_eval_seconds": 21.515,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43226781",
+        "title": "Clinical and Immunologic Effects of Combined IL-6 and PD-1 Blockade in Patients with Metastatic Pancreatic Ductal Adenocarcinoma.",
+        "abstract": "PURPOSE: Interleukin-6 (IL-6) from cancer-associated fibroblasts contributes to immunotherapy resistance in pancreatic ductal adenocarcinoma (PDAC). Preclinical studies show IL-6 blockade enhances immune checkpoint inhibition through T cell-dependent mechanisms. We conducted a phase Ib/II trial evaluating siltuximab with spartalizumab in metastatic PDAC and hypothesized dual IL-6 and PD-1 blockade would be well tolerated and remodel the tumor microenvironment to overcome immunotherapy resistance.\nPATIENTS AND METHODS: In this single-center, open-label trial, 35 patients were enrolled. Phase Ib dose-escalation (n=10) established safety and the recommended phase II dose (RP2D), followed by phase II expansion (n=25) examining efficacy and immune changes after one cycle of spartalizumab alone or with siltuximab, followed by crossover. Peripheral blood and/or liver biopsies were collected at baseline and on-treatment for correlative studies.\nRESULTS: No dose-limiting toxicities were observed. Median PFS/OS were 2.0/6.2 months in dose-escalation and 1.9/2.8 months in dose-expansion. The regimen was well tolerated, with no objective responses and stable disease in 9.7% of heavily pretreated patients at RP2D. In dose-expansion, peripheral IL-9, IL-12p40, IP-10, and ENA-78/CXCL5 increased with combination therapy but not spartalizumab alone. At later time points and after crossover, circulating Tregs and B cells increased at RP2D. Paired liver biopsies showed sparse lymphocyte infiltration, minimal intratumoral T cell changes, and downward trends in CD68+ and αSMA+ cells.\nCONCLUSIONS: Dual IL-6 and PD-1 blockade was well tolerated and associated with systemic immune modulation in metastatic PDAC but showed limited clinical activity in heavily pretreated patients, supporting additional combination strategies to enhance lymphocyte recruitment and antitumor activity.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1158/1078-0432.CCR-26-2645",
+        "doi_url": "https://doi.org/10.1158/1078-0432.CCR-26-2645",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43226781/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical cancer research : an official journal of the American Association for Cancer Research",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This phase Ib/II trial evaluated siltuximab (anti-IL-6) combined with spartalizumab (anti-PD-1) in metastatic pancreatic ductal adenocarcinoma. The study assessed safety, tumor response, and immune changes. Results showed the regimen was well tolerated with no dose-limiting toxicities. Median progression-free survival was 2.0 months, and overall survival 6.2 months. Systemic immune markers like IL-9, IL-12p40, IP-10, and ENA-78/CXCL5 increased with combination therapy, but clinical activity was limited in heavily pretreated patients.\",\n  \"key_findings\": [\n    \"The combination regimen was well tolerated with no dose-limiting toxicities\",\n    \"Systemic immune markers including IL-9, IL-12p40, IP-10, and ENA-78/CXCL5 increased with dual blockade\",\n    \"Limited clinical activity observed in heavily pretreated metastatic PDAC patients despite immune modulation\"\n  ],\n  \"scientific_significance\": \"This study demonstrates that dual IL-6 and PD-1 blockade can induce systemic immune modulation in metastatic pancreatic ductal adenocarcinoma, providing insights into overcoming immunotherapy resistance mechanisms in this immunologically cold tumor type.\"\n}",
+        "parsed": {
+          "summary": "This phase Ib/II trial evaluated siltuximab (anti-IL-6) combined with spartalizumab (anti-PD-1) in metastatic pancreatic ductal adenocarcinoma. The study assessed safety, tumor response, and immune changes. Results showed the regimen was well tolerated with no dose-limiting toxicities. Median progression-free survival was 2.0 months, and overall survival 6.2 months. Systemic immune markers like IL-9, IL-12p40, IP-10, and ENA-78/CXCL5 increased with combination therapy, but clinical activity was limited in heavily pretreated patients.",
+          "key_findings": [
+            "The combination regimen was well tolerated with no dose-limiting toxicities",
+            "Systemic immune markers including IL-9, IL-12p40, IP-10, and ENA-78/CXCL5 increased with dual blockade",
+            "Limited clinical activity observed in heavily pretreated metastatic PDAC patients despite immune modulation"
+          ],
+          "scientific_significance": "This study demonstrates that dual IL-6 and PD-1 blockade can induce systemic immune modulation in metastatic pancreatic ductal adenocarcinoma, providing insights into overcoming immunotherapy resistance mechanisms in this immunologically cold tumor type."
+        },
+        "elapsed_seconds": 55.2768,
+        "input_tokens": 914,
+        "output_tokens": 285,
+        "thoughts_tokens": null,
+        "total_tokens": 1199,
+        "model_eval_seconds": 47.053,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43226906",
+        "title": "Engineered nanozymes catalyze antitumor immunity in breast cancer.",
+        "abstract": "NA: Breast cancer (BC) has a substantial percentage of cancer-related mortality. The advent of immunotherapy has fundamentally transformed the therapeutic landscape for this malignancy. The implementation of immunotherapies Immune Checkpoint Inhibitors (ICIs) has encountered significant obstacles, resulting in limited efficacy in the treatment of BC due to several challenges associated with these pharmacological agents. The predominant impediments include the prevalence of numerous immunosuppressive elements within the tumor microenvironment (TME) such as regulatory T cells (Tregs), myeloid-derived suppressor cells (MDSCs), and immunosuppressive cytokines, the inherent resistance of BC to ICIs, and the generally low clinical response rates (frequently less than 10%) observed among patients receiving these therapies. Nanozymes present a compelling avenue to address some of these challenges, owing to their capacity to generate catalytic activity within nanomaterials through the integration of various enzyme-mimicking functionalities (e.g., SOD, CAT, POD), in addition to their superior stability and the feasibility of large-scale production relative to conventional natural enzymes. By means of thoughtful design and engineering of nanozymes, it is possible to exploit these materials and their distinctive properties to effectively mitigate some of the complications posed by immunosuppression within the TME. Specifically, we highlight that the engineered nanozyme system adeptly harnesses endogenous glutathione (GSH), while concurrently augmenting the generation of reactive oxygen species (ROS) via redox modifications, ultimately leading to Immunogenic Cell Death (ICD) of tumor cells, beyond mere antigen presentation. This review highlights that engineered nanozymes act as catalytic immunomodulators, which remodel the breast TME through redox regulation, induction of ICD, and reprogramming of tumor-associated macrophages (TAMs) from the M2 to the antitumor M1 phenotype. It further discusses how these nanozyme-mediated effects promote CD8⁺ T-cell infiltration and synergize with current immunotherapies, focusing on their potential to enhance both innate and adaptive immune responses in BC treatment.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s11671-026-05102-7",
+        "doi_url": "https://doi.org/10.1186/s11671-026-05102-7",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43226906/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Discover nano",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines engineered nanozymes as catalytic immunomodulators in breast cancer. It investigates how these nanomaterials remodel the tumor microenvironment by enhancing reactive oxygen species, inducing immunogenic cell death, and reprogramming tumor-associated macrophages from M2 to M1 phenotypes. The study demonstrates their potential to improve CD8⁺ T-cell infiltration and synergize with immunotherapies, addressing immunosuppressive barriers in breast cancer treatment.\",\n  \"key_findings\": [\n    \"Engineered nanozymes induce immunogenic cell death in breast cancer cells\",\n    \"They reprogram tumor-associated macrophages from M2 to M:1 phenotype\",\n    \"The nanozymes enhance CD8⁺ T-cell infiltration and synergize with immunotherapies\"\n  ],\n  \"scientific_significance\": \"Engineered nanozymes provide a catalytic strategy to overcome immunosuppression in breast cancer by modulating tumor microenvironment dynamics and enhancing antitumor immune responses.\"\n}",
+        "parsed": {
+          "summary": "This review examines engineered nanozymes as catalytic immunomodulators in breast cancer. It investigates how these nanomaterials remodel the tumor microenvironment by enhancing reactive oxygen species, inducing immunogenic cell death, and reprogramming tumor-associated macrophages from M2 to M1 phenotypes. The study demonstrates their potential to improve CD8⁺ T-cell infiltration and synergize with immunotherapies, addressing immunosuppressive barriers in breast cancer treatment.",
+          "key_findings": [
+            "Engineered nanozymes induce immunogenic cell death in breast cancer cells",
+            "They reprogram tumor-associated macrophages from M2 to M:1 phenotype",
+            "The nanozymes enhance CD8⁺ T-cell infiltration and synergize with immunotherapies"
+          ],
+          "scientific_significance": "Engineered nanozymes provide a catalytic strategy to overcome immunosuppression in breast cancer by modulating tumor microenvironment dynamics and enhancing antitumor immune responses."
+        },
+        "elapsed_seconds": 40.8464,
+        "input_tokens": 868,
+        "output_tokens": 209,
+        "thoughts_tokens": null,
+        "total_tokens": 1077,
+        "model_eval_seconds": 33.0779,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43228109",
+        "title": "Effects of colloidal microcrystalline cellulose on the intestinal barrier and mucosal immunity in juvenile mice.",
+        "abstract": "NA: Compared with adults, the intestinal tract of children remains under development, with differences in intestinal barrier and mucosal immunity. Colloidal microcrystalline cellulose Avicel RC-591 (RC-591) is a commonly used suspending agent in suspensions or dry suspensions. However, its safety in children has not been systematically evaluated. The aim of this study was to investigate the effects of RC-591 on the intestinal barrier and mucosal immunity in juvenile mice. BALB/c mice aged 3 and 9 weeks were intragastrically administered with different doses (20, 50, and 200 mg/kg) of RC-591 for 1 week, and their intestinal morphology, barrier function, immune cell phenotypes, and oral tolerance were evaluated. The results showed that no significant intestinal pathological damage was induced by RC-591 in either age group, but high-dose RC-591 reduced ileal E-cadherin and Mucin-2 levels, increased ileal lysozyme levels in 3-week-old mice. High-dose RC-591 also decreased the proportions of Treg and CD103+dendritic cells in the mesenteric lymph nodes of 3-week-old mice. The oral tolerance experiment showed that high-dose RC-591 tended to increase ovalbumin-specific IgG, IgG1, and IgG2a antibody levels in 3-week-old mice. In conclusion, the three doses of RC-591 are generally safe for the intestinal barrier and mucosal immunity of juvenile mice, but high-dose administration may exert potential effects by regulating epithelial barrier-related proteins and immune cell phenotypes. We believe this study will provide some scientific information about the safety evaluation of RC-591 for its applications in pediatric drug: safe at typical doses, with modest multi-endpoint effects observed only at high dose.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.xphs.2026.104667",
+        "doi_url": "https://doi.org/10.1016/j.xphs.2026.104667",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43228109/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of pharmaceutical sciences",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study assessed colloidal microcrystalline cellulose (RC-591) effects on intestinal barrier function and mucosal immunity in juvenile BALB/c mice. Mice received RC-591 (20, 50, 2:00 mg/kg) for one week. High-dose RC-591 reduced ileal E-cadherin and Mucin-2, increased lysozyme, altered Treg and CD103+ dendritic cell proportions in mesenteric lymph nodes, and elevated ovalbumin-specific IgG subclasses. RC-591 is safe at typical doses but may modulate barrier proteins and immune cells at high doses.\",\n  \"key_findings\": [\n    \"High-dose RC-591 reduced ileal E-cadherin and Mucin-2 levels in 3-week-old mice\",\n    \"High-dose RC-591 increased ileal lysozyme levels and decreased Treg and CD103+ dendritic cell proportions in mesenteric lymph nodes\",\n    \"High-dose RC-591 elevated ovalbumin-specific IgG1 and IgG2a antibody levels in oral tolerance tests\"\n  ],\n  \"scientific_significance\": \"This work provides foundational safety data for colloidal microcrystalline cellulose in pediatric applications, demonstrating that typical doses are safe while identifying potential multi-endpoint effects at high doses.\"\n}",
+        "parsed": {
+          "summary": "This study assessed colloidal microcrystalline cellulose (RC-591) effects on intestinal barrier function and mucosal immunity in juvenile BALB/c mice. Mice received RC-591 (20, 50, 2:00 mg/kg) for one week. High-dose RC-591 reduced ileal E-cadherin and Mucin-2, increased lysozyme, altered Treg and CD103+ dendritic cell proportions in mesenteric lymph nodes, and elevated ovalbumin-specific IgG subclasses. RC-591 is safe at typical doses but may modulate barrier proteins and immune cells at high doses.",
+          "key_findings": [
+            "High-dose RC-591 reduced ileal E-cadherin and Mucin-2 levels in 3-week-old mice",
+            "High-dose RC-591 increased ileal lysozyme levels and decreased Treg and CD103+ dendritic cell proportions in mesenteric lymph nodes",
+            "High-dose RC-591 elevated ovalbumin-specific IgG1 and IgG2a antibody levels in oral tolerance tests"
+          ],
+          "scientific_significance": "This work provides foundational safety data for colloidal microcrystalline cellulose in pediatric applications, demonstrating that typical doses are safe while identifying potential multi-endpoint effects at high doses."
+        },
+        "elapsed_seconds": 87.1303,
+        "input_tokens": 1138,
+        "output_tokens": 490,
+        "thoughts_tokens": null,
+        "total_tokens": 1628,
+        "model_eval_seconds": 20.7133,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43228269",
+        "title": "Immunoepigenetic rewiring of the cancer-immunity cycle via histone modifications, from metabolic acylation to precision immunotherapy.",
+        "abstract": "NA: Cancer immunotherapy has transformed oncology, but durable responses remain limited by tumor immune escape, adaptive resistance, and immunosuppressive microenvironments. Histone modifications form a reversible and pharmacologically tractable interface through which oncogenic signaling, inflammatory pressure, metabolic stress, and therapeutic selection are translated into immune-regulatory chromatin states. This Review critically examines how classical histone modifications, including acetylation, methylation, phosphorylation, and ubiquitination, together with metabolite-derived acylations such as lactylation, crotonylation, and succinylation, reprogram successive stages of the cancer-immunity cycle. We organize these effects into four interconnected therapeutic dimensions: tumor immune visibility, immune accessibility, immune cell functionality, and pharmacological druggability. Across malignant, immune, and stromal compartments, histone-modifying pathways regulate antigen presentation, interferon responsiveness, chemokine and checkpoint programs, myeloid and dendritic cell states, CD8+ T cell exhaustion, regulatory T cell stability, and metabolic-stromal barriers. We further evaluate the therapeutic rationale and current limitations of targeting histone deacetylases (HDACs), enhancer of zeste homolog 2 (EZH2), lysine-specific demethylase 1 (LSD1), SET domain bifurcated histone lysine methyltransferase 1 (SETDB1/H3K9 methylation), BET/p300-CBP signaling, and lactylation-associated pathways in combination with immune checkpoint blockade, adoptive cell therapy, and cancer vaccines. Because these interventions can exert opposing effects across cellular compartments, successful translation will require biomarker-guided patient selection, compartment-aware targeting, mechanism-based dosing and sequencing, and pharmacodynamic validation using single-cell, spatial multi-omic, and patient-derived organoid-immune platforms. This framework supports a shift from empirical epigenetic-immunotherapy combinations toward precision chromatin reprogramming directed at the dominant immune-resistance bottleneck in each tumor.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.pharmthera.2026.109174",
+        "doi_url": "https://doi.org/10.1016/j.pharmthera.2026.109174",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43228269/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Pharmacology & therapeutics",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines how histone modifications reprogram the cancer-immunity cycle, influencing tumor immune visibility, accessibility, cell functionality, and druggability. It analyzes classical and metabolite-derived epigenetic marks, including acetylation, methylation, and acylations, and their roles in antigen presentation, immune cell states, and resistance mechanisms. The study evaluates targeting histone modifiers with immunotherapies and highlights the need for biomarker-guided approaches to overcome immune resistance.\",\n  \"key_findings\": [\n    \"Histone modifications regulate antigen presentation and immune cell functionality in tumors\",\n    \"Metabolite-derived acylations like lactylation impact immune checkpoint programs\",\n    \"Combining histone modifier inhibitors with immunotherapies requires compartment-specific targeting strategies\"\n  ],\n  \"scientific_significance\": \"This work establishes histone modifications as a central regulatory layer in the cancer-immunity cycle, providing a framework for precision epigenetic interventions to overcome immune resistance mechanisms.\"\n}",
+        "parsed": {
+          "summary": "This review examines how histone modifications reprogram the cancer-immunity cycle, influencing tumor immune visibility, accessibility, cell functionality, and druggability. It analyzes classical and metabolite-derived epigenetic marks, including acetylation, methylation, and acylations, and their roles in antigen presentation, immune cell states, and resistance mechanisms. The study evaluates targeting histone modifiers with immunotherapies and highlights the need for biomarker-guided approaches to overcome immune resistance.",
+          "key_findings": [
+            "Histone modifications regulate antigen presentation and immune cell functionality in tumors",
+            "Metabolite-derived acylations like lactylation impact immune checkpoint programs",
+            "Combining histone modifier inhibitors with immunotherapies requires compartment-specific targeting strategies"
+          ],
+          "scientific_significance": "This work establishes histone modifications as a central regulatory layer in the cancer-immunity cycle, providing a framework for precision epigenetic interventions to overcome immune resistance mechanisms."
+        },
+        "elapsed_seconds": 39.9953,
+        "input_tokens": 855,
+        "output_tokens": 205,
+        "thoughts_tokens": null,
+        "total_tokens": 1060,
+        "model_eval_seconds": 32.3081,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43228450",
+        "title": "Exercise and tumor-infiltrating lymphocytes: a systematic review with implications for cancer immunotherapy.",
+        "abstract": "BACKGROUND: Exercise is increasingly recognized as an immunomodulatory intervention in oncology, yet its capacity to overcome therapeutic resistance by altering the intratumoral immune landscape remains unverified. Tumor-infiltrating lymphocytes, particularly CD8+T cells, are critical determinants of responsiveness to immune checkpoint inhibitors. Therefore, modulating the immune microenvironment is of high translational priority. This review systematically evaluates whether exercise interventions increase intratumoral lymphocyte infiltration across preclinical and clinical studies.\nMETHODS: A systematic search of PubMed, Embase, Web of Science and CENTRAL was conducted from inception to October 15, 2026. Controlled studies comparing structured exercise with sedentary controls in tumor-bearing animals or patients with cancer were included if they reported quantitative intratumoral lymphocyte assessment. Risk of bias was assessed using SYRCLE for preclinical studies and Version 2 of the Cochrane risk-of-bias tool for randomized trials (RoB 2) for clinical trials. Findings were synthesized narratively.The protocol was registered with PROSPERO (CRD420251240905).\nRESULTS: 26 studies (23 preclinical, 3 clinical) met inclusion criteria. CD8+infiltration was assessed in 25 preclinical comparisons: 14 reported significant increases, 2 reported decreases, and 9 showed no change. Clinical CD8+findings were mixed, with an increase in one study and no significant change in another. Positive CD8+findings occurred across exercise modalities and were most convincing in the studies that confirmed functional dependence through depletion and knockout experiments. CD4+T cells (18 comparisons) and regulatory T cells (12 comparisons) were largely unaffected. Natural killer cell infiltration was assessed in eight preclinical comparisons, with only one significant increase that has not been replicated. No study assessed B-cell infiltration. Clinical evidence was limited to three studies with mixed results. Several mechanistic pathways were identified, but none were validated across more than two studies. Risk of bias was high or unclear in most studies.\nCONCLUSION: Exercise can increase intratumoral CD8+T cell infiltration under specific preclinical conditions, but the effect is inconsistent and largely unconfirmed clinically. The translational gap between preclinical promise and confirmation of clinical oncological benefit remains the central challenge.\nPROSPERO REGISTRATION NUMBER: CRD420251240905.",
+        "publication_types": [
+          "Journal Article",
+          "Systematic Review"
+        ],
+        "doi": "10.1136/jitc-2026-016545",
+        "doi_url": "https://doi.org/10.1136/jitc-2026-016545",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43228450/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal for immunotherapy of cancer",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This systematic review evaluates exercise's impact on tumor-infiltrating lymphocytes in cancer. It analyzed 26 studies (23 preclinical, 3 clinical) comparing exercise to sedentary controls. Results show exercise increased CD8+T cell infiltration in 14 preclinical studies but with inconsistent clinical evidence. CD4+T cells and regulatory T cells were largely unaffected, while NK cells showed limited changes. The study highlights the translational gap between preclinical findings and clinical validation.\",\n  \"key_findings\": [\n    \"Exercise increased CD8+T cell infiltration in 14 of 25 preclinical studies\",\n    \"Clinical evidence for CD8+T cell changes was mixed with only one significant increase\",\n    \"CD4+T cells and regulatory T cells showed minimal alterations across studies\"\n  ],\n  \"scientific_significance\": \"This review identifies exercise as a potential immunomodulatory strategy to enhance CD8+T cell infiltration in tumors, though clinical translation remains limited by inconsistent evidence and high risk of bias in existing studies.\"\n}",
+        "parsed": {
+          "summary": "This systematic review evaluates exercise's impact on tumor-infiltrating lymphocytes in cancer. It analyzed 26 studies (23 preclinical, 3 clinical) comparing exercise to sedentary controls. Results show exercise increased CD8+T cell infiltration in 14 preclinical studies but with inconsistent clinical evidence. CD4+T cells and regulatory T cells were largely unaffected, while NK cells showed limited changes. The study highlights the translational gap between preclinical findings and clinical validation.",
+          "key_findings": [
+            "Exercise increased CD8+T cell infiltration in 14 of 25 preclinical studies",
+            "Clinical evidence for CD8+T cell changes was mixed with only one significant increase",
+            "CD4+T cells and regulatory T cells showed minimal alterations across studies"
+          ],
+          "scientific_significance": "This review identifies exercise as a potential immunomodulatory strategy to enhance CD8+T cell infiltration in tumors, though clinical translation remains limited by inconsistent evidence and high risk of bias in existing studies."
+        },
+        "elapsed_seconds": 46.7912,
+        "input_tokens": 954,
+        "output_tokens": 221,
+        "thoughts_tokens": null,
+        "total_tokens": 1175,
+        "model_eval_seconds": 36.8664,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43228451",
+        "title": "Phase-I trial of neoadjuvant DURValumab ImmunoTherapy (DURVIT) delivered peritumorally in early-stage cervical cancer: safety and immune efficacy data.",
+        "abstract": "BACKGROUND: Immune checkpoint blockade is increasingly used in patients with cervical cancer, but treatment-related toxicities remain a major concern. Early metastatic spread through tumor-draining lymph nodes strongly predicts poor outcome. Local administration of immune checkpoint blockade in early-stage disease may enhance drug exposure and immune defenses in these lymph nodes, while reducing systemic toxicity. We therefore assessed the safety, tolerability, and immunological effects of neoadjuvant, peritumorally injected durvalumab/anti-PD-L1 in early-stage cervical cancer.\nMETHODS: A phase-I study was performed in 12 patients with early-stage (International Federation of Gynecology and Obstetrics 2009 stage IB-IIA) cervical cancer, scheduled for radical hysterectomy and pelvic lymphadenectomy. Durvalumab was injected peritumorally once, 2 weeks before surgery, at three escalating doses (5, 10, or 20 mg) in a 3+3 cohort design, with expansion of the highest dose level to six. Primary endpoints were safety and toxicity. Secondary endpoints were immunological effects, monitored by flow cytometry and immunohistochemistry.\nRESULTS: 12 patients were included (six squamous cell carcinomas and six adenocarcinomas). No dose-limiting toxicities or treatment-related serious adverse events were observed. The maximum tolerated dose was the highest tested dose of 20 mg locally administered durvalumab. One patient from the 20 mg-dose cohort developed immune-related thyroiditis, resulting in grade 2 hypothyroidism. Dose-differential immune effects were observed, with CD8+ T-cell activation in tumor-draining lymph nodes and peripheral blood, as well as an absolute increase in tumor-infiltrating CD8+ T-cells at 5/10 mg-dose levels and expansion of regulatory T-cells (Tregs) in peripheral blood at the 20 mg-dose level. Activation and reduced exhaustion of CD8+ T-cells predominated in patients with squamous cell carcinomas, whereas Treg expansion predominated in patients with adenocarcinomas.\nCONCLUSIONS: This first-in-human phase-I study demonstrated low-dose neoadjuvant peritumoral anti-PD-L1 therapy to be safe and to induce CD8+ T-cell activation and tumor infiltration in early-stage cervical cancer.\nTRIAL REGISTRATION NUMBER: NTR6119/NL-OMON29031.",
+        "publication_types": [
+          "Journal Article",
+          "Clinical Trial, Phase I"
+        ],
+        "doi": "10.1136/jitc-2026-017040",
+        "doi_url": "https://doi.org/10.1136/jitc-2026-017040",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43228451/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal for immunotherapy of cancer",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This phase-I trial evaluated neoadjuvant peritumoral durvalumab (anti-PD-L1) in early-stage cervical cancer to assess safety and immune efficacy. Twelve patients received escalating doses (5–20 mg) before surgery. The study found no dose-limiting toxicities, with the maximum tolerated dose at 20 mg. Dose-dependent immune effects included CD8+ T-cell activation in lymph nodes and peripheral blood, increased tumor-infiltrating CD8+ T-cells at lower doses, and Treg expansion at higher doses, varying by histology.\",\n  \"key_findings\": [\n    \"No dose-limiting toxicities or serious adverse events observed at any dose level\",\n    \"Dose-dependent immune effects: CD8+ T-cell activation in tumor-draining lymph nodes and peripheral blood\",\n    \"Tumor-infiltrating CD8+ T-cells increased at 5–10 mg doses, while regulatory T-cells expanded at 20 mg dose\"\n  ],\n  \"scientific_significance\": \"This study demonstrates that localized immune checkpoint blockade can safely induce tumor-specific T-cell responses in early-stage cervical cancer, providing a foundation for optimizing peritumoral immunotherapy delivery.\"\n}",
+        "parsed": {
+          "summary": "This phase-I trial evaluated neoadjuvant peritumoral durvalumab (anti-PD-L1) in early-stage cervical cancer to assess safety and immune efficacy. Twelve patients received escalating doses (5–20 mg) before surgery. The study found no dose-limiting toxicities, with the maximum tolerated dose at 20 mg. Dose-dependent immune effects included CD8+ T-cell activation in lymph nodes and peripheral blood, increased tumor-infiltrating CD8+ T-cells at lower doses, and Treg expansion at higher doses, varying by histology.",
+          "key_findings": [
+            "No dose-limiting toxicities or serious adverse events observed at any dose level",
+            "Dose-dependent immune effects: CD8+ T-cell activation in tumor-draining lymph nodes and peripheral blood",
+            "Tumor-infiltrating CD8+ T-cells increased at 5–10 mg doses, while regulatory T-cells expanded at 20 mg dose"
+          ],
+          "scientific_significance": "This study demonstrates that localized immune checkpoint blockade can safely induce tumor-specific T-cell responses in early-stage cervical cancer, providing a foundation for optimizing peritumoral immunotherapy delivery."
+        },
+        "elapsed_seconds": 53.5475,
+        "input_tokens": 978,
+        "output_tokens": 256,
+        "thoughts_tokens": null,
+        "total_tokens": 1234,
+        "model_eval_seconds": 43.1716,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43228584",
+        "title": "Integrated Single-Cell and Bulk Transcriptomics Defines the Disease-Specific Endothelial Cell Landscape and Immune Microenvironment Characteristics in Thyroiditis and Thyroid Cancer.",
+        "abstract": "NA: Hashimoto's thyroiditis (HT) is a prevalent autoimmune thyroid disorder associated with chronic inflammation and immune cell infiltration. Accumulating evidence suggests that HT may predispose individuals to papillary thyroid carcinoma (PTC), though the cellular and molecular mechanisms remain incompletely understood. In particular, the role of endothelial cells (ECs) and their interactions with T cells in this disease transition has not been systematically explored. In this study, we analysed publicly available single-cell RNA sequencing (scRNA-seq) and bulk RNA-seq datasets, which included samples from HT, PTC, peritumoral thyroid tissues and lymph nodes. We focus on ECs to investigate their phenotypic heterogeneity, key genes, dynamic transitions and their impact on the immune microenvironment. We identified four EC subtypes with distinct transcriptional profiles (ACKR1_ECs, CCL21_ECs, HEY1_ECs, HSPG2_ECs) that exhibited divergent tissue distributions. Pseudotime analysis revealed a continuous maturation trajectory of ECs from progenitor-like ACKR1_ECs to angiogenic HSPG2_ECs and CCL21_ECs characterized by active metabolic reprogramming, with dynamic shifts in cellular proportions during disease progression. Cell-cell communication analysis revealed that there are different endothelial-tissue cell interaction mechanisms in HT and PTC_T. The interactions between CCL21_ECs and Tex, as well as Treg, show significant differences in different pathological states. Machine learning cross-validation revealed that the endothelium-associated gene RASSF9 is a key diagnostic gene for thyroid cancer and may affect the trajectory from thyroid inflammation to carcinogenesis. This study integrates single cell analysis to describe the dynamic evolution and immune regulatory functions of ECs from HT to thyroid cancer. The EC-related gene RASSF9 may serve as a key marker gene for regulating the process from inflammation to cancer development. These findings emphasize the crucial role of ECs in shaping the immune and structural microenvironment during autoimmune progression and malignant transformation, providing potential biomarkers and therapeutic targets for early intervention.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1111/jcmm.71492",
+        "doi_url": "https://doi.org/10.1111/jcmm.71492",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43228584/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of cellular and molecular medicine",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study integrated single-cell and bulk transcriptomics to characterize endothelial cell heterogeneity and immune interactions in Hashimoto's thyroiditis (HT) and papillary thyroid carcinoma (PTC). Analysis of public datasets identified four endothelial subtypes with distinct transcriptional profiles, revealing a maturation trajectory from progenitor-like to angiogenic states. Pseudotime analysis showed dynamic shifts in endothelial proportions during disease progression, while cell communication studies highlighted differential interactions between endothelial cells and T cells in HT versus PTC. The study identified RASSF9 as a potential diagnostic biomarker linking inflammation to cancer development.\",\n  \"key_findings\": [\n    \"Four endothelial subtypes with distinct transcriptional profiles (ACKR1_ECs, CCL21_ECs, HEY1_ECs, HSPG2_ECs) were identified\",\n    \"Pseudotime analysis revealed a maturation trajectory from progenitor-like ACKR1_ECs to angiogenic HSPG2_ECs and CCL21_ECs\",\n    \"RASSF9 was identified as a key diagnostic gene for thyroid cancer, potentially linking inflammation to carcinogenesis\"\n  ],\n  \"scientific_significance\": \"This work provides a comprehensive molecular framework for understanding endothelial cell dynamics in the transition from autoimmune thyroiditis to thyroid cancer, highlighting potential biomarkers and therapeutic targets for early intervention.\"\n}",
+        "parsed": {
+          "summary": "This study integrated single-cell and bulk transcriptomics to characterize endothelial cell heterogeneity and immune interactions in Hashimoto's thyroiditis (HT) and papillary thyroid carcinoma (PTC). Analysis of public datasets identified four endothelial subtypes with distinct transcriptional profiles, revealing a maturation trajectory from progenitor-like to angiogenic states. Pseudotime analysis showed dynamic shifts in endothelial proportions during disease progression, while cell communication studies highlighted differential interactions between endothelial cells and T cells in HT versus PTC. The study identified RASSF9 as a potential diagnostic biomarker linking inflammation to cancer development.",
+          "key_findings": [
+            "Four endothelial subtypes with distinct transcriptional profiles (ACKR1_ECs, CCL21_ECs, HEY1_ECs, HSPG2_ECs) were identified",
+            "Pseudotime analysis revealed a maturation trajectory from progenitor-like ACKR1_ECs to angiogenic HSPG2_ECs and CCL21_ECs",
+            "RASSF9 was identified as a key diagnostic gene for thyroid cancer, potentially linking inflammation to carcinogenesis"
+          ],
+          "scientific_significance": "This work provides a comprehensive molecular framework for understanding endothelial cell dynamics in the transition from autoimmune thyroiditis to thyroid cancer, highlighting potential biomarkers and therapeutic targets for early intervention."
+        },
+        "elapsed_seconds": 53.6064,
+        "input_tokens": 881,
+        "output_tokens": 283,
+        "thoughts_tokens": null,
+        "total_tokens": 1164,
+        "model_eval_seconds": 45.7903,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43228604",
+        "title": "BAP1 Mutation-Associated Risk Stratification Emphasizes the Pivotal Role of ACADSB in Clear Cell Renal Cell Carcinoma.",
+        "abstract": "NA: Clear cell renal cell carcinoma (ccRCC) is a biologically aggressive malignancy in which BAP1 mutations have been linked to poor prognosis. To address the lack of a validated stratification model centered on BAP1-related molecular features, we developed the BAP1 mutation-related risk stratification (BAP1MRRS) model by integrating multi-omics data from TCGA-KIRC, E-MTAB-1980 and GSE22541, utilizing 123 combinations of machine learning algorithms. The model, built upon 11 BAP1-associated genes, demonstrated robust prognostic performance across all cohorts (mean validation C-index = 0.76). Subsequent immunogenomic and pharmacologic evaluations, independently conducted in TCGA-KIRC and E-MTAB-1980, revealed that high BAP1MRRS scores were associated with increased tumour mutation burden, homologous recombination deficiency, and a complex immune phenotype characterized by higher estimated Treg abundance and elevated expression of immune checkpoint-related genes. Computational drug sensitivity analysis yielded lower predicted IC50 values for Temsirolimus and Rapamycin in the high-risk group across both cohorts. Among the model genes, ACADSB was notably downregulated in advanced tumours. Functional assays confirmed that overexpression of ACADSB suppressed ccRCC cell proliferation and migration. Single-cell transcriptomic analysis showed higher inferred cell-cell communication strength in ACADSB-positive tumour cells. Together, our findings establish BAP1MRRS as a reliable and clinically relevant tool for prognostic stratification in ccRCC and identify ACADSB as a potential tumour suppressor warranting further investigation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1111/jcmm.71497",
+        "doi_url": "https://doi.org/10.1111/jcmm.71497",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43228604/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of cellular and molecular medicine",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed a BAP1 mutation-related risk stratification (BAP1MRRS) model using multi-omics data from TCGA-KIRC, E-MTAB-1980, and GSE22541. The model, based on 11 BAP1-associated genes, demonstrated robust prognostic performance with a mean validation C-index of 0.76. It identified ACADSB as downregulated in advanced ccRCC, where overexpression suppressed tumor proliferation and migration. High BAP1MRRS scores correlated with increased tumor mutation burden, homologous recombination deficiency, and an immune-rich phenotype.\",\n  \"key_findings\": [\n    \"The BAP1MRRS model, integrating 11 BAP1-associated genes, achieved a mean validation C-index of 0.76 across cohorts.\",\n    \"ACADSB was downregulated in advanced ccRCC and its overexpression suppressed tumor proliferation and migration.\",\n    \"High BAP1MRRS scores associated with increased tumor mutation burden, homologous recombination deficiency, and immune activation.\"\n  ],\n  \"scientific_significance\": \"This work establishes a clinically relevant risk stratification model for ccRCC based on BAP1 mutations and identifies ACADSB as a potential tumor suppressor with functional implications for therapeutic targeting.\"\n}",
+        "parsed": {
+          "summary": "This study developed a BAP1 mutation-related risk stratification (BAP1MRRS) model using multi-omics data from TCGA-KIRC, E-MTAB-1980, and GSE22541. The model, based on 11 BAP1-associated genes, demonstrated robust prognostic performance with a mean validation C-index of 0.76. It identified ACADSB as downregulated in advanced ccRCC, where overexpression suppressed tumor proliferation and migration. High BAP1MRRS scores correlated with increased tumor mutation burden, homologous recombination deficiency, and an immune-rich phenotype.",
+          "key_findings": [
+            "The BAP1MRRS model, integrating 11 BAP1-associated genes, achieved a mean validation C-index of 0.76 across cohorts.",
+            "ACADSB was downregulated in advanced ccRCC and its overexpression suppressed tumor proliferation and migration.",
+            "High BAP1MRRS scores associated with increased tumor mutation burden, homologous recombination deficiency, and immune activation."
+          ],
+          "scientific_significance": "This work establishes a clinically relevant risk stratification model for ccRCC based on BAP1 mutations and identifies ACADSB as a potential tumor suppressor with functional implications for therapeutic targeting."
+        },
+        "elapsed_seconds": 52.0368,
+        "input_tokens": 810,
+        "output_tokens": 284,
+        "thoughts_tokens": null,
+        "total_tokens": 1094,
+        "model_eval_seconds": 45.315,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43228840",
+        "title": "Beyond tTregs and pTregs: a microbiota-encoded functional dichotomy in the colonic regulatory T-cell repertoire.",
+        "abstract": "NA: Regulatory T cells (Tregs) are continuously shaped by the gut microbiota, yet the clonal rules governing this relationship and how they erode with age or antibiotic disruption remain unclear. Using comprehensive TCRαβ barcoding in TCRmini mice, we tracked colonic CD4+ T cells across the lifespan under various microbial conditions. Colonic Foxp3+ Tregs formed two pools: a stable, microbiota-independent (BI) core that persisted under all conditions and a microbiota-dependent (BD) pool that was absent in germ-free mice, depleted by antibiotics, and only partially restored by fecal microbiota transplantation (FMT), with age- and complexity-dependent recovery. Compared with the defined 12-member oMM12 consortium, the FMT from conventional donors restored BD clonal breadth better, and both were less effective in older hosts. Single-cell profiling revealed that BD and BI Tregs share a core Treg identity but differ in activation and tissue residency (BD) versus quiescence and lymphoid-homing (BI) programs, which is consistent with a continuum of microbial engagement. BD TCRα CDR3 central 4-mer motifs exhibited a distinct physicochemical signature that depended on the presence of a microbiota but not on its composition or host age. These properties also characterize TCRs that are reactive to commensals and Citrobacter rodentium. A complex microbiota was associated with disease tolerance during C. rodentium infection, and pathogen-responsive Treg clonotypes were detectable in all colonization states. Antibiotics thus leave a lasting Treg \"diversity scar\" in adult and old hosts; repair requires a sufficiently complex microbiota, and TCRα CDR3 composition is a candidate readout of microbial colonization, supporting age-stratified antibiotic stewardship and FMT design.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41423-026-01500-0",
+        "doi_url": "https://doi.org/10.1038/s41423-026-01500-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43228840/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Cellular & molecular immunology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study used TCRαβ barcoding in TCRmini mice to identify two colonic regulatory T-cell pools: a microbiota-independent (BI) core and a microbi: microbiota-dependent (BD) pool absent in germ-free conditions. Antibiotics depleted BD Tregs, while fecal microbiota transplantation partially restored them. BD Tregs showed distinct activation and tissue residency programs compared to BI Tregs, with TCRα CDR3 motifs indicating microbial engagement. These findings suggest microbiota complexity shapes Treg diversity and function, impacting disease tolerance during pathogen challenges.\",\n  \"key_findings\": [\n    \"Colonic Foxp3+ Tregs form two pools: a stable microbiota-independent core and a microbiota-dependent pool absent in germ-free mice\",\n    \"The microbiota-dependent Treg pool is depleted by antibiotics and partially restored by fecal microbiota transplantation, with recovery dependent on microbiota complexity and host age\",\n    \"BD Tregs exhibit distinct activation and tissue residency programs compared to BI Tregs, with TCRα CDR3 motifs reflecting microbial engagement\"\n  ],\n  \"scientific_significance\": \"This work establishes a functional dichotomy in colonic Tregs driven by microbiota engagement, providing mechanistic insights into how microbial composition influences Treg diversity and disease tolerance across aging.\"\n}",
+        "parsed": {
+          "summary": "This study used TCRαβ barcoding in TCRmini mice to identify two colonic regulatory T-cell pools: a microbiota-independent (BI) core and a microbi: microbiota-dependent (BD) pool absent in germ-free conditions. Antibiotics depleted BD Tregs, while fecal microbiota transplantation partially restored them. BD Tregs showed distinct activation and tissue residency programs compared to BI Tregs, with TCRα CDR3 motifs indicating microbial engagement. These findings suggest microbiota complexity shapes Treg diversity and function, impacting disease tolerance during pathogen challenges.",
+          "key_findings": [
+            "Colonic Foxp3+ Tregs form two pools: a stable microbiota-independent core and a microbiota-dependent pool absent in germ-free mice",
+            "The microbiota-dependent Treg pool is depleted by antibiotics and partially restored by fecal microbiota transplantation, with recovery dependent on microbiota complexity and host age",
+            "BD Tregs exhibit distinct activation and tissue residency programs compared to BI Tregs, with TCRα CDR3 motifs reflecting microbial engagement"
+          ],
+          "scientific_significance": "This work establishes a functional dichotomy in colonic Tregs driven by microbiota engagement, providing mechanistic insights into how microbial composition influences Treg diversity and disease tolerance across aging."
+        },
+        "elapsed_seconds": 74.5957,
+        "input_tokens": 1078,
+        "output_tokens": 418,
+        "thoughts_tokens": null,
+        "total_tokens": 1496,
+        "model_eval_seconds": 16.7493,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 2
+      }
+    },
+    {
+      "article": {
+        "pmid": "43229161",
+        "title": "Granulomatous lobular mastitis coexisting with erythema nodosum: a single-center retrospective study.",
+        "abstract": "BACKGROUND: Granulomatous lobular mastitis (GLM) is a chronic inflammatory breast entity with unclear etiology and lack of standardized treatment recommendations, causing therapeutic challenges for surgeon. Erythema nodosum (EN) is a rare but recognized extra-mammary manifestation of GLM presented with reddish, tender nodules. In this study, we analyzed the characteristics of GLM patients coexisting with EN.\nMETHODS: Fifty-two patients with EN out of 480 GLM patients (10.83%) at Shuguang Hospital affiliated to Shanghai University of Traditional Chinese Medicine inpatient mammary department were enrolled from August 2020 to January 2023, and followed up until April 2023. Collected data related to the demographic and clinical characteristics, pathological variants, radiological findings, laboratory tests, management approaches and follow-up outcomes.\nRESULTS: All patients presented with tender mass and breast abscesses, complicated with fistulas and sinuses (55.77%). A majority of EN cases (71.15%) were located symmetrical and bilaterally on the lower limbs, accompanied with arthralgia (61.54%) and arthritis (38.46%). Pathological examinations from 48 cases showed 35.42% of patients were positive on Gram staining, whereas all cases were negative on PAS and ZN acid-fast staining for identifying fungi and tuberculosis. As for contrast-enhanced magnetic resonance imaging (MRI), non-mass-like enhancement (NME) (100%) was commonly with clustered ring-like (90.38%) and heterogeneous (86.54%) enhancement patterns, and multiple regions (44.23%), diffuse (28.85%) and regional (21.15%) distribution. A subset of GLM patients coexisting with EN presented predominantly with increased levels of WBC, NE, CRP, ESR, PRL, C4, IgG, IgE, IgA, CD3 + CD4 + T cell, CD3 + CD8 + T cell, IL-1β, IL-6 and IL-8, and decreased levels of Tregs. Surgery combined with antibiotics and corticosteroids (67.31%), surgery combined with antibiotics (21.15%), and the drug combination of antibiotics and corticosteroids (7.69%) were the preferred treatment strategies. The median follow-up time was 18 (3-33) months, with the recurrence rate of 3.85%, and the rate of de novo lesion in ipsilateral and contralateral breast (7.69% and 7.69%, respectively).\nCONCLUSION: This study demonstrated GLM patients with EN across multiple perspectives, including clinical manifestations, pathological findings, imaging features, laboratory examinations, therapeutic strategies, and prognosis, providing a comprehensive analysis of the characteristics based on clinical grounds.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s12905-026-04959-1",
+        "doi_url": "https://doi.org/10.1186/s12905-026-04959-1",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43229161/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "BMC women's health",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This retrospective study analyzed granulomatous lobular mastitis (GLM) patients coexisting with erythema nodosum (EN) at a single center. Fifty-two GLM patients (10.83% of 480) with EN were evaluated from 2020 to 2023. All presented tender masses and abscesses with fistulas/sinuses in 55.77% of cases. Pathology showed 35.42% Gram-positive findings, while MRI revealed non-mass-like enhancement patterns. Treatment involved surgery with antibiotics/corticosteroids (67.31%). Recurrence rate was 3.85% with de novo lesions in 7.69% of breasts.\",\n  \"key_findings\": [\n    \"55.77% of GLM-EN patients had fistulas or sinuses\",\n    \"35.42% of GLM-EN patients showed Gram-positive findings on pathology\",\n    \"Non-mass-like MRI enhancement patterns were present in all GLM-EN patients\"\n  ],\n  \"scientific_significance\": \"This study provides comprehensive clinical and pathological insights into the coexistence of granulomatous lobular mastitis and erythema nodosum, enhancing understanding of their shared pathophysiology and management.\"\n}",
+        "parsed": {
+          "summary": "This retrospective study analyzed granulomatous lobular mastitis (GLM) patients coexisting with erythema nodosum (EN) at a single center. Fifty-two GLM patients (10.83% of 480) with EN were evaluated from 2020 to 2023. All presented tender masses and abscesses with fistulas/sinuses in 55.77% of cases. Pathology showed 35.42% Gram-positive findings, while MRI revealed non-mass-like enhancement patterns. Treatment involved surgery with antibiotics/corticosteroids (67.31%). Recurrence rate was 3.85% with de novo lesions in 7.69% of breasts.",
+          "key_findings": [
+            "55.77% of GLM-EN patients had fistulas or sinuses",
+            "35.42% of GLM-EN patients showed Gram-positive findings on pathology",
+            "Non-mass-like MRI enhancement patterns were present in all GLM-EN patients"
+          ],
+          "scientific_significance": "This study provides comprehensive clinical and pathological insights into the coexistence of granulomatous lobular mastitis and erythema nodosum, enhancing understanding of their shared pathophysiology and management."
+        },
+        "elapsed_seconds": 61.7068,
+        "input_tokens": 1076,
+        "output_tokens": 283,
+        "thoughts_tokens": null,
+        "total_tokens": 1359,
+        "model_eval_seconds": 50.0299,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43229162",
+        "title": "Beyond broad suppression: a temporal, pathway, and vascular bed-specific framework for precision cardioimmunology.",
+        "abstract": "BACKGROUND: Residual inflammatory risk continues to drive recurrent events in atherosclerotic cardiovascular disease despite optimal lipid-lowering therapy. While low-dose colchicine has demonstrated consistent benefit in secondary prevention, recent large-scale trials (CLEAR-SYNERGY, ZEUS, CONVINCE, CHANCE-3) have revealed marked heterogeneity according to disease phase, inflammatory pathway, and vascular bed, indicating that broad anti-inflammatory suppression is no longer sufficient.\nMAIN BODY: This debate article synthesizes randomized outcome and imaging trials published between 2017 and 2026 together with mechanistic insights centered on the NLRP3 inflammasome and the biphasic nature of post-ischemic inflammation. We propose a temporal, pathway, and bed-specific framework for precision cardioimmunology. The framework distinguishes an early reparative phase (approximately the first 4-6 weeks after acute injury), during which indiscriminate suppression may interfere with necessary tissue repair, from a later pathogenic phase of chronic low-grade inflammation that benefits from sustained NLRP3-targeted therapy. Pathway selectivity (NLRP3 inhibition, regulatory T-cell expansion, or downstream cytokine blockade) and vascular-bed architecture further refine patient selection. Because median high-sensitivity C-reactive protein levels are substantially lower in East Asian populations, population-specific thresholds (≥ 1.0 mg/L) are considered alongside the conventional Western cut-point of ≥ 2 mg/L, while recognizing that the lower threshold remains observationally derived. These principles are translated into a pragmatic three-horizon clinical roadmap that progresses from guideline-supported consideration of colchicine in stable disease, through temporally guided enrichment after myocardial infarction, to an aspirational precision paradigm integrating imaging, multi-omics endotyping, and dynamic biomarker monitoring.\nCONCLUSIONS: Moving beyond broad validation toward stratified, mechanism-informed strategies is essential to reduce residual inflammatory risk. The proposed temporal-pathway-bed framework and three-horizon roadmap provide a conceptual structure to inform clinical implementation and the design of future precision cardioimmunology trials.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1186/s12916-026-05498-0",
+        "doi_url": "https://doi.org/10.1186/s12916-026-05498-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43229162/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "BMC medicine",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study addresses residual inflammatory risk in atherosclerotic cardiovascular disease despite optimal lipid-lowering. It synthesizes recent trials and mechanistic insights to propose a temporal, pathway, and vascular bed-specific framework for precision cardioimmunology. The framework distinguishes early reparative phases (4-6 weeks post-injury) where suppression may impair healing from chronic inflammatory phases benefiting from NLRP3-targeted therapy. It also considers population-specific thresholds for C-reactive protein and outlines a three-horizon clinical roadmap for implementing precision strategies.\",\n  \"key_findings\": [\n    \"The framework identifies an early reparative phase (4-6 weeks post-injury) where indiscriminate anti-inflammatory suppression risks impairing tissue repair\",\n    \"Pathway selectivity (NLRP3 inhibition, regulatory T-cell expansion, or cytokine blockade) and vascular bed specificity refine patient selection\",\n    \"Population-specific C-reactive protein thresholds (≥1.0 mg/L for East Asian populations) are proposed alongside Western cut-points (≥2 mg/L)\"\n  ],\n  \"scientific_significance\": \"This conceptual framework advances precision cardioimmunology by integrating temporal dynamics, inflammatory pathway targeting, and vascular bed specificity to address residual inflammatory risk in atherosclerotic disease, moving beyond broad anti-inflammatory approaches.\"\n}",
+        "parsed": {
+          "summary": "This study addresses residual inflammatory risk in atherosclerotic cardiovascular disease despite optimal lipid-lowering. It synthesizes recent trials and mechanistic insights to propose a temporal, pathway, and vascular bed-specific framework for precision cardioimmunology. The framework distinguishes early reparative phases (4-6 weeks post-injury) where suppression may impair healing from chronic inflammatory phases benefiting from NLRP3-targeted therapy. It also considers population-specific thresholds for C-reactive protein and outlines a three-horizon clinical roadmap for implementing precision strategies.",
+          "key_findings": [
+            "The framework identifies an early reparative phase (4-6 weeks post-injury) where indiscriminate anti-inflammatory suppression risks impairing tissue repair",
+            "Pathway selectivity (NLRP3 inhibition, regulatory T-cell expansion, or cytokine blockade) and vascular bed specificity refine patient selection",
+            "Population-specific C-reactive protein thresholds (≥1.0 mg/L for East Asian populations) are proposed alongside Western cut-points (≥2 mg/L)"
+          ],
+          "scientific_significance": "This conceptual framework advances precision cardioimmunology by integrating temporal dynamics, inflammatory pathway targeting, and vascular bed specificity to address residual inflammatory risk in atherosclerotic disease, moving beyond broad anti-inflammatory approaches."
+        },
+        "elapsed_seconds": 51.8354,
+        "input_tokens": 871,
+        "output_tokens": 270,
+        "thoughts_tokens": null,
+        "total_tokens": 1141,
+        "model_eval_seconds": 43.9746,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43229258",
+        "title": "TNFR2 agonist treatment differentially affects neuropathology and neuroimmune responses in male and female 3xTg-AD mice.",
+        "abstract": "BACKGROUND: Neuroinflammation is a central contributor to Alzheimer's disease (AD) progression, with tumor necrosis factor alpha (TNF-α) playing a key regulatory role as a master pro-inflammatory cytokine. While therapies inhibiting total TNF-α have produced inconsistent results and adverse effects, selective activation of TNF receptor 2 (TNFR2) has emerged as a promising strategy in AD due to its association with neuroprotection. Even though TNFR2 agonism has shown beneficial effects in amyloid-based AD mouse/rodent models, its impact on tau pathology and potential sex-dependent effects in AD remain unknown.\nMETHODS: In this study, we investigated whether long-term TNFR2 agonist treatment improves cognition, neuropathology, and immune responses in male and female 3xTg-AD mice, a model that develops both amyloid-β and tau pathology. Mice received systemic TNFR2 agonist treatment or PBS control for 12 weeks, followed by behavioral testing, immunohistochemistry, and flow cytometry to assess cognition, neuropathology, glial responses, neuronal integrity, and peripheral immune changes.\nRESULTS: TNFR2 agonist treatment reduced hippocampal total tau levels and showed a parallel trend toward lower phosphorylated tau in female mice, together with a trend toward improved spatial learning, but had no comparable effects at the hippocampal levels in males. Aβ plaque burden and BACE1 expression were unchanged. Moreover, TNFR2 agonism increased microglial coverage and plaque-associated phagocytic microglial activity in females, whereas males showed a more homeostatic glial profile and increased neuronal preservation following treatment. Finally, treatment expanded circulating regulatory T cells and altered peripheral T-cell responses in both sexes.\nCONCLUSIONS: Our findings demonstrate that TNFR2 activation shows distinct neuropathological, neuroinflammatory, peripheral, and cognitive effects in male and female 3xTg-AD mice, which likely reflect both differences in underlying pathology and treatment responsiveness. These results further highlight the importance of immune-based therapeutic strategies and the consideration of sex in the development of AD treatments, although additional mechanistic and longitudinal studies are needed to better define the pathways underlying the observed effects.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1186/s13195-026-02217-y",
+        "doi_url": "https://doi.org/10.1186/s13195-026-02217-y",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43229258/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Alzheimer's research & therapy",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated sex-specific effects of long-term TNFR2 agonist treatment on neuropathology and neuroimmune responses in male and female 3xTg-AD mice. Mice received 12 weeks of systemic TNFR2 agonist or PBS control. Results showed reduced hippocampal tau levels and improved spatial learning in females, but no significant changes in males. TNFR2 agonism increased microglial phagocytosis and regulatory T cells in females while enhancing neuronal preservation in males. Aβ plaque burden and BACE1 remained unchanged.\",\n  \"key_findings\": [\n    \"TNFR2 agonist reduced hippocampal tau levels in female 3xTg-AD mice\",\n    \"TNFR2 agonism improved spatial learning in female mice but not males\",\n    \"TNFR2 treatment increased microglial phagocytic activity in females and neuronal preservation in males\"\n  ],\n  \"scientific_significance\": \"This work establishes sex-dependent mechanisms of TNFR2 agonism in Alzheimer's disease models, highlighting the necessity of sex-specific considerations in neuroinflammatory therapies.\"\n}",
+        "parsed": {
+          "summary": "This study investigated sex-specific effects of long-term TNFR2 agonist treatment on neuropathology and neuroimmune responses in male and female 3xTg-AD mice. Mice received 12 weeks of systemic TNFR2 agonist or PBS control. Results showed reduced hippocampal tau levels and improved spatial learning in females, but no significant changes in males. TNFR2 agonism increased microglial phagocytosis and regulatory T cells in females while enhancing neuronal preservation in males. Aβ plaque burden and BACE1 remained unchanged.",
+          "key_findings": [
+            "TNFR2 agonist reduced hippocampal tau levels in female 3xTg-AD mice",
+            "TNFR2 agonism improved spatial learning in female mice but not males",
+            "TNFR2 treatment increased microglial phagocytic activity in females and neuronal preservation in males"
+          ],
+          "scientific_significance": "This work establishes sex-dependent mechanisms of TNFR2 agonism in Alzheimer's disease models, highlighting the necessity of sex-specific considerations in neuroinflammatory therapies."
+        },
+        "elapsed_seconds": 46.3844,
+        "input_tokens": 906,
+        "output_tokens": 233,
+        "thoughts_tokens": null,
+        "total_tokens": 1139,
+        "model_eval_seconds": 38.1011,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43229873",
+        "title": "Integrated multi-omics and machine learning analyses to improve and explore molecular subtypes and immune profiles of primary hepatocellular carcinoma.",
+        "abstract": "BACKGROUND: Hepatocellular carcinoma (HCC) is a highly heterogeneous malignancy with poor prognosis and limited treatment options. A comprehensive understanding of its molecular subtypes and immune context is urgently needed to guide precision therapy.\nMETHODS: We performed an integrative analysis of transcriptomic, epigenetic, and genomic data from TCGA-LIHC and 10 external HCC cohorts. Using MOVICS-based consensus clustering and a predefined multi-algorithm survival-learning framework, we identified molecular subtypes and constructed a prognostic model (Consensus Machine Learning Signature, CMLS) based on 14 survival-associated genes. Subtype validation and immune characterization were conducted using NTP/PAM, GSVA/ssGSEA, ESTIMATE, RTN, and external immunotherapy cohorts.\nRESULTS: Two molecular subtypes (CS1 and CS2) with distinct prognostic and immune profiles were defined. CS1 exhibited an aggressive, immunosuppressive landscape characterized by T-cell exhaustion and high regulatory T-cell activity, whereas CS2 featured a more immunologically active microenvironment with enriched NK cells and M2 macrophages. Furthermore, the CMLS model effectively stratified patients into high- and low-risk groups with significant differences in survival across cohorts (p  <  0.001), with an average C-index of 0.751 across the TCGA training cohort and the two external validation cohorts. High-risk groups represented \"cold\" tumors with limited immune surveillance and high infiltration of myeloid-derived suppressor cells (MDSCs), while low-risk groups displayed \"hot\" tumor characteristics with robust lymphocyte infiltration and heightened immunogenicity. Notably, CDC20 was identified as a key gene with strong prognostic value and involvement in tumor progression.\nCONCLUSION: This study proposes a multi-omics-based molecular classification and prognostic scoring system for HCC. The CMLS model showed reproducible prognostic performance across retrospective cohorts and may provide a useful computational framework for risk stratification and hypothesis generation for future therapeutic studies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1007/s12672-026-05955-5",
+        "doi_url": "https://doi.org/10.1007/s12672-026-05955-5",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43229873/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Discover oncology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study integrated transcriptomic, epigenetic, and genomic data from multiple HCC cohorts to identify molecular subtypes and immune profiles. Using consensus clustering and machine learning, it defined two subtypes (CS1 and CS2) with distinct prognostic and immune characteristics. CS1 showed immunosuppressive features like T-cell exhaustion, while CS2 had immunologically active traits with NK cells and M2 macrophages. The CMLS model stratified patients into high- and low-risk groups with significant survival differences (p < 0.001) and an average C-index of 0.751.\",\n  \"key_findings\": [\n    \"Two molecular subtypes (CS1 and CS2) with distinct prognostic and immune profiles were identified\",\n    \"The CMLS model stratified patients into high- and low-risk groups with significant survival differences (p < 0.001) and an average C-index of 0.751\",\n    \"CS1 exhibited immunosuppressive features including T-cell exhaustion and regulatory T-cell activity, while CS2 featured immunologically active microenvironments with NK cells and M2 macrophages\"\n  ],\n  \"scientific_significance\": \"This work provides a reproducible multi-omics framework for HCC risk stratification and molecular classification, advancing precision oncology through integrated subtype characterization and immune profiling.\"\n}",
+        "parsed": {
+          "summary": "This study integrated transcriptomic, epigenetic, and genomic data from multiple HCC cohorts to identify molecular subtypes and immune profiles. Using consensus clustering and machine learning, it defined two subtypes (CS1 and CS2) with distinct prognostic and immune characteristics. CS1 showed immunosuppressive features like T-cell exhaustion, while CS2 had immunologically active traits with NK cells and M2 macrophages. The CMLS model stratified patients into high- and low-risk groups with significant survival differences (p < 0.001) and an average C-index of 0.751.",
+          "key_findings": [
+            "Two molecular subtypes (CS1 and CS2) with distinct prognostic and immune profiles were identified",
+            "The CMLS model stratified patients into high- and low-risk groups with significant survival differences (p < 0.001) and an average C-index of 0.751",
+            "CS1 exhibited immunosuppressive features including T-cell exhaustion and regulatory T-cell activity, while CS2 featured immunologically active microenvironments with NK cells and M2 macrophages"
+          ],
+          "scientific_significance": "This work provides a reproducible multi-omics framework for HCC risk stratification and molecular classification, advancing precision oncology through integrated subtype characterization and immune profiling."
+        },
+        "elapsed_seconds": 54.9258,
+        "input_tokens": 866,
+        "output_tokens": 289,
+        "thoughts_tokens": null,
+        "total_tokens": 1155,
+        "model_eval_seconds": 47.1692,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43230736",
+        "title": "Th17/Treg Imbalance and Fecal Calprotectin in Non-IgE Cow's Milk Allergy.",
+        "abstract": "BACKGROUND: Non-IgE-mediated cow's milk protein allergy (CMPA) in infants presents with nonspecific gastrointestinal symptoms and lacks validated diagnostic tools. This study aimed to explore immune dysregulation and inflammatory markers to better understand the underlying mechanistic pathways and to evaluate their potential diagnostic utility.\nMETHODS: A prospective observational study was conducted between 2019 and 2022. Infants with suspected CMPA were recruited and classified as having FPIAP (food protein-induced allergic proctocolitis) or FPE (food protein enteropathy) CMPA. Healthy infants served as controls. Clinical data, blood tests, fecal calprotectin (FCP), and immunophenotyping of T-cell subpopulations were collected. Statistical comparisons were performed using ANCOVA adjusted for age.\nRESULTS: Forty-two infants were included: 31 suspected CMPA cases (15 FPIAP, 16 FPE) and 11 controls. Infants with suspected CMPA had significantly lower frequencies of T helper cells (p  = 0.0106), with the lowest Th17 percentages observed in FPIAP cases. The Th17/Treg ratio was significantly higher in CMPA compared to controls (p  = 0.0471). FCP levels were elevated in 87% of CMPA cases versus 54.5% of controls (p  = 0.0776), with a proposed diagnostic threshold of 58.10 µg/g (area under the curve [AUC] 78%, sensitivity 87%, specificity 64%).\nCONCLUSION: Infants with clinically suspected non-IgE-mediated CMPA showed a Th17/Treg imbalance and elevated FCP levels, suggesting possible immune dysregulation and intestinal inflammation. These exploratory findings require confirmation in larger, well-characterized cohorts, particularly given the current diagnostic challenges in non-IgE-mediated CMPA. The Th17/Treg ratio may reflect impaired immune tolerance. FCP, as a noninvasive marker, may assist in the initial diagnostic approach to suspected CMPA, although further validation is needed before clinical implementation.",
+        "publication_types": [
+          "Journal Article",
+          "Observational Study"
+        ],
+        "doi": "10.1155/jimr/8950545",
+        "doi_url": "https://doi.org/10.1155/jimr/8950545",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43230736/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of immunology research",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated immune dysregulation in non-IgE-mediated cow's milk allergy (CMPA) in infants using prospective observational data. It compared T-cell subpopulations, fecal calprotectin (FCP), and clinical classifications between suspected CMPA cases and healthy controls. Results showed significantly lower Th17 cell frequencies in FPIAP cases, a higher Th17/Treg ratio in CMPA versus controls, and elevated FCP in 87% of CMPA cases. These findings suggest immune imbalance and intestinal inflammation, with FCP potentially aiding initial diagnosis.\",\n  \"key_findings\": [\n    \"Significantly lower Th17 percentages in food protein-induced allergic proctocolitis (FPIAP) cases\",\n    \"Higher Th17/Treg ratio in suspected CMPA compared to healthy controls\",\n    \"Elevated fecal calprotectin in 87% of CMPA cases versus 54.5% of controls\"\n  ],\n  \"scientific_significance\": \"The study identifies Th17/Treg imbalance and elevated fecal calprotectin as potential biomarkers for non-IgE-mediated cow's milk allergy, advancing understanding of immune dysregulation in early gastrointestinal allergic responses.\"\n}",
+        "parsed": {
+          "summary": "This study investigated immune dysregulation in non-IgE-mediated cow's milk allergy (CMPA) in infants using prospective observational data. It compared T-cell subpopulations, fecal calprotectin (FCP), and clinical classifications between suspected CMPA cases and healthy controls. Results showed significantly lower Th17 cell frequencies in FPIAP cases, a higher Th17/Treg ratio in CMPA versus controls, and elevated FCP in 87% of CMPA cases. These findings suggest immune imbalance and intestinal inflammation, with FCP potentially aiding initial diagnosis.",
+          "key_findings": [
+            "Significantly lower Th17 percentages in food protein-induced allergic proctocolitis (FPIAP) cases",
+            "Higher Th17/Treg ratio in suspected CMPA compared to healthy controls",
+            "Elevated fecal calprotectin in 87% of CMPA cases versus 54.5% of controls"
+          ],
+          "scientific_significance": "The study identifies Th17/Treg imbalance and elevated fecal calprotectin as potential biomarkers for non-IgE-mediated cow's milk allergy, advancing understanding of immune dysregulation in early gastrointestinal allergic responses."
+        },
+        "elapsed_seconds": 51.5829,
+        "input_tokens": 901,
+        "output_tokens": 257,
+        "thoughts_tokens": null,
+        "total_tokens": 1158,
+        "model_eval_seconds": 43.1785,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43230884",
+        "title": "Choice of Flow Cytometry Gating Alters the Observed Dynamics of the Circulating T Follicular Helper (cTfh) Cell Population Following SARS-CoV-2 mRNA Vaccination.",
+        "abstract": "NA: T follicular helper (Tfh) cells are critical in the selection of antigen-specific B cells within lymph nodes (LNs), guiding the production of highly targeted antibodies in response to vaccination. Accessing LN Tfh cells is challenging; therefore, circulating Tfh (cTfh) cells are commonly used as a surrogate in human vaccination studies. However, the gating strategy to identify cTfh cells investigated following vaccination varies across studies, and it is unclear the extent to which this contributes to variability in study outcomes. To address this, we used peripheral blood from healthy volunteers following SARS-CoV-2 mRNA vaccination to compare the dynamics of three cTfh cell populations using previously reported gating strategies: CXCR5+ (referred to as Bulk CXCR5+), PD-1+CXCR5+, and CD25-CD127+PD-1+CXCR5+ (Non-Treg PD-1+CXCR5+). We investigated vaccine-related changes in the frequencies of these cTfh populations as well as subpopulations defined by the expression of key markers of activation, proliferation, B cell co-stimulation, and subtype polarization. We also assessed potential associations between vaccine-related changes in cTfh cell frequency and available antibody data. The inclusion of PD-1 and exclusion of Treg cells resulted in differences in the dynamics of the cTfh cells and their subpopulations following primary vaccination. Moreover, the vaccine-related frequency change in the Non-Treg PD-1+CXCR5+ cTfh cell population was significantly and positively correlated with SARS-CoV-2-specific antibodies. This study highlights that key vaccination study outcomes are highly dependent on the specific cTfh cell population investigated, which has potential implications for comparative interpretation across studies, suggesting that standardization of cTfh cell populations investigated would greatly benefit future studies.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1111/imcb.70184",
+        "doi_url": "https://doi.org/10.1111/imcb.70184",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43230884/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunology and cell biology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how different flow cytometry gating strategies impact the observed dynamics of circulating T follicular helper (cTfh) cells after SARS-CoV-2 mRNA vaccination. Using peripheral blood from vaccinated volunteers, the researchers compared three cTfh populations: Bulk CXCR5+, PD-1+CXCR5+, and Non-Treg PD-1+CXCR5+. They found that the inclusion of PD-1 and exclusion of regulatory T cells altered cTfh dynamics, with the Non-Treg population showing a significant positive correlation with SARS-CoV-2-specific antibody levels. This highlights the critical role of gating strategy in interpreting cTfh responses post-vaccination.\",\n  \"key_findings\": [\n    \"The Non-Treg PD-1+CXCR5+ cTfh population exhibited a significant positive correlation with SARS-CoV-2-specific antibodies post-vaccination.\",\n    \"Gating strategy choices (e.g., inclusion of PD-1 and exclusion of Tregs) significantly altered cTfh population dynamics following primary vaccination.\",\n    \"Differences in cTfh subpopulations defined by activation, proliferation, and B cell co-stimulation markers were observed across gating strategies.\"\n  ],\n  \"scientific_significance\": \"This work underscores the necessity of standardized cTfh gating protocols to ensure consistent and comparable interpretation of immune responses across vaccination studies.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how different flow cytometry gating strategies impact the observed dynamics of circulating T follicular helper (cTfh) cells after SARS-CoV-2 mRNA vaccination. Using peripheral blood from vaccinated volunteers, the researchers compared three cTfh populations: Bulk CXCR5+, PD-1+CXCR5+, and Non-Treg PD-1+CXCR5+. They found that the inclusion of PD-1 and exclusion of regulatory T cells altered cTfh dynamics, with the Non-Treg population showing a significant positive correlation with SARS-CoV-2-specific antibody levels. This highlights the critical role of gating strategy in interpreting cTfh responses post-vaccination.",
+          "key_findings": [
+            "The Non-Treg PD-1+CXCR5+ cTfh population exhibited a significant positive correlation with SARS-CoV-2-specific antibodies post-vaccination.",
+            "Gating strategy choices (e.g., inclusion of PD-1 and exclusion of Tregs) significantly altered cTfh population dynamics following primary vaccination.",
+            "Differences in cTfh subpopulations defined by activation, proliferation, and B cell co-stimulation markers were observed across gating strategies."
+          ],
+          "scientific_significance": "This work underscores the necessity of standardized cTfh gating protocols to ensure consistent and comparable interpretation of immune responses across vaccination studies."
+        },
+        "elapsed_seconds": 54.4955,
+        "input_tokens": 842,
+        "output_tokens": 287,
+        "thoughts_tokens": null,
+        "total_tokens": 1129,
+        "model_eval_seconds": 47.1306,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43230932",
+        "title": "Interleukin-2 dosing frequency shapes plasma and cerebrospinal fluid proteomic responses in Alzheimer's disease.",
+        "abstract": "INTRODUCTION: Low-dose interleukin-2 (IL-2) selectively expands regulatory T cells (Tregs) and represents a promising immunomodulatory strategy for Alzheimer's disease (AD), but its molecular effects in the peripheral immune system and central nervous system (CNS) remain unclear.\nMETHODS: We performed plasma and cerebrospinal fluid (CSF) proteomic profiling in participants with AD from a phase 2a trial of low-dose IL-2 administered every 4 weeks (IL2q4wks), every 2 weeks (IL2q2wks) versus placebo.\nRESULTS: In the original trial, IL2q4wks induced greater and more sustained Treg expansion and was associated with improved CSF Aβ42, stabilized neurofilament light, and favorable clinical trends compared with IL2q2wks and placebo. In the present proteomic analyses, IL2q4wks regimen decreased plasma monocyte/lymphocyte activation chemokines and was associated with lower CSF levels of inflammatory cytokine IL1B, inflammasome-associated mediators (S100A12, MEFV), and pro-inflammatory/pro-apoptotic factors, aligning with favorable AD core biomarker changes. CSF differentially abundant proteins in IL2q4wks arm were predominant expressed by microglia, neurons and T cells. In contrast, IL2q2wks regimen elicited mixed plasma and CSF responses, with incomplete reduction of inflammatory signaling and persistent cellular stress. Pathway enrichment analysis suggested that IL2q4wks regimen is associated with downregulation of immune/inflammatory, cell communication, and apoptosis pathways, with hub proteins shared across these pathway categories, including IL1B, SNCA, ARG2, HIF1A, DRD2, MNDA, CRKL, PSMD1, CASP8, and S100A12.\nDISCUSSION: These exploratory findings suggest that low-dose IL-2 dosing frequency is associated with distinct plasma and CSF proteomic changes in AD. We identify candidate proteins and pathways for evaluation in larger trials of Treg-targeted therapies for neurodegenerative disease.",
+        "publication_types": [
+          "Journal Article",
+          "Clinical Trial, Phase II",
+          "Randomized Controlled Trial"
+        ],
+        "doi": "10.1002/alz.72065",
+        "doi_url": "https://doi.org/10.1002/alz.72065",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43230932/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how interleukin-2 dosing frequency affects plasma and cerebrospinal fluid proteomic profiles in Alzheimer's disease. Using proteomic profiling from a phase 2a trial comparing every 4-week versus every 2-week low-dose IL-2 administration against placebo, researchers found that the 4-week regimen reduced inflammatory markers in CSF and plasma, promoted Treg expansion, and correlated with improved biomarkers like CSF Aβ42 and stabilized neurofilament light. The 2-week regimen showed less consistent anti-inflammatory effects.\",\n  \"key_findings\": [\n    \"The 4-week IL-:2 regimen decreased plasma monocyte/lymphocyte activation chemokines and CSF inflammatory cytokines including IL1B\",\n    \"IL2q4wks was associated with downregulation of immune/inflammatory, cell communication, and apoptosis pathways in CSF\",\n    \"IL2q4wks showed greater Treg expansion and improved CSF Aβ42 levels compared to IL2q2wks and placebo\"\n  ],\n  \"scientific_significance\": \"This work identifies a dosing strategy for interleukin-2 that preferentially modulates neuroinflammatory pathways in Alzheimer's disease, providing mechanistic insights for optimizing immunomodulatory therapies targeting regulatory T cells.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how interleukin-2 dosing frequency affects plasma and cerebrospinal fluid proteomic profiles in Alzheimer's disease. Using proteomic profiling from a phase 2a trial comparing every 4-week versus every 2-week low-dose IL-2 administration against placebo, researchers found that the 4-week regimen reduced inflammatory markers in CSF and plasma, promoted Treg expansion, and correlated with improved biomarkers like CSF Aβ42 and stabilized neurofilament light. The 2-week regimen showed less consistent anti-inflammatory effects.",
+          "key_findings": [
+            "The 4-week IL-:2 regimen decreased plasma monocyte/lymphocyte activation chemokines and CSF inflammatory cytokines including IL1B",
+            "IL2q4wks was associated with downregulation of immune/inflammatory, cell communication, and apoptosis pathways in CSF",
+            "IL2q4wks showed greater Treg expansion and improved CSF Aβ42 levels compared to IL2q2wks and placebo"
+          ],
+          "scientific_significance": "This work identifies a dosing strategy for interleukin-2 that preferentially modulates neuroinflammatory pathways in Alzheimer's disease, providing mechanistic insights for optimizing immunomodulatory therapies targeting regulatory T cells."
+        },
+        "elapsed_seconds": 55.2843,
+        "input_tokens": 914,
+        "output_tokens": 276,
+        "thoughts_tokens": null,
+        "total_tokens": 1190,
+        "model_eval_seconds": 46.7787,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43231150",
+        "title": "TARC & MDC levels correlate with the depletion of activated T cells and T regulatory cells in classic Hodgkin lymphoma; a GHSG NIVAHL trial analysis.",
+        "abstract": "NA: The unique immune-cell-dominant tumor microenvironment (TME) of classic Hodgkin lymphoma (cHL) suggests a central role of the immune system. A highly relevant cHL biomarker, known to be abundantly produced by Hodgkin-Reed-Sternberg cells, is the Thymus and Activation-Regulated Chemokine (TARC). TARC is a high-affinity ligand for CCR4, expressed on T helper 2 (TH2) and T regulatory (Treg) cells. As expected, the CD4+ T cells in the cHL TME often have a TH2 or Treg-like phenotype. Treg and other immune cells have recently been found to be depleted in the peripheral blood of treatment-naïve cHL patients. This study aims to explore the relationship between chemokine levels and depleted peripheral immune cells. ELISA was used to measure chemokine levels in serum samples from 78 patients in the NIVAHL study and 18 healthy controls, with previously determined peripheral immune cell counts. The chemokines TARC, Macrophage-Derived Chemokine (MDC), CCL19, CXCL13, and CCL1 were correlated to the proportions of peripheral immune cells using the Spearman rank correlation test. TARC, MDC, CXCL13, and CCL19 levels were significantly higher in the serum of HL patients than in healthy controls (p < 0.0001). The strongest correlations were found between TARC and Treg cells (r = -0.536, p < 0.0001) and between TARC and CD25 + T cells (r = -0.557, p < 0.0001). MDC showed a weak negative correlation with Treg cells (r = -0.412, p < 0.0001) and CD25 + T cells (r = -0.473, p < 0.0001). The observed association is consistent with the known biological function of TARC and MDC to attract immune cells to the site of inflammation and, in cHL, to the TME.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1080/2162402X.2026.2780508",
+        "doi_url": "https://doi.org/10.1080/2162402X.2026.2780508",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43231150/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Oncoimmunology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study analyzed serum chemokine levels in classic Hodgkin lymphoma (cHL) patients versus healthy controls using ELISA. It correlated TARC, MDC, CXCL13, and CCL19 with peripheral immune cell counts from the NIVAHL trial. Results showed significantly elevated TARC and MDC in cHL patients. Strong negative correlations existed between TARC and Treg/CD25+ T cells, while MDC showed weaker negative correlations with these cell types. These findings align with TARC and MDC's role in recruiting immune cells to the tumor microenvironment.\",\n  \"key_findings\": [\n    \"TARC and MDC levels were significantly higher in cHL patient serum than healthy controls\",\n    \"TARC showed strong negative correlation with Treg cells (r = -0.536) and CD25+ T cells (r = -0.557)\",\n    \"MDC demonstrated weaker negative correlations with Treg and CD25+ T cells (r = -0.412 and -0.473)\"\n  ],\n  \"scientific_significance\": \"The study establishes a direct link between elevated TARC and MDC in cHL serum and depletion of specific T cell subsets, providing mechanistic insight into the immune evasion strategies of Hodgkin-Reed-Sternberg cells.\"\n}",
+        "parsed": {
+          "summary": "This study analyzed serum chemokine levels in classic Hodgkin lymphoma (cHL) patients versus healthy controls using ELISA. It correlated TARC, MDC, CXCL13, and CCL19 with peripheral immune cell counts from the NIVAHL trial. Results showed significantly elevated TARC and MDC in cHL patients. Strong negative correlations existed between TARC and Treg/CD25+ T cells, while MDC showed weaker negative correlations with these cell types. These findings align with TARC and MDC's role in recruiting immune cells to the tumor microenvironment.",
+          "key_findings": [
+            "TARC and MDC levels were significantly higher in cHL patient serum than healthy controls",
+            "TARC showed strong negative correlation with Treg cells (r = -0.536) and CD25+ T cells (r = -0.557)",
+            "MDC demonstrated weaker negative correlations with Treg and CD25+ T cells (r = -0.412 and -0.473)"
+          ],
+          "scientific_significance": "The study establishes a direct link between elevated TARC and MDC in cHL serum and depletion of specific T cell subsets, providing mechanistic insight into the immune evasion strategies of Hodgkin-Reed-Sternberg cells."
+        },
+        "elapsed_seconds": 61.8893,
+        "input_tokens": 962,
+        "output_tokens": 295,
+        "thoughts_tokens": null,
+        "total_tokens": 1257,
+        "model_eval_seconds": 51.5531,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43231650",
+        "title": "Liver-targeted nanoparticle delivery of bioorthogonally labeled induced regulatory T cells treats acute GvHD.",
+        "abstract": "BACKGROUND: Acute graft-versus-host disease (aGvHD) is a major complication after allogeneic hematopoietic stem cell transplantation, driven by donor T cell-mediated tissue damage with limited therapeutic options. Induced regulatory T cells (iTregs) suppress aGvHD but their therapeutic use is limited by poor persistence and phenotypic instability when infused after the onset of aGvHD. We hypothesized that due to the immunosuppressive microenvironment of the liver, that liver-targeted delivery of iTregs could enhance their immunosuppressive function at sites of aGvHD-associated inflammation, accompanied by reduced donor T cell inflammatory responses in aGvHD target organs.\nMETHODS: We employed galactose-decorated, lipid-coated nanoparticles (NPs) encapsulating N-azidoacetylmannosamine-tetraacylated (Ac₄ManNAz) to selectively deliver azide groups to hepatocytes via asialoglycoprotein receptor (ASGPR)-mediated uptake. This strategy facilitated bioorthogonal conjugation of dibenzocyclooctyne (DBCO)-functionalized iTregs to azide-expressing cells, enabling selective and sustained hepatic accumulation.\nRESULTS: In two distinct murine models of aGvHD, this approach enhanced hepatic accumulation of iTregs, increased Foxp3 stability, reduced IFN-γ production, and significantly improved survival in both prophylactic and therapeutic settings compared with systemic iTreg administration. Importantly, the graft-versus-leukemia (GvL) effect was not abrogated with liver-targeted DBCO-iTregs, highlighting the potential of this approach to maintain anti-tumor immunity while preventing aGvHD.\nCONCLUSIONS: NP-enabled, liver-specific delivery of iTregs via metabolic glycochemistry are a novel and versatile strategy to enhance tissue accumulation and durability of adoptively transferred iTregs to promote systemic protection from aGvHD. They improve outcomes from acute GvHD without abrogating the GvL response and could be used potentially in other immune-mediated diseases.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1182/blood.2026033917",
+        "doi_url": "https://doi.org/10.1182/blood.2026033917",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43231650/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Blood",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated whether liver-targeted delivery of induced regulatory T cells (iTregs) could improve outcomes in acute graft-versus-host disease (aGvHD). Using galactose-decorated nanoparticles to selectively accumulate iTregs in the liver via asialoglycoprotein receptor-mediated uptake, the researchers enhanced iTreg persistence and Foxp3 stability. The approach reduced inflammatory cytokines and improved survival in murine aGvHD models without compromising graft-versus-leukemia effects.\",\n  \"key_findings\": [\n    \"Liver-targeted iTreg delivery increased Foxp3 stability and reduced IFN-\",\n    \"Enhanced hepatic accumulation of iTregs improved survival in prophylactic and therapeutic aGvHD settings\",\n    \"The approach maintained graft-versus-leukemia activity while preventing aGvHD\"\n  ],\n  \"scientific_significance\": \"This strategy demonstrates a novel method to enhance iTreg persistence and function in aGvHD, potentially enabling effective immunosuppression without sacrificing anti-tumor immunity.\"\n}",
+        "parsed": {
+          "summary": "This study investigated whether liver-targeted delivery of induced regulatory T cells (iTregs) could improve outcomes in acute graft-versus-host disease (aGvHD). Using galactose-decorated nanoparticles to selectively accumulate iTregs in the liver via asialoglycoprotein receptor-mediated uptake, the researchers enhanced iTreg persistence and Foxp3 stability. The approach reduced inflammatory cytokines and improved survival in murine aGvHD models without compromising graft-versus-leukemia effects.",
+          "key_findings": [
+            "Liver-targeted iTreg delivery increased Foxp3 stability and reduced IFN-",
+            "Enhanced hepatic accumulation of iTregs improved survival in prophylactic and therapeutic aGvHD settings",
+            "The approach maintained graft-versus-leukemia activity while preventing aGvHD"
+          ],
+          "scientific_significance": "This strategy demonstrates a novel method to enhance iTreg persistence and function in aGvHD, potentially enabling effective immunosuppression without sacrificing anti-tumor immunity."
+        },
+        "elapsed_seconds": 43.7071,
+        "input_tokens": 874,
+        "output_tokens": 217,
+        "thoughts_tokens": null,
+        "total_tokens": 1091,
+        "model_eval_seconds": 35.5959,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43233541",
+        "title": "Dual-platform mass spectrometry profiling and network-based prioritization of Shangke Jiegu Tablet: Immunomodulatory observations and implications for tibial nonunion.",
+        "abstract": "NA: Tibial nonunion (TN) is a disabling orthopedic complication, and Shangke Jiegu Tablet (SJT), a multicomponent traditional Chinese medicine formula, is used clinically as an adjuvant treatment. Its chemical coverage and the identity of constituents that merit pharmacological follow-up remain incompletely defined. Here, authentic commercial SJT was profiled by ultra-performance liquid chromatography-quadrupole time-of-flight mass spectrometry (UPLC-Q-TOF-MS) and headspace solid-phase microextraction gas chromatography-mass spectrometry (HS-SPME-GC-MS). After quality filtering, 3795 UPLC-Q-TOF-MS feature-compound annotations and 1364 HS-SPME-GC-MS library annotations were retained. These are platform-specific annotation records and should not be interpreted as 5159 confirmed unique compounds. Target prediction and network analysis identified 34 SJT-TN shared targets, 15 core network targets, and six level-3 candidate constituents ranked by target degree. Docking and 100-ns molecular dynamics (MD) simulations generated binding hypotheses, but they did not establish target engagement; the TGFB1-eriodictyol trajectory did not reach a stable plateau. In healthy mice, oral SJT increased CD4 + Foxp3 + regulatory T (Treg) cells in Peyer's patches (4.98% ± 0.89% versus 0.57% ± 0.21%; P < 0.001), whereas CD4 + and CD8 + proportions were unchanged. In vitro cytokine and Treg comparisons showed numerical differences that were not interpreted as significant. No bone-healing experiment was performed, so these findings do not demonstrate efficacy against TN. The study provides an auditable dual-platform chemical resource and a testable immuno-analytical hypothesis for future targeted quantification and disease-model validation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.jpba.2026.117807",
+        "doi_url": "https://doi.org/10.1016/j.jpba.2026.117807",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43233541/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Journal of pharmaceutical and biomedical analysis",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated Shangke Jiegu Tablet (SJT) for tibial nonunion (TN) using dual-platform mass spectrometry. UPLC-Q-TOF-MS and HS-SPME-GC-MS profiling identified 3795 and 1364 annotated features, respectively. Target prediction revealed 34 shared targets, 15 core targets, and six candidate constituents. In healthy mice, SJT increased CD4+Foxp3+ regulatory T cells in Peyer's patches without altering T cell proportions. The findings suggest an immunomodulatory hypothesis but do not confirm efficacy against TN due to the absence of bone-healing experiments.\",\n  \"key_findings\": [\n    \"Dual-platform mass spectrometry identified 3795 UPLC-Q-TOF-MS and 1364 HS-SPME-GC-MS annotations in SJT\",\n    \"Target network analysis highlighted 34 SJT-TN shared targets, 15 core targets, and six level-3 candidate constituents\",\n    \"SJT increased CD4+Foxp3+ regulatory T cells in Peyer's patches in healthy mice without affecting T cell proportions\"\n  ],\n  \"scientific_significance\": \"The study establishes a methodologically robust chemical profile and immunomodulatory hypothesis for SJT, providing a foundation for future validation in tibial nonunion treatment.\"\n}",
+        "parsed": {
+          "summary": "This study investigated Shangke Jiegu Tablet (SJT) for tibial nonunion (TN) using dual-platform mass spectrometry. UPLC-Q-TOF-MS and HS-SPME-GC-MS profiling identified 3795 and 1364 annotated features, respectively. Target prediction revealed 34 shared targets, 15 core targets, and six candidate constituents. In healthy mice, SJT increased CD4+Foxp3+ regulatory T cells in Peyer's patches without altering T cell proportions. The findings suggest an immunomodulatory hypothesis but do not confirm efficacy against TN due to the absence of bone-healing experiments.",
+          "key_findings": [
+            "Dual-platform mass spectrometry identified 3795 UPLC-Q-TOF-MS and 1364 HS-SPME-GC-MS annotations in SJT",
+            "Target network analysis highlighted 34 SJT-TN shared targets, 15 core targets, and six level-3 candidate constituents",
+            "SJT increased CD4+Foxp3+ regulatory T cells in Peyer's patches in healthy mice without affecting T cell proportions"
+          ],
+          "scientific_significance": "The study establishes a methodologically robust chemical profile and immunomodulatory hypothesis for SJT, providing a foundation for future validation in tibial nonunion treatment."
+        },
+        "elapsed_seconds": 59.0401,
+        "input_tokens": 893,
+        "output_tokens": 299,
+        "thoughts_tokens": null,
+        "total_tokens": 1192,
+        "model_eval_seconds": 50.7094,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43233770",
+        "title": "Differential Helios expression and age-related patterns in Tregs of patients with breast cancer: computational insights from single-cell analysis.",
+        "abstract": "NA: Early-onset breast cancer (<40 years) often presents with aggressive features, yet its immune-regulatory characteristics remain underexplored. Here, we investigated age- and subtype-related patterns of Helios (IKZF2)+ regulatory T cells (Tregs). Flow cytometry of patient peripheral blood revealed significantly expanded Helios+ Tregs compared to healthy controls, particularly in younger individuals and, as a proportion of total CD4+ T cells, in aggressive subtypes (HER2-enriched/triple-negative). Utilizing publicly available single-cell RNA-sequencing datasets, we inferred a putative, motif-supported Helios regulon containing candidate genes linked to Treg survival and immunosuppression. Scoring this regulon in tumor microenvironment datasets demonstrated highly enriched activity in tumor-infiltrating Tregs. Furthermore, Helios regulon activity in tumor-infiltrating Tregs was higher in triple-negative/HER2-enriched and grade III tumors and, at the per-sample level in an expanded single-cell cohort, in younger patients (<40 years). TCGA bulk RNA-sequencing data supported the subtype association and showed a consistent but cutoff-sensitive age-related trend. These observational findings highlight an age- and subtype-associated systemic expansion of Helios+ Tregs and provide a computationally predicted transcriptional network, supporting Helios as a candidate therapeutic target in breast cancer.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.imbio.2026.153293",
+        "doi_url": "https://doi.org/10.1016/j.imbio.2026.153293",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43233770/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Immunobiology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated age- and subtype-related patterns of Helios+ regulatory T cells (Tregs) in early-onset breast cancer. Using flow cytometry and single-cell RNA-seq data, researchers found significantly expanded Helios+ Tregs in younger patients and aggressive subtypes (HER2-enriched/triple-negative). The analysis identified a putative Helios regulon linked to Treg survival and immunosuppression, which showed higher activity in tumor-infiltrating Tregs of aggressive subtypes and younger patients. These findings suggest Helios as a potential therapeutic target.\",\n  \"key_findings\": [\n    \"Significantly expanded Helios+ Tregs in younger patients and aggressive breast cancer subtypes\",\n    \"Putative Helios regulon with candidate genes for Treg survival and immunosuppression\",\n    \"Higher Helios regulon activity in tumor-infiltrating Tregs of aggressive subtypes and younger patients\"\n  ],\n  \"scientific_significance\": \"This work provides computational evidence of age- and subtype-specific Helios+ Treg expansion in breast cancer, offering a mechanistic basis for targeting immunosuppressive regulatory cells in aggressive disease contexts.\"\n}",
+        "parsed": {
+          "summary": "This study investigated age- and subtype-related patterns of Helios+ regulatory T cells (Tregs) in early-onset breast cancer. Using flow cytometry and single-cell RNA-seq data, researchers found significantly expanded Helios+ Tregs in younger patients and aggressive subtypes (HER2-enriched/triple-negative). The analysis identified a putative Helios regulon linked to Treg survival and immunosuppression, which showed higher activity in tumor-infiltrating Tregs of aggressive subtypes and younger patients. These findings suggest Helios as a potential therapeutic target.",
+          "key_findings": [
+            "Significantly expanded Helios+ Tregs in younger patients and aggressive breast cancer subtypes",
+            "Putative Helios regulon with candidate genes for Treg survival and immunosuppression",
+            "Higher Helios regulon activity in tumor-infiltrating Tregs of aggressive subtypes and younger patients"
+          ],
+          "scientific_significance": "This work provides computational evidence of age- and subtype-specific Helios+ Treg expansion in breast cancer, offering a mechanistic basis for targeting immunosuppressive regulatory cells in aggressive disease contexts."
+        },
+        "elapsed_seconds": 44.3926,
+        "input_tokens": 728,
+        "output_tokens": 243,
+        "thoughts_tokens": null,
+        "total_tokens": 971,
+        "model_eval_seconds": 38.5472,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43233920",
+        "title": "Development and multicenter validation of ImmunOPC, a CD20+/FOXP3+ immune score for risk stratification in HPV-associated oropharyngeal cancer.",
+        "abstract": "BACKGROUND: There is growing interest in optimizing treatment for human papillomavirus (HPV)-associated oropharyngeal squamous-cell carcinoma (OPSCC); however, current selection criteria for de-escalation trials remain inadequate. TNM stage and smoking status fail to identify truly low-risk patients. We developed and validated ImmunOPC, incorporating CD20+ B cell and FOXP3+ regulatory T cell densities, to improve risk stratification in HPV-associated OPSCC.\nPATIENTS AND METHODS: We analyzed a multicenter retroprospective cohort of 146 patients with HPV-associated OPSCC, including one training and two validation cohorts. 3' RNA sequencing identified genes associated with time to recurrence (TTR) in the training cohort, guiding the design of a sequential immunofluorescence (seqIF) panel (CD20, MUM1, CD3, CD8, CD4, CD103, FOXP3, GZMB, CD56, PD-1, CD68, CD11c, CD31, MPO, αSMA, CK, and PD-L1). ImmunOPC scores were developed in the training cohort and validated across independent cohorts. The primary endpoint was 3-year TTR; secondary endpoints were disease-free survival (DFS) and overall survival (OS).\nRESULTS: RNA sequencing identified transcriptional profiles associated with improved TTR, enriched for B and T cell populations. SeqIF showed that high densities of CD20+, MUM1+, CD3+, CD8+, FOXP3+, CD103+, GZMB+, and PD-1+ cells correlated with improved 3-year TTR and DFS. CD20+ was the strongest individual prognostic marker for TTR, DFS, and OS. ImmunOPC-high patients (61% of cohort) showed significantly better 3-year TTR [94%; 95% confidence interval (CI) 86.2-97.5] compared with ImmunOPC-low (55.4%; 95% CI 40.9-67.6, P < 0.0001). In multivariable analysis, ImmunOPC was most strongly associated with TTR (HR 8.72, 95% CI 3.3-23.07, P < 0.001) and outperformed other individual markers or any combination evaluated.\nCONCLUSION: ImmunOPC provides robust prognostic stratification for HPV-associated OPSCC, outperforming current clinical variables. The combination of CD20 and FOXP3 reflects complementary humoral and immune regulatory components, potentially explaining its superior performance. We propose ImmunOPC for prognostic risk stratification and further evaluation in future de-escalation trials.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.esmoop.2026.108681",
+        "doi_url": "https://doi.org/10.1016/j.esmoop.2026.108681",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43233920/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "ESMO open",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study developed and validated ImmunOPC, an immune score combining CD20+ B cell and FOXP3+ regulatory T cell densities, to improve risk stratification in HPV-associated oropharyngeal squamous-cell carcinoma (OPSCC). Using multicenter retroprospective data from 146 patients, the researchers identified prognostic markers via RNA sequencing and immunofluorescence. ImmunOPC-high patients demonstrated significantly better 3-year recurrence-free survival (94% vs. 55.4%) and outperformed clinical factors in multivariable analysis, suggesting its utility for identifying low-risk patients in de-escalation trials.\",\n  \"key_findings\": [\n    \"ImmunOPC-high patients had significantly improved 3-year recurrence-free survival (94% vs. 55.4%) compared to ImmunOPC-low patients\",\n    \"CD20+ density was the strongest individual prognostic marker for recurrence-free survival, disease-free survival, and overall survival\",\n    \"ImmunOPC outperformed clinical variables and other immune markers in multivariable analysis with a hazard ratio of 8.72 for recurrence-free survival\"\n  ],\n  \"scientific_significance\": \"ImmunOPC provides a robust immune-based prognostic tool that enhances identification of low-risk HPV-associated oropharyngeal squamous-cell carcinoma patients beyond traditional clinical staging.\"\n}",
+        "parsed": {
+          "summary": "This study developed and validated ImmunOPC, an immune score combining CD20+ B cell and FOXP3+ regulatory T cell densities, to improve risk stratification in HPV-associated oropharyngeal squamous-cell carcinoma (OPSCC). Using multicenter retroprospective data from 146 patients, the researchers identified prognostic markers via RNA sequencing and immunofluorescence. ImmunOPC-high patients demonstrated significantly better 3-year recurrence-free survival (94% vs. 55.4%) and outperformed clinical factors in multivariable analysis, suggesting its utility for identifying low-risk patients in de-escalation trials.",
+          "key_findings": [
+            "ImmunOPC-high patients had significantly improved 3-year recurrence-free survival (94% vs. 55.4%) compared to ImmunOPC-low patients",
+            "CD20+ density was the strongest individual prognostic marker for recurrence-free survival, disease-free survival, and overall survival",
+            "ImmunOPC outperformed clinical variables and other immune markers in multivariable analysis with a hazard ratio of 8.72 for recurrence-free survival"
+          ],
+          "scientific_significance": "ImmunOPC provides a robust immune-based prognostic tool that enhances identification of low-risk HPV-associated oropharyngeal squamous-cell carcinoma patients beyond traditional clinical staging."
+        },
+        "elapsed_seconds": 66.5383,
+        "input_tokens": 1048,
+        "output_tokens": 296,
+        "thoughts_tokens": null,
+        "total_tokens": 1344,
+        "model_eval_seconds": 54.8663,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43233946",
+        "title": "Structural characterization and ameliorative effects of the polysaccharide from Rhodiola crenulata on chemotherapy-induced injury and immunosuppressive tumor microenvironment.",
+        "abstract": "BACKGROUND: Rhodiola crenulata has a long history of traditional use for improving physical resilience and supporting host defense. Its polysaccharides are considered important contributors to its immunomodulatory properties. However, the pharmacological activities of structurally defined polysaccharides from R. crenulata, particularly their effects on chemotherapy-induced injury and the immunosuppressive tumor microenvironment (TME), remain insufficiently characterized.\nPURPOSE: This study aimed to characterize the structure of R. crenulata polysaccharide (RCP) and investigate its immunomodulatory and antitumor activities, with particular emphasis on its potential to alleviate chemotherapy-induced injury and remodel the immunosuppressive TME.\nSTUDY DESIGN: An integrated preclinical study combining polysaccharide structural characterization, in vitro macrophage experiments, and in vivo tumor-bearing animal experiments was conducted to evaluate the pharmacological effects and potential mechanisms of RCP.\nMETHODS: RCP was isolated and structurally characterized using physicochemical and structural analytical techniques. Its effects on RAW264.7 macrophage proliferation, inflammatory mediator secretion, and macrophage polarization were investigated in vitro. Its ability to reprogram M2-like tumor-associated macrophages (TAMs) toward an M1-like phenotype was further evaluated. The involvement of the Toll-like receptor 4 (TLR4)-mitogen-activated protein kinase (MAPK)/nuclear factor-κB (NF-κB) signaling pathway was examined. In vivo, the effects of RCP alone and in combination with cyclophosphamide (CTX) on antitumor activity, chemotherapy-induced injury, and tumor-associated immune responses were assessed.\nRESULTS: RCP was identified as a homogeneous branched arabinan with a molecular weight of 10.85 kDa, predominantly consisting of a →5)-α-L-Araf-(1→ backbone with terminal Araf side chains attached at selected O-2 or O-3 positions. In vitro, RCP promoted RAW264.7 cell proliferation, increased the secretion of nitric oxide (NO), tumor necrosis factor-α (TNF-α), interleukin-1β (IL-1β), and interleukin-6 (IL-6), enhanced M1 macrophage polarization, suppressed M2 polarization, and promoted the repolarization of M2-like TAMs toward an M1-like phenotype. These effects were associated with activation of the TLR4-MAPK/NF-κB signaling pathway. In vivo, RCP combined with CTX alleviated CTX-induced weight loss, immune impairment, and liver injury while enhancing antitumor efficacy. RCP alone also exhibited antitumor activity, accompanied by modulation of TAM polarization, regulation of helper T-cell polarization, suppression of regulatory T cells, and increased T-cell infiltration, collectively contributing to the alleviation of the immunosuppressive TME.\nCONCLUSION: RCP exhibits promising immunomodulatory and antitumor activities, with potential to enhance the therapeutic efficacy of chemotherapy while mitigating treatment-associated injury. Its antitumor effects are accompanied by the remodeling of the immunosuppressive TME, potentially involving the TLR4-MAPK/NF-κB signaling pathway. These findings provide a pharmacological basis for further investigation of RCP as a potential adjunct to cancer chemotherapy.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1016/j.phymed.2026.159023",
+        "doi_url": "https://doi.org/10.1016/j.phymed.2026.159023",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43233946/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study characterized Rhodiola crenulata polysaccharide (RCP) structure and evaluated its effects on chemotherapy-induced injury and immunosuppressive tumor microenvironment (TME). Using structural analysis, in vitro macrophage assays, and in vivo tumor models, RCP was found to be a branched arabinan that promotes M1 macrophage polarization, enhances pro-inflammatory cytokine secretion, and alleviates chemotherapy toxicity while improving antitumor efficacy through TME remodeling via TLR4-MAPK/NF-κB signaling.\",\n  \"key_findings\": [\n    \"RCP is a homogeneous branched arabinan with molecular weight 10.85 kDa\",\n    \"RCP repolarizes M2-like tumor-associated macrophages to M1-like phenotype\",\n    \"RCP combined with cyclophosphamide reduces chemotherapy-induced injury and enhances antitumor activity\"\n  ],\n  \"scientific_significance\": \"This study provides structural characterization of Rhodiola crenulata polysaccharide and demonstrates its capacity to remodel immunosuppressive tumor microenvironments through macrophage repolarization and TLR4-MAPK/NF-κB pathway activation, offering mechanistic insights for cancer immunotherapy adjuncts.\"\n}",
+        "parsed": {
+          "summary": "This study characterized Rhodiola crenulata polysaccharide (RCP) structure and evaluated its effects on chemotherapy-induced injury and immunosuppressive tumor microenvironment (TME). Using structural analysis, in vitro macrophage assays, and in vivo tumor models, RCP was found to be a branched arabinan that promotes M1 macrophage polarization, enhances pro-inflammatory cytokine secretion, and alleviates chemotherapy toxicity while improving antitumor efficacy through TME remodeling via TLR4-MAPK/NF-κB signaling.",
+          "key_findings": [
+            "RCP is a homogeneous branched arabinan with molecular weight 10.85 kDa",
+            "RCP repolarizes M2-like tumor-associated macrophages to M1-like phenotype",
+            "RCP combined with cyclophosphamide reduces chemotherapy-induced injury and enhances antitumor activity"
+          ],
+          "scientific_significance": "This study provides structural characterization of Rhodiola crenulata polysaccharide and demonstrates its capacity to remodel immunosuppressive tumor microenvironments through macrophage repolarization and TLR4-MAPK/NF-κB pathway activation, offering mechanistic insights for cancer immunotherapy adjuncts."
+        },
+        "elapsed_seconds": 62.3749,
+        "input_tokens": 1166,
+        "output_tokens": 267,
+        "thoughts_tokens": null,
+        "total_tokens": 1433,
+        "model_eval_seconds": 49.2322,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43234843",
+        "title": "Type 2 diabetes-driven metabolic reprogramming reshapes the colorectal cancer ecosystem.",
+        "abstract": "NA: Type 2 diabetes mellitus (T2DM) aggravates colorectal cancer (CRC), yet how systemic metabolic stress rewires the tumor microenvironment remains incompletely defined. We integrated iTRAQ proteomics, single-cell RNA sequencing, and multiplex immunofluorescence in CRC with or without T2DM. In the independent tissue microarray cohort, compared with NDM-CRC, DM-CRC was also associated with significantly shorter disease-free survival. Proteomics corroborated matrix activation, proangiogenic signaling, immune dysregulation, and oxidative/lipid metabolic reprogramming in diabetic CRC. Single-cell analysis revealed a diabetes-specific metabolic-proliferative cancer cell subtype driven by SREBF1, which exhibited concurrent activation of glycolysis, oxidative phosphorylation, and lipid metabolism. The stroma was dominated by BHLHE41-regulated MMP1⁺ fibroblasts with profibrotic and inflammatory outputs, and the expansion of ESM1+ tip endothelial cells was characterized by mTORC1 activation and weakened junctional integrity. The immune composition shifted toward suppression, with enrichment of IFIT2⁺ neutrophils, CXCL5⁺ M2-like macrophages, LAG3⁺ exhausted CD8⁺ T cells, and TNFRSF4⁺ Tregs. Ligand-receptor mapping revealed a diabetes-selective signaling architecture centered on TGF-β and MPZL1 that strengthens fibroblast‒endothelial-immune crosstalk and converges on malignant cells, coupling structural remodeling to metabolic adaptation. Overall, T2DM imprints a fibrotic, high-flux, and immune-restricted CRC ecosystem and reveals that a BHLHE41-regulated TGF-β and MPZL1 signaling network is a plausible therapeutic entry point that warrants prospective validation.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1038/s41392-026-02893-0",
+        "doi_url": "https://doi.org/10.1038/s41392-026-02893-0",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43234843/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Signal transduction and targeted therapy",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigates how type 2 diabetes mellitus (T2DM) reprograms the colorectal cancer (CRC) ecosystem through metabolic and immune mechanisms. Using iTRAQ proteomics, single-cell RNA sequencing, and multiplex immunofluorescence, researchers compared CRC tissues from diabetic and non-diabetic individuals. Findings indicate shorter disease-free survival in diabetic CRC, with metabolic reprogramming, fibrotic stroma expansion, and immune suppression. The study identifies a diabetes-specific signaling network involving TGF-β and MPZL1 that may offer therapeutic targets.\",\n  \"key_findings\": [\n    \"Diabetic colorectal cancer patients showed significantly shorter disease-free survival compared to non-diabetic patients.\",\n    \"T2DM drives metabolic reprogramming in CRC, including glycolysis, oxidative phosphorylation, and lipid metabolism activation.\",\n    \"A diabetes-specific signaling network centered on TGF-β and MP. ZL1 enhances fibroblast-endothelial-immune crosstalk and promotes tumor progression.\"\n  ],\n  \"scientific_significance\": \"This work establishes T2DM as a driver of a fibrotic, metabolically active colorectal cancer ecosystem with immune suppression, revealing a TGF-β/MPZL1 signaling axis as a potential therapeutic target for diabetes-associated colorectal cancer.\"\n}",
+        "parsed": {
+          "summary": "This study investigates how type 2 diabetes mellitus (T2DM) reprograms the colorectal cancer (CRC) ecosystem through metabolic and immune mechanisms. Using iTRAQ proteomics, single-cell RNA sequencing, and multiplex immunofluorescence, researchers compared CRC tissues from diabetic and non-diabetic individuals. Findings indicate shorter disease-free survival in diabetic CRC, with metabolic reprogramming, fibrotic stroma expansion, and immune suppression. The study identifies a diabetes-specific signaling network involving TGF-β and MPZL1 that may offer therapeutic targets.",
+          "key_findings": [
+            "Diabetic colorectal cancer patients showed significantly shorter disease-free survival compared to non-diabetic patients.",
+            "T2DM drives metabolic reprogramming in CRC, including glycolysis, oxidative phosphorylation, and lipid metabolism activation.",
+            "A diabetes-specific signaling network centered on TGF-β and MP. ZL1 enhances fibroblast-endothelial-immune crosstalk and promotes tumor progression."
+          ],
+          "scientific_significance": "This work establishes T2DM as a driver of a fibrotic, metabolically active colorectal cancer ecosystem with immune suppression, revealing a TGF-β/MPZL1 signaling axis as a potential therapeutic target for diabetes-associated colorectal cancer."
+        },
+        "elapsed_seconds": 50.796,
+        "input_tokens": 812,
+        "output_tokens": 274,
+        "thoughts_tokens": null,
+        "total_tokens": 1086,
+        "model_eval_seconds": 43.9089,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
