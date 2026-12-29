@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "run_id": "20261229T141541Z",
+  "generated_at_utc": "2026-12-29 14:18:00 UTC",
+  "run_type": "automatic_summarization",
+  "prompt_version": "paper_summary_v3",
+  "prompt_template": "You are an evidence-focused scientific literature analyst. You are given a paper title, journal, and PubMed abstract. Use only the information supplied below.\n\nProduce a concise, scientifically faithful summary that helps a reader quickly understand what the study investigated, how it was approached, and what it found. Keep the assessment general and scientific. Do not judge the paper's relevance to any particular person, project, or research field.\n\nReturn exactly one valid JSON object. Do not use Markdown fences or add commentary outside the JSON. Use exactly this schema and no additional fields:\n{\n  \"summary\": \"A direct overview in 45-85 words, covering the scientific question, approach, main result, and implication where available.\",\n  \"key_findings\": [\n    \"Up to three concise, concrete findings reported in the abstract.\"\n  ],\n  \"scientific_significance\": \"One concise sentence describing the broader scientific contribution or what the findings add to scientific understanding, based only on the abstract; otherwise use an empty string.\"\n}\n\nRules:\n- The summary must contain 45-85 words. Count the words before returning the JSON. Do not pad with repetition or unsupported information to reach the target.\n- Do not add facts, mechanisms, results, sample sizes, or conclusions that are not supported by the abstract.\n- Preserve uncertainty and avoid overstating causality.\n- Scientific significance must describe the study's general contribution to scientific understanding, not its relevance to a particular research field, person, or project.\n- Do not include a separate limitations section, relevance assessment, personalised assessment, generic caveats, or any fields beyond the three specified above.\n- If the abstract is incomplete or unclear, reflect that briefly in the summary rather than adding a separate section.\n- Use plain, precise scientific language and avoid repetition.\n- Before returning the JSON, silently proofread every field for spelling errors, malformed words, accidental fragments, duplicated phrases, and punctuation mistakes. Correct them without changing the scientific meaning.\n\nTITLE: {{TITLE}}\nJOURNAL: {{JOURNAL}}\n\nABSTRACT:\n{{ABSTRACT}}",
+  "requested_batch_size": 24,
+  "actual_batch_size": 2,
+  "remaining_after_run": 0,
+  "models": {
+    "ollama": "qwen3:4b"
+  },
+  "papers": [
+    {
+      "article": {
+        "pmid": "43243455",
+        "title": "The immune landscape of Parkinson's disease: From neuroimmune dysregulation to emerging immunotherapies.",
+        "abstract": "NA: Parkinson's disease (PD) is a neurodegenerative disorder characterized by the progressive loss of nigrostriatal dopaminergic neurons and accumulation of misfolded α-synuclein protein accompanied by motor and non-motor manifestations. Genetic variants and exposure to chemicals are contributing factors to PD onset, but their impact on the immune landscape of PD remains partially characterized. Here, we review the key findings regarding the immunological landscape of PD patients and the recent immunotherapeutic approaches tested in clinical trials. Patients with PD present characteristic patterns of immune dysregulation, spanning microglia, astrocytes, T lymphocytes, natural killer cells, and myeloid populations across anatomical compartments. This landscape shifts across disease stages and in certain contexts appears protective rather than harmful. Regarding the immunotherapeutic approaches, immunomodulatory agents, α-synuclein-targeting monoclonal antibodies and peptide vaccines, and regulatory T cell-based approaches have advanced to clinical or late preclinical stages with promising results. Nonetheless, primary efficacy endpoint in randomized trials has not been reached yet. That incongruence may reflect trial design problems. But it may reflect the need for a deeper knowledge of the immune processes driving PD neuronal injury. Longitudinal studies integrating central and peripheral immune profiling, together with stratification by immune phenotype and genetic background, are prerequisites for making progress.",
+        "publication_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "doi": "10.1016/j.ric.2026.100077",
+        "doi_url": "https://doi.org/10.1016/j.ric.2026.100077",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43243455/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Revista de investigacion clinica; organo del Hospital de Enfermedades de la Nutricion",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This review examines Parkinson's disease (PD) immune dysregulation, highlighting characteristic patterns in microglia, astrocytes, T cells, NK cells, and myeloid populations across anatomical sites. It notes shifts in immune profiles across disease stages and potential protective roles. The study assesses immunotherapeutic approaches including monoclonal antibodies, peptide vaccines, and T cell therapies, noting their clinical progress but unmet efficacy in randomized trials due to unresolved immune mechanisms driving neuronal injury.\",\n  \"key_findings\": [\n    \"PD patients exhibit distinct immune dysregulation patterns involving microglia, astrocytes, T cells, NK cells, and myel:oid populations\",\n    \"Immune profiles shift across PD disease stages with potential protective roles in certain contexts\",\n    \"Immunotherapeutic approaches including α-synuclein-targeting antibodies and T cell therapies show clinical promise but lack primary efficacy in randomized trials\"\n  ],\n  \"scientific_significance\": \"This work advances understanding of PD immune mechanisms by linking immune dysregulation to neuronal injury and identifying immunotherapeutic targets for future clinical translation.\"\n}",
+        "parsed": {
+          "summary": "This review examines Parkinson's disease (PD) immune dysregulation, highlighting characteristic patterns in microglia, astrocytes, T cells, NK cells, and myeloid populations across anatomical sites. It notes shifts in immune profiles across disease stages and potential protective roles. The study assesses immunotherapeutic approaches including monoclonal antibodies, peptide vaccines, and T cell therapies, noting their clinical progress but unmet efficacy in randomized trials due to unresolved immune mechanisms driving neuronal injury.",
+          "key_findings": [
+            "PD patients exhibit distinct immune dysregulation patterns involving microglia, astrocytes, T cells, NK cells, and myel:oid populations",
+            "Immune profiles shift across PD disease stages with potential protective roles in certain contexts",
+            "Immunotherapeutic approaches including α-synuclein-targeting antibodies and T cell therapies show clinical promise but lack primary efficacy in randomized trials"
+          ],
+          "scientific_significance": "This work advances understanding of PD immune mechanisms by linking immune dysregulation to neuronal injury and identifying immunotherapeutic targets for future clinical translation."
+        },
+        "elapsed_seconds": 65.1392,
+        "input_tokens": 737,
+        "output_tokens": 232,
+        "thoughts_tokens": null,
+        "total_tokens": 969,
+        "model_eval_seconds": 31.0871,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    },
+    {
+      "article": {
+        "pmid": "43243574",
+        "title": "PA-SMAD2 palmitoylation as a metabolic checkpoint in Treg differentiation and immunotherapy in hepatocellular carcinoma.",
+        "abstract": "BACKGROUND: Hepatocellular carcinoma (HCC) is characterised by lipid accumulation and immunosuppression, yet the mechanistic link between lipid overload and immune evasion remains poorly defined. This study investigated how palmitic acid (PA) regulates regulatory T-cell (Treg) differentiation and its implications for HCC immunotherapy.\nMETHODS: Lipidomic profiling, immunofluorescence, flow cytometry, and palmitoylation assays were employed to analyse human HCC samples and mouse models. The effect of PA on SMAD family member 2 (SMAD2) signalling and Treg differentiation was explored using in vitro Treg polarisation systems. Inhibitor 6253-0511, previously identified through structure-based virtual screening, was evaluated as a candidate targeting PA-induced SMAD2 palmitoylation. Therapeutic efficacy was evaluated in HCC-bearing mice, either as 6253-0511 monotherapy or with anti-programmed cell death protein 1 (PD-1) treatment.\nRESULTS: PA promoted Treg differentiation by inducing SMAD2 palmitoylation at Cys463, which stabilised SMAD2 membrane localisation and facilitated its interaction with transforming growth factor beta receptor 1 (TGFBR1), leading to SMAD2 phosphorylation and upregulation of Foxp3 transcription. Leveraging this mechanism, compound 6253-0511 effectively inhibited PA-associated SMAD2 palmitoylation and suppressed PA-enhanced Treg differentiation in both murine and human CD4+ T cells, without detectable changes in Treg function under the tested baseline conditions. 6253-0511 treatment significantly reduced tumour growth and intratumoural Treg ratio under a PA-rich western diet. Furthermore, 6253-0511 improved efficacy when combined with anti-PD-1 therapy, restoring anti-tumour immunity and improving checkpoint blockade efficacy.\nCONCLUSIONS: PA-induced SMAD2 palmitoylation is a key mechanism linking lipid accumulation to immune tolerance in HCC. Targeting the PA-SMAD2 axis with 6253-0511 offers a novel therapeutic strategy to disrupt lipid-driven Treg suppression and potentiate combined immunotherapy in HCC.\nKEY POINTS: Identifies a novel lipid-immune axis by which palmitic acid promotes HCC progression, demonstrating that PA-induced palmitoylation of SMAD2 can drive Treg differentiation. Proposes a targeted therapeutic strategy using the previously identified inhibitor 6253-0511 that inhibits PA-induced SMAD2 palmitoylation, effectively disrupting PA-SMAD2 interaction and Treg induction in both murine and human systems. Reveals a promising metabolic approach to interfere with PA-SMAD2 signalling as a means to reverse immunosuppression and enhance the activity of PD-1 blockade in lipid-abundant HCC.",
+        "publication_types": [
+          "Journal Article"
+        ],
+        "doi": "10.1002/ctm2.70968",
+        "doi_url": "https://doi.org/10.1002/ctm2.70968",
+        "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43243574/",
+        "journal_id": "keyword-regulatory-t-cells",
+        "journal_name": "Clinical and translational medicine",
+        "report_id": "regulatory-t-cells__20261220__20261228"
+      },
+      "ollama": {
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "status": "ok",
+        "response_text": "{\n  \"summary\": \"This study investigated how palmitic acid (PA) regulates regulatory T-cell (Treg) differentiation in hepatocellular carcinoma (HCC) by inducing SMAD2 palmitoylation at Cys463. Using lipidomic profiling, immunofluorescence, and in vitro models, the research demonstrated PA enhances Treg differentiation via SMAD2 stabilization and TGFBR1 interaction. Compound 6253-0511, an inhibitor of PA-induced SMAD2 palmitoylation, suppressed Treg differentiation and reduced tumor growth in HCC models, particularly when combined with anti-PD-1 therapy.\",\n  \"key_findings\": [\n    \"Palmitic acid promotes Treg differentiation in HCC through SMAD2 palmitoylation at Cys463\",\n    \"Compound 6253-0511 inhibits PA-induced SMAD2 palmitoylation and suppresses Treg differentiation in human and murine CD4+ T cells\",\n    \"6253-0511 monotherapy and combination with anti-PD-1 therapy reduce tumor growth and intratumoral Treg ratios in PA-rich HCC models\"\n  ],\n  \"scientific_significance\": \"This work identifies a metabolic checkpoint linking lipid accumulation to immune evasion in HCC, providing a targetable mechanism to disrupt Treg-mediated immunosuppression and enhance immunotherapy efficacy.\"\n}",
+        "parsed": {
+          "summary": "This study investigated how palmitic acid (PA) regulates regulatory T-cell (Treg) differentiation in hepatocellular carcinoma (HCC) by inducing SMAD2 palmitoylation at Cys463. Using lipidomic profiling, immunofluorescence, and in vitro models, the research demonstrated PA enhances Treg differentiation via SMAD2 stabilization and TGFBR1 interaction. Compound 6253-0511, an inhibitor of PA-induced SMAD2 palmitoylation, suppressed Treg differentiation and reduced tumor growth in HCC models, particularly when combined with anti-PD-1 therapy.",
+          "key_findings": [
+            "Palmitic acid promotes Treg differentiation in HCC through SMAD2 palmitoylation at Cys463",
+            "Compound 6253-0511 inhibits PA-induced SMAD2 palmitoylation and suppresses Treg differentiation in human and murine CD4+ T cells",
+            "6253-0511 monotherapy and combination with anti-PD-1 therapy reduce tumor growth and intratumoral Treg ratios in PA-rich HCC models"
+          ],
+          "scientific_significance": "This work identifies a metabolic checkpoint linking lipid accumulation to immune evasion in HCC, providing a targetable mechanism to disrupt Treg-mediated immunosuppression and enhance immunotherapy efficacy."
+        },
+        "elapsed_seconds": 72.5169,
+        "input_tokens": 1063,
+        "output_tokens": 298,
+        "thoughts_tokens": null,
+        "total_tokens": 1361,
+        "model_eval_seconds": 43.0248,
+        "error": null,
+        "quality_check": "passed",
+        "attempts": 1
+      }
+    }
+  ]
+}
